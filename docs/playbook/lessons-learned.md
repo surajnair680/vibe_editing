@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -388,6 +388,16 @@ Other docs and when to read them: `docs/README.md`.
   blur Codex's sides to the original's softness, carry the low-frequency tone difference across the seam, feather
   110 px. People and products stay the real pixels. Trim the original's 4 px border first: Codex copies a thin white
   border line into its output as a visible stripe. Shopify sites block `/products.json` (403); scrape the home page. [r15]
+
+- **Podcast clip reels from YouTube (reel-18).** He downloads a long podcast (yt-dlp, H.264 convert), asks for the
+  best parts pitched first (table: source time, speaker, line, why), then "cut and merge, no captions or graphics".
+  Pick one theme for his audience (discipline / doing the work maps to training), 5 parts, about 60 s, hook = the
+  most quotable line. Multi-cam 16:9 -> 9:16: detect camera changes (`select='gt(scene,0.2)'` over the range), one
+  static 608x1080 crop per piece placed on gridded frames. Code: `projects/reel-18/work/` (cuts.py, make_audio.py,
+  make_video.py). [r18]
+- **Whisper word times run 0.2 to 0.7 s early on podcast audio (reel-18, mlx large-v3-turbo).** Place cuts from the
+  10 ms voice envelope (voiced regions above -40 dB, merged across gaps under 0.12 s), then re-transcribe the joined
+  WAV to prove every word survived (it caught a stray "like" before "I've never"). [r18]
 
 ## 4. Cut-outs (mattes)
 - **No single model does it all.** Compare on the actual image before committing: [r03]
@@ -854,6 +864,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   tool and proven recipe by what a moment needs. Read it with the lessons file, offer the best 3 to 5 ideas tied to
   times in the first summary, fill the beat sheet's tool column, and add every new tool to the menu the same day. [toolkit]
 
+- **Local Mac sessions (2026-11-27).** No cloud proxy here: ElevenLabs calls get 401 until the user stores a key on
+  the Mac (tools need an `ELEVENLABS_API_KEY` fallback, not yet built). Codex: the account has device code sign-in
+  off, so use plain `codex login` (browser). Tools installed to `~/.local/bin` (codex, yt-dlp, ffmpeg from
+  imageio-ffmpeg) and `mlx-whisper`. The gh account signed in here (seraphae-frogg) cannot push to the repo. [r18]
+
 ## 9. Delivery and quality
 - File sizes with per-frame grain (1080x1920): reel-03, 22.2 s: crf 14 = 65 MB, crf 20 = 33 MB, crf 22 = 25 MB.
   reel-02 paper grain, 45 s: crf 18 = 435 MB, crf 25 = 57 MB. Grain is the size driver. [r02][r03]
@@ -876,6 +891,12 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   3 parts of 27.3 / 9.4 / 13.1 MiB, framemd5 identical to the master, audio at 0 ms. [r11]
 - Pixel-art reel, 49.9 s 1080x1920 (reel-11): crf 14 master 52 MB; two-pass 4.5 Mbps, keyframe every second, AAC 192k
   = 28 MiB, SSIM 0.992 to the master, one send. [r11]
+
+- **Snap every cut to the frame grid before rendering (reel-18).** Unsnapped in/out points left the video 0.15 s
+  shorter than the voice (it would have clipped the last word). Round in/out to 1/30 s for picture and WAV alike, give
+  each piece `-ss s-0.004 -t dur+0.2`, then `setpts=PTS-STARTPTS,trim=end_frame=N` (no `fps` filter: it duplicated
+  each piece's first frame, 33 ms late). Verify frames against the source decoded from the START with
+  `select=eq(n,N)`; a seeked `-ss t+0.001` probe reads one frame late and gives a false alarm. [r18]
 
 ## 10. Mistakes made (so they never repeat)
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]
