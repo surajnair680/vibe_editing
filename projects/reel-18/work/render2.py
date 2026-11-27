@@ -7,6 +7,8 @@ import numpy as np, cv2
 sys.path.insert(0, "work")
 from cuts import PIECES
 import style as S
+import showcase as SC
+COMPOSE = SC.compose if os.environ.get('SHOWCASE') else S.compose
 
 SRC = "raw/source.mp4"
 EDL = []
@@ -27,7 +29,7 @@ def grab(src_t):
 
 def still(te, path):
     n, st = src_at(te)
-    fr = S.compose(te, grab(st), n)
+    fr = COMPOSE(te, grab(st), n)
     cv2.imwrite(path, fr, [cv2.IMWRITE_JPEG_QUALITY, 90])
 
 def sheet(times, out="out/stills2/sheet.jpg"):
@@ -67,14 +69,14 @@ def video(a, b, out, half=False):
             buf = dec.stdout.read(1920 * 1080 * 3)
             if len(buf) < 1920 * 1080 * 3: break
             src = np.frombuffer(buf, np.uint8).reshape(1080, 1920, 3); last = (src, n)
-            fr = S.compose(k / S.FPS, src, n)
+            fr = COMPOSE(k / S.FPS, src, n)
             enc.stdin.write((cv2.resize(fr, (ow, oh), interpolation=cv2.INTER_AREA) if half else fr).tobytes())
         dec.stdout.close(); dec.wait()
     # tail hold after the voice
     tail0 = round(S.VOICE_END * S.FPS)
     for k in range(max(fa, tail0), fb):
         if last is None: n, st = src_at(S.VOICE_END); last = (grab(st), n)
-        fr = S.compose(k / S.FPS, last[0], last[1])
+        fr = COMPOSE(k / S.FPS, last[0], last[1])
         enc.stdin.write((cv2.resize(fr, (ow, oh), interpolation=cv2.INTER_AREA) if half else fr).tobytes())
     enc.stdin.close(); enc.wait()
     print("wrote", out, fb - fa, "frames")
