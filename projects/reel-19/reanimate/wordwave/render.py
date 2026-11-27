@@ -79,57 +79,76 @@ def model_pieces(t):
     return F, poly[:i + 1][::-1], poly[i:]
 
 
+NP = 120   # samples per thread piece
+
+
+def _clean_piece(F, pts, pill):
+    """Traced pixels -> smooth curve that runs into the pill centre without a corner."""
+    from scipy.interpolate import splprep, splev
+    q = np.asarray(pts, float)
+    if pill is not None:
+        _, _, pw, ph = pill
+        inside = (np.abs(q[:, 0] - F[0]) < pw / 2 + 1) & (np.abs(q[:, 1] - F[1]) < ph / 2 + 1)
+        q = q[~inside] if (~inside).sum() >= 6 else q
+    q = M.resample(q, max(8, int(M.arclen(q)[-1] / 3)))
+    tck, _ = splprep(q.T, s=len(q) * 0.6 ** 2, k=3)
+    q = np.array(splev(np.linspace(0, 1, max(12, len(q))), tck)).T
+    q0 = q[0]
+    t0 = q[min(4, len(q) - 1)] - q0
+    t0 = t0 / (np.hypot(*t0) or 1)
+    L = np.hypot(*(q0 - F))
+    c2 = q0 - t0 * L * 0.5
+    c1 = F + (c2 - F) * 0.35
+    join = M.bez(F, c1, c2, q0, 20)
+    return np.vstack([join, q[1:]])
+
+
 def _piece_keys():
     ks = {'in': [], 'out': []}
     F, a, b = model_pieces(T_B - 0.02)
-    ks['in'].append((T_B - 0.02, F, a))
-    ks['out'].append((T_B - 0.02, F, b))
+    ks['in'].append([T_B - 0.02, M.resample(a, NP) - F, False])
+    ks['out'].append([T_B - 0.02, M.resample(b, NP) - F, False])
     for r in TT['flies']:
         F = np.array(r['F'])
+        pill = ST.interp(KEYS, r['t'])['flies']['pill']
         for k in ('in', 'out'):
             if r.get(k):
-                ks[k].append((r['t'], F, np.vstack([F, np.array(r[k]['pts'])])))
+                poly = _clean_piece(F, r[k]['pts'], pill)
+                ks[k].append([r['t'], M.resample(poly, NP) - F, True])
+    # light smoothing over time of the traced shapes (each one is a noisy trace of a 12 fps frame)
+    for k in ks:
+        arr = [x[1] for x in ks[k]]
+        sm = []
+        for i in range(len(arr)):
+            if not ks[k][i][2] or i == 0 or i == len(arr) - 1:
+                sm.append(arr[i]); continue
+            sm.append(0.25 * arr[i - 1] + 0.5 * arr[i] + 0.25 * arr[i + 1])
+        for i in range(len(arr)):
+            ks[k][i][1] = sm[i]
     return ks
 
 
 PIECES = _piece_keys()
 
 
-def lerp_poly(A, B, u, n=160):
-    la, lb = M.arclen(A)[-1], M.arclen(B)[-1]
-    L = la + (lb - la) * u
-    s = np.linspace(0, L, n)
-
-    def at(Pl, d, ss):
-        x = np.interp(ss, d, Pl[:, 0]); y = np.interp(ss, d, Pl[:, 1])
-        return np.stack([x, y], 1)
-    da, db = M.arclen(A), M.arclen(B)
-    pa = at(A, da, s); pb = at(B, db, s)
-    # beyond a piece's own end, continue with the other piece's shape
-    over_a = s > la
-    if over_a.any():
-        pa[over_a] = at(B, db, s[over_a]) - at(B, db, np.array([la]))[0] + A[-1]
-    over_b = s > lb
-    if over_b.any():
-        pb[over_b] = at(A, da, s[over_b]) - at(A, da, np.array([lb]))[0] + B[-1]
-    return pa + (pb - pa) * u
-
-
 def pieces_at(t):
+    """Each piece: points relative to the flies pill, Catmull-Rom between the measured frames."""
+    Fn = np.array(ST.interp(KEYS, t)['flies']['pill'][:2])
     out = []
     for k in ('in', 'out'):
         ks = PIECES[k]
         ts = [x[0] for x in ks]
         if t <= ts[0]:
-            out.append(ks[0][2]); continue
+            out.append(ks[0][1] + Fn); continue
         if t >= ts[-1]:
-            out.append(ks[-1][2]); continue
+            out.append(ks[-1][1] + Fn); continue
         i = int(np.searchsorted(ts, t)) - 1
-        (ta, Fa, A), (tb, Fb, B) = ks[i], ks[i + 1]
-        u = (t - ta) / (tb - ta)
-        Fn = np.array(ST.interp(KEYS, t)['flies']['pill'][:2])
-        poly = lerp_poly(A - Fa, B - Fb, u) + Fn   # keep the thread pinned to the moving pill
-        out.append(poly)
+        p0, p1 = ks[max(0, i - 1)][1], ks[i][1]
+        p2, p3 = ks[i + 1][1], ks[min(len(ks) - 1, i + 2)][1]
+        u = (t - ts[i]) / (ts[i + 1] - ts[i])
+        poly = 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u +
+                      (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3)
+        out.append(poly + Fn)
     return out
 
 

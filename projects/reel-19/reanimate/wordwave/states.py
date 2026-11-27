@@ -9,6 +9,51 @@ T_GRID = 5.60              # hard cut from the sentence to the word grid
 GRID_TEXT = {'how': (154.0, 109.0)}  # template match fails on this one in the grid; measured by hand
 
 
+def _runs(ks, same):
+    runs, cur = [], [0]
+    for i in range(1, len(ks)):
+        if same(ks[i - 1], ks[i]):
+            cur.append(i)
+        else:
+            runs.append(cur); cur = [i]
+    runs.append(cur)
+    return runs
+
+
+def _smooth(ts, ys, sigma):
+    """Smoothing spline through noisy samples; sigma = expected measurement noise (px)."""
+    from scipy.interpolate import UnivariateSpline
+    if len(ts) < 5:
+        return ys
+    ys = np.asarray(ys, float)
+    return UnivariateSpline(ts, ys, k=3, s=len(ts) * sigma ** 2)(ts)
+
+
+def denoise(ks):
+    """The reference is a 12 fps screen recording: positions are measured to 0.5 px, pill boxes to whole
+    pixels. Fit a smoothing spline per continuous stretch so that noise does not become a tremble."""
+    ts = np.array([k['t'] for k in ks])
+    # text centre: continuous everywhere except the hard cut into the grid
+    for run in _runs(ks, lambda a, b: a['grid'] == b['grid'] and not (a['t'] < 5.6 <= b['t'])):
+        for d in (0, 1):
+            ys = _smooth(ts[run], [ks[i]['tc'][d] for i in run], 0.45)
+            for i, y in zip(run, ys):
+                ks[i]['tc'][d] = float(y)
+    # pill box: per stretch where the pill is visible
+    for run in _runs(ks, lambda a, b: (a['pill'] is not None) == (b['pill'] is not None) and a['grid'] == b['grid']
+                     and not (a['t'] < 5.6 <= b['t'])):
+        if ks[run[0]]['pill'] is None:
+            continue
+        for d, sg in ((0, 0.5), (1, 0.5), (2, 0.8), (3, 0.8)):
+            ys = _smooth(ts[run], [ks[i]['pill'][d] for i in run], sg)
+            for i, y in zip(run, ys):
+                ks[i]['pill'] = list(ks[i]['pill']); ks[i]['pill'][d] = float(y)
+    for run in _runs(ks, lambda a, b: a['on'] == b['on'] and a['grid'] == b['grid'] and not (a['t'] < 5.6 <= b['t'])):
+        ys = _smooth(ts[run], [ks[i]['ts'] for i in run], 0.35)
+        for i, y in zip(run, ys):
+            ks[i]['ts'] = float(y)
+
+
 def load(path=HERE + '/track.json'):
     d = json.load(open(path))
     fr = [r for r in d['frames'] if r['t'] < PERIOD + 0.01]
@@ -27,6 +72,8 @@ def load(path=HERE + '/track.json'):
             if grid and w in GRID_TEXT and t < 6.6:
                 tc, pill, on, ts = list(GRID_TEXT[w]), [152.0, 110.0, 72.0, 36.0], True, 18.5
             keys[w].append({'t': t, 'tc': tc, 'ts': ts, 'pill': pill, 'on': on, 'grid': grid})
+    for w in WORDS:
+        denoise(keys[w])
     # loop closure: append the first keys again one period later
     for w in WORDS:
         k0 = [dict(k, t=k['t'] + PERIOD, grid=True) for k in keys[w] if k['t'] < 0.4]
@@ -40,12 +87,8 @@ def load(path=HERE + '/track.json'):
                 n = min(clean, key=lambda c: abs(c['t'] - k['t']))
                 off = (n['pill'][0] - n['tc'][0], n['pill'][1] - n['tc'][1])
                 k['pill'] = [k['tc'][0] + off[0], k['tc'][1] + off[1], n['pill'][2], n['pill'][3]]
-        # text size: median of 5 neighbours to remove the 0.5 px matcher jitter
-        ts = np.array([k['ts'] for k in ks])
-        for i, k in enumerate(ks):
-            lo, hi = max(0, i - 2), min(len(ks), i + 3)
-            same = [ks[j]['ts'] for j in range(lo, hi) if ks[j]['on'] == k['on'] and ks[j]['grid'] == k['grid']]
-            k['ts_s'] = float(np.median(same))
+        for k in ks:
+            k['ts_s'] = k['ts']   # already spline-smoothed in denoise()
     return keys, d
 
 
