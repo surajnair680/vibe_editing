@@ -572,6 +572,15 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   When saving a new technique, wire it into every skill that would use it the same day, not just a standalone tool. [parallax]
 
 ## 6. Text and captions
+- **Caption and card text taste (reel-18 v3 notes).** He wants every word to slide in from the RIGHT with an
+  eased fade as it is spoken (word by word, not whole lines), and groups to leave the same way to the left; tight
+  line spacing (about 0.9 x the font size for the serif, 1.1 for sans); captions low enough to stay clear of the face
+  (block centre about 1420 of 1920). Only two fonts in a reel (Bodoni + Helvetica Neue here): a third heavy
+  condensed face for big words read as "the font changes". Polaroid frame transitions were too fast to register the
+  next text, so he had both removed. Endings: no zoom on a frozen frame and no pause, just fade to black right after
+  the last word. A literal visual (scissors cutting paper for "cut a corner") lost to one from his world (a lifter
+  racking a half rep). He sends overall notes plus timed notes and wants "confirm you understand" before the build.
+  Code: `draw_block()` in `projects/reel-18/work/style.py`. [r18]
 - Captions sit on a handheld mic at about 1440 px; ask about caption height at the stills step when he holds a mic. [r01][r02]
 - Keep text off his face and beard: move the picture (crop) rather than the text when a centred word lands on the face. [r03]
 - A caption over the brightest glow is hard to read: move the picture so the glow sits below the caption line, and give
