@@ -1,0 +1,5 @@
+raw/
+out/
+assets/fonts/
+__pycache__/
+reanimate/wordwave/wave_params_r*.json
