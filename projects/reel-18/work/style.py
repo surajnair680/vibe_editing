@@ -30,9 +30,9 @@ BROWN = (52, 30, 16)
 # picture: talking-head segments get a framing scale (punch-ins alternate like the reference).
 ZOOM = [  # (start, end, scale)
     (0.0, 3.9, 1.00), (6.15, 9.95, 1.14), (12.7, 14.9, 1.00),
-    (14.9, 17.55, 1.00), (21.5, 24.16, 1.15),
-    (27.27, 31.5, 1.00), (31.5, 34.9, 1.13),
-    (39.03, 43.03, 1.00), (43.03, 44.4, 1.00), (48.6, 50.25, 1.13), (50.25, 55.42, 1.00), (55.42, 57.87, 1.13),
+    (14.9, 17.55, 1.00), (22.05, 24.16, 1.15),
+    (27.27, 31.5, 1.00), (31.5, 35.15, 1.13),
+    (39.03, 43.03, 1.00), (43.03, 44.4, 1.00), (48.25, 50.0, 1.13), (50.0, 55.0, 1.00), (55.0, 57.87, 1.13),
     (57.87, 60.75, 1.00), (60.75, TOTAL, 1.10),
 ]
 # full-screen cutaways: (start, end, kind, image, texts)
@@ -40,27 +40,27 @@ ZOOM = [  # (start, end, scale)
 CARDS = [
     (3.90, 6.15, "halftone", "halftone_rep", [(3.90, "small", "Every time I try to dress it up or"), (5.55, "gold", "Cut a corner")]),
     (9.95, 12.70, "goldcard", "gold_atlas", [(9.95, "card_small", "The work doesn't care"), (11.75, "serif", "Who you are")]),
-    (17.55, 21.50, "dark", "dark_couch", [(17.85, "small", "It's not going to matter."), (19.0, "small", "It's fine."), (20.65, "key", "Good enough")]),
+    (17.55, 22.05, "dark", "dark_couch", [(17.85, "small", "It's not going to matter."), (19.0, "small", "It's fine."), (20.65, "key", "Good enough")]),
     (24.16, 27.27, "goldcard", "gold_anvil", [(24.16, "card_small", "Rule no. 1"), (25.70, "serif", "I will do what is required")]),
-    (34.90, 38.85, "halftone", "halftone_gym", [(35.00, "small", "and it's smiling back at me like"), (36.60, "gold", "No one else"), (38.05, "small", "is going to do it.")]),
-    (44.40, 48.60, "dark", "dark_applause", [(44.40, "small", "Even if it does go well,"), (46.10, "small", "and even if everyone else says"), (47.75, "key", "It's great")]),
+    (35.15, 39.03, "halftone", "halftone_gym", [(35.15, "small", "smiling back at me like"), (36.60, "gold", "No one else"), (38.05, "small", "is going to do it.")]),
+    (44.40, 48.25, "dark", "dark_applause", [(44.40, "small", "Even if it does go well,"), (46.10, "small", "and even if everyone else says"), (47.75, "key", "It's great")]),
 ]
 # lower-third captions over the speaker: (start, end, [(appear_time, style, text), ...])
 # styles: setup (small white sans), key (big gold serif), line_s / line_b (white sans two sizes)
 CAPS = [
     (0.15, 1.75, [(0.15, "setup", "It just takes"), (0.70, "key", "Work")]),
     (1.75, 3.90, [(1.75, "setup", "Shit loads and shit loads of"), (3.25, "key", "Work")]),
-    (6.15, 9.95, [(6.15, "line_s", "I get brutally reminded"), (8.20, "line_b", "The work just needs doing")]),
+    (6.15, 9.95, [(6.15, "line_s", "I get brutally reminded"), (7.30, "line_b", "The work just needs doing")]),
     (12.70, 14.45, [(12.70, "setup", "It just cares that it"), (14.30, "key", "Gets done")]),
     (15.00, 17.55, [(15.00, "line_s", "I hear the same thoughts"), (16.60, "line_b", "that everyone does")]),
-    (21.50, 24.16, [(21.55, "setup", "I hate that. It makes me"), (23.35, "key", "Sick")]),
+    (22.05, 24.16, [(22.05, "setup", "I hate that. It makes me"), (23.15, "key", "Sick")]),
     (27.40, 31.50, [(27.40, "line_s", "This work needs doing."), (29.60, "line_b", "There's just no way around it")]),
-    (31.50, 34.90, [(32.20, "setup", "It's just looking at the"), (34.05, "key", "Face of the work")]),
+    (31.50, 35.15, [(31.70, "setup", "It's just looking at the"), (34.20, "key", "Face of the work")]),
     (39.50, 43.03, [(39.50, "setup", "And the second one is"), (40.65, "key", "But I'll know")]),
     (43.03, 44.40, [(43.30, "line_s", "And so like,")]),
-    (48.60, 50.25, [(48.62, "key", "But I'll know")]),
-    (50.25, 55.42, [(50.25, "setup", "It'll rob me of all of the"), (53.65, "key", "Joy")]),
-    (55.42, 57.87, [(55.42, "line_s", "Because I'll know that"), (57.05, "line_b", "I could have done better")]),
+    (48.25, 50.00, [(48.25, "key", "But I'll know")]),
+    (50.00, 55.00, [(50.00, "setup", "It'll rob me of all of the"), (53.35, "key", "Joy")]),
+    (55.00, 57.87, [(55.00, "line_s", "Because I'll know that"), (56.85, "line_b", "I could have done better")]),
     (57.95, 60.75, [(57.95, "setup", "I've never regretted"), (59.25, "key", "Working harder")]),
     (60.75, 62.45, [(60.75, "key", "Ever.")]),
     (62.45, TOTAL, [(62.45, "key", "Not once.")]),
@@ -221,8 +221,38 @@ def layout(style, text, maxw=900):
 STYLE_FONT = {"key": F_GOLD, "gold": F_GOLD, "serif": F_SERIF_BOLD, "card_small": F_SANS,
               "setup": F_SANS, "small": F_SANS, "line_s": F_SANS, "line_b": F_SANS_B}
 
+import re as _re
+ONSETS = json.load(open(os.path.join(os.path.dirname(__file__), "word_onsets.json")))
+LEAD = 0.06          # a word starts its slide this much before it is heard, so it is readable as it is said
+def _norm(w): return _re.sub(r"[^a-z0-9']", "", w.lower().replace("’", "'"))
+_wt = {}
 def word_times(items, end):
-    """Appear time per word: spread each item's words over the time until the next item (max 0.16 s apart)."""
+    """v4: each word appears at its measured spoken onset (work/word_onsets.json). Words that are not
+    spoken (e.g. "Rule no. 1") or not found fall back to the item time."""
+    key = tuple(items)
+    if key in _wt: return _wt[key]
+    res = []
+    for ta, st, tx in items:
+        toks = [_norm(w) for w in tx.split()]
+        i = next((k for k, o in enumerate(ONSETS) if o["t"] >= ta - 0.6), len(ONSETS))
+        times = []
+        for tok in toks:
+            hit = None
+            for k in range(i, min(i + 6, len(ONSETS))):
+                ow = _norm(ONSETS[k]["w"])
+                if ow == tok or (len(ow) > 3 and len(tok) > 3 and (tok.startswith(ow) or ow.startswith(tok))):
+                    hit = k; break
+            if hit is None: times.append(None)
+            else: times.append(ONSETS[hit]["t"] - LEAD); i = hit + 1
+        if all(x is None for x in times): times = [ta + 0.12 * k for k in range(len(toks))]
+        else:
+            for k in range(len(times)):          # fill gaps from neighbours
+                if times[k] is None: times[k] = times[k - 1] + 0.1 if k else next(x for x in times if x is not None)
+        res.append(times)
+    _wt[key] = res
+    return res
+
+def _word_times_old(items, end):
     res = []
     for j, (ta, st, tx) in enumerate(items):
         n = len(tx.split()); nxt = items[j + 1][0] if j + 1 < len(items) else min(end, ta + 1.6)
@@ -230,12 +260,12 @@ def word_times(items, end):
         res.append([ta + k * step for k in range(n)])
     return res
 
-def draw_block(fr, t, items, t_end, cx, cy, align="center", left=80, gap=8, out=True):
+def draw_block(fr, t, items, t_end, cx, cy, align="center", left=80, gap=8, out=True, lo=None):
     """Lay out items (stacked, centred on cy) and animate them word by word."""
     lays = [layout(st, tx) for (_, st, tx) in items]
     total = sum(h for _, h in lays) + gap * (len(lays) - 1)
     y = cy - total / 2
-    wts = word_times(items, t_end)
+    wts = [[max(lo, x) if lo is not None else x for x in ts] for ts in word_times(items, t_end)]
     q = ease((t - (t_end - OUT_DUR)) / OUT_DUR) if out else 0.0
     for (ta, st, tx), (words, h), times in zip(items, lays, wts):
         for (wd, wx, lw, ly), tw in zip(words, times):
@@ -261,19 +291,38 @@ def draw_card(t, card):
         fr = np.clip(fr.astype(np.float32) + band[..., None] * 255, 0, 255).astype(np.uint8)
     if kind == "halftone":                                      # thin line drawing across the top
         p = ease((t - t0) / 0.6)
-        cv2.line(fr, (80, 300), (80 + int(p * 920), 300), (225, 235, 245), 3, cv2.LINE_AA)
     if kind == "goldcard":
-        draw_block(fr, t, texts, t1, 0, 360, align="left", left=80, gap=14)
+        draw_block(fr, t, texts, t1, 0, 360, align="left", left=80, gap=14, lo=t0)
     else:
-        draw_block(fr, t, texts, t1, W / 2, 470 if kind == "halftone" else 700, gap=10)
+        draw_block(fr, t, texts, t1, W / 2, (960 if img == "halftone_gym" else 470) if kind == "halftone" else 700, gap=10, lo=t0)
     return fr
 
 # ---------------------------------------------------------------- captions
 CAP_Y = 1420          # centre of the lower-third block (lowered, v3: keep clear of the face)
+def _card_at(t): return any(c[0] <= t < c[1] for c in CARDS)
+def _windows():
+    """v4: a caption group starts at its first spoken word (never during a cutaway) and holds until the
+    next group starts, or until the cutaway that follows it."""
+    starts = []
+    for c0, c1, items in CAPS:
+        first = min(x for ts in word_times(items, c1) for x in ts)
+        st = first
+        for c in CARDS:                                   # not inside a card
+            if c[0] <= st < c[1]: st = c[1]
+        starts.append(st)
+    win = []
+    for i, (c0, c1, items) in enumerate(CAPS):
+        nxt = starts[i + 1] if i + 1 < len(CAPS) else TOTAL
+        card = min([c[0] for c in CARDS if c[0] > starts[i]] + [TOTAL])
+        win.append((starts[i], min(nxt, card), items))
+    return win
+_WIN = None
 def draw_caps(fr, t):
-    for (c0, c1, items) in CAPS:
+    global _WIN
+    if _WIN is None: _WIN = _windows()
+    for (c0, c1, items) in _WIN:
         if c0 <= t < c1:
-            draw_block(fr, t, items, c1, W / 2, CAP_Y, gap=4, out=c1 < TOTAL - 0.01)
+            draw_block(fr, t, items, c1, W / 2, CAP_Y, gap=4, out=c1 < TOTAL - 0.01, lo=c0)
 
 # ---------------------------------------------------------------- picture
 def zoom_at(t):

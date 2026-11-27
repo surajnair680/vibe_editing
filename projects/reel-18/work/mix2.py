@@ -38,7 +38,7 @@ SFX = [
     (9.95, "whoosh-01.wav", -12, 0.07),   # gold card in
     (17.55, "whoosh-03.wav", -12, 0.06),  # dark card in
     (24.16, "whoosh-01.wav", -13, 0.07),  # gold card in (rule 1)
-    (34.90, "whoosh-02.wav", -15, 0.05),  # halftone card in
+    (35.15, "whoosh-02.wav", -15, 0.05),  # halftone card in (v4: on "smiling")
     (44.40, "whoosh-03.wav", -13, 0.06),  # dark card in
     (62.50, "hit-01.wav", -9, 0.75),      # "Not once."
 ]
