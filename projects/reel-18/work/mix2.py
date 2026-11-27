@@ -36,11 +36,9 @@ SFXD = "assets/sfx/openverse/"
 SFX = [
     (3.90, "whoosh-02.wav", -14, 0.05),   # halftone card in
     (9.95, "whoosh-01.wav", -12, 0.07),   # gold card in
-    (14.40, "shutter-01.wav", -10, 0.10), # polaroid out
     (17.55, "whoosh-03.wav", -12, 0.06),  # dark card in
     (24.16, "whoosh-01.wav", -13, 0.07),  # gold card in (rule 1)
     (34.90, "whoosh-02.wav", -15, 0.05),  # halftone card in
-    (39.03, "shutter-02.wav", -10, 0.16), # polaroid in
     (44.40, "whoosh-03.wav", -13, 0.06),  # dark card in
     (62.50, "hit-01.wav", -9, 0.75),      # "Not once."
 ]
@@ -51,6 +49,8 @@ for t, f, db, pk in SFX:
     sfx[max(i, 0):j] += x[max(0, -i):j - i]
 
 mix = voice + music + sfx
+end_fade = np.clip((S.TOTAL - np.arange(N) / SR) / S.TAIL, 0, 1)   # v3: fade out with the picture
+mix *= end_fade[:, None]
 peak = np.abs(mix).max()
 mix *= min(1.0, 0.89 / peak)                                         # -1 dBFS ceiling
 o = wave.open("work/audio/mix2.wav", "wb"); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR)

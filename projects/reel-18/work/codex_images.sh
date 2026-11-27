@@ -15,3 +15,6 @@ gen gold_anvil "A detailed classical oil painting, old master style: a blacksmit
 gen halftone_gym "A moody black and white photograph of an empty gym at night: one loaded barbell on the floor under a single overhead light, everything else falling into darkness. High contrast, cinematic. The barbell sits in the lower half; the upper third is dark empty space."
 gen dark_applause "A cinematic low-key photograph: an audience in a dark theatre giving a standing ovation, hands clapping, lit by a single warm spotlight from above. About 75 percent of the frame is near-black. Hands and faces in the lower half, soft and slightly out of focus; the upper half is empty darkness."
 echo ALLDONE
+# v3 (user note 0:04: replace the scissors with a lifter cutting a rep)
+gen halftone_rep "A dramatic black and white photograph in a dark gym: a muscular man racking a barbell back onto a squat rack early, the bar only halfway down, a half rep. Hard single overhead light, deep black background, high contrast, side view, the whole lifter and the rack clearly visible. The lifter sits in the lower two thirds; the top third is dark empty space."
+echo ALLDONE

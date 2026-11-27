@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(__file__)); from cuts import PIECES, CROP_W, 
 
 W, H, FPS = 1080, 1920, 30
 VOICE_END = sum(e - s for _, s, e in PIECES)          # 63.0
-TAIL = 1.5                                             # freeze-frame hold after "Not once."
+TAIL = 0.6                                             # v3: fade to black after "Not once." (no hold, no zoom)
 TOTAL = VOICE_END + TAIL
 
 SUP = "/System/Library/Fonts/Supplemental/"
@@ -38,12 +38,12 @@ ZOOM = [  # (start, end, scale)
 # full-screen cutaways: (start, end, kind, image, texts)
 # texts: list of (appear_time, style, text); styles: small / gold / serif / osmall / orange
 CARDS = [
-    (3.90, 6.15, "halftone", "halftone_corner", [(3.90, "small", "Every time I try to dress it up or"), (5.55, "gold", "Cut a corner")]),
+    (3.90, 6.15, "halftone", "halftone_rep", [(3.90, "small", "Every time I try to dress it up or"), (5.55, "gold", "Cut a corner")]),
     (9.95, 12.70, "goldcard", "gold_atlas", [(9.95, "card_small", "The work doesn't care"), (11.75, "serif", "Who you are")]),
-    (17.55, 21.50, "dark", "dark_couch", [(17.85, "osmall", "It's not going to matter."), (19.0, "osmall", "It's fine."), (20.65, "orange", "GOOD ENOUGH")]),
+    (17.55, 21.50, "dark", "dark_couch", [(17.85, "small", "It's not going to matter."), (19.0, "small", "It's fine."), (20.65, "key", "Good enough")]),
     (24.16, 27.27, "goldcard", "gold_anvil", [(24.16, "card_small", "Rule no. 1"), (25.70, "serif", "I will do what is required")]),
     (34.90, 38.85, "halftone", "halftone_gym", [(35.00, "small", "and it's smiling back at me like"), (36.60, "gold", "No one else"), (38.05, "small", "is going to do it.")]),
-    (44.40, 48.60, "dark", "dark_applause", [(44.40, "osmall", "Even if it does go well,"), (46.10, "osmall", "and even if everyone else says"), (47.75, "orange", "IT'S GREAT")]),
+    (44.40, 48.60, "dark", "dark_applause", [(44.40, "small", "Even if it does go well,"), (46.10, "small", "and even if everyone else says"), (47.75, "key", "It's great")]),
 ]
 # lower-third captions over the speaker: (start, end, [(appear_time, style, text), ...])
 # styles: setup (small white sans), key (big gold serif), line_s / line_b (white sans two sizes)
@@ -66,7 +66,7 @@ CAPS = [
     (62.45, TOTAL, [(62.45, "key", "Not once.")]),
 ]
 # white polaroid transitions: (start, end, direction) "out" shrinks the shot into a white frame, "in" grows it out
-POLAROID = [(14.40, 14.90, "out"), (39.03, 39.50, "in")]
+POLAROID = []   # v3: both polaroids removed (user note)
 
 # ---------------------------------------------------------------- looks
 def _grade_lut():
@@ -95,16 +95,7 @@ _sc = {}
 def sprite(style, text):
     k = (style, text)
     if k in _sc: return _sc[k]
-    if style == "key":     f, size = F_GOLD, 150
-    elif style == "gold":  f, size = F_GOLD, 120
-    elif style == "setup": f, size = F_SANS, 50
-    elif style == "small": f, size = F_SANS, 44
-    elif style == "line_s": f, size = F_SANS, 50
-    elif style == "line_b": f, size = F_SANS_B, 64
-    elif style == "serif": f, size = F_SERIF_BOLD, 128
-    elif style == "card_small": f, size = F_SANS, 50
-    elif style == "osmall": f, size = F_SANS_B, 52
-    elif style == "orange": f, size = F_SANS_X, 150
+    f, size = STYLE_FONT[style], SIZE[style]
     fnt = font(f, size)
     maxw = 900
     words, lines, cur = text.split(), [], ""
@@ -115,7 +106,7 @@ def sprite(style, text):
     lines.append(cur)
     lh = int(size * (1.02 if style in ("key", "gold", "serif") else 1.18))
     pad = 40
-    tw = int(max(fnt.getlength(l) for l in lines)) + 2 * pad + 20
+    tw = int(max(fnt.getlength(l) for l in lines)) + 2 * pad
     th = lh * len(lines) + 2 * pad + int(size * 0.3)
     mask = Image.new("L", (tw, th), 0); d = ImageDraw.Draw(mask)
     stroke = 3 if style in ("key", "gold") else 0
@@ -204,6 +195,59 @@ def card_base(kind, img):
     _cards[k] = src
     return src
 
+# ---------------------------------------------------------------- word-by-word text (v3, user note)
+# Every word slides in from the right with an eased fade as it is spoken; groups leave the same way, to the left.
+SIZE = {"key": 150, "gold": 124, "setup": 50, "small": 46, "line_s": 50, "line_b": 64, "serif": 128, "card_small": 50}
+LINE = {"key": 0.92, "gold": 0.92, "serif": 0.90}           # line height as a share of the font size (tight)
+IN_DUR, IN_DX, OUT_DUR, OUT_DX = 0.38, 70, 0.25, 50
+
+def layout(style, text, maxw=900):
+    fnt = font(STYLE_FONT[style], SIZE[style])
+    lines, cur = [], []
+    for wd in text.split():
+        if cur and fnt.getlength(" ".join(cur + [wd])) > maxw: lines.append(cur); cur = [wd]
+        else: cur.append(wd)
+    lines.append(cur)
+    lh = SIZE[style] * LINE.get(style, 1.12)
+    sp = fnt.getlength(" ")
+    out = []
+    for i, ws in enumerate(lines):
+        lw = sum(fnt.getlength(w) for w in ws) + sp * (len(ws) - 1); x0 = 0.0
+        for wd in ws:
+            wl = fnt.getlength(wd)
+            out.append((wd, x0 + wl / 2, lw, i * lh)); x0 += wl + sp
+    return out, lh * len(lines)
+
+STYLE_FONT = {"key": F_GOLD, "gold": F_GOLD, "serif": F_SERIF_BOLD, "card_small": F_SANS,
+              "setup": F_SANS, "small": F_SANS, "line_s": F_SANS, "line_b": F_SANS_B}
+
+def word_times(items, end):
+    """Appear time per word: spread each item's words over the time until the next item (max 0.16 s apart)."""
+    res = []
+    for j, (ta, st, tx) in enumerate(items):
+        n = len(tx.split()); nxt = items[j + 1][0] if j + 1 < len(items) else min(end, ta + 1.6)
+        step = min(0.16, max(0.05, (nxt - ta - 0.25) / max(n, 1)))
+        res.append([ta + k * step for k in range(n)])
+    return res
+
+def draw_block(fr, t, items, t_end, cx, cy, align="center", left=80, gap=8, out=True):
+    """Lay out items (stacked, centred on cy) and animate them word by word."""
+    lays = [layout(st, tx) for (_, st, tx) in items]
+    total = sum(h for _, h in lays) + gap * (len(lays) - 1)
+    y = cy - total / 2
+    wts = word_times(items, t_end)
+    q = ease((t - (t_end - OUT_DUR)) / OUT_DUR) if out else 0.0
+    for (ta, st, tx), (words, h), times in zip(items, lays, wts):
+        for (wd, wx, lw, ly), tw in zip(words, times):
+            if t < tw: continue
+            p = ease((t - tw) / IN_DUR)
+            a = p * (1 - q)
+            dx = (1 - p) * IN_DX - q * OUT_DX
+            x = (left + wx) if align == "left" else (cx - lw / 2 + wx)
+            spr = sprite(st, wd)
+            paste(fr, spr, x + dx, y + ly + SIZE[st] * LINE.get(st, 1.12) / 2, a)
+        y += h + gap
+
 def draw_card(t, card):
     t0, t1, kind, img, texts = card
     base = card_base(kind, img)
@@ -217,41 +261,19 @@ def draw_card(t, card):
         fr = np.clip(fr.astype(np.float32) + band[..., None] * 255, 0, 255).astype(np.uint8)
     if kind == "halftone":                                      # thin line drawing across the top
         p = ease((t - t0) / 0.6)
-        cv2.line(fr, (80, 430), (80 + int(p * 920), 430), (225, 235, 245), 3, cv2.LINE_AA)
-    # text layout
+        cv2.line(fr, (80, 300), (80 + int(p * 920), 300), (225, 235, 245), 3, cv2.LINE_AA)
     if kind == "goldcard":
-        y = 300
-        for (ta, st, tx) in texts:
-            if t < ta: continue
-            a, b, r = reveal(t, ta)
-            spr = sprite(st, tx)
-            paste(fr, spr, 80 + spr.shape[1] / 2 - 40, y + spr.shape[0] / 2, a, b, r) if st == "card_small" else \
-                paste(fr, spr, 80 + spr.shape[1] / 2 - 40, y + 30 + spr.shape[0] / 2, a, b, r)
-            y += spr.shape[0] - 50
+        draw_block(fr, t, texts, t1, 0, 360, align="left", left=80, gap=14)
     else:
-        y = 520 if kind == "halftone" else 600
-        for (ta, st, tx) in texts:
-            if t < ta: continue
-            a, b, r = reveal(t, ta)
-            spr = sprite(st, tx)
-            paste(fr, spr, W / 2, y + spr.shape[0] / 2, a, b, r)
-            y += spr.shape[0] - (60 if st in ("gold", "orange") else 70)
+        draw_block(fr, t, texts, t1, W / 2, 470 if kind == "halftone" else 700, gap=10)
     return fr
 
 # ---------------------------------------------------------------- captions
-CAP_Y = 1330          # centre line of the lower-third block (about 69 % down)
+CAP_Y = 1420          # centre of the lower-third block (lowered, v3: keep clear of the face)
 def draw_caps(fr, t):
     for (c0, c1, items) in CAPS:
-        if not (c0 <= t < c1): continue
-        out = 1 - ease((t - (c1 - 0.12)) / 0.12) if t > c1 - 0.12 and c1 < TOTAL else 1.0
-        sprs = [(ta, sprite(st, tx), st) for (ta, st, tx) in items]
-        heights = [s.shape[0] - (55 if st in ("key",) else 62) for _, s, st in sprs]
-        y = CAP_Y - sum(heights) / 2
-        for (ta, s, st), hgt in zip(sprs, heights):
-            if t >= ta:
-                a, b, r = reveal(t, ta)
-                paste(fr, s, W / 2, y + s.shape[0] / 2 - 20, a * out, b, r)
-            y += hgt
+        if c0 <= t < c1:
+            draw_block(fr, t, items, c1, W / 2, CAP_Y, gap=4, out=c1 < TOTAL - 0.01)
 
 # ---------------------------------------------------------------- picture
 def zoom_at(t):
@@ -287,8 +309,7 @@ def compose(t, src_frame, piece):
             return draw_card(t, card)
     fr = grade(frame_crop(src_frame, piece, zoom_at(t)))
     fr = (fr.astype(np.float32) * LOWER).astype(np.uint8)        # darker lower third behind captions
-    if t >= VOICE_END:                                          # end hold: slow push on the frozen frame
-        p = (t - VOICE_END) / TAIL; z = 1 + 0.04 * p
-        fr = cv2.resize(fr, None, fx=z, fy=z)[int(H * (z - 1) / 2):, int(W * (z - 1) / 2):][:H, :W].copy()
     draw_caps(fr, t)
+    if t >= VOICE_END:                                          # v3: static last frame fading to black
+        fr = (fr.astype(np.float32) * (1 - ease((t - VOICE_END) / TAIL))).astype(np.uint8)
     return polaroid(fr, t)
