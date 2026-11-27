@@ -584,6 +584,13 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   When saving a new technique, wire it into every skill that would use it the same day, not just a standalone tool. [parallax]
 
 ## 6. Text and captions
+- **Captions must appear exactly as each word is spoken (reel-18 v4).** Hand-set item times and Whisper times
+  were both off (Whisper early by 0.2 to 0.8 s, and once 0.8 s late across a pause), and he saw "But I'll know"
+  land late and "Face of the work" flash by. What worked: slide Whisper's word pattern over the voice envelope per
+  word (`projects/reel-18/work/align_words.py`), then check every key word by transcribing 0.9 s of audio starting
+  at its measured time (and 0.9 s before it) and fix the outliers by hand from the envelope. Each word starts its
+  slide 0.06 s before it is heard. A caption group starts on its first spoken word and holds until the next group
+  starts; move a cutaway's start rather than cut a key phrase short (aim for about 1 s or more on a key phrase). [r18]
 - **Caption and card text taste (reel-18 v3 notes).** He wants every word to slide in from the RIGHT with an
   eased fade as it is spoken (word by word, not whole lines), and groups to leave the same way to the left; tight
   line spacing (about 0.9 x the font size for the serif, 1.1 for sans); captions low enough to stay clear of the face
