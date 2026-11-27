@@ -340,6 +340,18 @@ Other docs and when to read them: `docs/README.md`.
   error), and watch `animation-fill-mode: both`, which shows the element before its delay. Example and numbers in the
   skill's `vibe/example/` and "Vibe editing house rules".
 
+- **Rebuilding a motion graphic from a screen recording: measure, then denoise before you animate.** [r19]
+  reel-19 rebuilt a 10 s "word wave" (pills on a thread, words dropping into a sentence, word grid) from a
+  726x396 recording that only updated about 12 times a second. Word positions (template matching), pill boxes
+  (colour mask) and the thread (traced pixels) were measured on every changed frame and drove the clone; a
+  thread that runs through the pills is a Bezier chain with vertical handles fitted to the frames. He liked the
+  result but saw "slight shakiness" and "sharp corners": raw measurements carry 0.5 to 1 px noise and pill sizes
+  flick by whole pixels, and traced pieces joined to the pill centre with a straight line made corners. Fix:
+  smoothing spline per continuous stretch (UnivariateSpline, s = n * noise^2), spline-smooth traced curves,
+  join them to the pill with a tangent-matched Bezier, Catmull-Rom over time instead of linear. Jitter fell 7 to
+  90x on pills, 40 % on the thread, with the same match to the reference (about 2 % of pixels).
+  Code: `projects/reel-19/reanimate/wordwave/` (states.py `denoise`, render.py `_clean_piece`, jitter.py).
+
 ## 3. Footage handling
 - **Google Flow watermark**: small sparkle at about (0.93, 0.93) of the frame. A punch-in (zoom >= 1.15) hides it. [r03]
 - Horizontal clips in a 9:16 edit: crop (fine from 4K, soft but OK from 1080p under grain), frame in the middle with
