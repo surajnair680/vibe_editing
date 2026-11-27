@@ -314,6 +314,18 @@ Other docs and when to read them: `docs/README.md`.
   with a blur-in, a light grey section with red circles) and asked for the reanimate skill to copy it. Build of that
   look: `projects/reel-14/work/build2/` (fx2.py, scene2.py), spec `projects/reel-14/reanimate/spec.md`. [r14]
 
+- **He dictates by voice, so read notes phonetically (reel-18).** "Houdini" meant Bodoni (the font), "Fear of work"
+  meant the caption "Face of the work". Restate each note in one line and ask about anything ambiguous before building;
+  he asked for exactly that ("confirm if you understand the feedback and we are on the same page"). [r18]
+- **Podcast clip reels (reel-18):** he sends a YouTube link of someone else's podcast and wants the best parts pitched
+  first (a table: source time, speaker, line, why it earns its place, plus what was left out and why). He approved
+  the five-part pitch at once. Credit the show in the caption. [r18]
+- **He asks for a whole-reel preview before the final** ("make a preview of the whole reel (not final)"): a half-size
+  540x960 draft with the real mix takes about 1 to 2 minutes here; send it after every revision round, then render
+  the final only when he says "render the final". [r18]
+- **Copying a reference's style:** when a reference is an editor's before/after showcase, he first wanted only the
+  AFTER side's style on his reel, and later the showcase layout itself as a separate version. Ask which part first. [r18]
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
@@ -583,6 +595,23 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (a centred push hid his head under the headline strip); captions and strips off the face and off the nearest layer.
   When saving a new technique, wire it into every skill that would use it the same day, not just a standalone tool. [parallax]
 
+- **Premium podcast caption look, from a Pinterest before/after reference (reel-18, approved).** Warm grade as one
+  per-channel LUT (gentle S curve, R x1.05, B x0.86, brown shadows) plus a radial vignette and a darker lower third
+  behind captions. Two-tier lower-third captions: small white Helvetica Neue Medium (50 px) setup words, then the key
+  phrase in Bodoni 72 Book Italic with a 3 px stroke (faux bold), 150 px, gold gradient (255,236,184 to 226,166,74
+  RGB) over a dark drop shadow and a soft gold glow. Full-screen cutaways every 4 to 6 s: halftone (10 px dot cell over
+  a 38 % dimmed photo so the subject still reads), gold card (light-gold wash top left behind a Bodoni Bold
+  headline, a classical Codex painting bleeding off the right, a diagonal light sweep), and a dark low-key photo with
+  the key phrase in gold. Codex painted all six cutaways (Atlas, blacksmith, couch at night, empty gym, ovation,
+  half-rep lifter). Code: `projects/reel-18/work/style.py` (`grade`, `sprite`, `card_base`, `draw_card`,
+  `draw_block`), renderer `work/render2.py` (`stills`, `sheet`, `video a b out [half]`), spec `refs/style-spec.md`. [r18]
+- **Before/after showcase layout (reel-18 v5), measured from the reference at 720x1280 and scaled x1.5:** orange
+  paper background (BGR top middle 48,150,232 to edges 10,64,188, fine grain std about 2), AFTER panel x402 y425
+  626x1108 in front, BEFORE panel x52 y596 456x811 behind its left edge (raw cut, black and white, no captions, keeps
+  showing the speaker during cutaways), 18 px rounded corners, soft drop shadows, labels in Helvetica Neue Bold
+  (AFTER 84 px, BEFORE 62 px) in ink BGR 5,16,90 that fade in letter by letter (0.07 s stagger from 0.1 s) and erase
+  right to left in the last 0.6 s. Code: `projects/reel-18/work/showcase.py`, render with `SHOWCASE=1`. [r18]
+
 ## 6. Text and captions
 - **Captions must appear exactly as each word is spoken (reel-18 v4).** Hand-set item times and Whisper times
   were both off (Whisper early by 0.2 to 0.8 s, and once 0.8 s late across a pause), and he saw "But I'll know"
@@ -735,6 +764,12 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   riser) and others answered 403 from cdn.freesound.org on the same run; retrying with waits got 3 more. Try `get` a
   few times before asking him to download by hand. The project `.gitignore` ignores `*.wav`: add
   `!assets/sfx/openverse/*.wav` so the trimmed sounds are committed. [r14]
+
+- **Choosing Openverse music without listening (reel-18).** Pick by the loudness curve per second, not the title:
+  "Echoes" (zero-project, CC BY 3.0, 95 BPM) had a quiet start, a lift at 17 s, a dip and a rise at 37 s, which
+  landed under "And the second one is: but I'll know" with the track started at 0:00. Ducked 10 dB under the voice
+  while talking, 6 dB in pauses (`projects/reel-18/work/mix2.py`), SFX only on cutaway cuts (no repeated whoosh in a
+  row) and a swell hit with its peak on the last line; -16.8 LUFS. [r18]
 
 ## 8. Workflow and process
 - Stills first, every time (contact sheet every 2.5 s + full-size changed frames), plus a short low-res draft clip when
@@ -926,6 +961,19 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   each piece's first frame, 33 ms late). Verify frames against the source decoded from the START with
   `select=eq(n,N)`; a seeked `-ss t+0.001` probe reads one frame late and gives a false alarm. [r18]
 
+- **Zscaler on the local Mac breaks TLS for Python tools (reel-18).** yt-dlp and Python urllib fail with "self-signed
+  certificate in certificate chain". Export the Mac's trusted roots once (`security find-certificate -a -p` for
+  `/Library/Keychains/System.keychain` and `SystemRootCertificates.keychain` into a .pem), then run with
+  `SSL_CERT_FILE=<pem>` (and `--compat-options no-certifi` for yt-dlp). Never use `--no-check-certificate`.
+  Pinterest pins download with yt-dlp at most 720x1280; YouTube best 1080p comes as VP9 (convert to H.264 for
+  QuickTime and Premiere). [r18]
+- **Codex image generation on the local Mac (reel-18).** The standalone `codex` binary also needs
+  `codex-code-mode-host` from the same release next to it in `~/.local/bin`, or every image fails with "image tool
+  host is unavailable". In background scripts give `codex exec` `< /dev/null`, or it waits forever on "Reading
+  additional input from stdin". About 45 s per image. Script: `projects/reel-18/work/codex_images.sh`. [r18]
+- **No Node on the local Mac:** `tools/seek_render.mjs` and the web kits can't run; a Python compositor (Pillow +
+  OpenCV, `projects/reel-18/work/render2.py`) rendered 1080x1920 drafts at about 25 fps. [r18]
+
 ## 10. Mistakes made (so they never repeat)
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]
 - Straight-line kill of background people cut through his hips. [r03]
@@ -983,3 +1031,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   escaped text failed too: find the line with grep -n and replace by line number; `rm -f dir/*` after `cd` was blocked
   again (use explicit file names); an interrupted tool call still wrote its edit, so check and revert after any stop;
   a stale still from an earlier run sneaked into a contact sheet folder again. [r12]
+- **reel-18:** a background Codex run hung for 10 minutes waiting on stdin before I looked (check a long job's log
+  within a minute or two). Gold words looked badly spaced because each word sprite was 20 px wider than its centre
+  assumed; check spacing on a full-size crop. My caption matcher treated "is" as "I" and an item time clamped words
+  late; match words exactly and never clamp a word to a hand-set time. BSD `sed` does not take GNU `0,/re/`
+  addresses on the Mac. [r18]
+

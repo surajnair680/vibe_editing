@@ -391,6 +391,19 @@ Learned on reel-15 (2026-11-25), a 16:9 promo for a client brand (ZAZI) from its
   Parallax only where the cut-out is perfect at full size; patterned clothes and carpets gave halos, so those got a
   plain slow push (`render_flat` in `projects/reel-15/scene.py`). Studio product shots key cleanly off their backdrop.
 
+Learned on reel-18 (2026-11-27), a podcast clip reel in a Pinterest reference's style, first local Mac session:
+- **Captions appear exactly as each word is spoken.** Whisper times are 0.2 to 0.8 s off; align words to the voice
+  envelope and check every key word by re-transcribing from its start (`projects/reel-18/work/align_words.py`).
+  Groups start on their first word and hold until the next; key phrases get about 1 s or more.
+- **Snap every cut to the frame grid** and verify against frames decoded from the start (unsnapped cuts left the
+  video 0.15 s short of the voice; the `fps` filter added a 33 ms lag).
+- **His text taste:** each word slides in from the right with an eased fade, tight line spacing, captions clear of
+  the face, only two fonts per reel, no fast frame transitions, end on a fade to black (no hold, no zoom).
+- **He dictates notes by voice:** read them phonetically ("Houdini" = Bodoni), restate and confirm before building.
+- **Local Mac sessions:** no ElevenLabs proxy (calls 401 until a key is stored), Zscaler needs the Mac's root
+  certificates via `SSL_CERT_FILE`, Codex needs `codex-code-mode-host` and `< /dev/null` in scripts. Detail in
+  lessons sections 7, 9 and 10.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.
