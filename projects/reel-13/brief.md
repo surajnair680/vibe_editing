@@ -57,7 +57,7 @@ Screen time: SPLIT 78 %, FULL 22 %. Longest graphics run 9.6 s. Visual planning 
 | 13a | 4-6 clips from the last 2 months, training + eating, 2 s+ each | user |
 | 11 | B-roll taking insulin, vertical, 5-10 s (pen if he uses one) | user |
 | 5, 6 | DNA strand, clock, syringe (glossy 3D, red light, black) | Codex |
-| 8, 18 | his physique photo with his face | user |
+| 8, 18 | his physique photo with his face | RECEIVED 2026-11-28: raw/physique_mirror.jpg (parallax in scene 8, static at the end) |
 | 14 | a training clip or photo | user (else Codex) |
 | 14 | a meal photo | user (else Codex) |
 | 14 | his supplements | user (else Codex) |

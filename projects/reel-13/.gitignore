@@ -21,3 +21,6 @@ work/*.log
 *.log.mbtree
 work/**/*.log
 mg/panel/seq/
+mg/panel/media/
+work/img/
+work/parallax/
