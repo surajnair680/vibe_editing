@@ -18,3 +18,15 @@ follow, but in perfect sync."
   end from 52.3 (was 0.3 s), end card at 53.95 (reel 55.95 s).
 - Captions: 2 to 3 word phrases split evenly inside each sentence (`caption_phrases` in plan.json), not single words.
 - 3D renders made truly transparent (`mg/panel/img/*.png`) so camera moves don't show black boxes.
+
+## v2 draft -> v3 draft (2026-11-28/29): his assets in
+- Hook: raw/hook_you.mp4 (gym flex, bystander OK per him) as a frame sequence in the card.
+- Toji: toji_bw_dark (hook, "@dreambound_ai" cropped), toji_anime_shirtless (labels; "Wide back" points at the lats,
+  no back photo exists), toji_fanart_hand (end; "Pyanyasha" signature inpainted). He asked for watermarks removed.
+- Physique: physique_mirror.jpg, parallax push in scene 8 (dolly 0.09, focus 0.55,0.35 so the head stays in frame;
+  0.22 cut his hair off), static beside Toji at the end.
+- B-roll (compose broll layout, pre-cut to work/broll/): desk 7.6 s+, coaching chart 4.0 s+, insulin pen 6.0 s+
+  (WhatsApp 478x850, lanczos + unsharp). Insulin tag drawn by compose on the plain shirt (y 1335), not over the face.
+  B-roll captions on a soft dark pill.
+- Timeline cards: db press, toast photo, pull-ups, chicken prep, cable (looped sequences). Scene 18: cable / chicken on
+  the scale / scoop into the bowl.

@@ -41,9 +41,9 @@
     keyEls = [...document.querySelectorAll('[data-keys]')].map(el => ({ el, keys: JSON.parse(el.dataset.keys) }));
     pulses = [...document.querySelectorAll('[data-pulse]')].map(el => { const [a, b] = el.dataset.pulse.split(',').map(Number); return { el, t0: a, per: b }; });
     seqs = [...document.querySelectorAll('canvas[data-seq]')].map(el => {
-      const [dir, n, fps, t0] = el.dataset.seq.split(','); const imgs = [];
+      const [dir, n, fps, t0, loop] = el.dataset.seq.split(','); const imgs = [];
       for (let i = 1; i <= +n; i++) { const im = new Image(); im.src = dir + String(i).padStart(4, '0') + '.jpg'; imgs.push(im); }
-      return { el, imgs, fps: +fps, t0: +t0, ctx: el.getContext('2d') };
+      return { el, imgs, fps: +fps, t0: +t0, loop: loop === 'loop', ctx: el.getContext('2d') };
     });
     window.KDUR = Math.max(0, ...scenes.map(s => num(s, 'end', 0)));
   }
@@ -97,7 +97,8 @@
       el.style.transform = (el.dataset.base || '') + ` translate(${x}px, ${y}px) scale(${sc})`; el.style.opacity = o;
     });
     seqs.forEach(q => {
-      const i = Math.max(0, Math.min(q.imgs.length - 1, Math.floor((t - q.t0) * q.fps + 1e-6)));
+      const k = Math.floor((t - q.t0) * q.fps + 1e-6), N = q.imgs.length;
+      const i = q.loop ? ((k % N) + N) % N : Math.max(0, Math.min(N - 1, k));
       const im = q.imgs[i]; if (im.complete && im.naturalWidth) q.ctx.drawImage(im, 0, 0, q.el.width, q.el.height);
     });
     pulses.forEach(({ el, t0, per }) => { el.style.opacity = t < t0 ? 0 : .45 + .55 * (.5 + .5 * Math.cos(2 * Math.PI * (t - t0) / per)); });

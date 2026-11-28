@@ -59,8 +59,27 @@
   },
   {
    "start": 29.25,
+   "end": 30.85,
+   "layout": "broll",
+   "src": "../broll/work.mp4",
+   "src_start": 0
+  },
+  {
+   "start": 30.85,
+   "end": 32.5,
+   "layout": "broll",
+   "src": "../broll/coach.mp4",
+   "src_start": 0
+  },
+  {
+   "start": 32.5,
    "end": 36.2,
-   "layout": "panel"
+   "layout": "broll",
+   "src": "../broll/insulin.mp4",
+   "src_start": 0,
+   "tag": "Type 1 diabetic since age *12*",
+   "tag_in": 32.6,
+   "tag_y": 1335
   },
   {
    "start": 36.2,

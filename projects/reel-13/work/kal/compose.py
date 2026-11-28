@@ -142,6 +142,26 @@ class Captions:
         return self.cache[key]
 
 
+_TAGS = {}
+def tag_image(text):
+    """Red box label, Inter Bold with *serif* parts, like the panel's .k-redbox (reel-13)."""
+    if text in _TAGS: return _TAGS[text]
+    sans = ImageFont.truetype(str(FONT_DIR / "Inter-Variable.ttf"), 46)
+    try: sans.set_variation_by_name("Bold")
+    except Exception: pass
+    ser = ImageFont.truetype(str(FONT_DIR / "InstrumentSerif-Italic.ttf"), 54)
+    parts = [(p_, i % 2 == 1) for i, p_ in enumerate(text.split("*")) if p_]
+    widths = [(ser if it else sans).getlength(p_) for p_, it in parts]
+    w, h = int(sum(widths)) + 44, 76
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 8, fill=(141, 0, 3, 255))
+    x = 22
+    for (p_, it), wd in zip(parts, widths):
+        d.text((x, 38), p_, font=ser if it else sans, fill=(255, 255, 255, 255), anchor="lm"); x += wd
+    _TAGS[text] = np.asarray(im).astype(np.float32) / 255
+    return _TAGS[text]
+
+
 def paste(dst, rgba, cx, cy):
     h, w = rgba.shape[:2]; x0, y0 = int(cx - w / 2), int(cy - h / 2)
     xs, ys = max(0, x0), max(0, y0); xe, ye = min(W, x0 + w), min(H, y0 + h)
@@ -259,7 +279,16 @@ def main():
             src = g["src"]
             if src not in brolls: brolls[src] = Reader(str((base / src).resolve()), fps)
             out = cover(brolls[src].at(g.get("src_start", 0) + t - g["start"]), g.get("zoom", 1.0), g.get("anchor", [.5, .5]))
-            if cap: paste(out, caps.image(cap, False), W / 2, CAP_Y_FULL)
+            if g.get("tag"):   # reel-13: red label on the B-roll ("Type 1 diabetic since age *12*"), soft fade + rise in
+                u = min(1.0, max(0.0, (t - g.get("tag_in", g["start"])) / 0.55)); e = 1 - (1 - u) ** 5
+                im = tag_image(g["tag"]).copy(); im[..., 3] *= min(1.0, u * 1.4)
+                paste(out, im, W / 2, g.get("tag_y", 370) + (1 - e) * 26)
+            if cap:   # reel-13: B-roll is busy (shirt prints, screens), so its captions sit on a soft dark pill
+                ci = caps.image(cap, False); h_, w_ = ci.shape[:2]
+                pill = Image.new("RGBA", (w_ + 36, h_ + 8), (0, 0, 0, 0))
+                ImageDraw.Draw(pill).rounded_rectangle((0, 0, w_ + 35, h_ + 7), (h_ + 8) // 2, fill=(0, 0, 0, 125))
+                paste(out, np.asarray(pill).astype(np.float32) / 255, W / 2, g.get("caption_y", CAP_Y_FULL))
+                paste(out, ci, W / 2, g.get("caption_y", CAP_Y_FULL))
         else:
             out = cover(spk.at(t), g.get("zoom", full_cfg.get("zoom", 1.1)), g.get("anchor", full_cfg.get("anchor", [.5, .33])))
             # reel-13: his face and beard fill the middle and the mic sits on the chest, so the FULL caption
