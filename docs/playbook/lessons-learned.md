@@ -353,6 +353,13 @@ Other docs and when to read them: `docs/README.md`.
   Kit changes: `projects/reel-13/mg/panel/kallaway.js` (`soft`, `data-keys`, `data-pulse`), phrase captions in
   `projects/reel-13/work/kal/compose.py`. Codex renders on black: convert to real alpha (brightness -> alpha,
   un-premultiply) instead of `mix-blend-mode: screen`, which shows black boxes inside a moving or filtered parent. [r13]
+- **Kallaway look, his taste (reel-13):** (1) Photos in a graphic must be BIG: two cards side by side fill the width
+  (490x735 each at 1080 wide) in the hook and the ending; 460x700 single cards were "too small, the viewer won't even
+  notice". (2) Crop his own clips tight so he fills the card ("I am a very small subject in my own video"): head to
+  hips, arms just inside (`make_seq.py --ch 0.56 --cx 0.465 --cy 0.44` in `projects/reel-13/work/kal/`). (3) Cards
+  enter by rising from below with a soft fade, staggered ~0.2 s, already moving on frame 0. (4) Red strike-throughs
+  over a list = "typical AI slop": never use them; end a list on its last item and put the turn line ("So I am going
+  to show you what is possible") on his face as a FULL beat. [r13]
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
