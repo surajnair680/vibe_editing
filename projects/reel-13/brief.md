@@ -50,7 +50,7 @@ Screen time: SPLIT 78 %, FULL 22 %. Longest graphics run 9.6 s. Visual planning 
 | row | asset | source |
 |---|---|---|
 | 1, 2, 3, 18 | 2 or 3 Toji images (one for the hook, can be a clip) (full body or back, clear muscles) | user (real anime frames; Codex can't draw him reliably) |
-| 1 | a photo or clip of him for the hook | user |
+| 1 | a photo or clip of him for the hook | user: RECEIVED 2026-11-28 (raw/hook_you.mp4, 2.1 s gym flex; bystander behind him is OK) |
 | 10b | B-roll at work, vertical, 5-10 s, screens clean | user |
 | 10c | B-roll coaching, vertical, 5-10 s, clients hidden | user |
 | 10a | glossy red 3D "27" | Codex |

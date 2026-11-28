@@ -20,3 +20,4 @@ work/*.log
 *.mbtree
 *.log.mbtree
 work/**/*.log
+mg/panel/seq/
