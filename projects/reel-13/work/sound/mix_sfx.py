@@ -62,7 +62,7 @@ for t, pv in [(38.65, 0), (38.93, 1), (39.41, -1), (39.63, 2), (40.01, 0)]:
     C.append((t, ES / "tick.wav", -32, pv, "timeline thumbnail"))
 for t in (44.26, 44.80): C.append((t, ES / "tick.wav", -32, 0, "card lights up"))
 
-GAIN = 9.0   # pass 2: he could barely hear pass 1 (21 dB under his voice peak); +9 dB across the board
+GAIN = 17.0  # pass 3: pass 1 (21 dB under his voice peak) and pass 2 (+9) were both "too low"; +17 dB total
 sfx = np.zeros(int(DUR * SR) + SR)
 rows = []
 for t, f, pk, pitch, note in sorted(C, key=lambda c: c[0]):
@@ -73,6 +73,7 @@ for t, f, pk, pitch, note in sorted(C, key=lambda c: c[0]):
     sfx[st:st + len(a)] += a[:len(sfx) - st]
     rows.append({"t": t, "file": f.name, "peak_dbfs": pk, "pitch": pitch, "what": note})
 sfx = sfx[:int(DUR * SR)]
+sfx = 0.7 * np.tanh(sfx / 0.7)   # soft limiter on the effects bus: loud hits round off instead of clipping
 sf.write(str(R / "work/sound/sfx.wav"), sfx, SR)
 json.dump(rows, open(R / "work/sound/cues.json", "w"), indent=1)
 
