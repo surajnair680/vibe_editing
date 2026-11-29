@@ -45,3 +45,4 @@ captions with the key word in red (compose.py `caption_accent`, key word = longe
 image frames (now with a soft shadow); rounded strip; manga screentone background (`.k-scene.tone::before`); hard cut;
 no badge. Codex renders (made on black) shown as dark rounded tiles (`img/*_black.png`). Dark page kept as
 work/kal/index_v5_dark.html.
+- Excuses and 27 redrawn in manga ink by Codex (work/plan/codex_manga.sh), keyed white to alpha, no tiles; DNA without the red crack (he read it as blood). 2026-11-29.
