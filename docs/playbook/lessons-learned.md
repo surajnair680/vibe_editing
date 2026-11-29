@@ -360,6 +360,11 @@ Other docs and when to read them: `docs/README.md`.
   enter by rising from below with a soft fade, staggered ~0.2 s, already moving on frame 0. (4) Red strike-throughs
   over a list = "typical AI slop": never use them; end a list on its last item and put the turn line ("So I am going
   to show you what is possible") on his face as a FULL beat. [r13]
+- **B-roll picks: the action itself, never the lead-up (reel-13).** For "type one diabetic" he wanted only the moment
+  the insulin pen is in and held, not him adjusting his t-shirt before it ("the most awkward part"). Scrub the clip
+  at 2 to 4 fps on the action area, pick the stretch where the thing named actually happens, and time-stretch a few
+  percent rather than pad with lead-up. "Appear from below" means start fully off screen on frame 0 and decelerate
+  into place (ease-out only, no fade), not a short rise. [r13]
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
