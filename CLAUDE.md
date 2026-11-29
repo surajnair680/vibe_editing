@@ -444,6 +444,18 @@ Learned on the cordia style study (2026-11-29), the second style-to-skill child:
 - **Titles over the A-roll and words behind him** are compose layouts now (`overlay: "screen"`, `front: true` in
   `tools/style_study/base_kit/compose.py`). Pick fonts by width at the measured cap height, not by eye.
 
+Learned on reel-20 (2026-11-29), a 30 s Simon Sinek TEDx clip in the cordia look (first full cordia edit, local Mac):
+- **Offer a low-res draft after every round of notes** (he asked each time): panel every 3rd frame + exact frames at
+  every scene edge, 540x960, a few minutes. Every entrance must finish 0.3 s before its scene ends.
+- **Literal visuals over drawn diagrams:** he replaced the golden-circle diagrams with an iPhone clip, a crowd vs one
+  red coat (Codex) and a MacBook clip with the line on it. Use his stock clips as the whole picture of a beat.
+- **Captions: one line per sentence, words fade in as spoken, white Inter Bold 42 with a soft drop shadow** (hand-set
+  lines, word starts snapped to speech after pauses). Over a light shirt, titles go OVER with a shadow, never screen.
+- **Cut and time from the voice envelope, not Whisper words** (up to 0.5 s off on a long talk); check each line for a
+  camera cut to a wide shot and take the same line from a better shot.
+- **After Effects:** frame-exact needs whole-frame maths + 0.4 frame aim; once he edits the .aep by hand, only add
+  with add-only scripts (`projects/reel-20/ae/add_showcase.jsx`), never rebuild or save for him.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.

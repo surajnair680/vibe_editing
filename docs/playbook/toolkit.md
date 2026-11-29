@@ -48,6 +48,10 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Hand the edit over as an After Effects project (every layer editable) | `ae-export` skill + `tools/ae_export/` (`ae.py` helpers, `build_lib.jsx`, README); reference build `projects/reel-18/ae/make_manifest.py` | local Mac builds the .aep; cloud sends a bundle |
 | Show the edit as a BEFORE / AFTER showcase (raw B&W next to the edit, orange paper) | reel-18 `projects/reel-18/work/showcase.py` (`SHOWCASE=1`) | |
 | Gym B-roll to ask for or tag | `docs/library/cinematic-gym-shotlist.md` | 35 named shots |
+| Before / after showcase INSIDE his After Effects project (light grey paper, raw "before" small left, final "after" right, rounded corners, handle) | `projects/reel-20/ae/add_showcase.jsx` (add-only DoScript, never rebuilds or saves; render via the app's render queue, 33 s) | style from his reference screenshot (reel-20) |
+| Literal B-roll for a line ("someone using an iPhone", "status quo") | his stock clips (compose `broll` segment) or a Codex photo with a slow push; slight cordia grunge `grunge()` in `projects/reel-20/work/compose.py` | he replaced drawn diagrams with these (reel-20) |
+| A page-made style edit on the Mac without Node | `projects/reel-20/work/render_panel.py` (headless Chrome per frame, timeout + retry) + compose copy reading PNG frames (`panel_dir`), low-res draft = every 3rd frame + scene-edge frames | |
+| Titles from a page into After Effects exactly | `projects/reel-20/mg/panel/measure.html` (measures every text node: box, baseline, font, timing) + `projects/reel-20/ae/make_manifest.py` | load web fonts first, install them for AE |
 
 ## Effects on his real footage
 | The moment | Tool |
@@ -68,6 +72,8 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Music, extra SFX, voice, voice clean-up | ElevenLabs (`/v1/music`, `/v1/sound-generation`, TTS, `/v1/audio-isolation`) |
 | Transcript with word timings | `tools/transcribe_elevenlabs.py` (never Whisper, unless he asks: mlx-whisper on the local Mac) |
 | Captions exactly on each spoken word | reel-18 `projects/reel-18/work/align_words.py` + key-word check (lessons section 6) |
+| Captions as one line per sentence, each word fading in as spoken (his reel-20 choice) | `reveal` mode + hand-set `caption.lines` in `projects/reel-20/work/compose.py`; word starts snapped to speech runs after pauses |
+| A full mix: music ducked under the voice, Openverse SFX on their frames, ambience bed, -14 LUFS | `projects/reel-20/work/mix.py` + two-pass loudnorm (lessons section 7) |
 | Original chiptune / code-made music | reel-11 `work/music.py` |
 
 ## Seeing and reviewing the edit

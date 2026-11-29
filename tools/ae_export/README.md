@@ -53,3 +53,16 @@ with File > Replace Footage > File), then in After Effects File > Scripts > Run 
   `Set Matte` to its own layer uses `"$self"`.
 - After Effects writes `Auto-Save/` and `<name>.aep Logs/` next to the project: keep them out of git.
 - Changes made in After Effects don't flow back into the Python pipeline.
+- **Frame-exact footage (reel-20):** After Effects reads 29.97 clips at exactly 29.97 while 30000/1001 maths drifts, and a
+  layer start that is not a whole number of frames rounds either way (piece 1 and the last piece came out a frame late).
+  Work in whole source frames and aim at the middle of the frame: `src_in = (frame - offset_frames + 0.4) / fps`.
+  Verify with `aerender` of the whole comp against the video (k-1, k, k+1 per piece), not only the check stills (those
+  round the time down to a frame and can look a frame off when nothing is).
+- **AE can't open VP9/AV1/MKV** (YouTube downloads): transcode the used range to H.264 + PCM `.mov` and keep the
+  offset a whole number of frames.
+- **Browser-made titles (reel-20):** measure every text node from the page itself (`projects/reel-20/mg/panel/measure.html`:
+  box, baseline from canvas `fontBoundingBoxAscent`, font, colour, data-in) instead of retyping positions. Load the
+  web fonts first with `document.fonts.load('400 100px "Serif"')` (quote the family: unquoted Serif is the generic
+  font and loads nothing). Install the reel's fonts for After Effects (`~/Library/Fonts`), then check names with a
+  tiny DoScript (Inter's static names: Inter-Bold, Inter-SemiBold, Inter-Medium).
+- Ask before closing an open project of his; a saved one can be closed with `app.project.close(CloseOptions.DO_NOT_SAVE_CHANGES)`.
