@@ -5,14 +5,10 @@ Every element is its own layer, so you can change anything by hand.
 
 ## Rebuild it (from `projects/reel-18`, After Effects open)
 ```bash
-python3 ae/export_ae.py
-osascript -e 'tell application "Adobe After Effects 2027" to DoScriptFile "'"$PWD"'/ae/build_reel18.jsx"'
+python3 ae/make_manifest.py                     # bakes ae/assets/, writes ae/manifest.json + ae/build.jsx, builds the .aep
+CHECK=0.5,21,41.5 python3 ae/make_manifest.py   # also saves test frames to ae/check/; then python3 ae/compare.py
 ```
-`export_ae.py` bakes the stills into `ae/assets/` and writes `ae/build_reel18.jsx` (data + `build_lib.jsx`).
-The script closes only its own earlier unsaved build or an untitled project with nothing but empty folders; any other
-open project makes it stop (see `ae/build_log.txt`). Add `CHECK=0.5,21,41.5` to save test frames to `ae/check/`, then
-`python3 ae/compare.py` compares them with the Python compositor. Needs After Effects' setting
-"Allow Scripts To Write Files And Access Network" (already on here).
+Uses the shared tool `tools/ae_export/` (README there: safety rules, cloud bundles, gotchas).
 
 ## What is in it
 - **AFTER (reel-18):** the styled reel, 1080x1920, 30 fps, 63.6 s.
