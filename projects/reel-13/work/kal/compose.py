@@ -163,7 +163,8 @@ def tag_image(text):
     sans = ImageFont.truetype(str(FONT_DIR / "Inter-Variable.ttf"), 46)
     try: sans.set_variation_by_name("Bold")
     except Exception: pass
-    ser = ImageFont.truetype(str(FONT_DIR / "InstrumentSerif-Italic.ttf"), 54)
+    mk = Path(__file__).resolve().parents[2] / "mg/panel/fonts/PermanentMarker-Regular.ttf"   # his accent font pick
+    ser = ImageFont.truetype(str(mk), 46) if mk.exists() else ImageFont.truetype(str(FONT_DIR / "InstrumentSerif-Italic.ttf"), 54)
     parts = [(p_, i % 2 == 1) for i, p_ in enumerate(text.split("*")) if p_]
     widths = [(ser if it else sans).getlength(p_) for p_, it in parts]
     w, h = int(sum(widths)) + 44, 76

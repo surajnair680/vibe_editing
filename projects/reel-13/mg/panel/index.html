@@ -28,6 +28,12 @@
   .stem { position: absolute; width: 2px; background: #888; }
   .fade-r { position: absolute; top: 0; bottom: 0; width: 420px; background: linear-gradient(90deg, rgba(7,7,7,0), #070707 75%); }
   .layer { position: absolute; inset: 0; }
+  /* accent font (his pick 2026-11-29): Permanent Marker, upright, replaces Instrument Serif Italic everywhere */
+  @font-face { font-family: "Marker"; src: url("fonts/PermanentMarker-Regular.ttf") format("truetype"); }
+  .k-title em, .k-serif, .ktag, .qtag, .k-redbox em, .k-underline.marker { font-family: "Marker", "ISerif", cursive !important; font-style: normal !important; font-weight: 400 !important; }
+  .k-title em { font-size: 1.1em !important; letter-spacing: 0.01em !important; }
+  .ktag { font-size: 48px !important; padding: 8px 20px 12px !important; }
+  .qtag { font-size: 46px !important; }
   /* reel-13 look (his picks 2026-11-29): Kallaway light grey ground + manga screentone, dark text, red accent */
   .k-scene.tone::before { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(rgba(17,17,17,.11) 3px, transparent 3.2px) 0 0 / 18px 18px;
@@ -113,7 +119,7 @@
   <div class="k-canvas" data-cam='[[27.67,1,0,0],[29.25,1.06,0,0]]'>
     <div style="position:absolute; left:0; right:0; top:580px; text-align:center" data-in="27.8" data-anim="soft">
       <div style="font:900 400px/0.9 Inter; letter-spacing:-0.06em; color:#111" data-count="0,27,27.85,0.9">27</div>
-      <div class="k-underline" style="margin-top:34px; font:italic 400 92px ISerif; color:#111" data-in="28.3" data-anim="underline">years old</div>
+      <div class="k-underline marker" style="margin-top:34px; font-size:76px; color:#111" data-in="28.3" data-anim="underline">years old</div>
     </div></div>
 </section>
 
