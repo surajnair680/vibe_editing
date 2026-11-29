@@ -142,5 +142,6 @@
   50.5999,
   51.2999
  ],
- "caption_accent": "#E0102A"
+ "caption_accent": "#E0102A",
+ "accent_font": "marker"
 }
