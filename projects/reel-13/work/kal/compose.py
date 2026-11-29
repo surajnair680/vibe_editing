@@ -82,9 +82,13 @@ def rounded_mask(w, h, r):
     return m.astype(np.float32) / 255
 
 
+STOP = set("i am a an the to of and but so is it its it's i'm in on at for with this that be been have has was were will can you your my me how what if from into all".split())
+
+
 class Captions:
-    def __init__(self, words, serif, hold):
+    def __init__(self, words, serif, hold, accent=None):
         self.words, self.hold = words, hold
+        self.accent = tuple(accent) + (255,) if accent else None
         self.serif = {s.strip('"').lower() for s in serif}
         self.cache = {}
         self.sans = ImageFont.truetype(str(FONT_DIR / "Inter-Variable.ttf"), 56)
@@ -134,10 +138,20 @@ class Captions:
             im = Image.new("RGBA", (tw, box[3] - box[1] + 30), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
             col = (17, 17, 17, 255) if dark_text else (255, 255, 255, 255)
+            # reel-13 (his pick): the key word of the phrase in the accent red. Key word = the longest word that is
+            # not a filler word (ties go to the later word); phrases made only of filler words stay plain.
+            words = text.split(" "); key = -1; best = 0
+            for i, w_ in enumerate(words):
+                b_ = w_.strip(".,!?;:\"").lower()
+                if self.accent and b_ not in STOP and len(b_) >= best: key, best = i, len(b_)
+            hot = set()
+            if key >= 0:
+                start = len(" ".join(words[:key])) + (1 if key else 0); hot = set(range(start, start + len(words[key])))
             for dx, dy, c in ([(2, 3, (0, 0, 0, 90))] if not dark_text else []) + [(0, 0, col)]:
                 x = 12
-                for ch, wch in zip(text, widths):
-                    d.text((x + dx, 12 - box[1] + dy), ch, font=f, fill=c); x += wch
+                for i, (ch, wch) in enumerate(zip(text, widths)):
+                    fill = self.accent if (c is col and i in hot) else c
+                    d.text((x + dx, 12 - box[1] + dy), ch, font=f, fill=fill); x += wch
             self.cache[key] = np.asarray(im).astype(np.float32) / 255
         return self.cache[key]
 
@@ -196,7 +210,9 @@ def main():
     pan = Reader(rp("panel"), fps) if P.get("panel") else None
     words = json.loads(Path(rp("words")).read_text()) if P.get("words") else []
     words = [{"w": w.get("w", w.get("word", "")), "s": float(w.get("s", w.get("start", 0))), "e": float(w.get("e", w.get("end", 0)))} for w in words]
-    caps = Captions(words, P.get("serif", []), P.get("caption_hold", 0.6))
+    acc = P.get("caption_accent")
+    caps = Captions(words, P.get("serif", []), P.get("caption_hold", 0.6),
+                    tuple(int(acc[i:i + 2], 16) for i in (1, 3, 5)) if acc else None)
     if P.get("caption_phrases"): caps.chunk(cuts=[g["start"] for g in P["segments"]] + P.get("cuts", []), **P["caption_phrases"])
     segs = P["segments"]; brolls = {}
 

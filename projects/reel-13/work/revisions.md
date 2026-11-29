@@ -38,3 +38,10 @@ follow, but in perfect sync."
 - Hook: both cards start fully below the screen on frame 0 and glide up with an ease-out (decelerate only,
   `data-ease="out"` in kallaway.js), Toji 0.1 s behind; no fade.
 - Excuses pills: numbers dropped ("Bad genetics", "No time", "Not natural"), centred in a row (2026-11-29). Spliced 13-20 s only.
+
+## Style picks (2026-11-29, from the style picker https://claude.ai/artifact/Wosn8HDx6VXnRVbvbeeLiL)
+Accent Kallaway red; ground light grey #E2E2E1; text auto (#111); Instrument Serif Italic; Inter ExtraBold;
+captions with the key word in red (compose.py `caption_accent`, key word = longest non-filler word); rounded white
+image frames (now with a soft shadow); rounded strip; manga screentone background (`.k-scene.tone::before`); hard cut;
+no badge. Codex renders (made on black) shown as dark rounded tiles (`img/*_black.png`). Dark page kept as
+work/kal/index_v5_dark.html.

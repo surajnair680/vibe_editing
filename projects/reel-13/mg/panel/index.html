@@ -4,10 +4,10 @@
 <link rel="stylesheet" href="kallaway.css">
 <style>
   /* placeholder frames: where his own photos and clips go (swap the .ph for an <img>/<video> later) */
-  .ph { position: absolute; border-radius: 22px; background: #131313; border: 3px dashed #4a4a4a; overflow: hidden;
+  .ph { position: absolute; border-radius: 22px; background: #fff; border: 3px dashed #9a9a9a; overflow: hidden;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 30px; }
   .ph .tag { font: 600 22px "Inter"; letter-spacing: .18em; color: #7a7a7a; }
-  .ph .lab { font: 800 46px/1.0 "Inter"; letter-spacing: -0.03em; color: #e8e8e8; }
+  .ph .lab { font: 800 46px/1.0 "Inter"; letter-spacing: -0.03em; color: #111; }
   .ph .sub { font: 500 24px/1.25 "Inter"; color: #8a8a8a; max-width: 90%; }
   .ph.sm .lab { font-size: 30px; } .ph.sm .tag { font-size: 16px; } .ph.sm .sub { font-size: 18px; }
   .ph.full { left: 0; top: 0; width: 1080px; height: 1920px; border-radius: 0; border-width: 6px; }
@@ -17,25 +17,33 @@
   .ktag { position: absolute; padding: 6px 20px 9px; border-radius: 8px; background: var(--red-box); color: #fff;
     font: italic 400 46px "ISerif"; white-space: nowrap; }
   .k-pill.is-on { border-color: #E0102A !important; box-shadow: inset 6px 0 0 #E0102A; }
-  .tl-line { position: absolute; height: 4px; background: #e9e9e9; border-radius: 2px; transform-origin: left; }
-  .tl-dash { position: absolute; height: 0; border-top: 4px dashed #bdbdbd; transform-origin: left; }
-  .tl-day { position: absolute; font: 700 30px "Inter"; color: #cfcfcf; white-space: nowrap; }
+  .tl-line { position: absolute; height: 4px; background: #111; border-radius: 2px; transform-origin: left; }
+  .tl-dash { position: absolute; height: 0; border-top: 4px dashed #555; transform-origin: left; }
+  .tl-day { position: absolute; font: 700 30px "Inter"; color: #555; white-space: nowrap; }
   .dot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #E0102A; box-shadow: 0 0 30px 8px rgba(224,16,42,.5); }
   .rec { position: absolute; padding: 6px 16px 6px 40px; border-radius: 8px; background: #1a1a1a; border: 2px solid #E0102A;
     font: 800 26px "Inter"; letter-spacing: .08em; color: #fff; }
   .rec i { position: absolute; left: 14px; top: 13px; width: 16px; height: 16px; border-radius: 50%; background: #E0102A; }
-  .qtag { position: absolute; padding: 8px 22px 10px; border-radius: 99px; border: 2px solid #fff; font: italic 400 48px "ISerif"; white-space: nowrap; }
-  .stem { position: absolute; width: 2px; background: #6a6a6a; }
+  .qtag { position: absolute; padding: 8px 22px 10px; border-radius: 99px; border: 2px solid #111; color: #111; font: italic 400 48px "ISerif"; white-space: nowrap; }
+  .stem { position: absolute; width: 2px; background: #888; }
   .fade-r { position: absolute; top: 0; bottom: 0; width: 420px; background: linear-gradient(90deg, rgba(7,7,7,0), #070707 75%); }
   .layer { position: absolute; inset: 0; }
-  .media { position: absolute; border-radius: 22px; border: 2px solid rgba(255,255,255,.9); background: #111; object-fit: cover; }
+  /* reel-13 look (his picks 2026-11-29): Kallaway light grey ground + manga screentone, dark text, red accent */
+  .k-scene.tone::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(rgba(17,17,17,.11) 3px, transparent 3.2px) 0 0 / 18px 18px;
+    -webkit-mask: linear-gradient(160deg, #000 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.6) 100%); mask: linear-gradient(160deg, #000 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.6) 100%); }
+  .k-scene.light.tone { background: #E2E2E1; color: #111; }
+  .light .k-pill { background: #111; color: #fff; border: 1px solid #111; }
+  .tile { position: absolute; border-radius: 28px; box-shadow: 0 18px 44px rgba(0,0,0,.22); }
+
+  .media { position: absolute; border-radius: 22px; border: 3px solid #fff; background: #ddd; object-fit: cover; box-shadow: 0 14px 40px rgba(0,0,0,.18); }
 </style>
 </head>
 <body>
 <div class="k-strip-guide"></div>
 
 <!-- A. 0 to 9.57: hook (you and Toji side by side), then the shirtless Toji card gets its labels -->
-<section class="k-scene dark" data-start="0" data-end="9.57">
+<section class="k-scene light tone" data-start="0" data-end="9.57">
   <div class="layer" data-keys='[[2.8,0,0,1,1],[3.1,0,-24,1,0]]'>
     <h1 class="k-title">
       <span class="line"><span class="w" data-in="-1" data-anim="rise">Bulking</span> <span class="w" data-in="1.21" data-anim="rise">until</span>
@@ -73,7 +81,7 @@
 
 <!-- B. 13.0 to 19.8: the three excuses on one canvas. The camera glides to each one as it is said.
      (strike-throughs removed: he called them AI slop; "So I am going to show you what is possible" is a FULL beat) -->
-<section class="k-scene dark" data-start="13.0" data-end="19.8">
+<section class="k-scene light tone" data-start="13.0" data-end="19.8">
   <h1 class="k-title"><span class="line">The</span><span class="line"><em>3 Excuses</em></span></h1>
   <div style="position:absolute; left:0; right:0; top:430px; display:flex; justify-content:center; gap:34px">
     <div class="k-pill" style="position:relative" data-states='[[0,"blur"],[15.57,"on"],[17.25,"done"],[19.8,"plain"]]'>Bad genetics</div>
@@ -82,16 +90,16 @@
   </div>
   <div class="k-canvas" data-cam='[[13.0,1,0,0],[15.4,1,0,0],[15.95,1.8,612,18],[17.1,1.8,612,18],[17.6,1.8,0,18],[18.08,1.8,0,18],[18.58,1.8,-612,18],[19.8,1.86,-640,18]]'>
     <div data-states='[[0,"plain"],[17.15,"dim"],[19.72,"plain"]]'>
-      <img class="r3d" src="img/excuse_genetics.png" style="left:30px; top:620px; width:340px" data-in="14.07" data-anim="soft"></div>
+      <img class="r3d tile" src="img/excuse_genetics_black.png" style="left:40px; top:630px; width:320px" data-in="14.07" data-anim="soft"></div>
     <div data-states='[[0,"plain"],[15.45,"dim"],[17.15,"plain"],[18.13,"dim"],[19.72,"plain"]]'>
-      <img class="r3d" src="img/excuse_time.png" style="left:370px; top:620px; width:340px" data-in="14.17" data-anim="soft"></div>
+      <img class="r3d tile" src="img/excuse_time_black.png" style="left:380px; top:630px; width:320px" data-in="14.17" data-anim="soft"></div>
     <div data-states='[[0,"plain"],[15.45,"dim"],[18.13,"plain"]]'>
-      <img class="r3d" src="img/excuse_natural.png" style="left:710px; top:620px; width:340px" data-in="14.27" data-anim="soft"></div>
+      <img class="r3d tile" src="img/excuse_natural_black.png" style="left:720px; top:630px; width:320px" data-in="14.27" data-anim="soft"></div>
   </div>
 </section>
 
 <!-- C. 22.43 to 24.97: seven years -->
-<section class="k-scene dark" data-start="22.43" data-end="24.97">
+<section class="k-scene light tone" data-start="22.43" data-end="24.97">
   <h1 class="k-title"><span class="line"><span class="w" data-in="22.3" data-anim="rise">Me after</span></span>
     <span class="line"><em class="w" data-in="23.81" data-anim="blur">7 years</em></span></h1>
   <div class="k-canvas" data-cam='[[22.43,1,0,0],[24.97,1.08,0,0]]'>
@@ -100,25 +108,25 @@
 </section>
 
 <!-- D. 27.67 to 29.25: 27 -->
-<section class="k-scene dark" data-start="27.67" data-end="29.25">
+<section class="k-scene light tone" data-start="27.67" data-end="29.25">
   <h1 class="k-title"><span class="line"><span class="w" data-in="27.55" data-anim="rise">Just a</span></span><span class="line"><span class="w" data-in="27.6" data-anim="rise"><em>normal</em> guy</span></span></h1>
   <div class="k-canvas" data-cam='[[27.67,1,0,0],[29.25,1.06,0,0]]'>
-    <img class="r3d" src="img/age_27.png" style="left:200px; top:470px; width:680px" data-in="27.95" data-anim="soft" data-dur="0.7"></div>
+    <img class="r3d tile" src="img/age_27_black.png" style="left:230px; top:480px; width:620px" data-in="27.95" data-anim="soft" data-dur="0.7"></div>
 </section>
 
 <!-- E. 29.25 to 36.2: B-roll placeholders, full frame -->
-<section class="k-scene dark" data-start="29.25" data-end="30.85">
+<section class="k-scene light tone" data-start="29.25" data-end="30.85">
   <div class="ph full"><div class="tag">PLACEHOLDER B-ROLL</div><div class="lab">YOU AT WORK</div><div class="sub">laptop, desk, work call or office</div></div></section>
-<section class="k-scene dark" data-start="30.85" data-end="32.5">
+<section class="k-scene light tone" data-start="30.85" data-end="32.5">
   <div class="ph full"><div class="tag">PLACEHOLDER B-ROLL</div><div class="lab">YOU COACHING</div><div class="sub">form check, plan, check-ins or a call</div></div></section>
-<section class="k-scene dark" data-start="32.5" data-end="36.2">
+<section class="k-scene light tone" data-start="32.5" data-end="36.2">
   <div class="ph full"><div class="tag">PLACEHOLDER B-ROLL</div><div class="lab">YOU TAKING INSULIN</div><div class="sub">insulin pen if you use one</div></div>
   <div class="k-redbox" style="position:absolute; left:50%; top:330px; transform:translateX(-50%); font:700 46px Inter; letter-spacing:-0.03em; white-space:nowrap"
     data-base="translateX(-50%)" data-in="32.6" data-anim="soft">Type 1 diabetic since age <span class="k-serif">12</span></div>
 </section>
 
 <!-- F. 38.5 to 43.27: the bulk so far (the FULL beat 40.77 to 41.87 is cut over it) -->
-<section class="k-scene dark" data-start="38.5" data-end="43.27">
+<section class="k-scene light tone" data-start="38.5" data-end="43.27">
   <h1 class="k-title"><span class="line"><span class="w" data-in="38.4" data-anim="rise">The <em>bulk</em></span></span><span class="line"><span class="w" data-in="38.45" data-anim="rise">so far</span></span></h1>
   <div class="k-canvas" data-cam='[[38.5,1,0,0],[38.95,1,0,0],[40.75,1,-760,0],[43.27,1,-800,0]]'>
     <div class="tl-line" style="left:90px; top:840px; width:1440px" data-in="38.5" data-anim="wipe" data-dur="2.1"></div>
@@ -136,7 +144,7 @@
       <canvas class="media" width="360" height="500" style="left:1130px; top:520px; width:180px; height:250px; border-radius:14px" data-seq="seq/tl_cable/,90,30,39.97,loop" data-in="39.97" data-anim="soft"></canvas>
     </div>
     <div class="dot" style="left:1513px; top:825px" data-in="40.41" data-anim="soft"></div>
-    <div class="tl-day" style="left:1400px; top:880px; color:#fff" data-in="40.41" data-anim="soft">Day 60, <span class="k-serif" style="font-size:40px">today</span></div>
+    <div class="tl-day" style="left:1400px; top:880px; color:#111" data-in="40.41" data-anim="soft">Day 60, <span class="k-serif" style="font-size:40px">today</span></div>
     <div class="ph sm" style="left:1440px; top:520px; width:180px; height:250px; border-color:#E0102A" data-in="41.96" data-anim="soft"><div class="tag" style="color:#E0102A">NEXT</div><div class="lab">FROM TODAY</div></div>
     <div class="rec" style="left:1460px; top:466px" data-in="42.18" data-anim="soft"><i data-pulse="42.18,0.9"></i>REC</div>
     <div class="tl-dash" style="left:1550px; top:840px; width:520px" data-in="42.72" data-anim="wipe" data-dur="0.55"></div>
@@ -144,7 +152,7 @@
 </section>
 
 <!-- G. 43.27 to 45.53: training, food, supplements: all three cards up at once, each lit as it is said -->
-<section class="k-scene dark" data-start="43.27" data-end="45.53">
+<section class="k-scene light tone" data-start="43.27" data-end="45.53">
   <h1 class="k-title"><span class="line"><span class="w" data-in="43.49" data-anim="rise">Training.</span> <span class="w" data-in="44.27" data-anim="rise">Food.</span></span>
     <span class="line"><em class="w" data-in="44.81" data-anim="blur">Supplements.</em></span></h1>
   <div class="k-canvas" data-cam='[[43.27,1,0,0],[45.53,1.05,0,0]]'>
@@ -158,7 +166,7 @@
 </section>
 
 <!-- H. 45.53 to 47.8: the good days and the bad (both cards up at once, the lines draw on the words) -->
-<section class="k-scene dark" data-start="45.53" data-end="47.8">
+<section class="k-scene light tone" data-start="45.53" data-end="47.8">
   <h1 class="k-title"><span class="line"><span class="w" data-in="45.45" data-anim="rise">The <em>good</em> days</span></span><span class="line"><span class="w" data-in="46.44" data-anim="rise">and the bad</span></span></h1>
   <div class="k-canvas" data-cam='[[45.53,1,0,0],[47.8,1.05,0,0]]'>
     <div class="k-card" style="left:70px; top:520px; width:455px; height:560px" data-in="45.5" data-anim="soft">
@@ -177,7 +185,7 @@
 </section>
 
 <!-- I. 47.8 to 51.38: how long will it take (same timeline, past today); runs through "I don't know" -->
-<section class="k-scene dark" data-start="47.8" data-end="51.38">
+<section class="k-scene light tone" data-start="47.8" data-end="51.38">
   <h1 class="k-title"><span class="line"><span class="w" data-in="47.8" data-anim="rise">How</span> <span class="w" data-in="48.14" data-anim="rise">long</span> <span class="w" data-in="48.34" data-anim="rise">will</span></span>
     <span class="line"><span class="w" data-in="48.48" data-anim="rise">it</span> <em class="w" data-in="48.64" data-anim="blur">take?</em></span></h1>
   <div class="k-canvas" data-cam='[[47.8,1,-800,0],[48.95,1,-800,0],[49.55,1,-1200,0],[49.95,1,-1200,0],[50.6,1,-1640,0],[51.38,1,-1700,0]]'>
@@ -185,7 +193,7 @@
     <canvas class="media" width="360" height="500" style="left:1130px; top:520px; width:180px; height:250px; border-radius:14px; opacity:.55" data-seq="seq/tl_cable/,90,30,47.8,loop"></canvas>
     <div class="stem" style="left:1220px; top:760px; height:80px"></div>
     <div class="dot" style="left:1513px; top:825px"></div>
-    <div class="tl-day" style="left:1400px; top:880px; color:#fff">Day 60, <span class="k-serif" style="font-size:40px">today</span></div>
+    <div class="tl-day" style="left:1400px; top:880px; color:#111">Day 60, <span class="k-serif" style="font-size:40px">today</span></div>
     <div class="ph sm" style="left:1440px; top:520px; width:180px; height:250px; border-color:#E0102A"><div class="tag" style="color:#E0102A">NEXT</div><div class="lab">FROM TODAY</div></div>
     <div class="rec" style="left:1460px; top:466px"><i data-pulse="47.8,0.9"></i>REC</div>
     <div class="tl-dash" style="left:1550px; top:840px; width:1900px"></div>
@@ -198,7 +206,7 @@
 </section>
 
 <!-- J. 51.38 to 53.95: you, then Toji slides in beside you on "until" and lights up on "him" -->
-<section class="k-scene dark" data-start="51.38" data-end="53.95">
+<section class="k-scene light tone" data-start="51.38" data-end="53.95">
   <h1 class="k-title"><span class="line"><span class="w" data-in="51.72" data-anim="rise">Not</span> <span class="w" data-in="51.92" data-anim="rise">stopping</span> <span class="w" data-in="52.36" data-anim="rise">until</span></span>
     <span class="line"><span class="w" data-in="52.64" data-anim="rise">I</span> <span class="w" data-in="52.8" data-anim="rise">look</span> <span class="w" data-in="53.1" data-anim="rise">like</span> <em class="w" data-in="53.36" data-anim="blur">him</em></span></h1>
   <div class="k-canvas" data-cam='[[51.38,1,0,0],[53.95,1.05,0,0]]'>
@@ -213,7 +221,7 @@
 </section>
 
 <!-- K. 53.95 to 55.95: silent end card -->
-<section class="k-scene dark" data-start="53.95" data-end="55.95">
+<section class="k-scene light tone" data-start="53.95" data-end="55.95">
   <div class="k-canvas" data-cam='[[53.95,1,0,0],[55.95,1.04,0,0]]'>
     <h1 class="k-title" style="top:760px; font-size:104px"><span class="line"><span class="w" data-in="54.0" data-anim="rise">Follow me on</span></span>
       <span class="line" style="margin-top:22px"><span class="k-redbox w" data-in="54.25" data-anim="soft">this <em>journey</em></span></span></h1>
