@@ -62,11 +62,12 @@ for t, pv in [(38.65, 0), (38.93, 1), (39.41, -1), (39.63, 2), (40.01, 0)]:
     C.append((t, ES / "tick.wav", -32, pv, "timeline thumbnail"))
 for t in (44.26, 44.80): C.append((t, ES / "tick.wav", -32, 0, "card lights up"))
 
+GAIN = 9.0   # pass 2: he could barely hear pass 1 (21 dB under his voice peak); +9 dB across the board
 sfx = np.zeros(int(DUR * SR) + SR)
 rows = []
 for t, f, pk, pitch, note in sorted(C, key=lambda c: c[0]):
     a = soft(load(f, pitch)); ip = int(np.argmax(np.abs(a)))
-    a = a / (np.abs(a).max() + 1e-9) * 10 ** (pk / 20)
+    a = a / (np.abs(a).max() + 1e-9) * 10 ** ((pk + GAIN) / 20)
     st = int(round(t * SR)) - ip
     if st < 0: a, st = a[-st:], 0
     sfx[st:st + len(a)] += a[:len(sfx) - st]
