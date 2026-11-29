@@ -460,6 +460,8 @@ Learned on reel-20 (2026-11-29), a 30 s Simon Sinek TEDx clip in the cordia look
   camera cut to a wide shot and take the same line from a better shot.
 - **After Effects:** frame-exact needs whole-frame maths + 0.4 frame aim; once he edits the .aep by hand, only add
   with add-only scripts (`projects/reel-20/ae/add_showcase.jsx`), never rebuild or save for him.
+- **Codex images bring Instagram's "AI info" label** (OpenAI C2PA tags, which After Effects carries into renders).
+  Say so before using a photoreal Codex image; to remove the label, swap it for real footage (Adobe Stock), never strip tags.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short

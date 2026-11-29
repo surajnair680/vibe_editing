@@ -1094,6 +1094,13 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   the clip so the action fills the scene. 25 fps stock plays fine through compose's fps filter. [r20]
 
 ## 9. Delivery and quality
+- **Instagram "AI info" label = C2PA tags from Codex images.** Every Codex / ChatGPT image carries OpenAI Content
+  Credentials (C2PA: "made with ChatGPT", trainedAlgorithmicMedia), and After Effects copies them into its renders
+  (ffmpeg encodes drop them). Instagram reads them and labels the reel. The label is accurate, so never strip the tags;
+  if he wants no label, replace the AI image with real footage (reel-20: the Codex crowd became Adobe Stock 563426743).
+  Check a file: `grep -a -c -i -E 'c2pa|jumb|trainedAlgorithmic' file` (Codex PNG 26 hits, clean video 0). When a beat
+  could use Codex for a photoreal scene, tell him up front that it brings the AI label; Adobe Stock or his own footage
+  doesn't. [r20]
 - File sizes with per-frame grain (1080x1920): reel-03, 22.2 s: crf 14 = 65 MB, crf 20 = 33 MB, crf 22 = 25 MB.
   reel-02 paper grain, 45 s: crf 18 = 435 MB, crf 25 = 57 MB. Grain is the size driver. [r02][r03]
 - crf 20 vs 22 measured 98.6% vs 98.2% SSIM to the master: invisible on a phone. Instagram re-encodes to about 3 to 5 Mbps,

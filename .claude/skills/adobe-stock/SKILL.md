@@ -55,5 +55,7 @@ here win where they differ.
 ## Where it fits in the toolkit
 - Real places, real crowds, real objects, 4K B-roll he didn't film: **Adobe Stock**.
 - Anything that must be painted, filled or invented (clean plates, a scene that doesn't exist): **Codex image generation**.
+  Photoreal Codex images carry C2PA tags and get the reel an Instagram "AI info" label; when he wants no label, use
+  Stock instead (reel-20 v5).
 - Free alternative for sounds: Openverse (`tools/openverse_sfx.py`). Stock audio is possible (`contentType: "Audio"`)
   but ask first, since it costs credits and Openverse/ElevenLabs are the house choice.
