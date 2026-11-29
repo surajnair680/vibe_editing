@@ -420,6 +420,14 @@ Learned on reel-18 (2026-11-27), a podcast clip reel in a Pinterest reference's 
   certificates via `SSL_CERT_FILE`, Codex needs `codex-code-mode-host` and `< /dev/null` in scripts. Detail in
   lessons sections 7, 9 and 10.
 
+Learned on reel-13 (2026-11-28/29), a bulking-series episode 0 in the Kallaway look:
+- **Movement must feel fluid, never "typical AI":** no overshoot pops or hard scene swaps; elements glide, every visual
+  stays about 1 s after it lands, photos big (two 490 x 735 cards side by side), his clips cropped so he fills the card,
+  no red strike-throughs. Now in `edit-like-kallawaymarketing` (rules + kit), with the light-tone look and a live
+  style picker he chose it from (accent font Permanent Marker, not cursive).
+- **Sound effects: soft materials but clearly audible** (+17 dB over a first pass he "could barely hear"); illustrations
+  must match the look (manga ink on light screentone, not glossy 3D tiles; typographic numbers, not cartoon ones).
+
 Learned on the timeline editor (2026-11-27):
 - **He wants to see inside the edit, not just the output:** every video gets the timeline page (`timeline-editor`)
   once the rough cut exists, updated with every version; his trims and notes there are review notes like any other.

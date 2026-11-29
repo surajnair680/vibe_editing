@@ -52,3 +52,12 @@ Full-frame footage with the same caption position as FULL. Used in short bursts 
 - Nothing important above y 150 or in the right 120 px (Instagram buttons) below y 1100, except the strip itself.
 - The graphic never covers the face. The caption never touches the pop-out head: if the head rises above y 1360, move the
   caption up to keep 20 px clear.
+
+## Vertical room footage (reel-13: 9:16 phone, handheld mic, wall frame behind him)
+- FULL caption at the measured y lands on the nose when face and beard fill the middle and the mic sits on the chest:
+  move it above the head (`"full": {"caption_y": 400}`).
+- The matte also caught the wall frame behind his head, which popped out as a square: `"strip": {"popout_limit": 66,
+  "popout_dark": 105}` lets only hair (dark pixels) within 66 px above the window pop out. Check the strip edge at full
+  size on several stills.
+- B-roll captions sit on a soft dark pill; a label on B-roll (`"tag"`) goes where it covers no face, pen or hands
+  (reel-13: on his hair, y 190).

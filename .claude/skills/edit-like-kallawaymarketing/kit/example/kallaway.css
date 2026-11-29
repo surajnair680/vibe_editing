@@ -69,3 +69,14 @@ body.guides .k-strip-guide { display: block; }
 
 svg.k-svg { position: absolute; overflow: visible; }
 .k-glow-red { filter: drop-shadow(0 0 24px var(--red-glow)); }
+
+/* added on reel-13 (2026-11-29) */
+.layer { position: absolute; inset: 0; }                       /* a full-frame wrapper for data-keys moves */
+.media { position: absolute; border-radius: 22px; border: 2px solid rgba(255,255,255,.9); background: #111; object-fit: cover; }
+.glow { position: absolute; border-radius: 26px; box-shadow: 0 0 60px 18px rgba(224,16,42,.55), inset 0 0 0 3px #E0102A; }
+.ktag { position: absolute; padding: 6px 20px 9px; border-radius: 8px; background: var(--red-box); color: #fff; font: italic 400 46px "ISerif"; white-space: nowrap; }
+/* placeholder frame for an asset not sent yet: dashed card labelled with what goes there */
+.ph { position: absolute; border-radius: 22px; background: #131313; border: 3px dashed #4a4a4a; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 30px; }
+.ph .tag { font: 600 22px "Inter"; letter-spacing: .18em; color: #7a7a7a; } .ph .lab { font: 800 46px/1 "Inter"; color: #e8e8e8; }
+.light .ph { background: #fff; border-color: #9a9a9a; } .light .ph .lab { color: #111; }

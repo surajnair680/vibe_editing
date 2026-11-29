@@ -62,6 +62,8 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Need | Tool |
 |---|---|
 | Real SFX on every cut and key moment | `tools/openverse_sfx.py` (first choice) |
+| Kallaway look variants and a live style picker | `edit-like-kallawaymarketing`: `kit/themes/light-tone.css` (light grey screentone, Permanent Marker accent, red key-word phrase captions; reel-13), `kit/stylepicker/build.py` (live picker page, saves picks to its db), `kit/make_seq.py` (his clips inside cards), fluid motion engine (`soft`, `data-keys`, `data-ease`, `data-seq`) |
+| Soft, satisfying SFX at an audible level | `projects/reel-13/work/sound/mix_sfx.py` (peaks on event frames, +17 dB pass, 9 kHz low-pass, bus limiter) + `earshot make` / `earshot critique` |
 | Music, extra SFX, voice, voice clean-up | ElevenLabs (`/v1/music`, `/v1/sound-generation`, TTS, `/v1/audio-isolation`) |
 | Transcript with word timings | `tools/transcribe_elevenlabs.py` (never Whisper, unless he asks: mlx-whisper on the local Mac) |
 | Captions exactly on each spoken word | reel-18 `projects/reel-18/work/align_words.py` + key-word check (lessons section 6) |
