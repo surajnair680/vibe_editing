@@ -1,0 +1,13 @@
+{
+  "size": [1080, 1920],
+  "fonts": {"caption": "Inter-Variable.ttf", "caption_variation": "Bold", "accent": "InstrumentSerif-Italic.ttf"},
+  "caption": {"size": 54, "accent_size": 64, "tracking": -0.03, "light": "#FFFFFF", "dark": "#111111",
+              "shadow": true, "upper": false, "words": 1, "max_chars": 16, "hold": 0.6},
+  "layouts": {
+    "split": {"panel": true, "caption_y": 1285,
+              "speaker": {"box": [70, 1414, 1010, 1920], "radius": 28, "popout": 55, "scale_wide": 1.0, "scale_tall": 0.7}},
+    "full":  {"panel": false, "speaker": "cover", "zoom": 1.1, "anchor": [0.5, 0.33], "caption_y": 1240},
+    "panel": {"panel": true, "caption_y": 1285},
+    "broll": {"caption_y": 1240}
+  }
+}

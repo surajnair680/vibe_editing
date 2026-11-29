@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<title>edit-like-kallawaymarketing kit example (12 s)</title>
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="style.css">
+<style>.t1{background:linear-gradient(160deg,#4a5b6a,#121a22)}.t2{background:linear-gradient(160deg,#7b4a33,#20100a)}.t3{background:linear-gradient(160deg,#3a6b52,#0b1c14)}.t4{background:linear-gradient(160deg,#5b4b7b,#140c22)}.t5{background:linear-gradient(160deg,#8a7a45,#221c08)}</style>
+</head><body>
+<div class="guide strip"></div><div class="guide caption"></div>
+
+<!-- 1. proof grid hook, light (0 - 3 s): title on screen at frame 0, thumbnails pop with a 0.05 s stagger -->
+<section class="scene light" data-start="0" data-end="3">
+  <h1 class="title" style="top:150px;font-size:62px"><span class="line">Get people addicted to</span>
+    <span class="line"><span class="redbox" style="font-size:1.5em">YOUR CONTENT</span></span></h1>
+  <div class="thumb t1" style="left:170px;top:400px;width:200px;height:300px" data-in="0.10" data-anim="pop"><span class="views">10M</span></div>
+  <div class="thumb t2" style="left:440px;top:400px;width:200px;height:300px" data-in="0.15" data-anim="pop"><span class="views">3M</span></div>
+  <div class="thumb t3" style="left:710px;top:400px;width:200px;height:300px" data-in="0.20" data-anim="pop"><span class="views">10M</span></div>
+  <div class="thumb t4" style="left:300px;top:810px;width:200px;height:300px" data-in="0.25" data-anim="pop"><span class="views">20.2M</span></div>
+  <div class="thumb t5" style="left:580px;top:810px;width:200px;height:300px" data-in="0.30" data-anim="pop"><span class="views">53.5M</span></div>
+</section>
+
+<!-- 2. tracker, dark (3 - 6 s): row 01 lights on "step one", the rest stay blurred -->
+<section class="scene dark" data-start="3" data-end="6">
+  <h1 class="title" style="top:290px"><span class="line">The Triple Hook</span><span class="line"><em>Method</em></span></h1>
+  <div class="row" style="top:555px" data-states='[[3,"blur"],[3.6,"on"]]'><span>01</span><span>The Context</span></div>
+  <div class="row" style="top:740px" data-states='[[3,"blur"]]'><span>02</span><span>The Lean</span></div>
+  <div class="row" style="top:925px" data-states='[[3,"blur"]]'><span>03</span><span>Contrarian Snapback</span></div>
+</section>
+
+<!-- 3. script doc, dark (6 - 9 s): red title box in serif, lines wipe in, colours add up -->
+<section class="scene dark" data-start="6" data-end="9">
+  <h1 class="title" style="top:150px;font-size:64px"><span class="redbox"><em>Ultimate Scriptwriting Format</em></span></h1>
+  <div class="card doc" style="left:230px;top:310px;width:620px;height:770px">
+    <div class="hd">Video Script</div>
+    <div class="lab">Hook</div><div class="ln" style="width:90%;background:var(--red);color:var(--red)" data-in="6.3" data-anim="wipe"><i></i></div>
+    <div class="lab">Lock-in zone</div><div class="ln" style="width:85%;background:var(--yellow);color:var(--yellow)" data-in="6.8" data-anim="wipe"><i></i></div>
+    <div class="ln" style="width:70%;background:var(--yellow)" data-in="6.9" data-anim="wipe"></div>
+    <div class="lab">Body block 1</div><div class="ln" style="width:88%;background:var(--magenta);color:var(--magenta)" data-in="7.4" data-anim="wipe"><i></i></div>
+    <div class="ln" style="width:80%;background:var(--magenta)" data-in="7.5" data-anim="wipe"></div>
+    <div class="ln" style="width:84%"></div><div class="ln" style="width:76%"></div><div class="ln" style="width:90%"></div>
+    <div class="lab">CTA</div><div class="ln" style="width:60%;background:var(--green);color:var(--green)" data-in="8.2" data-anim="wipe"><i></i></div>
+  </div>
+</section>
+
+<!-- 4. CTA card, light (9 - 12 s) -->
+<section class="scene light" data-start="9" data-end="12">
+  <h1 class="title" style="top:270px;font-size:84px;text-align:left;left:245px"><span class="line">Comment <em>&ldquo;novelty&rdquo;</em></span>
+    <span class="line" style="font-size:.7em;color:#555">For Video</span></h1>
+  <div class="card" style="left:157px;top:555px;width:900px;height:510px;background:#08060f;border:3px solid #111" data-in="9.3" data-anim="pop">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 0%,#6b2bd6 0,#08060f 60%)"></div></div>
+</section>
+<script src="stage.js"></script>
+</body></html>
