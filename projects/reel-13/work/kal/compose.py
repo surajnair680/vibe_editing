@@ -82,7 +82,7 @@ def rounded_mask(w, h, r):
     return m.astype(np.float32) / 255
 
 
-STOP = set("i am a an the to of and but so is it its it's i'm in on at for with this that be been have has was were will can you your my me how what if from into all".split())
+STOP = set("i am a an the to of and but so is it its it's i'm in on at for with this that be been have has was were will can you your my me how what if from into all like just also not don't until whenever already going after since been type full".split())
 
 
 class Captions:
