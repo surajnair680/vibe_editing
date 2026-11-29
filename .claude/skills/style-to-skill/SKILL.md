@@ -109,6 +109,18 @@ Study folder: `studies/<creator>/` (the `.gitignore` there keeps raw/, scenes/, 
    skill and the study's text files (shared-file commit, pushed to the default branch per CLAUDE.md), and tell the
    user how to call it ("edit this like <creator>"). The child's first real edit is its real test: say so.
 
+## Learned on the second child (cordia, Nov 2026)
+- **Check who the account is.** cordia is an editing account (a different speaker every reel): study the editor's
+  toolbox, and in step 5 ask the user which per-client choices to fix for his reels (theme, accent colour).
+- **A fixed element can move per reel.** The caption height changed per reel (1272 in 7 reels, ~980 in 5): report
+  per-reel medians, not only one overall median.
+- **Fonts by numbers:** render each candidate at the measured cap height and compare widths with the real frame
+  before choosing (one that looked right was 22 % too wide).
+- **Overlays:** titles on the A-roll and words behind the speaker use compose `overlay: "screen"` (panel scenes drawn on
+  pure black) and `front: true` (matte paints the speaker back on top).
+- **Sound** isn't covered by the tools yet: either measure a few reels' audio in step 3 or mark `rules/sound.md` as
+  house default and say so.
+
 ## Done means
 - Every kept reel has notes; duplicates and other editors' cuts are named.
 - `measure.md` numbers appear in `rules/pacing.md` and `rules/layout.md`.

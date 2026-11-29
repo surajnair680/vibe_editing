@@ -1,0 +1,14 @@
+{
+  "size": [1080, 1920],
+  "fonts": {"caption": "Inter-Variable.ttf", "caption_variation": "Bold", "accent": "InstrumentSerif-Italic.ttf"},
+  "caption": {"size": 40, "accent_size": 50, "tracking": -0.01, "light": "#F7F9FB", "dark": "#F7F9FB",
+              "shadow": true, "upper": false, "words": 3, "max_chars": 18, "phrases": true, "gap": 0.25, "hold": 0.4},
+  "layouts": {
+    "full":   {"panel": false, "speaker": "cover", "zoom": 1.0, "anchor": [0.5, 0.33], "caption_y": 1272},
+    "title":  {"panel": false, "speaker": "cover", "zoom": 1.0, "anchor": [0.5, 0.33], "overlay": "screen", "caption_y": null},
+    "behind": {"panel": false, "speaker": "cover", "zoom": 1.0, "anchor": [0.5, 0.33], "overlay": "screen", "front": true, "caption_y": 1272},
+    "panel":  {"panel": true, "caption_y": 1272},
+    "panel_quiet": {"panel": true, "caption_y": null},
+    "broll":  {"caption_y": 1272}
+  }
+}

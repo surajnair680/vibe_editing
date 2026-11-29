@@ -12,6 +12,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Footage / ask | Skill |
 |---|---|
 | Him talking to camera, reply or reaction reels, podcasts, tutorials | `vibe-talking-head` (cuts, captions, punch-ins, B-roll) |
+| Podcast / interview clip in the cordia look: full talking head, punch words as huge serif caps on the chest or behind him, examples as cards on light paper (phone cards, photo + name, retro windows, charts, #1 ___ checklists), fast B-roll bursts | `edit-like-cordia` (22 scene types, kit with `title` / `behind` overlay layouts in `kit/compose.py`; light paper + red #B4302F by his choice) |
 | Education reel in the Kallaway look: top title, one graphic per line, him in a bottom strip with his head popping out, full-screen beats between | `edit-like-kallawaymarketing` (22 scene types, panel kit + `kit/compose.py`; cut with `vibe-talking-head` first) |
 | A new creator's editing style as a reusable skill (any ~20 reels: CSV, links or folder) | `style-to-skill` (parent skill: `tools/style_study/` fetch, scenes, measure, base kit; writes `edit-like-<creator>`; tested on kallawaymarketing, `studies/kallawaymarketing/COMPARE.md`) |
 | Vlog, day in my life, travel, camcorder REC look | `vibe-mini-vlog` (overlay pack, vertical) |

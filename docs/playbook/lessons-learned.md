@@ -846,6 +846,15 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   study measured (re-uploads, another editor's cut, 29 % full screen, median scene 1.42 s) in minutes. Read reels from
   the overview sheets (one tile per scene). Settle layout numbers over many frames: one frame or a guess gave the
   FULL caption 100 px too high and the strip corner radius twice too big in the hand-made Kallaway skill. [style]
+- **cordia study (2026-11-29), the second child, `edit-like-cordia`.** (1) A top account can be an *editor*: cordia's 19
+  reels have 19 different speakers, so the style is the editor's toolbox; per-client choices (accent colour, light vs
+  dark) must be fixed with him: he chose light paper as the default and one red accent #B4302F. (2) No fixed grid in
+  this style: the only fixed element is the small caption, and its height is set per reel (y 1272 in 7 reels, ~980 in 5),
+  so measure it per reel, not as one median. (3) Fonts: compare candidates at the measured cap height and width
+  (Oranienbaum looked right but was 22 % too wide; Instrument Serif at scaleX .95 landed within 8 px). (4) Titles over
+  the A-roll and words behind the speaker needed two new compose options (`overlay: "screen"`, `front: true`); the panel
+  draws those scenes on pure black. (5) A page copied by `new_page.sh` keeps its own `style.css`: re-copy after editing
+  the kit's CSS or the test renders the old look. (6) Sound was not measured in the study: do it on the first edit. [style]
 - Stills first, every time (contact sheet every 2.5 s + full-size changed frames), plus a short low-res draft clip when
   timing matters. For reel-03 the user approved from stills + a 2.6 s draft of the changed range. [all]
 - Style the key moments first (hook word, flurry, the special effect, the punch word), send stills + a short motion

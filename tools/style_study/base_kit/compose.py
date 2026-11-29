@@ -45,6 +45,10 @@ Added from reel-13 (all optional):
        speaker "popout_limit": 66, "popout_dark": 105 (only hair within 66 px pops out; a wall frame behind stays out)
   style "tag": {"bg": "#A80007", "font": ..., "accent_font": "PermanentMarker-Regular.ttf"} for segment tags
   segment keys: "tag": "text *accent*", "tag_in", "tag_y", "caption_y", "captions": false
+Added from edit-like-cordia (all optional):
+  layout "overlay": "screen" with "speaker": "cover": the panel (drawn on pure black there) is screen-blended over the
+       talking head, so light titles sit on the A-roll and black leaves it untouched
+  layout "front": true (with overlay + matte): the speaker is painted back on top, so the head stands in front of the word
 Needs numpy, opencv-python, Pillow and ffmpeg. Fonts are read from ../assets/fonts.
 """
 import argparse, json, os, re, subprocess, sys
@@ -331,7 +335,14 @@ def main():
             if src not in brolls: brolls[src] = Reader(str((base / src).resolve()), fps)
             out = cover(brolls[src].at(g.get("src_start", 0) + t - g["start"]), g.get("zoom", 1.0), g.get("anchor", [.5, .5]))
         elif L.get("speaker") == "cover" and spk is not None:
-            out = cover(spk.at(t), g.get("zoom", L.get("zoom", 1.1)), g.get("anchor", L.get("anchor", [.5, .33])))
+            zoom_, anc_ = g.get("zoom", L.get("zoom", 1.1)), g.get("anchor", L.get("anchor", [.5, .33]))
+            out = cover(spk.at(t), zoom_, anc_)
+            if L.get("overlay") == "screen" and pan is not None:   # cordia: titles drawn on black, laid over the A-roll
+                person = out.copy(); p_ = pan.at(t).astype(np.float32)
+                out = 255 - (255 - out) * (255 - p_) / 255
+                if L.get("front") and mat is not None:   # the speaker stands in front of the word (head over the title)
+                    al = np.clip(cover(mat.at(t), zoom_, anc_) / 255, 0, 1)[:, :, None]
+                    out = out * (1 - al) + person * al
         elif L.get("panel") and pan is not None:
             out = pan.at(t).astype(np.float32).copy()
         else:

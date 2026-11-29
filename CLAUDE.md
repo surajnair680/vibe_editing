@@ -11,7 +11,7 @@ folder and add one line to `docs/README.md`. The two guides are the source of tr
   to name shots in footage requests, plan a gym shoot, tag the user's gym clips and order gym B-roll.
 
 The skills in `.claude/skills/` are the playbooks per video type (`vibe-editing-system` picks the type; `vibe-talking-head`
-for talking-head footage; `edit-like-kallawaymarketing` for education reels in the kallawaymarketing look (top title, one graphic per line, him in a rounded bottom strip with his head popping out); `style-to-skill`, the parent skill that studies any ~20 reels of one creator and writes a new `edit-like-<creator>` skill; `vibe-mini-vlog` for mini vlogs / day in my life with the camcorder overlay pack, vertical by
+for talking-head footage; `edit-like-kallawaymarketing` for education reels in the kallawaymarketing look (top title, one graphic per line, him in a rounded bottom strip with his head popping out); `edit-like-cordia` for podcast / interview clips in the cordia look (full talking head, punch words as huge serif caps on the chest or behind him, examples as cards on light paper); `style-to-skill`, the parent skill that studies any ~20 reels of one creator and writes a new `edit-like-<creator>` skill; `vibe-mini-vlog` for mini vlogs / day in my life with the camcorder overlay pack, vertical by
 default; `lemo-opuscar` for animated explainers and short films in one of 99 code-made film styles or the user's own;
 `voxel-reels` for blocky 3D cartoon dialogue reels, him as a voxel character plus a sidekick; `reanimate` to copy an animation from a reference reel, clip or site and measure the copy against it; `session-handoff` to write a full handoff of the chat into the repo so a new session continues with nothing lost; `photo-parallax` for Vox-style 2.5D camera moves that make a still photo feel like video; `timeline-editor` for the web timeline of every video, where he sees every track, trims cuts himself and pins notes; `ae-export` to hand any finished edit over as an After Effects project with every layer editable; the 15-skill motion graphics pack, led by `vox-explainer` for Vox-style torn-paper explainers and `motion-effects` for premium UI, data and type effects). Follow the workflow below for the order of work, and the matching skill for the techniques.
 
@@ -437,6 +437,12 @@ Learned on the After Effects export (2026-11-29):
   builds and saves it. Rebuild code-only grades with Brightness & Contrast + Levels and fit them on frames; bake
   code-only looks (halftone, paper, vignette) as still layers. Check frames, a short aerender and the audio before
   handing it over. Tool and gotchas: `tools/ae_export/README.md`.
+
+Learned on the cordia style study (2026-11-29), the second style-to-skill child:
+- **A creator account can be an editor:** cordia posts other people's clips, so study the editor's toolbox across
+  speakers, and ask him which per-client choices to fix (he chose light paper and one red accent #B4302F).
+- **Titles over the A-roll and words behind him** are compose layouts now (`overlay: "screen"`, `front: true` in
+  `tools/style_study/base_kit/compose.py`). Pick fonts by width at the measured cap height, not by eye.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
