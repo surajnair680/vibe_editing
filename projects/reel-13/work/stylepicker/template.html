@@ -10,6 +10,7 @@
   /* reel tokens, set by the picker */
   --acc: #E0102A; --accBox: #8D0003; --accFont: "Instrument Serif", Georgia, serif; --accStyle: italic; --accWeight: 400; --accScale: 1.1;
   --titleFont: "Inter", sans-serif; --titleWeight: 800; --titleTrack: -0.045em; --titleCase: none;
+  --ground: #070707; --ink: #FFFFFF; --vig: rgba(0,0,0,.55); --frame: rgba(255,255,255,.92); --frameShadow: none; --grain: none;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--fg); font-family: var(--ui);
@@ -32,7 +33,7 @@ button.primary { background: var(--fg); color: #0b0b0c; border-color: var(--fg);
 .group .hint { margin: 0 0 12px; color: var(--dim); font-size: 13px; line-height: 1.4; }
 .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
 .opt { text-align: left; padding: 10px; display: grid; gap: 8px; background: #0f0f11; border-radius: 12px; }
-.opt .sw { height: 46px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; background: #070707; }
+.opt .sw { height: 46px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; background: var(--ground); color: var(--ink); border: 1px solid #2a2a2e; }
 .opt .nm { font: 600 13px var(--ui); line-height: 1.25; }
 .opt .tag { font: 600 10.5px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
 .opt[aria-pressed="true"] { border-color: var(--sel); box-shadow: 0 0 0 1px var(--sel) inset; }
@@ -41,6 +42,7 @@ button.primary { background: var(--fg); color: #0b0b0c; border-color: var(--fg);
 .summary ul { margin: 0; padding-left: 18px; color: var(--dim); font-size: 14px; line-height: 1.6; }
 .summary ul b { color: var(--fg); font-weight: 600; }
 .status { font-size: 13px; color: var(--dim); min-height: 18px; margin-top: 8px; }
+.warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #5a4a1a; background: #1d1808; color: #f1d58a; font-size: 13px; line-height: 1.45; }
 @media (max-width: 860px) {
   .grid { grid-template-columns: 1fr; }
   .stage { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 6px); z-index: 5; background: var(--page); padding-bottom: 8px;
@@ -49,32 +51,32 @@ button.primary { background: var(--fg); color: #0b0b0c; border-color: var(--fg);
 }
 
 /* ---------- the reel frame (1080 x 1920, scaled to fit) ---------- */
-.reel { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; background: #070707; font-family: "Inter", sans-serif; color: #fff; }
+.reel { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; background: var(--ground); font-family: "Inter", sans-serif; color: var(--ink); }
 .bg { position: absolute; inset: 0; }
-.bg.dots { background: #070707 radial-gradient(rgba(255,255,255,.07) 1.5px, transparent 1.6px) 0 0 / 14px 14px; }
-.bg.tone { background: radial-gradient(rgba(255,255,255,.11) 3px, transparent 3.2px) 0 0 / 18px 18px, #070707;
+.bg.dots { background: var(--ground) radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1.5px, transparent 1.6px) 0 0 / 14px 14px; }
+.bg.tone { background: radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 3px, transparent 3.2px) 0 0 / 18px 18px, var(--ground);
   -webkit-mask: linear-gradient(160deg, #000 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.6) 100%); mask: linear-gradient(160deg, #000 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.6) 100%); }
-.bg.grain { background: #0a0a0a url("GRAIN") 0 0 / 220px 220px; }
-.bg.plain { background: radial-gradient(ellipse at 50% 40%, #151515 0%, #050505 70%); }
-.bg.glow { background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--acc) 22%, transparent) 0%, transparent 55%), #070707; }
-.vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%); }
+.bg.grain { background: var(--grain) 0 0 / 220px 220px, var(--ground); }
+.bg.plain { background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--ground) 88%, var(--ink)) 0%, var(--ground) 70%); }
+.bg.glow { background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--acc) 22%, transparent) 0%, transparent 55%), var(--ground); }
+.vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, var(--vig) 100%); }
 .scene { position: absolute; inset: 0; }
 .title { position: absolute; left: 60px; right: 60px; top: 170px; text-align: center; font-family: var(--titleFont); font-weight: var(--titleWeight);
   font-size: 88px; line-height: .98; letter-spacing: var(--titleTrack); text-transform: var(--titleCase); }
 .title .l { display: block; }
-.title .acc { font-family: var(--accFont); font-style: var(--accStyle); font-weight: var(--accWeight); font-size: calc(var(--accScale) * 1em); letter-spacing: 0; color: #fff; }
+.title .acc { font-family: var(--accFont); font-style: var(--accStyle); font-weight: var(--accWeight); font-size: calc(var(--accScale) * 1em); letter-spacing: 0; color: var(--ink); }
 .cards { position: absolute; left: 35px; right: 35px; top: 430px; height: 735px; display: flex; gap: 30px; }
 .card { position: relative; flex: 1; }
 .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* image shapes */
-.shape-round .card img { border-radius: 22px; border: 3px solid rgba(255,255,255,.92); }
+.shape-round .card img { border-radius: 22px; border: 3px solid var(--frame); box-shadow: var(--frameShadow); }
 .shape-sharp .card img { border-radius: 0; border: 4px solid var(--acc); }
 .shape-brackets .card img { border-radius: 4px; }
 .shape-brackets .card::before, .shape-brackets .card::after { content: ""; position: absolute; width: 90px; height: 90px; border: 7px solid var(--acc); }
 .shape-brackets .card::before { left: -12px; top: -12px; border-right: 0; border-bottom: 0; }
 .shape-brackets .card::after { right: -12px; bottom: -12px; border-left: 0; border-top: 0; }
 .shape-slant .card img { clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%); }
-.shape-arch .card img { border-radius: 230px 230px 18px 18px; border: 3px solid rgba(255,255,255,.92); }
+.shape-arch .card img { border-radius: 230px 230px 18px 18px; border: 3px solid var(--frame); box-shadow: var(--frameShadow); }
 .glow2 { position: absolute; inset: -4px; border-radius: 26px; box-shadow: 0 0 60px 16px color-mix(in srgb, var(--acc) 55%, transparent), inset 0 0 0 3px var(--acc); pointer-events: none; }
 .shape-sharp .glow2, .shape-brackets .glow2 { border-radius: 0; }
 .shape-slant .glow2 { display: none; }
@@ -85,8 +87,8 @@ button.primary { background: var(--fg); color: #0b0b0c; border-color: var(--fg);
 .cap-plain .k { }
 .cap-accent .k { color: var(--acc); }
 .cap-under .k { box-shadow: inset 0 -12px 0 color-mix(in srgb, var(--acc) 85%, transparent); }
-.cap-pill span.all { background: rgba(0,0,0,.55); padding: 4px 26px 10px; border-radius: 999px; }
-.cap-box span.all { background: #fff; color: #0b0b0c; padding: 2px 20px 8px; border-radius: 8px; }
+.cap-pill span.all { background: color-mix(in srgb, var(--ink) 14%, transparent); padding: 4px 26px 10px; border-radius: 999px; }
+.cap-box span.all { background: var(--ink); color: var(--ground); padding: 2px 20px 8px; border-radius: 8px; }
 .cap-box .k { color: var(--accBox); }
 /* strip */
 .strip { position: absolute; left: 68px; right: 68px; top: 1403px; height: 600px; overflow: hidden; }
@@ -101,12 +103,12 @@ button.primary { background: var(--fg); color: #0b0b0c; border-color: var(--fg);
 /* badges */
 .badge { position: absolute; display: none; }
 .badge-ep .badge.ep, .badge-day .badge.day, .badge-stamp .badge.stamp { display: block; }
-.badge.ep { left: 48px; top: 64px; font: 800 30px "Inter"; letter-spacing: .06em; padding: 8px 16px; border-radius: 8px; background: var(--accBox); }
-.badge.day { right: 48px; top: 64px; font: 700 28px "Inter"; letter-spacing: .04em; padding: 8px 18px 8px 40px; border-radius: 99px; background: rgba(0,0,0,.6); border: 2px solid var(--acc); }
+.badge.ep { left: 48px; top: 64px; font: 800 30px "Inter"; letter-spacing: .06em; padding: 8px 16px; border-radius: 8px; background: var(--accBox); color: #fff; }
+.badge.day { right: 48px; top: 64px; font: 700 28px "Inter"; letter-spacing: .04em; padding: 8px 18px 8px 40px; border-radius: 99px; background: color-mix(in srgb, var(--ground) 75%, transparent); color: var(--ink); border: 2px solid var(--acc); }
 .badge.day::before { content: ""; position: absolute; left: 16px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--acc); }
 .badge.stamp { left: 40px; top: 52px; font: 400 40px "Bebas Neue"; letter-spacing: .12em; padding: 4px 18px; border: 4px solid var(--acc); color: var(--acc); transform: rotate(-6deg); }
 /* tag on scene 2 */
-.ktag { position: absolute; padding: 6px 20px 10px; border-radius: 8px; background: var(--accBox); font-family: var(--accFont); font-style: var(--accStyle); font-weight: var(--accWeight); font-size: 46px; }
+.ktag { position: absolute; padding: 6px 20px 10px; border-radius: 8px; background: var(--accBox); color: #fff; font-family: var(--accFont); font-style: var(--accStyle); font-weight: var(--accWeight); font-size: 46px; }
 .single { position: absolute; left: 220px; top: 470px; width: 640px; height: 623px; }
 /* transitions */
 .wipe { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
@@ -115,7 +117,7 @@ button.primary { background: var(--fg); color: #0b0b0c; border-color: var(--fg);
 <div class="wrap">
   <header>
     <h1>Bulking series <em>style picker</em></h1>
-    <p>Tap an option in each group and the reel frame updates. The first option in every group is Kallaway's original. Press Play transition to see the move between two scenes. When you like a combination, press Save my picks and tell me in the chat.</p>
+    <p>Tap an option in each group and the reel frame updates. Light grounds flip the text and textures to dark on their own. The first option in every group is Kallaway's original. Press Play transition to see the move between two scenes. When you like a combination, press Save my picks and tell me in the chat.</p>
   </header>
 
   <div class="grid">
@@ -159,6 +161,19 @@ const GROUPS = [
     { v: "purple", nm: "Cursed purple", tag: "villain", acc: "#A25BFF", box: "#4B1A8F" },
     { v: "blue", nm: "Electric blue", tag: "clean", acc: "#3D8BFF", box: "#123A86" },
     { v: "gold", nm: "Gold", tag: "premium", acc: "#FFC23D", box: "#8A5A00" } ] },
+  { id: "ground", name: "Ground colour", hint: "The base colour behind every graphic. Light grounds flip the text to dark.", opts: [
+    { v: "black", nm: "Black", tag: "original", g: "#070707", ink: "#FFFFFF" },
+    { v: "charcoal", nm: "Charcoal", tag: "softer dark", g: "#1C1C1F", ink: "#F3F3F4" },
+    { v: "navy", nm: "Midnight navy", tag: "cool dark", g: "#0B1220", ink: "#EEF2FF" },
+    { v: "grey", nm: "Light grey", tag: "Kallaway light", g: "#E2E2E1", ink: "#111111" },
+    { v: "white", nm: "White", tag: "bright", g: "#FAFAFA", ink: "#0E0E10" },
+    { v: "sand", nm: "Warm sand", tag: "soft light", g: "#EAE3D6", ink: "#1C1813" } ] },
+  { id: "ink", name: "Text colour", hint: "Auto picks the readable colour for the ground. Pick one yourself to override it.", opts: [
+    { v: "auto", nm: "Auto", tag: "original" },
+    { v: "white", nm: "Pure white", tag: "dark grounds", c: "#FFFFFF" },
+    { v: "offwhite", nm: "Off-white", tag: "dark grounds", c: "#E9E6DF" },
+    { v: "black", nm: "Near-black", tag: "light grounds", c: "#111111" },
+    { v: "graphite", nm: "Graphite", tag: "light grounds", c: "#34343A" } ] },
   { id: "accFont", name: "Accent font", hint: "The highlighted word in titles and labels.", opts: [
     { v: "instrument", nm: "Instrument Serif Italic", tag: "original", f: '"Instrument Serif", Georgia, serif', s: "italic", w: 400, k: 1.1 },
     { v: "playfair", nm: "Playfair Display Italic", tag: "elegant", f: '"Playfair Display", Georgia, serif', s: "italic", w: 600, k: 1.0 },
@@ -175,7 +190,7 @@ const GROUPS = [
     { v: "accent", nm: "Key word in accent", tag: "recommended" },
     { v: "under", nm: "Accent underline", tag: "marker" },
     { v: "pill", nm: "Dark pill", tag: "readable" },
-    { v: "box", nm: "White box", tag: "loud" } ] },
+    { v: "box", nm: "Solid box", tag: "loud" } ] },
   { id: "shape", name: "Image shape", hint: "How your photos and Toji's are framed.", opts: [
     { v: "round", nm: "Rounded, white border", tag: "original" },
     { v: "sharp", nm: "Sharp, accent outline", tag: "hard" },
@@ -192,7 +207,7 @@ const GROUPS = [
     { v: "dots", nm: "Dot grid", tag: "original" },
     { v: "tone", nm: "Manga screentone", tag: "anime" },
     { v: "grain", nm: "Film grain", tag: "cinematic" },
-    { v: "plain", nm: "Plain black, vignette", tag: "minimal" },
+    { v: "plain", nm: "Plain, vignette", tag: "minimal" },
     { v: "glow", nm: "Accent glow", tag: "moody" } ] },
   { id: "trans", name: "Signature transition", hint: "Press Play transition to see it.", opts: [
     { v: "cut", nm: "Hard cut", tag: "original" },
@@ -212,8 +227,10 @@ function swatch(g, o) {
   const acc = (GROUPS[0].opts.find(x => x.v === pick.accent) || GROUPS[0].opts[0]);
   const sw = document.createElement('div'); sw.className = 'sw';
   if (g.id === 'accent') { sw.style.background = `linear-gradient(90deg, ${o.box} 0 50%, ${o.acc} 50% 100%)`; }
-  else if (g.id === 'accFont') { sw.textContent = 'villain'; sw.style.cssText += `font-family:${o.f}; font-style:${o.s}; font-weight:${o.w}; font-size:24px; color:#fff`; }
-  else if (g.id === 'titleFont') { sw.textContent = 'Bulking'; sw.style.cssText += `font-family:${o.f}; font-weight:${o.w}; letter-spacing:${o.t}; text-transform:${o.c}; font-size:22px; color:#fff`; }
+  else if (g.id === 'ground') { sw.style.background = o.g; sw.style.color = o.ink; sw.innerHTML = '<b style="font:800 20px Inter; letter-spacing:-0.03em">Aa</b>'; }
+  else if (g.id === 'ink') { sw.innerHTML = `<b style="font:800 20px Inter; letter-spacing:-0.03em; color:${o.c || 'var(--ink)'}">Aa</b>`; }
+  else if (g.id === 'accFont') { sw.textContent = 'villain'; sw.style.cssText += `font-family:${o.f}; font-style:${o.s}; font-weight:${o.w}; font-size:24px`; }
+  else if (g.id === 'titleFont') { sw.textContent = 'Bulking'; sw.style.cssText += `font-family:${o.f}; font-weight:${o.w}; letter-spacing:${o.t}; text-transform:${o.c}; font-size:22px`; }
   else if (g.id === 'caption') { const m = { plain: '<b style="font:700 15px Inter">to bulk until</b>', accent: '<b style="font:700 15px Inter">to bulk <span style="color:var(--acc)">until</span></b>',
       under: '<b style="font:700 15px Inter">to bulk <span style="box-shadow:inset 0 -4px 0 var(--acc)">until</span></b>', pill: '<b style="font:700 13px Inter; background:rgba(255,255,255,.12); padding:3px 10px; border-radius:99px">to bulk until</b>',
       box: '<b style="font:700 13px Inter; background:#fff; color:#111; padding:2px 8px; border-radius:4px">to bulk until</b>' }; sw.innerHTML = m[o.v]; }
@@ -250,22 +267,38 @@ function buildGroups() {
   box.appendChild(sum);
   const ul = sum.querySelector('#sumList');
   for (const g of GROUPS) { const o = g.opts.find(x => x.v === pick[g.id]); const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = g.name + ': '; li.append(b, document.createTextNode(o.nm)); ul.appendChild(li); }
+  const gr = GROUPS.find(x => x.id === 'ground').opts.find(x => x.v === pick.ground), ik = GROUPS.find(x => x.id === 'ink').opts.find(x => x.v === pick.ink);
+  const acc = GROUPS[0].opts.find(x => x.v === pick.accent), warns = [];
+  if (contrast(ik.c || gr.ink, gr.g) < 4.5) warns.push('Text is hard to read on this ground. Set Text colour to Auto.');
+  if (contrast(acc.acc, gr.g) < 2.2 && ['accent', 'under'].includes(pick.caption)) warns.push('The accent word in the captions is faint on this ground. Try a darker accent or another caption style.');
+  if (warns.length) { const w = document.createElement('div'); w.className = 'warn'; w.textContent = warns.join(' '); sum.appendChild(w); }
   sum.querySelector('#save').addEventListener('click', save);
   sum.querySelector('#copy').addEventListener('click', copyText);
   sum.querySelector('#reset').addEventListener('click', () => { for (const g of GROUPS) pick[g.id] = g.opts[0].v; apply(); buildGroups(); });
-  sum.querySelector('#rec').addEventListener('click', () => { Object.assign(pick, { accent: 'purple', caption: 'accent', badge: 'ep', shape: 'round', strip: 'round', bg: 'dots', accFont: 'instrument', titleFont: 'inter', trans: 'cut' }); apply(); buildGroups(); });
+  sum.querySelector('#rec').addEventListener('click', () => { Object.assign(pick, { ground: 'black', ink: 'auto', accent: 'purple', caption: 'accent', badge: 'ep', shape: 'round', strip: 'round', bg: 'dots', accFont: 'instrument', titleFont: 'inter', trans: 'cut' }); apply(); buildGroups(); });
 }
 
 function apply() {
   const a = GROUPS[0].opts.find(x => x.v === pick.accent); root.style.setProperty('--acc', a.acc); root.style.setProperty('--accBox', a.box);
-  const f = GROUPS[1].opts.find(x => x.v === pick.accFont);
+  const f = GROUPS.find(x => x.id === 'accFont').opts.find(x => x.v === pick.accFont);
   root.style.setProperty('--accFont', f.f); root.style.setProperty('--accStyle', f.s); root.style.setProperty('--accWeight', f.w); root.style.setProperty('--accScale', f.k);
-  const t = GROUPS[2].opts.find(x => x.v === pick.titleFont);
+  const t = GROUPS.find(x => x.id === 'titleFont').opts.find(x => x.v === pick.titleFont);
   root.style.setProperty('--titleFont', t.f); root.style.setProperty('--titleWeight', t.w); root.style.setProperty('--titleTrack', t.t); root.style.setProperty('--titleCase', t.c);
+  const gr = GROUPS.find(x => x.id === 'ground').opts.find(x => x.v === pick.ground);
+  const ik = GROUPS.find(x => x.id === 'ink').opts.find(x => x.v === pick.ink);
+  const ink = ik.c || gr.ink, light = lum(gr.g) > 0.4;
+  root.style.setProperty('--ground', gr.g); root.style.setProperty('--ink', ink);
+  root.style.setProperty('--vig', light ? 'rgba(0,0,0,.10)' : 'rgba(0,0,0,.55)');
+  root.style.setProperty('--frame', light ? '#FFFFFF' : 'rgba(255,255,255,.92)');
+  root.style.setProperty('--frameShadow', light ? '0 14px 40px rgba(0,0,0,.18)' : 'none');
+  root.style.setProperty('--grain', light ? 'url("GRAINDARK")' : 'url("GRAINLIGHT")');
   reel.className = `reel cap-${pick.caption} shape-${pick.shape} strip-${pick.strip} badge-${pick.badge}`;
   document.getElementById('bg').className = 'bg ' + pick.bg;
 }
 
+function lum(hex) { const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
 function fit() { const fb = document.getElementById('frameBox'); reel.style.transform = `scale(${fb.clientWidth / 1080})`; }
 new ResizeObserver(fit).observe(document.getElementById('frameBox'));
 
