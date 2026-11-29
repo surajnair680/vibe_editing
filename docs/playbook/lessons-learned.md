@@ -365,6 +365,13 @@ Other docs and when to read them: `docs/README.md`.
   at 2 to 4 fps on the action area, pick the stretch where the thing named actually happens, and time-stretch a few
   percent rather than pad with lead-up. "Appear from below" means start fully off screen on frame 0 and decelerate
   into place (ease-out only, no fade), not a short rise. [r13]
+- **Let him pick the look from a live style picker (reel-13).** He wanted to change Kallaway's look "just enough to be
+  original". A one-page picker with a live 9:16 frame of his own reel and 4 to 6 options per element (accent, ground
+  and text colour, accent and title font, caption style, image shape, strip, background, transition, badge; Kallaway's
+  original first, a contrast warning, Save to the page db) got a decision in one pass:
+  `projects/reel-13/work/stylepicker/` (template.html + imgs.py -> style-picker.html). His bulking-series pick: light
+  grey ground, manga screentone, red key word in captions, rest Kallaway. Light ground: Codex renders made on black go
+  on dark rounded tiles; white image frames get a soft shadow. [r13]
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
