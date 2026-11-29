@@ -12,6 +12,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Footage / ask | Skill |
 |---|---|
 | Him talking to camera, reply or reaction reels, podcasts, tutorials | `vibe-talking-head` (cuts, captions, punch-ins, B-roll) |
+| Education reel in the Kallaway look: top title, one graphic per line, him in a bottom strip with his head popping out, full-screen beats between | `edit-like-kallawaymarketing` (22 scene types, panel kit + `kit/compose.py`; cut with `vibe-talking-head` first) |
 | Vlog, day in my life, travel, camcorder REC look | `vibe-mini-vlog` (overlay pack, vertical) |
 | AI clips (Veo, Sora, Kling, Flow) or a faceless video | `vibe-ai-footage` |
 | Promo, launch, course, ad with variants | `vibe-launch-ads`, `launch-video` |
@@ -63,6 +64,11 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Transcript with word timings | `tools/transcribe_elevenlabs.py` (never Whisper, unless he asks: mlx-whisper on the local Mac) |
 | Captions exactly on each spoken word | reel-18 `projects/reel-18/work/align_words.py` + key-word check (lessons section 6) |
 | Original chiptune / code-made music | reel-11 `work/music.py` |
+
+## Seeing and reviewing the edit
+| Need | Tool |
+|---|---|
+| He wants to see every track, trim cuts himself, hear trims at once, pin notes at exact moments | `timeline-editor` skill, `tools/timeline/` (one private page per video, made at the rough cut, republished every version) |
 
 ## Session tools
 `session-handoff` (move to a new chat), `vibe-wrap-up` (end of session lessons), `brand-intake` (his brand files for

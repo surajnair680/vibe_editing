@@ -326,6 +326,75 @@ Other docs and when to read them: `docs/README.md`.
 - **Copying a reference's style:** when a reference is an editor's before/after showcase, he first wanted only the
   AFTER side's style on his reel, and later the showcase layout itself as a separate version. Ask which part first. [r18]
 
+- **He wants to see the whole edit, not just input and output (2026-11-27, on reel-13).** "Can you make a video editor
+  where I can see the complete timeline of everything." He asked "first tell me if you understand" and then "tell me
+  your thoughts before building": restate, list the limits honestly (nothing renders in the page, the page cannot
+  wake a session, footage is stored with the private artifact), propose an order, wait. He said yes to all three
+  asks (see, edit, notes) as a web page for phone and laptop. Built: `timeline-editor` skill + `tools/timeline/`.
+  Tested numbers: page 56 KB, proxy of 85 s of raw = 3.8 MiB (crf 30, keyframe every 0.5 s), live playback swaps
+  between two video elements at each out-point; a timecode with frames after the dot ("0:53.17") reads as seconds,
+  so the page shows hundredths. [r13]
+- **"Why can't I see the elements in the live cut?" (reel-17).** Live cut plays the raw proxy, so graphics and
+  effects are missing and he expects to see them. When the effects are rendered over the whole source 1:1 (no cuts
+  yet, as in reel-17's panel-behind-body + HDR), build the proxy from the render instead:
+  `make_proxy.py projects/<name> --src out/<name>-v1.mp4 --voice work/audio/full.wav`. Trims then play with the
+  effects. Once the edit has real cuts the render no longer maps to source time, so say plainly which it is. [r17]
+- **Kallaway planning: real B-roll beats motion graphics for "who I am" lines; every list item gets a visual.**
+  On reel-13's Kallaway plan he asked for pictures, not text-only pills, on both lists: the three excuses got one
+  glossy 3D Codex render each (DNA cracking red, spinning clock, syringe + question mark; prompt and style line in
+  `projects/reel-13/work/plan/codex_excuses.sh`), and for "I work full time in tech, and I'm also a fitness coach"
+  he wanted his own B-roll full screen ("gives more connection than just motion graphics"). Plan personal facts as
+  type-20 B-roll from the start and ask for the clips with the plan. Hook: he wanted only two assets (him, then
+  Toji), not a card per word. The planning table as a page with a Kallaway reference frame and a frame of his cut
+  per row worked well for review: `projects/reel-13/work/plan/build_plan_page.py`. [r13]
+- **Kallaway look on his vertical room footage: two compositing fixes (reel-13).** (1) The kit's FULL caption
+  height (y 1165) lands on his nose: his face and beard fill the middle and the handheld mic sits on the chest, so
+  FULL captions go on the wall above his head (`full.caption_y` 400 in `projects/reel-13/work/kal/compose.py`).
+  (2) u2net also mattes the wall photo frame and lamp behind him, which pop out above the strip as a square. Limit
+  the pop-out to 66 px above the strip and to dark (hair) pixels only (`popout_limit`, `popout_dark` in the same
+  file). Check the strip top edge at full size on several stills before sending. Placeholders: dashed grey cards
+  labelled with the asset (`.ph` in `projects/reel-13/mg/panel/index.html`) let him approve layout and timing
+  before he sends any footage; he asked for this ("use a placeholder frame"). [r13]
+- **"Movement looks like typical AI" = overshoot pops and hard swaps; he wants fluid motion and time to look (reel-13).**
+  What fixed it: no easeOutBack pops; entrances fade, rise 26 px and unblur with easeOutQuint over 0.5 to 0.6 s;
+  camera and state changes on smootherstep; elements glide to new positions instead of cutting (Toji slides in beside
+  him, one canvas the camera glides along for a list, cards slide apart for a comparison). Every visual stays at least
+  about 1 s after it lands: start a visual on the first word of its line, show all list cards at once and light each in
+  turn, drop sub-second FULL beats, never let a scene end before its last element is readable (check with a script:
+  `data-in` vs scene end). Captions as 2 to 3 word phrases split evenly per sentence, not single words.
+  Kit changes: `projects/reel-13/mg/panel/kallaway.js` (`soft`, `data-keys`, `data-pulse`), phrase captions in
+  `projects/reel-13/work/kal/compose.py`. Codex renders on black: convert to real alpha (brightness -> alpha,
+  un-premultiply) instead of `mix-blend-mode: screen`, which shows black boxes inside a moving or filtered parent. [r13]
+- **Kallaway look, his taste (reel-13):** (1) Photos in a graphic must be BIG: two cards side by side fill the width
+  (490x735 each at 1080 wide) in the hook and the ending; 460x700 single cards were "too small, the viewer won't even
+  notice". (2) Crop his own clips tight so he fills the card ("I am a very small subject in my own video"): head to
+  hips, arms just inside (`make_seq.py --ch 0.56 --cx 0.465 --cy 0.44` in `projects/reel-13/work/kal/`). (3) Cards
+  enter by rising from below with a soft fade, staggered ~0.2 s, already moving on frame 0. (4) Red strike-throughs
+  over a list = "typical AI slop": never use them; end a list on its last item and put the turn line ("So I am going
+  to show you what is possible") on his face as a FULL beat. [r13]
+- **B-roll picks: the action itself, never the lead-up (reel-13).** For "type one diabetic" he wanted only the moment
+  the insulin pen is in and held, not him adjusting his t-shirt before it ("the most awkward part"). Scrub the clip
+  at 2 to 4 fps on the action area, pick the stretch where the thing named actually happens, and time-stretch a few
+  percent rather than pad with lead-up. "Appear from below" means start fully off screen on frame 0 and decelerate
+  into place (ease-out only, no fade), not a short rise. [r13]
+- **Let him pick the look from a live style picker (reel-13).** He wanted to change Kallaway's look "just enough to be
+  original". A one-page picker with a live 9:16 frame of his own reel and 4 to 6 options per element (accent, ground
+  and text colour, accent and title font, caption style, image shape, strip, background, transition, badge; Kallaway's
+  original first, a contrast warning, Save to the page db) got a decision in one pass:
+  `projects/reel-13/work/stylepicker/` (template.html + imgs.py -> style-picker.html). His bulking-series pick: light
+  grey ground, manga screentone, red key word in captions, rest Kallaway. Light ground: Codex renders made on black go
+  on dark rounded tiles; white image frames get a soft shadow. [r13]
+- **Codex in the background needs `< /dev/null`** (reel-13): a backgrounded `codex exec` waited on stdin ("Reading
+  additional input from stdin...") and drew nothing for 15 minutes. **Illustrations must match the edit's look:**
+  glossy 3D renders on black tiles in a light, screentone edit read as "lame" and "lazy" to him; manga ink drawings
+  (black linework + screentone, one red element, white keyed to alpha) matched. No red cracks or shards: he read
+  them as "blood" and dropped them. Prompts: `projects/reel-13/work/plan/codex_manga.sh`. [r13]
+- **SFX level: soft but clearly audible (reel-13).** He wants effects "not obnoxious, satisfying, suiting the vibe",
+  but pass 1 at 21 dB under his voice peak (effects peaking -23 dBFS, voice -1.5 dBFS) was "too low, I can barely hear
+  it". Pass 2: +9 dB (effects peak about -14 to -24 dBFS, impacts loudest), keep the 9 kHz low-pass so they stay soft.
+  Soft materials worked for his taste: cloth whooshes, paper card slides, marker strokes, soft ticks, one low boom on
+  the two big words. Script: `projects/reel-13/work/sound/mix_sfx.py` (peak of each sound placed on its event frame).
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
