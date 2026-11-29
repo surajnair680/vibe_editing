@@ -37,3 +37,4 @@ follow, but in perfect sync."
   the top (on his hair, y 190), captions at y 1290, so face, pen and hands stay clear.
 - Hook: both cards start fully below the screen on frame 0 and glide up with an ease-out (decelerate only,
   `data-ease="out"` in kallaway.js), Toji 0.1 s behind; no fade.
+- Excuses pills: numbers dropped ("Bad genetics", "No time", "Not natural"), centred in a row (2026-11-29). Spliced 13-20 s only.
