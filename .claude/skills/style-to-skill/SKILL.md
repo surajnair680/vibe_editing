@@ -30,7 +30,7 @@ rebuilding the kallawaymarketing study from scratch (`studies/kallawaymarketing/
 | `transcribe_all.py <study>` | Scribe word timings for every reel, 2 at a time with back-off (`--engine whisper` only if the user OKs it for a study; never for edits) |
 | `scenes.py <study> [--only 05]` | cuts, a full-size frame per scene (plus one every 1.5 s inside long scenes), words per scene, overview + detail sheets |
 | `measure.py <study>` | duplicates, odd-ones-out, pacing, framing shares (full / inset / none from a face detector), light vs dark, palette, accents, layout maps |
-| `base_kit/` | `stage.js` (timing engine), `base.css`, `compose.py` (style.json driven compositor), `new_page.sh`: copied into every child |
+| `base_kit/` | `stage.js` (timing engine), `base.css`, `compose.py` (style.json driven compositor), `new_page.sh`: copied into every child. Since reel-13 also: fluid motion (`soft`, `data-keys`, `data-ease`, `data-seq`, `data-pulse`, `dim`), phrase captions with a key-word colour, segment tags, B-roll pill captions, hair-only pop-out, `make_seq.py` (his clips in cards), `stylepicker/` (live look picker), `prompts/codex_manga.sh`, and `rules/user-taste.md` |
 | `chrome_stills.py page.html --at 1,4 / --every 0.5 --dur 12 --video panel.mp4` | panel stills with headless Chrome (Mac without Node) |
 | `swift mac_matte.swift <frames> <masks>` | person matte with Apple Vision (Mac without rembg), for kit tests |
 
@@ -92,7 +92,9 @@ Study folder: `studies/<creator>/` (the `.gitignore` there keeps raw/, scenes/, 
    kit/stage.js, base.css        copied from tools/style_study/base_kit/ (do not edit; fix the base instead)
    kit/style.css                 the creator's look on top of base.css (title, cards, pills, trackers, themes)
    kit/style.json                compose.py config: layouts with the measured boxes, caption font/size/colours/y
-   kit/compose.py, new_page.sh   copied from the base kit
+   kit/compose.py, new_page.sh   copied from the base kit (also make_seq.py, stylepicker/, prompts/)
+   rules/user-taste.md           copied from base_kit/rules/: the user's taste from reel-13 (fluid motion, time to
+                                 look, big photos, phrase captions, sound levels); every child carries it
    kit/example/index.html        3 to 5 scenes of the most common types, built with the kit
    ```
    Fonts: identify by eye from the hi-res frames and pick the closest free font (Google Fonts via GitHub raw); say
