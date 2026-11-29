@@ -372,6 +372,11 @@ Other docs and when to read them: `docs/README.md`.
   `projects/reel-13/work/stylepicker/` (template.html + imgs.py -> style-picker.html). His bulking-series pick: light
   grey ground, manga screentone, red key word in captions, rest Kallaway. Light ground: Codex renders made on black go
   on dark rounded tiles; white image frames get a soft shadow. [r13]
+- **Codex in the background needs `< /dev/null`** (reel-13): a backgrounded `codex exec` waited on stdin ("Reading
+  additional input from stdin...") and drew nothing for 15 minutes. **Illustrations must match the edit's look:**
+  glossy 3D renders on black tiles in a light, screentone edit read as "lame" and "lazy" to him; manga ink drawings
+  (black linework + screentone, one red element, white keyed to alpha) matched. No red cracks or shards: he read
+  them as "blood" and dropped them. Prompts: `projects/reel-13/work/plan/codex_manga.sh`. [r13]
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of

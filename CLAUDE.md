@@ -144,6 +144,8 @@ named `<project>-final.mp4`.
   "logged in", so match "Logged in using"). Codes expire after 15 minutes: if it lapses, start a new one. Don't save auth.json as a secret (the token rotates and parallel sessions break it).
   Images: `codex exec --skip-git-repo-check --sandbox workspace-write "Generate an image: ... Save it here as x.png"`
   uses Codex's built-in image generation (files land in `~/.codex/generated_images/`). Example: `codex-images/`.
+  In a background or scripted run always add `< /dev/null`: without it `codex exec` sits on "Reading additional
+  input from stdin..." forever (cost 15 minutes on reel-13).
 - **Lemo-Opuscar film styles (user rule, 2026-11-13):** for an animated explainer or a short film in a named style
   (watercolor, chalkboard, newsreel, whiteboard, blueprint, pixel RPG... 99 styles, gallery
   https://lemomo-ai.github.io/lemo-opuscar/), or a style built from the user's colours and logo, load the
