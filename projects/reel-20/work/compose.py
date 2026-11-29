@@ -511,7 +511,7 @@ def main():
     end = a.end if a.end is not None else dur
     out = a.out or "out/edit.mp4"; os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     cmd = [FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-"]
-    if spk is not None:
+    if spk is not None and not os.environ.get("NO_AUDIO"):   # reel-20: NO_AUDIO=1 for video-only range renders
         cmd += ["-ss", f"{a.start:.3f}", "-t", f"{end - a.start:.3f}", "-i", rp("speaker"), "-map", "0:v", "-map", "1:a?",
                 "-af", "apad", "-c:a", "aac", "-b:a", "256k", "-shortest"]   # apad: a silent end card keeps its length
     cmd += ["-c:v", "libx264", "-crf", a.crf, "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]

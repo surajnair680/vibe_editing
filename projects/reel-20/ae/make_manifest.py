@@ -168,11 +168,9 @@ S7["layers"] += [paper(dark=True)] + [text_layer(it, 12.95) for it in scene_item
 m["comps"].append(S7)
 
 S9 = ae.comp("s9", "Scene 9  status quo (17.25-20.35)", W, H, FPS, 3.10, folder="Scenes (precomps)")
-sq = 1920 / 1672 * 100
-S9["layers"] += [
-    ae.image(os.path.abspath("assets/codex/statusquo.png"), name="Status quo (Codex image)",
-             keys=dict(scale=smooth_keys([[0, [sq, sq]], [3.10, [sq * 1.12, sq * 1.12]]]),
-                       position=smooth_keys([[0, [540, 960]], [3.10, [540, 1000]]]))),
+S9["layers"] += [   # v5: Adobe Stock clip 563426743 (was the Codex image, whose C2PA tags made Instagram add an AI label)
+    ae.clip(os.path.abspath("assets/stock/563426743-shibuya-crowd.mov"), 3.19, 0.0, 3.10, audio=False,
+            name="Status quo: Shibuya crowd (Adobe Stock 563426743, from 3.15 s)"),
     ae.image(os.path.join(A, "vignette_soft.png"), name="Vignette (soft)"),
     ae.adjustment("Grunge (grain + faded blacks)", [
         ae.effect("ADBE Noise", "Film grain", {"Amount of Noise": 7}),

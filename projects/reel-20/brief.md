@@ -86,3 +86,15 @@ Stock clips are not in git (raw/). Ask for them again in a new session.
 - SFX cue sheet: `CUES` in `work/mix.py` (Openverse, peaks on frames).
 - Credits for the post caption: Music "Future Inspiration" by Soundrider/Dope (CC BY 3.0). Sounds: "Footsteps on hard floor
   indoors" by Jake Williams (CC BY 3.0), "Riser 26" by Eelke (CC BY 4.0). Talk: Simon Sinek, TEDxPugetSound.
+
+## v5 (2026-11-30): Instagram "AI info" label fix
+- Cause: the Codex status quo image (`assets/codex/statusquo.png`) carries OpenAI C2PA Content Credentials ("made with
+  ChatGPT"), and After Effects carried them into its renders; Instagram reads them and labels the reel.
+- Fix: 17.25-20.35 is now the real Adobe Stock clip 563426743 (Shibuya crossing crowd, vertical HD, from 3.15 s, slight
+  grunge kept), logged in `assets/stock/STOCK.md`. No AI images remain in the reel.
+- Render: only 17-21 s re-rendered (`NO_AUDIO=1 python3 work/compose.py plan.json --start 17 --end 21`), spliced into
+  master_v4 (part frame i = master frame 509+i; the part's first frame is a seek edge, so master 0-509 + part 1-119 +
+  master 629-end), mix unchanged. Only 17.25-20.32 changed. `out/reel-20-v5.mp4`, `out/reel-20-v5-send.mp4` (28 MiB),
+  0 C2PA hits (the Codex PNG has 26, the old AE render 14).
+- After Effects: `ae/swap_statusquo.jsx` swapped the layer in his open project (add-only style, not saved) and removed
+  the unused Codex item; `make_manifest.py` builds it the same way.
