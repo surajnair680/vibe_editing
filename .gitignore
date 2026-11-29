@@ -13,3 +13,7 @@ projects/*/refs/*.mp4
 
 # reanimate skill: installed by its setup.sh each session (static ffmpeg is 80 MB)
 .claude/skills/reanimate/scripts/node_modules/
+
+# Adobe Stock: licensed media is re-downloaded by asset ID (free once licensed); only the log is committed
+projects/*/assets/stock/*
+!projects/*/assets/stock/STOCK.md
