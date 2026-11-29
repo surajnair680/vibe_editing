@@ -1054,7 +1054,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Local Mac sessions (2026-11-27).** No cloud proxy here: ElevenLabs calls get 401 until the user stores a key on
   the Mac (tools need an `ELEVENLABS_API_KEY` fallback, not yet built). Codex: the account has device code sign-in
   off, so use plain `codex login` (browser). Tools installed to `~/.local/bin` (codex, yt-dlp, ffmpeg from
-  imageio-ffmpeg) and `mlx-whisper`. The gh account signed in here (seraphae-frogg) cannot push to the repo. [r18]
+  imageio-ffmpeg) and `mlx-whisper`. The gh account signed in here (seraphae-frogg) could not push on reel-18; on reel-20 (2026-11-29) `git push` worked. [r18][r20]
 
 - **Timing from Whisper on a cut is not enough (reel-20).** Whisper on the cut put "Meh" 0.3 s early and a lone "a"
   before a cut (a one-word caption). Time rows and title words from speech runs measured on the source WAV, mapped
