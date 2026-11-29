@@ -1,0 +1,310 @@
+[
+ {
+  "t": 0.5,
+  "file": "whoosh-04.wav",
+  "peak_dbfs": -26,
+  "pitch": 0,
+  "what": "hook: you and Toji rise from the bottom (swell peaks as they land)"
+ },
+ {
+  "t": 2.51,
+  "file": "impact.wav",
+  "peak_dbfs": -23,
+  "pitch": -2,
+  "what": "'villain': Toji's red glow"
+ },
+ {
+  "t": 3.1,
+  "file": "card.wav",
+  "peak_dbfs": -29,
+  "pitch": 0,
+  "what": "shirtless Toji card arrives"
+ },
+ {
+  "t": 4.9,
+  "file": "marker_stroke.wav",
+  "peak_dbfs": -31,
+  "pitch": 0,
+  "what": "label: Wide back"
+ },
+ {
+  "t": 5.65,
+  "file": "marker_stroke.wav",
+  "peak_dbfs": -31,
+  "pitch": 1,
+  "what": "label: Arms like stone"
+ },
+ {
+  "t": 7.39,
+  "file": "marker_stroke.wav",
+  "peak_dbfs": -31,
+  "pitch": -1,
+  "what": "label: V-taper"
+ },
+ {
+  "t": 8.8,
+  "file": "pop-04.wav",
+  "peak_dbfs": -27,
+  "pitch": -2,
+  "what": "'Looks fake' box"
+ },
+ {
+  "t": 14.15,
+  "file": "card.wav",
+  "peak_dbfs": -29,
+  "pitch": 1,
+  "what": "the three drawings appear"
+ },
+ {
+  "t": 15.68,
+  "file": "softwhoosh_2.wav",
+  "peak_dbfs": -28,
+  "pitch": 0,
+  "what": "camera glides to the DNA"
+ },
+ {
+  "t": 17.35,
+  "file": "softwhoosh_3.wav",
+  "peak_dbfs": -28,
+  "pitch": 0,
+  "what": "glide to the clock"
+ },
+ {
+  "t": 18.33,
+  "file": "softwhoosh_1.wav",
+  "peak_dbfs": -28,
+  "pitch": 0,
+  "what": "glide to the syringe"
+ },
+ {
+  "t": 22.55,
+  "file": "card.wav",
+  "peak_dbfs": -29,
+  "pitch": -1,
+  "what": "physique photo card"
+ },
+ {
+  "t": 27.85,
+  "file": "tick.wav",
+  "peak_dbfs": -33.0,
+  "pitch": 0,
+  "what": "27 counts up"
+ },
+ {
+  "t": 27.900000000000002,
+  "file": "tick.wav",
+  "peak_dbfs": -33.6,
+  "pitch": 0,
+  "what": "27 counts up"
+ },
+ {
+  "t": 27.96,
+  "file": "tick.wav",
+  "peak_dbfs": -34.2,
+  "pitch": 0,
+  "what": "27 counts up"
+ },
+ {
+  "t": 28.03,
+  "file": "tick.wav",
+  "peak_dbfs": -34.8,
+  "pitch": 0,
+  "what": "27 counts up"
+ },
+ {
+  "t": 28.12,
+  "file": "tick.wav",
+  "peak_dbfs": -35.4,
+  "pitch": 0,
+  "what": "27 counts up"
+ },
+ {
+  "t": 28.25,
+  "file": "tick.wav",
+  "peak_dbfs": -36.0,
+  "pitch": 0,
+  "what": "27 counts up"
+ },
+ {
+  "t": 28.3,
+  "file": "underline.wav",
+  "peak_dbfs": -31,
+  "pitch": 0,
+  "what": "'years old' underline"
+ },
+ {
+  "t": 28.450000000000003,
+  "file": "tick.wav",
+  "peak_dbfs": -36.6,
+  "pitch": 0,
+  "what": "27 counts up"
+ },
+ {
+  "t": 32.75,
+  "file": "pop-02.wav",
+  "peak_dbfs": -30,
+  "pitch": 0,
+  "what": "insulin tag"
+ },
+ {
+  "t": 38.65,
+  "file": "tick.wav",
+  "peak_dbfs": -32,
+  "pitch": 0,
+  "what": "timeline thumbnail"
+ },
+ {
+  "t": 38.75,
+  "file": "paper.wav",
+  "peak_dbfs": -31,
+  "pitch": 0,
+  "what": "timeline line draws"
+ },
+ {
+  "t": 38.93,
+  "file": "tick.wav",
+  "peak_dbfs": -32,
+  "pitch": 1,
+  "what": "timeline thumbnail"
+ },
+ {
+  "t": 39.41,
+  "file": "tick.wav",
+  "peak_dbfs": -32,
+  "pitch": -1,
+  "what": "timeline thumbnail"
+ },
+ {
+  "t": 39.63,
+  "file": "tick.wav",
+  "peak_dbfs": -32,
+  "pitch": 2,
+  "what": "timeline thumbnail"
+ },
+ {
+  "t": 40.01,
+  "file": "tick.wav",
+  "peak_dbfs": -32,
+  "pitch": 0,
+  "what": "timeline thumbnail"
+ },
+ {
+  "t": 40.45,
+  "file": "pop-03.wav",
+  "peak_dbfs": -29,
+  "pitch": 0,
+  "what": "Day 60 dot"
+ },
+ {
+  "t": 42.05,
+  "file": "card.wav",
+  "peak_dbfs": -31,
+  "pitch": 0,
+  "what": "REC card"
+ },
+ {
+  "t": 42.22,
+  "file": "rec.wav",
+  "peak_dbfs": -31,
+  "pitch": 0,
+  "what": "REC shutter"
+ },
+ {
+  "t": 43.42,
+  "file": "card.wav",
+  "peak_dbfs": -29,
+  "pitch": 0,
+  "what": "training / food / supplements cards"
+ },
+ {
+  "t": 44.26,
+  "file": "tick.wav",
+  "peak_dbfs": -32,
+  "pitch": 0,
+  "what": "card lights up"
+ },
+ {
+  "t": 44.8,
+  "file": "tick.wav",
+  "peak_dbfs": -32,
+  "pitch": 0,
+  "what": "card lights up"
+ },
+ {
+  "t": 45.62,
+  "file": "card.wav",
+  "peak_dbfs": -30,
+  "pitch": 1,
+  "what": "graph cards"
+ },
+ {
+  "t": 46.25,
+  "file": "sweep.wav",
+  "peak_dbfs": -31,
+  "pitch": 2,
+  "what": "green line climbs"
+ },
+ {
+  "t": 47.15,
+  "file": "sweep.wav",
+  "peak_dbfs": -31,
+  "pitch": -3,
+  "what": "red line drops"
+ },
+ {
+  "t": 49.25,
+  "file": "softwhoosh_3.wav",
+  "peak_dbfs": -32,
+  "pitch": 0,
+  "what": "timeline slides on"
+ },
+ {
+  "t": 49.3,
+  "file": "pop-02.wav",
+  "peak_dbfs": -30,
+  "pitch": 1,
+  "what": "'6 months?' tag"
+ },
+ {
+  "t": 50.16,
+  "file": "pop-02.wav",
+  "peak_dbfs": -30,
+  "pitch": -1,
+  "what": "'1 year?' tag"
+ },
+ {
+  "t": 50.27,
+  "file": "softwhoosh_1.wav",
+  "peak_dbfs": -32,
+  "pitch": 0,
+  "what": "timeline slides on"
+ },
+ {
+  "t": 51.9,
+  "file": "whoosh-04.wav",
+  "peak_dbfs": -28,
+  "pitch": 0,
+  "what": "your photo rises in"
+ },
+ {
+  "t": 52.6,
+  "file": "softwhoosh_2.wav",
+  "peak_dbfs": -28,
+  "pitch": 0,
+  "what": "photos slide apart, Toji in"
+ },
+ {
+  "t": 53.36,
+  "file": "impact.wav",
+  "peak_dbfs": -23,
+  "pitch": -2,
+  "what": "'him': Toji's red glow"
+ },
+ {
+  "t": 54.45,
+  "file": "rise.wav",
+  "peak_dbfs": -26,
+  "pitch": 0,
+  "what": "end card: soft rise into the 'this journey' box"
+ }
+]
