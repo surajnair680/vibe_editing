@@ -43,3 +43,9 @@
 - Swap on each word start. No karaoke colour, no pop animation.
 - Framework name and CTA keyword switch to the serif italic.
 - On FULL beats the caption is the same single-word style.
+
+## Captions as short phrases (reel-13, the user's pick)
+One word at a time read too fast for him ("the viewer won't get a chance to look"). compose.py `caption_phrases`
+splits each sentence evenly into 2 to 3 word phrases (and at every cut), each appearing on its first word; with
+`caption_accent` the key word (longest non-filler word) is in the accent red. Keep the filler list in compose.py
+(`STOP`) up to date: "like", "until", "going" picked as key words looked wrong.

@@ -48,3 +48,16 @@
 ## Text amount
 - Title max about 7 words. Pills max 4 words. A scene has one title, one graphic and one caption word. If it needs more,
   it is two scenes.
+
+## Learned on reel-13 (2026-11-29)
+- **Photos big:** two cards side by side fill the width (490 x 735 each at x 35 and 555, top 430) in the hook and the
+  ending; 460 x 700 single cards were "too small, the viewer won't even notice". Same big cards on the end card.
+- **Real photos stay real** (his clips, physique photos, the reference character) in rounded white frames; physique
+  stills get a slow `photo-parallax` push aimed at the face (dolly about 0.09) so the head never leaves the frame.
+- **Illustrations must match the ground:** glossy 3D renders on black tiles looked "lame" and "lazy" on the light
+  screentone look; manga ink drawings (black linework + screentone, one red element, white keyed to alpha) matched.
+  Prompts: `kit/prompts/codex_manga.sh`. No red cracks or shards (read as blood). Numbers stay typographic: a cartoon
+  "27" looked "immature"; a huge Inter Black number that counts up (`data-count`) with a marker label and a red
+  underline was right.
+- **Placeholders:** before his assets arrive, build with `.ph` cards labelled with what goes there, so he can approve
+  layout and timing first; swap in the real files later without changing anything else.
