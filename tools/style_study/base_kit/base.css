@@ -12,3 +12,10 @@ body { -webkit-font-smoothing: antialiased; }
 .guide { position: absolute; outline: 2px dashed rgba(255, 0, 0, .55); display: none; z-index: 99; pointer-events: none; }
 body.guides .guide { display: block; }
 .w { display: inline-block; }
+/* added from reel-13 */
+.layer { position: absolute; inset: 0; }                       /* full-frame wrapper for data-keys moves */
+.media { position: absolute; border-radius: 22px; object-fit: cover; }   /* <img>/<canvas data-seq> of his assets */
+/* placeholder for an asset not sent yet: a dashed card labelled with what goes there; swap for .media later */
+.ph { position: absolute; border-radius: 22px; border: 3px dashed rgba(127,127,127,.6); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 30px; background: rgba(127,127,127,.08); }
+.ph .tag { font: 600 22px sans-serif; letter-spacing: .18em; opacity: .6; } .ph .lab { font: 800 46px/1 sans-serif; }

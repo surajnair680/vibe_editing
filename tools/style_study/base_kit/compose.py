@@ -38,6 +38,13 @@ plan.json (paths relative to the plan file):
                {"start": 4.2, "end": 5.0, "layout": "broll", "src": "raw/broll1.mp4", "src_start": 2.0}],
   "style": {}                             optional overrides of style.json keys
 }
+Added from reel-13 (all optional):
+  style "caption": {"words": 3, "max_chars": 20, "phrases": true, "gap": 0.25, "key_color": "#E0102A"}  2 to 3 word
+       phrases split evenly per sentence and at every cut (plan "cuts": [edit times]), key word in the accent colour
+  style layouts.<name>: "pill": true (caption on a soft dark pill, for busy B-roll);
+       speaker "popout_limit": 66, "popout_dark": 105 (only hair within 66 px pops out; a wall frame behind stays out)
+  style "tag": {"bg": "#A80007", "font": ..., "accent_font": "PermanentMarker-Regular.ttf"} for segment tags
+  segment keys: "tag": "text *accent*", "tag_in", "tag_y", "caption_y", "captions": false
 Needs numpy, opencv-python, Pillow and ffmpeg. Fonts are read from ../assets/fonts.
 """
 import argparse, json, os, re, subprocess, sys
@@ -107,8 +114,12 @@ def rounded_mask(w, h, r, bottom_round):
     return m.astype(np.float32) / 255
 
 
+STOP = set(("i am a an the to of and but so is it its it's i'm in on at for with this that be been have has was were will can "
+            "you your my me how what if from into all like just also not don't until whenever already going after since type full").split())
+
+
 class Captions:
-    def __init__(self, words, accent, cfg, fonts):
+    def __init__(self, words, accent, cfg, fonts, cuts=()):
         self.cfg = cfg
         self.accent = {s.strip('"').lower() for s in accent}
         self.cache = {}
@@ -120,6 +131,23 @@ class Captions:
         self.acc = ImageFont.truetype(str(FONT_DIR / acc), cfg.get("accent_size", cfg["size"])) if acc else self.sans
         # group words: up to cfg.words words and max_chars characters per caption
         n, mc, self.groups, cur = cfg.get("words", 1), cfg.get("max_chars", 18), [], []
+        if cfg.get("phrases"):   # reel-13: split each sentence (and at every cut) evenly into phrases of up to n words
+            gap, runs = cfg.get("gap", 0.25), []
+            for w in words:
+                if cur and (cur[-1]["w"][-1:] in ".,?!" or w["s"] - cur[-1]["e"] > gap
+                            or any(cur[-1]["s"] < c_ <= w["s"] + 0.02 for c_ in cuts)):
+                    runs.append(cur); cur = []
+                cur.append(w)
+            if cur: runs.append(cur)
+            for r in runs:
+                k = -(-len(r) // n)
+                while True:
+                    q, rem = divmod(len(r), k); parts, i0 = [], 0
+                    for m in [q + (i < rem) for i in range(k)]: parts.append(r[i0:i0 + m]); i0 += m
+                    if all(len(" ".join(x["w"] for x in p_)) <= mc for p_ in parts) or k >= len(r): break
+                    k += 1
+                self.groups += parts
+            return
         for w in words:
             txt = " ".join(x["w"] for x in cur + [w])
             if cur and (len(cur) >= n or len(txt) > mc):
@@ -152,12 +180,43 @@ class Captions:
         d = ImageDraw.Draw(im)
         col = hex2rgb(c["dark"] if dark_text else c["light"]) + (255,)
         layers = ([(2, 3, (0, 0, 0, 90))] if c.get("shadow") and not dark_text else []) + [(0, 0, col)]
+        hot = set()   # cfg.key_color: the key word (longest non-filler word) in the accent colour (reel-13)
+        if c.get("key_color"):
+            ws = text.split(" "); key, best = -1, 0
+            for i, w_ in enumerate(ws):
+                b_ = w_.strip('.,!?;:"').lower()
+                if b_ not in STOP and len(b_) >= best: key, best = i, len(b_)
+            if key >= 0:
+                st = len(" ".join(ws[:key])) + (1 if key else 0); hot = set(range(st, st + len(ws[key])))
+        kc = hex2rgb(c["key_color"]) + (255,) if c.get("key_color") else None
         for dx, dy, cc in layers:
             x = 12
-            for ch, wch in zip(text, widths):
-                d.text((x + dx, 12 - box[1] + dy), ch, font=f, fill=cc); x += wch
+            for i, (ch, wch) in enumerate(zip(text, widths)):
+                d.text((x + dx, 12 - box[1] + dy), ch, font=f, fill=kc if (cc is col and i in hot) else cc); x += wch
         self.cache[key] = np.asarray(im).astype(np.float32) / 255
         return self.cache[key]
+
+
+_TAGS = {}
+def tag_image(text, S):
+    """A red box label (style "tag": {"bg", "font", "accent_font", "size"}); *...* parts in the accent font."""
+    if text in _TAGS: return _TAGS[text]
+    T = S.get("tag", {})
+    sans = ImageFont.truetype(str(FONT_DIR / T.get("font", S["fonts"]["caption"])), T.get("size", 46))
+    try: sans.set_variation_by_name(S["fonts"].get("caption_variation", "Bold"))
+    except Exception: pass
+    af = T.get("accent_font", S["fonts"].get("accent"))
+    ser = ImageFont.truetype(str(FONT_DIR / af), T.get("accent_size", 50)) if af else sans
+    parts = [(p_, i % 2 == 1) for i, p_ in enumerate(text.split("*")) if p_]
+    widths = [(ser if it else sans).getlength(p_) for p_, it in parts]
+    w, h = int(sum(widths)) + 44, 76
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 8, fill=hex2rgb(T.get("bg", "#A80007")) + (255,))
+    x = 22
+    for (p_, it), wd in zip(parts, widths):
+        d.text((x, 38), p_, font=ser if it else sans, fill=(255, 255, 255, 255), anchor="lm"); x += wd
+    _TAGS[text] = np.asarray(im).astype(np.float32) / 255
+    return _TAGS[text]
 
 
 def main():
@@ -181,7 +240,8 @@ def main():
     words = json.loads(Path(rp("words")).read_text()) if P.get("words") else []
     words = [{"w": w.get("w", w.get("word", "")), "s": float(w.get("s", w.get("start", 0))),
               "e": float(w.get("e", w.get("end", 0)))} for w in words]
-    caps = Captions(words, P.get("accent", P.get("serif", [])), S["caption"], S["fonts"])
+    caps = Captions(words, P.get("accent", P.get("serif", [])), S["caption"], S["fonts"],
+                    cuts=[g_["start"] for g_ in P["segments"]] + P.get("cuts", []))
     segs, brolls = P["segments"], {}
 
     def paste(dst, rgba, cx, cy):
@@ -222,7 +282,7 @@ def main():
         else:
             oy = int(y0 - sp.get("frame_top", 0.06) * fh)
         win[name] = dict(x0=x0, y0=y0, x1=x1, y1=y1, bw=bw, bh=bh, fw=fw, fh=fh, fx=(bw - fw) // 2, oy=oy,
-                         popout=sp.get("popout", 0),
+                         popout=sp.get("popout", 0), popout_limit=sp.get("popout_limit"), popout_dark=sp.get("popout_dark"),
                          mask=rounded_mask(bw, bh, sp.get("radius", 0), y1 < H))
 
     def seg_at(t):
@@ -255,6 +315,10 @@ def main():
             al = cv2.resize(mat.at(t), (g["fw"], g["fh"]), interpolation=cv2.INTER_LINEAR).astype(np.float32)[:, :, None] / 255
             top = max(0, oy); s0 = top - oy
             a_up, s_up = al[s0:y0 - oy], sp[s0:y0 - oy]
+            if g.get("popout_limit"):   # only the head pops out: nothing higher than this above the window (reel-13: 66)
+                ys = np.arange(top, y0)[:, None, None]; a_up = a_up * np.clip((ys - (y0 - g["popout_limit"])) / 20.0, 0, 1)
+            if g.get("popout_dark"):    # and only dark pixels (hair): a lighter wall frame behind the head stays out (105)
+                a_up = a_up * np.clip((g["popout_dark"] - s_up.mean(2, keepdims=True)) / 35.0, 0, 1)
             xa, xb = g["x0"] + fx, g["x0"] + fx + fw
             ca, cb = max(xa, 0), min(xb, W)
             reg = out[top:y0, ca:cb]
@@ -274,11 +338,20 @@ def main():
             out = np.full((H, W, 3), 7, np.float32)
         if name in win:
             window(out, t, win[name])
-        cy = L.get("caption_y")
-        cap = caps.at(t) if cy is not None else None
+        if g.get("tag"):   # a label on the segment, e.g. "Type 1 diabetic since age *12*" (reel-13), soft fade + rise in
+            u = min(1.0, max(0.0, (t - g.get("tag_in", g["start"])) / 0.55)); e = 1 - (1 - u) ** 5
+            im = tag_image(g["tag"], S).copy(); im[..., 3] *= min(1.0, u * 1.4)
+            paste(out, im, W / 2, g.get("tag_y", 370) + (1 - e) * 26)
+        cy = g.get("caption_y", L.get("caption_y"))
+        cap = caps.at(t) if (cy is not None and g.get("captions", True)) else None   # "captions": false = none here
         if cap:
-            bright = out[max(cy - 40, 0):cy + 40, W // 5:W - W // 5].mean() > 140
-            paste(out, caps.image(cap, bright), W / 2, cy)
+            bright = out[max(cy - 40, 0):cy + 40, W // 5:W - W // 5].mean() > 140 and not L.get("pill")
+            ci = caps.image(cap, bright)
+            if L.get("pill"):   # busy B-roll: the caption sits on a soft dark pill so it reads over anything
+                h_, w_ = ci.shape[:2]; pill = Image.new("RGBA", (w_ + 36, h_ + 8), (0, 0, 0, 0))
+                ImageDraw.Draw(pill).rounded_rectangle((0, 0, w_ + 35, h_ + 7), (h_ + 8) // 2, fill=(0, 0, 0, 125))
+                paste(out, np.asarray(pill).astype(np.float32) / 255, W / 2, cy)
+            paste(out, ci, W / 2, cy)
         return np.clip(out, 0, 255).astype(np.uint8)
 
     if a.stills or a.every:
@@ -301,7 +374,7 @@ def main():
     cmd = [FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-"]
     if spk is not None:
         cmd += ["-ss", f"{a.start:.3f}", "-t", f"{end - a.start:.3f}", "-i", rp("speaker"), "-map", "0:v", "-map", "1:a?",
-                "-c:a", "aac", "-b:a", "256k", "-shortest"]
+                "-af", "apad", "-c:a", "aac", "-b:a", "256k", "-shortest"]   # apad: a silent end card keeps its length
     cmd += ["-c:v", "libx264", "-crf", a.crf, "-preset", "veryfast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", out]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(round((end - a.start) * fps))
