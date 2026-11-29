@@ -1042,6 +1042,18 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   additional input from stdin". About 45 s per image. Script: `projects/reel-18/work/codex_images.sh`. [r18]
 - **No Node on the local Mac:** `tools/seek_render.mjs` and the web kits can't run; a Python compositor (Pillow +
   OpenCV, `projects/reel-18/work/render2.py`) rendered 1080x1920 drafts at about 25 fps. [r18]
+- **After Effects handover (reel-18, 2026-11-29).** He asked for an .aep he can edit by hand with control of every
+  layer. A .aep can't be written directly: `export_ae.py` writes an ExtendScript that builds the project inside the
+  running After Effects (`osascript ... DoScriptFile`) and saves it. One layer per clip piece and punch-in (crop as
+  anchor + scale), one text layer per caption word (eased slide-in keys: start key leaves at 3x the average speed,
+  end key arrives at 0, both 33.3 % influence = exact cubic ease-out), gold text as Gradient Ramp + Set Matte to itself
+  + two Drop Shadows, cards as precomps, ducking as Audio Levels keyframes (thinned to 0.25 dB). Code-only looks
+  (halftone, paper, vignette) go in as baked stills; the grade as Brightness & Contrast + Levels was fitted on frames
+  (contrast 22, master black 0.012: about 1 level off). Checks: `saveFrameToPng` test frames vs the Python compositor,
+  an aerender of a short range frame by frame, audio cross-correlated with the mix (0 ms, -59 dB residual). Gotchas:
+  text layer positions are 3D (tangent arrays need 3 values); removing all time-remap keys fails (set values on the
+  existing keys); AE writes Auto-Save folders and logs next to the .aep, so ignore them in git. Code:
+  `projects/reel-18/ae/`. [r18]
 
 ## 10. Mistakes made (so they never repeat)
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]
