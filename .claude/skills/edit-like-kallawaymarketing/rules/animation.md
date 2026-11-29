@@ -45,3 +45,19 @@ A "long" scene (4 to 15 s) is never static: it is one canvas where items build p
 ## What not to do
 - No bouncing text, no spinning, no glitch effects, no particle confetti. The look is calm, precise, premium.
 - No element moving without a reason in the script.
+
+## The user's taste (reel-13, 2026-11-29): fluid, never "typical AI"
+He called the first pass "typical AI": overshoot pops and hard swaps between scenes. What he approved:
+- No easeOutBack. Entrances use `data-anim="soft"` (fade + 26 px rise + 8 px blur to sharp, easeOutQuint, 0.5 to 0.6 s);
+  titles `rise` with a little blur. Camera keys and state changes ease on smootherstep (no snap at either end).
+- Elements travel instead of cutting: `data-keys='[[t,x,y,scale,opacity],...]'` on a `.layer` wrapper glides a card to
+  its next place (the hook card slides aside as the next arrives, two cards slide apart for a comparison, a list is
+  one canvas the camera glides along). `data-ease="out"` = decelerate only, for entrances that must already be moving on
+  frame 0 ("rise from the bottom of the screen": start fully off screen, no fade).
+- Time to look: every visual stays on screen at least about 1 s after it lands. Start a visual on the first word of
+  its line, show all list cards at once and light each in turn, drop sub-second FULL beats, and never let a scene end
+  before its last element is readable (check: each `data-in` vs its scene's `data-end`).
+- No red strike-throughs over a list ("typical AI slop"): end the list on its last item and cut to a FULL beat.
+- `data-pulse="t0,period"` breathes an element (a REC dot) instead of blinking it.
+- Clips inside cards: `kit/make_seq.py` turns a clip into a frame sequence drawn by `<canvas data-seq="dir/,N,30,t0[,loop]">`
+  (seek_render cannot seek a <video>); crop him tight so he fills the card (`--ch 0.56 --cx --cy`, head to hips).

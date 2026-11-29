@@ -24,6 +24,16 @@ plan.json (paths relative to the plan file):
   "caption_hold": 0.6,                     keep a word up to this long after it ends if no next word
   "segments": [{"start": 0, "end": 3.0, "layout": "split"}, {"start": 3.0, "end": 4.2, "layout": "full"}]
 }
+Added on reel-13 (all optional):
+  layouts: "panel" (the panel full frame: placeholders, a silent end card) and "broll" with "tag" ("text *accent*"),
+           "tag_in", "tag_y", "caption_y" (B-roll captions sit on a soft dark pill); "captions": false on a segment
+  "caption_phrases": {"max_words": 3, "max_chars": 20, "gap": 0.25}   2 to 3 word phrases split evenly per sentence
+           and at every cut (pass "cuts": [edit times]) instead of one word at a time
+  "caption_accent": "#E0102A"   the key word of each phrase (longest non-filler word) in the accent colour
+  "accent_font": "marker"       Permanent Marker for the accent parts of tags (theme light-tone); default "serif"
+  "full": {"caption_y": 400}    FULL caption height (above the head when face and beard fill the middle)
+  "strip": {"popout_limit": 66, "popout_dark": 105}   only hair (dark pixels) within 66 px above the window pops out
+
 Needs numpy, opencv-python, Pillow and ffmpeg (all in the vibe setup). Fonts are read from ../assets/fonts.
 """
 import argparse, json, os, subprocess, sys
@@ -82,15 +92,42 @@ def rounded_mask(w, h, r):
     return m.astype(np.float32) / 255
 
 
+STOP = set("i am a an the to of and but so is it its it's i'm in on at for with this that be been have has was were will can you your my me how what if from into all like just also not don't until whenever already going after since been type full".split())
+
+
 class Captions:
-    def __init__(self, words, serif, hold):
+    def __init__(self, words, serif, hold, accent=None):
         self.words, self.hold = words, hold
+        self.accent = tuple(accent) + (255,) if accent else None
         self.serif = {s.strip('"').lower() for s in serif}
         self.cache = {}
         self.sans = ImageFont.truetype(str(FONT_DIR / "Inter-Variable.ttf"), 56)
         try: self.sans.set_variation_by_name("Bold")
         except Exception: pass
         self.ser = ImageFont.truetype(str(FONT_DIR / "InstrumentSerif-Italic.ttf"), 66)
+
+    def chunk(self, max_words=3, max_chars=18, gap=0.25, cuts=()):
+        """Short phrases instead of one word at a time, so each caption stays up long enough to read.
+        Words are first split into runs at punctuation, pauses and cut points, then each run is divided into
+        even phrases of up to max_words ("This is" / "Toji Fushiguro."). A phrase appears on its first word."""
+        runs, cur = [], []
+        for w in self.words:
+            if cur and (cur[-1]["w"][-1:] in ".,?!" or w["s"] - cur[-1]["e"] > gap
+                        or any(cur[-1]["s"] < c <= w["s"] + 0.02 for c in cuts)):
+                runs.append(cur); cur = []
+            cur.append(w)
+        if cur: runs.append(cur)
+        out = []
+        for r in runs:
+            k = -(-len(r) // max_words)
+            while True:   # even split into k phrases (7 words -> 3 + 2 + 2), more phrases if one is too long
+                q, rem = divmod(len(r), k); sizes = [q + (i < rem) for i in range(k)]
+                parts, i0 = [], 0
+                for n in sizes: parts.append(r[i0:i0 + n]); i0 += n
+                if all(len(" ".join(x["w"] for x in p_)) <= max_chars for p_ in parts) or k >= len(r): break
+                k += 1
+            out += parts
+        self.words = [{"w": " ".join(x["w"] for x in c), "s": c[0]["s"], "e": c[-1]["e"]} for c in out]
 
     def word_at(self, t):
         for i, w in enumerate(self.words):
@@ -111,12 +148,44 @@ class Captions:
             im = Image.new("RGBA", (tw, box[3] - box[1] + 30), (0, 0, 0, 0))
             d = ImageDraw.Draw(im)
             col = (17, 17, 17, 255) if dark_text else (255, 255, 255, 255)
+            # caption_accent: the key word of the phrase in the accent red. Key word = the longest word that is
+            # not a filler word (ties go to the later word); phrases made only of filler words stay plain.
+            words = text.split(" "); key = -1; best = 0
+            for i, w_ in enumerate(words):
+                b_ = w_.strip(".,!?;:\"").lower()
+                if self.accent and b_ not in STOP and len(b_) >= best: key, best = i, len(b_)
+            hot = set()
+            if key >= 0:
+                start = len(" ".join(words[:key])) + (1 if key else 0); hot = set(range(start, start + len(words[key])))
             for dx, dy, c in ([(2, 3, (0, 0, 0, 90))] if not dark_text else []) + [(0, 0, col)]:
                 x = 12
-                for ch, wch in zip(text, widths):
-                    d.text((x + dx, 12 - box[1] + dy), ch, font=f, fill=c); x += wch
+                for i, (ch, wch) in enumerate(zip(text, widths)):
+                    fill = self.accent if (c is col and i in hot) else c
+                    d.text((x + dx, 12 - box[1] + dy), ch, font=f, fill=fill); x += wch
             self.cache[key] = np.asarray(im).astype(np.float32) / 255
         return self.cache[key]
+
+
+_TAGS = {}
+ACCENT_FONT = "serif"   # "serif" (Instrument Serif Italic, original) or "marker" (Permanent Marker); set from plan.json
+def tag_image(text):
+    """Red box label, Inter Bold with *serif* parts, like the panel's .k-redbox."""
+    if text in _TAGS: return _TAGS[text]
+    sans = ImageFont.truetype(str(FONT_DIR / "Inter-Variable.ttf"), 46)
+    try: sans.set_variation_by_name("Bold")
+    except Exception: pass
+    mk = FONT_DIR / "PermanentMarker-Regular.ttf"   # theme "light-tone" uses the marker accent (plan.json "accent_font")
+    ser = ImageFont.truetype(str(mk), 46) if ACCENT_FONT == "marker" else ImageFont.truetype(str(FONT_DIR / "InstrumentSerif-Italic.ttf"), 54)
+    parts = [(p_, i % 2 == 1) for i, p_ in enumerate(text.split("*")) if p_]
+    widths = [(ser if it else sans).getlength(p_) for p_, it in parts]
+    w, h = int(sum(widths)) + 44, 76
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 8, fill=(141, 0, 3, 255))
+    x = 22
+    for (p_, it), wd in zip(parts, widths):
+        d.text((x, 38), p_, font=ser if it else sans, fill=(255, 255, 255, 255), anchor="lm"); x += wd
+    _TAGS[text] = np.asarray(im).astype(np.float32) / 255
+    return _TAGS[text]
 
 
 def paste(dst, rgba, cx, cy):
@@ -153,7 +222,11 @@ def main():
     pan = Reader(rp("panel"), fps) if P.get("panel") else None
     words = json.loads(Path(rp("words")).read_text()) if P.get("words") else []
     words = [{"w": w.get("w", w.get("word", "")), "s": float(w.get("s", w.get("start", 0))), "e": float(w.get("e", w.get("end", 0)))} for w in words]
-    caps = Captions(words, P.get("serif", []), P.get("caption_hold", 0.6))
+    global ACCENT_FONT; ACCENT_FONT = P.get("accent_font", "serif")
+    acc = P.get("caption_accent")
+    caps = Captions(words, P.get("serif", []), P.get("caption_hold", 0.6),
+                    tuple(int(acc[i:i + 2], 16) for i in (1, 3, 5)) if acc else None)
+    if P.get("caption_phrases"): caps.chunk(cuts=[g["start"] for g in P["segments"]] + P.get("cuts", []), **P["caption_phrases"])
     segs = P["segments"]; brolls = {}
 
     # strip geometry. The speaker frame is scaled by strip.scale x (strip width / frame width): 1.0 for wide
@@ -188,7 +261,7 @@ def main():
 
     def frame(t):
         g = seg_at(t); lay = g.get("layout", "split")
-        cap = caps.word_at(t)
+        cap = caps.word_at(t) if g.get("captions", True) else None   # "captions": false on a segment (e.g. a silent end card)
         if lay == "split":
             out = pan.at(t).astype(np.float32).copy() if pan else np.full((H, W, 3), 7, np.float32)
             src = spk.at(t)
@@ -215,19 +288,41 @@ def main():
                 al = cv2.resize(mat.at(t), (fw, sh), interpolation=cv2.INTER_LINEAR).astype(np.float32)[:, :, None] / 255
                 top = max(0, oy); src0 = top - oy
                 al_up, sp_up = al[src0:STRIP_TOP - oy], sp[src0:STRIP_TOP - oy]
+                # the matte can also catch things behind the speaker (a wall frame, a lamp): only the head and hair may pop
+                # out, so drop everything more than popout_limit px above the window, with a soft edge (reel-13: 66)
+                lim = scfg.get("popout_limit", 110)
+                ys = np.arange(top, STRIP_TOP)[:, None, None]
+                al_up = al_up * np.clip((ys - (STRIP_TOP - lim)) / 20.0, 0, 1)
+                # and only dark pixels (his hair) pop out: the brown frame edge right behind his hair is lighter
+                lum = sp_up.mean(2, keepdims=True)
+                al_up = al_up * np.clip((scfg.get("popout_dark", 105) - lum) / 35.0, 0, 1)
                 reg = out[top:STRIP_TOP, STRIP_X0 + fx:STRIP_X0 + fx + fw]
                 reg[:] = reg * (1 - al_up) + sp_up * al_up
             if cap:
                 bright = out[CAP_Y_SPLIT - 40:CAP_Y_SPLIT + 40, 200:880].mean() > 140
                 paste(out, caps.image(cap, bright), W / 2, CAP_Y_SPLIT)
+        elif lay == "panel":   # the panel full frame (placeholders, a silent end card), caption at FULL height
+            out = pan.at(t).astype(np.float32).copy()
+            if cap: paste(out, caps.image(cap, False), W / 2, CAP_Y_FULL)
         elif lay == "broll":
             src = g["src"]
             if src not in brolls: brolls[src] = Reader(str((base / src).resolve()), fps)
             out = cover(brolls[src].at(g.get("src_start", 0) + t - g["start"]), g.get("zoom", 1.0), g.get("anchor", [.5, .5]))
-            if cap: paste(out, caps.image(cap, False), W / 2, CAP_Y_FULL)
+            if g.get("tag"):   # a red label on the B-roll, e.g. "Type 1 diabetic since age *12*" (*...* = accent font), soft fade + rise in
+                u = min(1.0, max(0.0, (t - g.get("tag_in", g["start"])) / 0.55)); e = 1 - (1 - u) ** 5
+                im = tag_image(g["tag"]).copy(); im[..., 3] *= min(1.0, u * 1.4)
+                paste(out, im, W / 2, g.get("tag_y", 370) + (1 - e) * 26)
+            if cap:   # B-roll is busy (shirt prints, screens), so its captions sit on a soft dark pill
+                ci = caps.image(cap, False); h_, w_ = ci.shape[:2]
+                pill = Image.new("RGBA", (w_ + 36, h_ + 8), (0, 0, 0, 0))
+                ImageDraw.Draw(pill).rounded_rectangle((0, 0, w_ + 35, h_ + 7), (h_ + 8) // 2, fill=(0, 0, 0, 125))
+                paste(out, np.asarray(pill).astype(np.float32) / 255, W / 2, g.get("caption_y", CAP_Y_FULL))
+                paste(out, ci, W / 2, g.get("caption_y", CAP_Y_FULL))
         else:
             out = cover(spk.at(t), g.get("zoom", full_cfg.get("zoom", 1.1)), g.get("anchor", full_cfg.get("anchor", [.5, .33])))
-            if cap: paste(out, caps.image(cap, False), W / 2, CAP_Y_FULL)
+            # full.caption_y moves the FULL caption: vertical phone footage where the face and beard fill the middle and a
+            # handheld mic sits on the chest needs it above the head (reel-13: 400)
+            if cap: paste(out, caps.image(cap, False), W / 2, full_cfg.get("caption_y", CAP_Y_FULL))
         return np.clip(out, 0, 255).astype(np.uint8)
 
     if a.stills or a.every:
@@ -249,7 +344,7 @@ def main():
     out = a.out or "out/kallaway.mp4"; os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     cmd = [FF, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
            "-ss", f"{a.start:.3f}", "-t", f"{end - a.start:.3f}", "-i", rp("speaker"), "-map", "0:v", "-map", "1:a?",
-           "-c:v", "libx264", "-crf", a.crf, "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k",
+           "-c:v", "libx264", "-crf", a.crf, "-preset", "veryfast", "-pix_fmt", "yuv420p", "-af", "apad", "-c:a", "aac", "-b:a", "256k",
            "-shortest", "-movflags", "+faststart", out]
     enc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n = int(round((end - a.start) * fps))

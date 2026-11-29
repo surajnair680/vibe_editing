@@ -19,3 +19,13 @@ Openverse first (`tools/openverse_sfx.py`, CLAUDE.md rule), placed so each sound
 - Music: a low, steady bed (lo-fi or minimal electronic), ducked 18 to 20 dB under the voice. Optional.
 - Voice always on top. If an effect masks a word, drop the effect.
 - Write the cue sheet (`work/cues.md`: time, event, sound file, gain) before mixing, and show it with the beat sheet.
+
+## Levels and tools (reel-13)
+- Sources in order: Openverse CC0 (`tools/openverse_sfx.py`), earshot renders (`earshot make "..."`, free, no credit,
+  e.g. whoosh/cloth, paper/card, tick/soft, boom/deep, rise/hit), ElevenLabs last. Soft materials suited his taste:
+  cloth whooshes, paper card slides, marker strokes (for the marker theme), soft ticks, one low boom on the 1 to 2
+  biggest words, an air rise into a soft hit on the end card.
+- Level: "not obnoxious, satisfying" but clearly audible. 21 dB under his voice peak was "barely audible", +9 was
+  still "too low"; +17 dB (effects peaking about -7 to -16 dBFS under a -1.5 dBFS voice) with a 9 kHz low-pass and a
+  soft tanh limiter on the effects bus. Place each sound by its peak on the event frame.
+  Script: `projects/reel-13/work/sound/mix_sfx.py`. QA: `earshot critique <film.mp4>` (loudness, sync, realness).

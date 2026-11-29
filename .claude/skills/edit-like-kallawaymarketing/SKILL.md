@@ -26,8 +26,8 @@ A human (the user) directs what goes where; this skill supplies the look, the ru
 | `rules/animation.md` | timings, easing, camera moves, what not to do |
 | `rules/pacing.md` | measured pacing, the reel skeleton, which scene for which line, caption rules |
 | `rules/sound.md` | the cue sheet |
-| `kit/` | `kallaway.css` + `kallaway.js` (panel kit), `example/index.html` (5 tested scenes), `new_page.sh`, `compose.py` |
-| `assets/` | Inter + Instrument Serif fonts (OFL), `bg-dark.png`, `bg-light.png` |
+| `kit/` | `kallaway.css` + `kallaway.js` (panel kit), `example/index.html` (5 tested scenes), `new_page.sh`, `compose.py`, `make_seq.py` (clips in cards), `themes/` (look variants), `stylepicker/` (live style picker page), `prompts/` (Codex manga ink) |
+| `assets/` | Inter + Instrument Serif fonts (OFL), Permanent Marker (Apache 2.0), `bg-dark.png`, `bg-light.png` |
 
 ## Workflow
 1. **Inputs.** The raw take(s). Transcribe with Scribe. Cut the talking head first (silences, retakes) with the
@@ -41,6 +41,8 @@ A human (the user) directs what goes where; this skill supplies the look, the ru
    wait for approval.** The user may rewrite any row; their call wins.
 3. **Assets.** List what is needed per row: real screenshots, thumbnails, logos, photos, numbers (with sources). Ask
    for what you don't have. Real assets are the credibility; never fake a screenshot or a number.
+3b. **Look.** Ask original or light-tone, or open the style picker (above) and build from his saved picks. Missing
+   assets: build with `.ph` placeholders now and swap later.
 4. **Panel page.** `sh .claude/skills/edit-like-kallawaymarketing/kit/new_page.sh projects/<name>/mg/panel`, then write one `<section class="k-scene">`
    per SPLIT stretch (FULL and B-roll times can be left empty: compose.py does not use the panel there). Time every
    `data-in` to the Scribe word start of the word it belongs to. Keep the strip zone (y 1410 down) empty.
@@ -60,6 +62,22 @@ A human (the user) directs what goes where; this skill supplies the look, the ru
 9. **Sound.** Build the cue sheet from `rules/sound.md` (every pop, swish, whip, line draw, CTA hit), pick sounds from
    Openverse with peaks on the frames, mix voice + SFX (+ optional bed), mux onto the picture.
 10. **Export and log** as CLAUDE.md says. Add anything learned to `docs/playbook/lessons-learned.md`.
+
+## Looks (themes) and the style picker
+Pick the look with the user before styling (workflow step 3b). Two tested looks:
+| theme | ground | text | accent font | captions | illustrations |
+|---|---|---|---|---|---|
+| **original** (Kallaway) | near-black #070707 + dot grid | white | Instrument Serif Italic | one word, white | glossy 3D on dark |
+| **light-tone** (his bulking series, reel-13) | light grey #E2E2E1 + fading manga screentone | near-black, auto | **Permanent Marker** (brush, not cursive) | 2 to 3 word phrases, key word in red | manga ink drawings, keyed to alpha |
+Both keep Kallaway red (#E0102A lines and glow, red box), Inter ExtraBold titles, rounded image frames, the rounded
+strip, hard cuts and no badge. light-tone: link `themes/light-tone.css`, scenes `class="k-scene light tone"`,
+compose.py `"accent_font": "marker"`, `"caption_accent": "#E0102A"`, `"caption_phrases": {...}`.
+**Style picker** (`kit/stylepicker/build.py`, then publish as an artifact with `capabilities {"db": {}}`): a live 9:16
+frame of his own reel with every element's options (accent colour, ground and text colour, accent font incl. 6 sporty
+non-cursive faces, title font, caption style, image shape, strip, background, transition, badge). He taps, saves, and
+you read `picks/current` with ArtifactData. reel-13's picker: https://claude.ai/artifact/Wosn8HDx6VXnRVbvbeeLiL.
+Upgrades from reel-13 are in each rules file under "reel-13" (fluid motion, time to look, big photos, captions,
+vertical footage, sound levels).
 
 ## Quick rules (the ones that make it look like Kallaway)
 - Title in the top third, max ~7 words, key phrase on line 2, ONE accent: serif italic word, red underline, red box, or
