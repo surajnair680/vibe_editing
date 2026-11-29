@@ -377,6 +377,11 @@ Other docs and when to read them: `docs/README.md`.
   glossy 3D renders on black tiles in a light, screentone edit read as "lame" and "lazy" to him; manga ink drawings
   (black linework + screentone, one red element, white keyed to alpha) matched. No red cracks or shards: he read
   them as "blood" and dropped them. Prompts: `projects/reel-13/work/plan/codex_manga.sh`. [r13]
+- **SFX level: soft but clearly audible (reel-13).** He wants effects "not obnoxious, satisfying, suiting the vibe",
+  but pass 1 at 21 dB under his voice peak (effects peaking -23 dBFS, voice -1.5 dBFS) was "too low, I can barely hear
+  it". Pass 2: +9 dB (effects peak about -14 to -24 dBFS, impacts loudest), keep the 9 kHz low-pass so they stay soft.
+  Soft materials worked for his taste: cloth whooshes, paper card slides, marker strokes, soft ticks, one low boom on
+  the two big words. Script: `projects/reel-13/work/sound/mix_sfx.py` (peak of each sound placed on its event frame).
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
