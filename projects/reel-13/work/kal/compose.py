@@ -248,7 +248,7 @@ def main():
 
     def frame(t):
         g = seg_at(t); lay = g.get("layout", "split")
-        cap = caps.word_at(t)
+        cap = caps.word_at(t) if g.get("captions", True) else None   # reel-13: no captions on the end card
         if lay == "split":
             out = pan.at(t).astype(np.float32).copy() if pan else np.full((H, W, 3), 7, np.float32)
             src = spk.at(t)

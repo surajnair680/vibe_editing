@@ -105,7 +105,8 @@
   {
    "start": 53.95,
    "end": 55.95,
-   "layout": "panel"
+   "layout": "panel",
+   "captions": false
   }
  ],
  "caption_phrases": {
