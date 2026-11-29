@@ -33,8 +33,8 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
-STRIP_X0, STRIP_X1, STRIP_TOP, RADIUS = 68, 1012, 1403, 50
-CAP_Y_SPLIT, CAP_Y_FULL = 1285, 1165          # caption centre lines (measured)
+STRIP_X0, STRIP_X1, STRIP_TOP, RADIUS = 70, 1010, 1410, 25   # re-measured over 112 frames
+CAP_Y_SPLIT, CAP_Y_FULL = 1285, 1248          # caption centre lines (FULL: median of 155 scenes)
 FONT_DIR = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 FF = os.environ.get("FFMPEG", "ffmpeg")
 

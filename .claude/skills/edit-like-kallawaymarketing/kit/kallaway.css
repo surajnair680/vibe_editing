@@ -3,7 +3,7 @@
 @font-face { font-family: "ISerif"; src: url("fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-style: italic; }
 
 :root {
-  --red-box: #8D0003; --red: #A5000A; --red-glow: rgba(224, 16, 42, .4);
+  --red-box: #A80007; --red: #A5000A; --red-glow: rgba(224, 16, 42, .4);
   --green: #22C55E; --yellow: #F5C518; --magenta: #D946EF;
   --ink: #111; --card-dark: #121212; --line-dark: #2A2A2A;
 }
@@ -19,8 +19,8 @@ body { font-family: "Inter", sans-serif; color: #fff; -webkit-font-smoothing: an
 /* the camera: everything inside moves together (data-cam keyframes) */
 .k-canvas { position: absolute; inset: 0; transform-origin: 540px 800px; }
 
-/* the speaker strip area is left empty: compose.py pastes the strip + pop-out there (y 1403 down) */
-.k-strip-guide { position: absolute; left: 68px; top: 1403px; width: 944px; height: 600px; border-radius: 50px;
+/* the speaker strip area is left empty: compose.py pastes the strip + pop-out there (y 1410 down) */
+.k-strip-guide { position: absolute; left: 70px; top: 1410px; width: 940px; height: 600px; border-radius: 25px;
   outline: 2px dashed rgba(255, 0, 0, .5); display: none; }
 body.guides .k-strip-guide { display: block; }
 

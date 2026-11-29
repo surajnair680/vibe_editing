@@ -43,7 +43,7 @@ A human (the user) directs what goes where; this skill supplies the look, the ru
    for what you don't have. Real assets are the credibility; never fake a screenshot or a number.
 4. **Panel page.** `sh .claude/skills/edit-like-kallawaymarketing/kit/new_page.sh projects/<name>/mg/panel`, then write one `<section class="k-scene">`
    per SPLIT stretch (FULL and B-roll times can be left empty: compose.py does not use the panel there). Time every
-   `data-in` to the Scribe word start of the word it belongs to. Keep the strip zone (y 1403 down) empty.
+   `data-in` to the Scribe word start of the word it belongs to. Keep the strip zone (y 1410 down) empty.
    Check single frames with `node tools/seek_render.mjs mg/panel/index.html --size 1080x1920 --at 1.2,4.5 --dir out/panel_stills`
    (in a browser: `index.html?t=4.5&guides=1`).
 5. **Matte.** `python3 vibe/matte.py raw/cut.mp4` (u2net_human_seg; birefnet-portrait for hair) gives
@@ -65,8 +65,8 @@ A human (the user) directs what goes where; this skill supplies the look, the ru
 - Title in the top third, max ~7 words, key phrase on line 2, ONE accent: serif italic word, red underline, red box, or
   size contrast.
 - One graphic per scene, centred. One red focus at a time. Everything else greys.
-- Caption: one word, Inter Bold ~56 px, at y ~1285 in SPLIT and ~1165 in FULL. Framework name and CTA keyword in serif.
-- Speaker strip x 68 to 1012, top y 1403, radius 50, running off the bottom; the cut-out head pokes out 40 to 90 px.
+- Caption: one word, Inter Bold ~56 px, at y ~1285 in SPLIT and ~1248 in FULL. Framework name and CTA keyword in serif.
+- Speaker strip x 70 to 1010, top y 1410, radius ~25, running off the bottom; the cut-out head pokes out 40 to 90 px.
 - Dark ground with dot texture by default; light grey grid ground for real examples, tool demos and the CTA.
 - Something changes every 0.5 to 1 s, on a spoken word. Long scenes build inside and the camera moves.
 - Trackers come back before every step (blurred upcoming items, red tab on the current one).
