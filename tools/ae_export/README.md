@@ -1,0 +1,55 @@
+# After Effects export (shared tool)
+
+Turns any finished edit into a normal After Effects project (`.aep`) where every element is its own layer, so the
+user can keep editing by hand. A `.aep` can't be written directly (closed binary format): the tool writes an
+ExtendScript, After Effects runs it, and it builds and saves the project.
+
+Files: `ae.py` (helpers + bundle writer + runner), `build_lib.jsx` (the builder inside After Effects), `example.py`
+(smallest end-to-end test). First used and checked on reel-18: `projects/reel-18/ae/make_manifest.py` is the
+reference for a full edit (clips with punch-ins, word-by-word captions, card precomps, ducked music, showcase layout).
+
+## How a video uses it
+1. Write `projects/<name>/ae/make_manifest.py` that reads the video's own data (cut list, word timings, cards, SFX
+   list, mix numbers) and describes the layers with the helpers:
+   - `ae.clip(file, src_in, edit_in, edit_out, anchor=, position=, scale=, audio_db=, fade_in=0.012, fade_out=0.012)`
+     one piece of footage; a 9:16 crop is anchor = crop centre in the source, position = frame centre, scale = 1080/crop_w.
+   - `ae.hold(file, src_t, a, b)` frozen frame; `ae.image(png)`; `ae.audio(file, start, db= or db_keys=)`;
+     `ae.solid(name)`; `ae.adjustment(name, [effects])`; `ae.precomp(comp_id, start=)`.
+   - `ae.word(text, postscript_font, size, x, base, tin, tend)` one caption word: (x, base) = left end of the baseline,
+     eased slide in from the right and out to the left (the house caption motion). Fonts by PostScript name
+     (Bodoni 72 Book Italic = `BodoniSvtyTwoITCTT-BookIta`, Bold = `BodoniSvtyTwoITCTT-Bold`, `HelveticaNeue-Medium`,
+     `HelveticaNeue-Bold`); the log reports any font After Effects doesn't have.
+   - Looks: `ae.drop_shadow`, `ae.gradient_fill` (gold text), `ae.effect(matchName, name, {prop: value})` for any
+     effect, `ae.rounded_mask`, `blend="add"`, `ae.keys([[t, v], ...], "linear"|"bezier"|"hold")`,
+     `ae.ease_out(t0, t1, v0, v1)` (exact cubic ease-out), `ae.thin_db(times, dB)` (ducking curve to few keyframes).
+   - Anything only code can draw (halftone, paper, grain, vignette, a browser-rendered Vox/Lemo/voxel segment) goes in
+     as a baked still or rendered clip layer: `ae.rgba_png` for flat colour + alpha maps.
+2. Comps go in `m["comps"]` with their layers bottom to top; a precomp must be listed before the comp that uses it.
+   `c["markers"] = [[t, "text"], ...]` adds comp markers (one per spoken line helps the user navigate).
+3. `ae.write_bundle(m, "projects/<name>/ae")`, then `ae.run(...)` builds it in the newest After Effects installed and
+   returns the log. Set `m["check"] = dict(times=[...], comps=[...])` to also save test frames to `ae/check/`.
+
+## Checking it (always)
+- Compare check frames with the video's own frames at the same times (reel-18: `projects/reel-18/ae/compare.py`;
+  mean difference about 1 to 2 levels of 255 is a match).
+- `ae.aerender(aep, comp_name, out.mov, start_frame, end_frame)` renders a short range with After Effects' renderer:
+  compare every frame, and cross-correlate the audio with the master mix (expect 0 ms and the same loudness).
+- Grades made in code (LUTs) have no scriptable equivalent: rebuild with Brightness & Contrast + Levels (Individual
+  Controls), then fit the numbers on frames (reel-18: contrast 22, master black 0.012, about 1 level off).
+
+## Cloud sessions (no After Effects)
+`ae.write_bundle(m, folder, collect="small")` copies stills, audio and small clips into `<folder>/media/` with
+relative paths; raw footage over 25 MB is listed in `MEDIA_NEEDED.txt` and becomes stand-in layers. Zip the folder and
+send it (SendUserFile, under 30 MiB). On the Mac: unzip, put the raw files in `media/` (or relink the stand-ins later
+with File > Replace Footage > File), then in After Effects File > Scripts > Run Script File > `build.jsx`.
+`collect=True` copies everything (for moving a bundle between Macs).
+
+## Safety and gotchas
+- The script replaces only its own earlier build, the target `.aep`, or an untitled project holding nothing but empty
+  folders. Any other open project makes it stop with "ABORT" in `build_log.txt`: ask the user to save or close it.
+- Needs Settings > Scripting & Expressions > "Allow Scripts To Write Files And Access Network" (on, on this Mac).
+- If After Effects shows a dialog, `osascript` waits until it's closed (seen once: a 10 minute stall).
+- Text layer positions are 3D (handled); effect values: Levels 0..1, Drop Shadow opacity 0..255 (handled in helpers);
+  `Set Matte` to its own layer uses `"$self"`.
+- After Effects writes `Auto-Save/` and `<name>.aep Logs/` next to the project: keep them out of git.
+- Changes made in After Effects don't flow back into the Python pipeline.

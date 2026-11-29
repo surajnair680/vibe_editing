@@ -1057,8 +1057,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (contrast 22, master black 0.012: about 1 level off). Checks: `saveFrameToPng` test frames vs the Python compositor,
   an aerender of a short range frame by frame, audio cross-correlated with the mix (0 ms, -59 dB residual). Gotchas:
   text layer positions are 3D (tangent arrays need 3 values); removing all time-remap keys fails (set values on the
-  existing keys); AE writes Auto-Save folders and logs next to the .aep, so ignore them in git. Code:
-  `projects/reel-18/ae/`. [r18]
+  existing keys); AE writes Auto-Save folders and logs next to the .aep, so ignore them in git. A stand-in (placeholder) layer
+  has no audio, so skip audio keys on it; if AE shows a dialog, osascript waits until it closes. Now the shared tool
+  `tools/ae_export/` + `ae-export` skill (2026-11-29, he asked to make it shared); reel-18 build:
+  `projects/reel-18/ae/make_manifest.py`. [r18]
 
 ## 10. Mistakes made (so they never repeat)
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]

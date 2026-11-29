@@ -44,7 +44,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | A manga look around real photos | reel-12 kit `projects/reel-12/work/mg/` | real food and photos stay unfiltered |
 | Retro game / 8-bit look | reel-11 pixel RPG layer + 8-bit music `projects/reel-11/scene.py`, `work/music.py` | |
 | Premium podcast look: gold serif keyword captions, halftone / gold / dark cutaway cards | reel-18 `projects/reel-18/work/style.py` + `render2.py` | Codex paints the cutaways |
-| Hand the edit over as an After Effects project (every layer editable) | reel-18 `projects/reel-18/ae/` (`export_ae.py` + `build_lib.jsx`, run in AE with osascript DoScriptFile; README) | local Mac with After Effects |
+| Hand the edit over as an After Effects project (every layer editable) | `ae-export` skill + `tools/ae_export/` (`ae.py` helpers, `build_lib.jsx`, README); reference build `projects/reel-18/ae/make_manifest.py` | local Mac builds the .aep; cloud sends a bundle |
 | Show the edit as a BEFORE / AFTER showcase (raw B&W next to the edit, orange paper) | reel-18 `projects/reel-18/work/showcase.py` (`SHOWCASE=1`) | |
 | Gym B-roll to ask for or tag | `docs/library/cinematic-gym-shotlist.md` | 35 named shots |
 
