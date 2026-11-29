@@ -30,3 +30,10 @@ follow, but in perfect sync."
   B-roll captions on a soft dark pill.
 - Timeline cards: db press, toast photo, pull-ups, chicken prep, cable (looped sequences). Scene 18: cable / chicken on
   the scale / scoop into the bowl.
+
+## v4 draft -> v5 draft (2026-11-29)
+- Insulin B-roll: only the real injection (source 25.5 to 29.0: skin pinched, pen pressed in and held), stretched
+  5.7 % to fill 3.7 s; the old pick (6.0 s on) was him fiddling with the t-shirt ("most awkward part"). Tag moved to
+  the top (on his hair, y 190), captions at y 1290, so face, pen and hands stay clear.
+- Hook: both cards start fully below the screen on frame 0 and glide up with an ease-out (decelerate only,
+  `data-ease="out"` in kallaway.js), Toji 0.1 s behind; no fade.

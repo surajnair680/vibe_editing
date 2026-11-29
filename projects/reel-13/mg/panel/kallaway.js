@@ -38,7 +38,7 @@
       if (el.dataset.anim === 'type') { el.dataset.full = el.textContent; }
       if (el.dataset.anim === 'draw' && el.getTotalLength) { const L = el.getTotalLength(); el.style.strokeDasharray = L; el.dataset.len = L; }
     });
-    keyEls = [...document.querySelectorAll('[data-keys]')].map(el => ({ el, keys: JSON.parse(el.dataset.keys) }));
+    keyEls = [...document.querySelectorAll('[data-keys]')].map(el => ({ el, keys: JSON.parse(el.dataset.keys), ease: el.dataset.ease === 'out' ? E.outCubic : null }));
     pulses = [...document.querySelectorAll('[data-pulse]')].map(el => { const [a, b] = el.dataset.pulse.split(',').map(Number); return { el, t0: a, per: b }; });
     seqs = [...document.querySelectorAll('canvas[data-seq]')].map(el => {
       const [dir, n, fps, t0, loop] = el.dataset.seq.split(','); const imgs = [];
@@ -48,11 +48,12 @@
     window.KDUR = Math.max(0, ...scenes.map(s => num(s, 'end', 0)));
   }
 
-  function camAt(keys, t) {
+  function camAt(keys, t, ease) {
+    ease = ease || E.smooth;
     if (t <= keys[0][0]) return keys[0].slice(1);
     for (let i = 0; i < keys.length - 1; i++) {
       const [t0, ...a] = keys[i], [t1, ...b] = keys[i + 1];
-      if (t < t1) { const u = E.smooth(clamp((t - t0) / (t1 - t0))); return a.map((v, j) => v + (b[j] - v) * u); }
+      if (t < t1) { const u = ease(clamp((t - t0) / (t1 - t0))); return a.map((v, j) => v + (b[j] - v) * u); }
     }
     return keys[keys.length - 1].slice(1);
   }
@@ -92,8 +93,8 @@
       if (blur) { const v = Math.hypot(x2 - x, y2 - y) + Math.abs(s2 - s) * 600; el.style.filter = v > 6 ? `blur(${Math.min(24, v / 4)}px)` : ''; }
     });
 
-    keyEls.forEach(({ el, keys }) => {
-      const [x, y, sc, o] = camAt(keys, t);
+    keyEls.forEach(({ el, keys, ease }) => {
+      const [x, y, sc, o] = camAt(keys, t, ease);
       el.style.transform = (el.dataset.base || '') + ` translate(${x}px, ${y}px) scale(${sc})`; el.style.opacity = o;
     });
     seqs.forEach(q => {

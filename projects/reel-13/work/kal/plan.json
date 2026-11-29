@@ -79,7 +79,8 @@
    "src_start": 0,
    "tag": "Type 1 diabetic since age *12*",
    "tag_in": 32.6,
-   "tag_y": 1335
+   "tag_y": 190,
+   "caption_y": 1290
   },
   {
    "start": 36.2,
