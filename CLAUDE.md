@@ -11,7 +11,7 @@ folder and add one line to `docs/README.md`. The two guides are the source of tr
   to name shots in footage requests, plan a gym shoot, tag the user's gym clips and order gym B-roll.
 
 The skills in `.claude/skills/` are the playbooks per video type (`vibe-editing-system` picks the type; `vibe-talking-head`
-for talking-head footage; `edit-like-kallawaymarketing` for education reels in the kallawaymarketing look (top title, one graphic per line, him in a rounded bottom strip with his head popping out); `vibe-mini-vlog` for mini vlogs / day in my life with the camcorder overlay pack, vertical by
+for talking-head footage; `edit-like-kallawaymarketing` for education reels in the kallawaymarketing look (top title, one graphic per line, him in a rounded bottom strip with his head popping out); `style-to-skill`, the parent skill that studies any ~20 reels of one creator and writes a new `edit-like-<creator>` skill; `vibe-mini-vlog` for mini vlogs / day in my life with the camcorder overlay pack, vertical by
 default; `lemo-opuscar` for animated explainers and short films in one of 99 code-made film styles or the user's own;
 `voxel-reels` for blocky 3D cartoon dialogue reels, him as a voxel character plus a sidekick; `reanimate` to copy an animation from a reference reel, clip or site and measure the copy against it; `session-handoff` to write a full handoff of the chat into the repo so a new session continues with nothing lost; `photo-parallax` for Vox-style 2.5D camera moves that make a still photo feel like video; `timeline-editor` for the web timeline of every video, where he sees every track, trims cuts himself and pins notes; the 15-skill motion graphics pack, led by `vox-explainer` for Vox-style torn-paper explainers and `motion-effects` for premium UI, data and type effects). Follow the workflow below for the order of work, and the matching skill for the techniques.
 
@@ -398,6 +398,19 @@ Learned on reel-15 (2026-11-25), a 16:9 promo for a client brand (ZAZI) from its
 - **Tall photos in 16:9: Codex outpaints the sides, then the original is pasted back** (`projects/reel-15/work/make_wide.py`).
   Parallax only where the cut-out is perfect at full size; patterned clothes and carpets gave halos, so those got a
   plain slow push (`render_flat` in `projects/reel-15/scene.py`). Studio product shots key cleanly off their backdrop.
+
+Learned on reel-18 (2026-11-27), a podcast clip reel in a Pinterest reference's style, first local Mac session:
+- **Captions appear exactly as each word is spoken.** Whisper times are 0.2 to 0.8 s off; align words to the voice
+  envelope and check every key word by re-transcribing from its start (`projects/reel-18/work/align_words.py`).
+  Groups start on their first word and hold until the next; key phrases get about 1 s or more.
+- **Snap every cut to the frame grid** and verify against frames decoded from the start (unsnapped cuts left the
+  video 0.15 s short of the voice; the `fps` filter added a 33 ms lag).
+- **His text taste:** each word slides in from the right with an eased fade, tight line spacing, captions clear of
+  the face, only two fonts per reel, no fast frame transitions, end on a fade to black (no hold, no zoom).
+- **He dictates notes by voice:** read them phonetically ("Houdini" = Bodoni), restate and confirm before building.
+- **Local Mac sessions:** no ElevenLabs proxy (calls 401 until a key is stored), Zscaler needs the Mac's root
+  certificates via `SSL_CERT_FILE`, Codex needs `codex-code-mode-host` and `< /dev/null` in scripts. Detail in
+  lessons sections 7, 9 and 10.
 
 Learned on the timeline editor (2026-11-27):
 - **He wants to see inside the edit, not just the output:** every video gets the timeline page (`timeline-editor`)

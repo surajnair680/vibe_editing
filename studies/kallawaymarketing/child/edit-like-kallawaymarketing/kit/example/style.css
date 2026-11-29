@@ -1,0 +1,54 @@
+/* kallawaymarketing look, on top of base.css. Measured from 17 reels (studies/kallawaymarketing, Nov 2026). */
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "ISerif"; src: url("fonts/InstrumentSerif-Italic.ttf") format("truetype"); font-style: italic; }
+:root {
+  --red: #A80007; --red-glow: rgba(230, 20, 30, .45); --green: #22C55E; --yellow: #F2D04B; --magenta: #B23FD9;
+  --ink: #111; --card: #121212; --line: #2A2A2A; --light-bg: #E1E1E0;
+}
+body { font-family: "Inter", sans-serif; color: #fff; }
+.scene.dark  { background: #050506 url("bg/bg-dark.png") center/cover; color: #fff; }
+.scene.light { background: var(--light-bg) url("bg/bg-light.png") center/cover; color: var(--ink); }
+.scene.cream { background: #F3F0E8 url("bg/bg-cream.png") center/cover; color: var(--ink); }
+.canvas { transform-origin: 540px 760px; }
+/* compose.py zones: speaker window x 70-1010 from y 1414, caption line y 1285 */
+.guide.strip { left: 70px; top: 1414px; width: 940px; height: 506px; border-radius: 28px; }
+.guide.caption { left: 200px; top: 1250px; width: 680px; height: 70px; }
+
+/* title: top of frame (y ~190 light, ~270 dark), 2 lines, centred, tight; ONE accent per title */
+.title { position: absolute; left: 60px; right: 60px; top: 160px; text-align: center; font-weight: 800;
+  font-size: 96px; line-height: .98; letter-spacing: -0.045em; }
+.title .line { display: block; }
+.title em { font-family: "ISerif", serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-size: 1.12em; }
+.title .small { font-size: .62em; } .title .huge { font-size: 1.5em; font-weight: 900; text-transform: uppercase; }
+.redbox { display: inline-block; background: var(--red); color: #fff; padding: 0 18px 6px; }
+.underline { position: relative; display: inline-block; }
+.underline::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -8px; height: 5px; background: var(--red);
+  transform-origin: left; transform: scaleX(var(--u, 1)); }
+
+/* cards, thumbnails, phones */
+.card { position: absolute; border-radius: 16px; overflow: hidden; }
+.dark .card { background: var(--card); border: 2px solid rgba(255,255,255,.75); box-shadow: 0 0 46px rgba(255,255,255,.10); }
+.light .card { background: #fff; box-shadow: 0 14px 40px rgba(0,0,0,.14); }
+.thumb { position: absolute; border-radius: 10px; background-size: cover; background-position: center; overflow: visible; }
+.views { position: absolute; left: 50%; transform: translateX(-50%); bottom: -42px; padding: 3px 14px; border-radius: 99px;
+  font: 700 22px "Inter"; background: #111; color: #fff; white-space: nowrap; }
+
+/* tracker rows (dark): number + label, red left tab, upcoming rows blurred (data-states) */
+.row { position: absolute; left: 175px; width: 730px; height: 140px; border-radius: 6px;
+  background: linear-gradient(90deg,#1b1b1b,#0c0c0c 70%,#2a2a2a); display: flex; align-items: center; gap: 36px;
+  padding-left: 34px; font: 700 52px "Inter"; letter-spacing: -0.03em; color: #fff; }
+.row::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--red); }
+
+/* pills */
+.pill { position: absolute; padding: 8px 24px; border-radius: 99px; font: 600 30px "Inter"; white-space: nowrap; }
+.dark .pill { background: #161616; border: 2px solid #ddd; color: #fff; }
+.light .pill { background: #111; color: #fff; }
+
+/* script doc (colour-coded rows) */
+.doc { padding: 46px 40px; }
+.doc .hd { font: italic 400 46px "ISerif"; text-align: center; margin-bottom: 22px; color: #ddd; }
+.doc .lab { font: 700 22px "Inter"; margin: 4px 0 10px 34px; }
+.doc .ln { height: 12px; border-radius: 2px; background: #6a6a6a; margin: 0 0 14px 34px; transform-origin: left; position: relative; }
+.doc .ln i { position: absolute; left: -34px; top: -3px; width: 18px; height: 18px; background: currentColor; }
+svg.svg { position: absolute; overflow: visible; }
+.glow { filter: drop-shadow(0 0 26px var(--red-glow)); }

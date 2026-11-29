@@ -1,0 +1,14 @@
+/* base.css: the frame every edit-like-<creator> page starts from. The child skill adds <creator>.css on top
+   (fonts, colours, title, cards). Sizes are for 1080 x 1920; change --w / --h for other frames. */
+:root { --w: 1080px; --h: 1920px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; background: #000; }
+body { -webkit-font-smoothing: antialiased; }
+/* a scene fills the frame; only the active one is visible (stage.js, data-start / data-end) */
+.scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+/* the camera: everything inside moves together (data-cam keyframes) */
+.canvas { position: absolute; inset: 0; transform-origin: 50% 42%; }
+/* zones compose.py fills (speaker window, caption line): keep graphics out of them. Shown with ?guides=1 */
+.guide { position: absolute; outline: 2px dashed rgba(255, 0, 0, .55); display: none; z-index: 99; pointer-events: none; }
+body.guides .guide { display: block; }
+.w { display: inline-block; }

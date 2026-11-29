@@ -16,13 +16,13 @@
   1. **Serif accent word**: one word in Instrument Serif Italic ("How To Create a *Killer* Hook").
   2. **Red underline**: a 5 px #A5000A bar under line 2, starting a little inside its left edge and ending a little
      inside its right edge ("Social Media Forever").
-  3. **Red box**: line 2 in white on a #8D0003 box, 8 px corner radius, padding 6 px 22 px ("To Get The Doc",
+  3. **Red box**: line 2 in white on a #A80007 box, 8 px corner radius, padding 6 px 22 px ("To Get The Doc",
      "YOUR CONTENT"). Can hold serif italic inside ("*The Full Breakdown*").
   4. **Size contrast**: small line + huge heavy line ("Ask interesting / QUESTION").
 - White on dark, #111 on light.
 
 ## Colour
-- **One accent: red.** Box #8D0003, lines and underlines #A5000A, glows #E0102A at 40% with blur. Red marks the one focus
+- **One accent: red.** Box #A80007 (median of 141 frames), lines and underlines #A5000A, glows #E0102A at 40% with blur. Red marks the one focus
   thing in the scene: the active step, the drop in a chart, the word that matters. Never more than one red focus at a
   time.
 - Greys for everything else: cards #111 to #161616 on dark (1 px border #2A2A2A), #FFFFFF cards on light with a soft
