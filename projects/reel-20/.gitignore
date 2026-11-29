@@ -1,0 +1,16 @@
+# After Effects build outputs (rebuild with ae/make_manifest.py)
+ae/assets/
+ae/check/
+ae/*.aep
+ae/build.jsx
+ae/manifest.json
+ae/build_log.txt
+ae/Auto-Save/
+ae/*Logs/
+ae/showcase_log.txt
+# rebuildable frames (render_panel.py, make_seq.py, stills)
+work/panel/
+work/panel_test/
+work/frames/
+mg/panel/seq/
+ae/*_AME/

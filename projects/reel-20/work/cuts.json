@@ -1,0 +1,80 @@
+[
+ {
+  "name": "if_apple",
+  "text": "If Apple were like everyone else, a marketing message from them might sound like this.",
+  "word_in": 208.4,
+  "word_out": 213.92,
+  "gap_before": 0.56,
+  "gap_after": 0.58,
+  "floor_in": -62.5,
+  "floor_out": -62.1,
+  "src_in": 208.4082,
+  "src_out": 214.0472,
+  "dur": 5.639
+ },
+ {
+  "name": "we_make",
+  "text": "We make great computers. They're beautifully designed, simple to use, and user -friendly. Want to buy one? Meh.",
+  "word_in": 214.5,
+  "word_out": 223.76,
+  "gap_before": 0.58,
+  "gap_after": 0.78,
+  "floor_in": -62.1,
+  "floor_out": -59.3,
+  "src_in": 214.5143,
+  "src_out": 224.0572,
+  "dur": 9.543
+ },
+ {
+  "name": "heres_how",
+  "text": "Here's how Apple actually communicates.",
+  "word_in": 250.22,
+  "word_out": 252.72,
+  "gap_before": 0.26,
+  "gap_after": 1.62,
+  "floor_in": -57.1,
+  "floor_out": -62.3,
+  "src_in": 250.2166,
+  "src_out": 252.7859,
+  "dur": 2.569
+ },
+ {
+  "name": "everything",
+  "text": "Everything we do, we believe in challenging the status quo. We believe in thinking differently.",
+  "word_in": 254.34,
+  "word_out": 261.72,
+  "gap_before": 1.62,
+  "gap_after": 0.76,
+  "floor_in": -59.0,
+  "floor_out": -62.7,
+  "src_in": 254.3207,
+  "src_out": 261.9617,
+  "dur": 7.641
+ },
+ {
+  "name": "just_happen",
+  "text": "We just happen to make great computers. Want to buy one?",
+  "word_in": 269.4,
+  "word_out": 272.5,
+  "gap_before": 0.56,
+  "gap_after": 1.5,
+  "floor_in": -63.9,
+  "floor_out": -63.9,
+  "src_in": 269.3691,
+  "src_out": 272.7725,
+  "dur": 3.403
+ },
+ {
+  "name": "people_dont",
+  "text": "People don't buy what you do. People buy why you do it.",
+  "word_in": 279.16,
+  "word_out": 281.84,
+  "gap_before": 0.18,
+  "gap_after": 0.12,
+  "floor_in": -45.9,
+  "floor_out": -49.3,
+  "src_in": 279.1455,
+  "src_out": 281.915,
+  "dur": 2.769
+ }
+]

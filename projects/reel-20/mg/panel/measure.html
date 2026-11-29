@@ -1,0 +1,162 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<title>reel-20 panel (cordia style)</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+<!-- reel-20 "Start with why" in the edit-like-cordia look. Times are on the cut timeline (out/reel-20-v1.mp4), taken
+     from the speech runs measured in the source (see brief.md). "key" scenes are drawn on pure black: work/compose.py
+     keys them over the talking head ("over" blend with a soft shadow, since his shirt is light). -->
+<style>
+  /* golden circle: his flip chart drawn on paper */
+  svg.draw .ring { stroke: #2b2b2b; stroke-width: 6; fill: none; }
+  svg.draw .whydisc { fill: var(--accent); stroke: none; }
+  svg.draw .arrow { stroke: var(--accent); stroke-width: 10; }
+  .ringlab { position: absolute; left: 0; right: 0; text-align: center; }
+  .ringlab .caps { font-size: 96px; color: var(--label); }
+  .feat { position: absolute; left: 0; right: 0; text-align: center; font: 400 92px/1 "Marker"; color: #6d6d6a; }
+  .inwhy { position: absolute; left: 390px; width: 300px; text-align: center; font: 400 50px/1.02 "Marker"; color: #fff;
+    text-transform: uppercase; }
+  /* typed ad box */
+  .adbox { position: absolute; left: 110px; top: 560px; width: 860px; height: 640px; border: 5px solid var(--ink);
+    background: rgba(255,255,255,.35); }
+  .typed { position: absolute; left: 70px; font-family: "Serif"; font-size: 168px; line-height: 1; color: var(--ink);
+    text-transform: uppercase; white-space: nowrap; }
+  .cursor { position: absolute; width: 8px; height: 140px; background: var(--ink); }
+  /* reel-20 v3: full-frame stills (Codex), vignettes, the MacBook screen text */
+  .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .vig { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 62% at 50% 46%, rgba(0,0,0,0) 45%, rgba(0,0,0,.42) 100%); }
+  .vig.soft { background: radial-gradient(ellipse 80% 66% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.35) 100%); }
+  .screen { position: absolute; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    font-family: "Serif"; text-transform: uppercase; color: var(--ink); line-height: .95; text-align: center; }
+  .screen .sw { display: inline-block; }
+  /* spaced build over the A-roll, a little bigger than cordia's 34 px since our frame is a tight close-up */
+  .spaced.big { font-size: 54px; color: #F4F1F2; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title over A-roll (04): lead-in on frame 1, EVERYONE / ELSE land on their words. 0 to 2.40 -->
+<section class="scene key" data-start="0" data-end="2.40">
+  <div class="abs lead" style="left:110px; top:1150px" data-in="-1" data-anim="soft">if apple were like</div>
+  <div class="abs center-x" style="top:1240px; line-height:.86">
+    <span class="caps" style="font-size:233px; color:#F7F4F2" data-base="scaleX(.95)" data-in="1.55" data-anim="soft">Everyone</span><br>
+    <span class="caps" style="font-size:233px; color:#F7F4F2" data-base="scaleX(.95)" data-in="1.80" data-anim="soft">Else</span>
+  </div>
+</section>
+
+<!-- 2. Photo card + name (09): he shrinks into the card, still talking. 2.40 to 4.70 -->
+<section class="scene paper" data-start="2.40" data-end="4.70">
+  <div class="abs center-x namelabel" style="top:212px" data-in="2.55" data-anim="soft">Simon Sinek &middot; TEDx 2009</div>
+  <div class="layer" data-keys='[[2.40,0,-40,1.45,1],[2.95,0,0,1,1]]'>
+    <div class="photo" style="left:151px; top:404px; width:778px; height:828px">
+      <canvas width="778" height="828" data-seq="seq/card/,72,29.97,2.40"></canvas></div>
+  </div>
+  <div class="abs" style="left:151px; top:1268px; font:400 75px/1.2 'Inter'; color:var(--ink); letter-spacing:-.02em" data-in="2.85" data-anim="soft">
+    how leaders <span class="ital" style="font-size:86px">inspire</span></div>
+</section>
+
+<!-- 3. Typed (18): the boring ad typed straight onto the paper, dark vignette (his note: no box). 4.70 to 6.30 -->
+<section class="scene paper" data-start="4.70" data-end="6.30">
+  <div class="typed" style="left:0; right:0; text-align:center; top:640px" data-in="4.81" data-anim="type">We make</div>
+  <div class="typed" style="left:0; right:0; text-align:center; top:820px" data-in="5.25" data-anim="type">great</div>
+  <div class="typed" style="left:0; right:0; text-align:center; top:1000px" data-in="5.45" data-anim="type">computers</div>
+  <div class="vig"></div>
+</section>
+
+<!-- 4. (6.30 to 10.15) is his iPhone stock clip, laid in by compose.py as b-roll (user note on v3) -->
+
+<!-- 6. MEH. (04) lands on its word. 11.90 to 12.95 (5 is plain A-roll) -->
+<section class="scene key" data-start="11.90" data-end="12.95">
+  <div class="abs center-x" style="top:1352px">
+    <span class="caps" style="font-size:406px; color:#F7F4F2" data-base="scaleX(.95)" data-in="12.26" data-anim="soft">Meh.</span>
+  </div>
+</section>
+
+<!-- 7. The turn (16): only the glow text, his note. 12.95 to 15.20 -->
+<section class="scene ink" data-start="12.95" data-end="15.20">
+  <div class="abs center-x glow" style="top:640px; line-height:.98">
+    <span class="caps w1" style="font-size:190px" data-base="scaleX(1)" data-in="12.98" data-anim="soft">Here's how</span><br>
+    <span class="caps w1" style="font-size:190px" data-base="scaleX(1)" data-in="13.10" data-anim="soft">Apple</span><br>
+    <span class="caps w1" style="font-size:145px" data-base="scaleX(1)" data-in="13.22" data-anim="soft">Communicates</span>
+  </div>
+</section>
+
+<!-- 9. The status quo (20, Codex): a grey crowd all walking one way, one red coat against it; slow push. 17.25 to 20.35 -->
+<section class="scene paper" data-start="17.25" data-end="20.35">
+  <div class="layer" data-keys='[[17.25,0,0,1,1],[20.35,0,40,1.12,1]]'><img class="full" src="../../assets/codex/statusquo.png" alt=""></div>
+  <div class="vig soft"></div>
+</section>
+
+<!-- 10. Title over A-roll (04): THINK / DIFFERENT on his chest (his note: moved from behind his head). 21.80 to 23.25 -->
+<section class="scene key" data-start="21.80" data-end="23.25">
+  <div class="abs center-x" style="top:1240px; line-height:.86">
+    <span class="caps" style="font-size:231px; color:#F7F4F2" data-base="scaleX(.95)" data-in="21.82" data-anim="soft">Think</span><br>
+    <span class="caps" style="font-size:231px; color:#F7F4F2" data-base="scaleX(.95)" data-in="22.10" data-anim="soft">Different</span>
+  </div>
+</section>
+
+<!-- 11. White serif caps keyed over his MacBook-opening stock clip (compose "overlay_panel"), each word on its
+     spoken time: WE JUST / HAPPEN TO MAKE / GREAT COMPUTERS (user note on v3). 23.25 to 25.20 -->
+<section class="scene key" data-start="23.25" data-end="25.20">
+  <div class="abs center-x" style="top:640px; line-height:.9; color:#F7F4F2">
+    <div><span class="caps" style="font-size:125px" data-base="scaleX(.95)" data-in="23.25" data-anim="soft">We</span>
+         <span class="caps" style="font-size:125px" data-base="scaleX(.95)" data-in="23.25" data-anim="soft">just</span></div>
+    <div><span class="caps" style="font-size:125px" data-base="scaleX(.95)" data-in="23.28" data-anim="soft">happen</span>
+         <span class="caps" style="font-size:125px" data-base="scaleX(.95)" data-in="23.52" data-anim="soft">to</span>
+         <span class="caps" style="font-size:125px" data-base="scaleX(.95)" data-in="23.66" data-anim="soft">make</span></div>
+    <div><span class="caps" style="font-size:125px" data-base="scaleX(.95)" data-in="23.80" data-anim="soft">great</span>
+         <span class="caps" style="font-size:125px" data-base="scaleX(.95)" data-in="23.98" data-anim="soft">computers</span></div>
+  </div>
+</section>
+
+<!-- 13a. Title over A-roll (04): "people don't buy" + WHAT YOU DO emphasised (his note: split the line in two). 26.02 to 27.18 -->
+<section class="scene key" data-start="26.02" data-end="27.18">
+  <div class="abs lead" style="left:110px; top:1250px" data-in="26.06" data-anim="soft">people don't buy</div>
+  <div class="abs center-x" style="top:1350px">
+    <span class="caps" style="font-size:178px; color:#F7F4F2" data-base="scaleX(.95)" data-in="26.35" data-dur="0.4" data-anim="soft">What you do</span>
+  </div>
+</section>
+
+<!-- 13b. Title over A-roll (04): "they buy" + WHY YOU / DO IT emphasised in red. 27.18 to the end -->
+<section class="scene key" data-start="27.18" data-end="30">
+  <div class="abs lead" style="left:110px; top:1150px" data-in="27.18" data-anim="soft">they buy</div>
+  <div class="abs center-x" style="top:1240px; line-height:.86">
+    <span class="caps" style="font-size:265px; color:var(--accent)" data-base="scaleX(.95)" data-in="27.48" data-anim="soft">Why you</span><br>
+    <span class="caps" style="font-size:265px; color:var(--accent)" data-base="scaleX(.95)" data-in="27.70" data-anim="soft">do it</span>
+  </div>
+</section>
+
+<script src="stage.js"></script>
+<script>
+// measure.html (ae export): every text node's box, baseline, font and timing, measured after its scene's entrances end
+window.ready.then(async () => {
+  await Promise.all(['400 100px "Serif"','italic 400 100px "Serif"','400 100px Inter','500 100px Inter','600 100px Inter','700 100px Inter'].map(f => document.fonts.load(f)));
+  const ctx = document.createElement('canvas').getContext('2d'); const out = [];
+  document.querySelectorAll('.scene').forEach((sc, si) => {
+    const st = +sc.dataset.start, en = +sc.dataset.end;
+    seek(Math.min(en, 28.95) - 0.02);
+    const tw = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = tw.nextNode())) {
+      const txt = n.textContent; if (!txt.trim()) continue;
+      const el = n.parentElement, cs = getComputedStyle(el);
+      const r = document.createRange(); r.selectNodeContents(n);
+      const rects = [...r.getClientRects()]; if (!rects.length) continue;
+      const rc = r.getBoundingClientRect();
+      ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      const m = ctx.measureText(txt.trim());
+      const anim = el.closest('[data-in]');
+      out.push({scene: si, start: st, end: en, cls: sc.className, text: txt.replace(/\s+/g, ' ').trim(),
+        upper: cs.textTransform == 'uppercase', left: rc.left, right: rc.right, top: rc.top,
+        base: rc.top + m.fontBoundingBoxAscent, size: parseFloat(cs.fontSize), family: cs.fontFamily, style: cs.fontStyle,
+        weight: cs.fontWeight, color: cs.color, glow: !!el.closest('.glow'), lines: rects.length,
+        tin: anim ? +anim.dataset.in : null, anim: anim ? anim.dataset.anim : null,
+        dur: anim && anim.dataset.dur ? +anim.dataset.dur : null,
+        sx: (rc.width / (m.width || 1))});
+    }
+  });
+  const pre = document.createElement('pre'); pre.id = 'measure'; pre.textContent = JSON.stringify(out); document.body.appendChild(pre);
+});
+</script>
+</body></html>
