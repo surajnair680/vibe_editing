@@ -1,6 +1,6 @@
 <title>Bulking Series Style Picker</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Instrument+Serif:ital@1&family=Playfair+Display:ital,wght@1,600&family=DM+Serif+Display:ital@1&family=Permanent+Marker&family=Bebas+Neue&family=Archivo+Black&family=Anton&family=Space+Grotesk:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,500;0,600;0,700;0,800;0,900;1,900&family=Barlow+Condensed:ital,wght@1,800&family=Big+Shoulders+Display:wght@900&family=Teko:wght@600&family=JetBrains+Mono:wght@700&family=Instrument+Serif:ital@1&family=Playfair+Display:ital,wght@1,600&family=DM+Serif+Display:ital@1&family=Permanent+Marker&family=Bebas+Neue&family=Archivo+Black&family=Anton&family=Space+Grotesk:wght@700&display=swap">
 <style>
 /* Layout: live 9:16 reel frame on the left (sticky), option groups on the right; one column on phones. Deliberately dark. */
 :root {
@@ -174,12 +174,18 @@ const GROUPS = [
     { v: "offwhite", nm: "Off-white", tag: "dark grounds", c: "#E9E6DF" },
     { v: "black", nm: "Near-black", tag: "light grounds", c: "#111111" },
     { v: "graphite", nm: "Graphite", tag: "light grounds", c: "#34343A" } ] },
-  { id: "accFont", name: "Accent font", hint: "The highlighted word in titles and labels.", opts: [
+  { id: "accFont", name: "Accent font", hint: "The highlighted word in titles and labels. Only the first three are cursive; the rest are upright or sporty.", opts: [
     { v: "instrument", nm: "Instrument Serif Italic", tag: "original", f: '"Instrument Serif", Georgia, serif', s: "italic", w: 400, k: 1.1 },
     { v: "playfair", nm: "Playfair Display Italic", tag: "elegant", f: '"Playfair Display", Georgia, serif', s: "italic", w: 600, k: 1.0 },
     { v: "dmserif", nm: "DM Serif Display Italic", tag: "bold serif", f: '"DM Serif Display", Georgia, serif', s: "italic", w: 400, k: 1.02 },
     { v: "marker", nm: "Permanent Marker", tag: "manga brush", f: '"Permanent Marker", cursive', s: "normal", w: 400, k: 0.95 },
-    { v: "bebas", nm: "Bebas Neue", tag: "poster caps", f: '"Bebas Neue", Impact, sans-serif', s: "normal", w: 400, k: 1.22 } ] },
+    { v: "bebas", nm: "Bebas Neue", tag: "poster caps", f: '"Bebas Neue", Impact, sans-serif', s: "normal", w: 400, k: 1.22 },
+    { v: "barlow", nm: "Barlow Condensed ExtraBold Italic", tag: "athletic", f: '"Barlow Condensed", "Arial Narrow", sans-serif', s: "italic", w: 800, k: 1.12 },
+    { v: "interitalic", nm: "Inter Black Italic", tag: "same family, heavy", f: '"Inter", sans-serif', s: "italic", w: 900, k: 1.0 },
+    { v: "shoulders", nm: "Big Shoulders Display Black", tag: "gym poster", f: '"Big Shoulders Display", Impact, sans-serif', s: "normal", w: 900, k: 1.12 },
+    { v: "anton", nm: "Anton", tag: "condensed heavy", f: '"Anton", Impact, sans-serif', s: "normal", w: 400, k: 1.0 },
+    { v: "teko", nm: "Teko SemiBold", tag: "scoreboard", f: '"Teko", "Arial Narrow", sans-serif', s: "normal", w: 600, k: 1.25 },
+    { v: "mono", nm: "JetBrains Mono Bold", tag: "tracker, data", f: '"JetBrains Mono", ui-monospace, monospace', s: "normal", w: 700, k: 0.82 } ] },
   { id: "titleFont", name: "Title font", hint: "The main words of every title.", opts: [
     { v: "inter", nm: "Inter ExtraBold", tag: "original", f: '"Inter", sans-serif', w: 800, t: "-0.045em", c: "none" },
     { v: "archivo", nm: "Archivo Black", tag: "heavy", f: '"Archivo Black", sans-serif', w: 400, t: "-0.03em", c: "none" },
