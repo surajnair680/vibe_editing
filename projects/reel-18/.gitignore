@@ -23,3 +23,11 @@ reanimate/caption/
 reanimate/title/
 !assets/sfx/openverse/*.wav
 work/render/*.log
+# After Effects export: scripts are committed, the built project and baked stills are rebuilt by ae/export_ae.py
+ae/assets/
+ae/check/
+ae/*.aep
+ae/build_reel18.jsx
+ae/build_log.txt
+ae/Auto-Save/
+ae/*Logs/
