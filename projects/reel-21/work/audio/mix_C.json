@@ -1,0 +1,10 @@
+{
+ "track": "assets/stock/536976514-deep-solo-piano.wav",
+ "track_s": 278.4,
+ "bpm": 100.0,
+ "beat_strength": 0.1,
+ "window_start_s": 45.7,
+ "music_under_voice_db": -17.6,
+ "peak_scaled": false,
+ "window_start_s_float": 45.7
+}
