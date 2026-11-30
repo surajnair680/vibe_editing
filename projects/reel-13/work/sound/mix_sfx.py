@@ -81,7 +81,33 @@ json.dump(rows, open(R / "work/sound/cues.json", "w"), indent=1)
 vw = R / "work/sound/voice.wav"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(R / "out/reel-13-rough-v2.mp4"), "-vn", "-ac", "1", "-ar", str(SR), str(vw)], check=True)
 v, _ = sf.read(str(vw)); v = np.pad(v, (0, max(0, len(sfx) - len(v))))[:len(sfx)]
-mix = v + sfx
+
+# music: his track (assets/music/trap_freestyle.mp3). Its 808s start at 12.9 s and the full drop is at 14.7 s; skipping
+# the first MUSIC_SKIP s puts the drop exactly on the cut into the three excuses (edit 13.0). Bed level: about 18 dB
+# under the voice while he talks (reel-12 rule, measured on stems), 6 dB up in the gaps, fade out over the end card.
+MUSIC_SKIP, DROP_EDIT = 1.7, 13.0
+mw = R / "work/sound/music.wav"
+if not mw.exists():
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(R / "assets/music/trap_freestyle.mp3"), "-ac", "1", "-ar", str(SR), str(mw)], check=True)
+mu, _ = sf.read(str(mw))
+if mu.ndim > 1: mu = mu.mean(1)
+mu = mu[int(MUSIC_SKIP * SR):][:len(sfx)]; mu = np.pad(mu, (0, len(sfx) - len(mu)))
+def rms_db(x):
+    x = x[np.abs(x) > 1e-3]; return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-12)
+post = mu[int(DROP_EDIT * SR):int((DROP_EDIT + 20) * SR)]
+mu = mu * 10 ** ((rms_db(v) - 12 - rms_db(post)) / 20)          # post-drop bed 12 dB under the voice ...
+hop = int(0.01 * SR); ve = np.sqrt(np.convolve(v ** 2, np.ones(hop * 5) / (hop * 5), "same"))
+act = (20 * np.log10(ve + 1e-9) > rms_db(v) - 20).astype(float)  # ... and 6 dB lower while he speaks (18 dB under)
+duck = np.empty_like(act); g = 0.0
+a_at, a_rel = 1 - np.exp(-1 / (0.05 * SR)), 1 - np.exp(-1 / (0.35 * SR))
+for i in range(0, len(act), hop):                                  # 50 ms attack, 350 ms release, per 10 ms block
+    tgt = act[i]; g += (tgt - g) * (1 - (1 - (a_at if tgt > g else a_rel)) ** hop); duck[i:i + hop] = g
+mu = mu * 10 ** (-6 * duck / 20)
+mu[:int(DROP_EDIT * SR)] *= 10 ** (8 / 20)                         # the build-up is soft in the track: +8 dB so it is felt
+fo = (np.arange(len(mu)) / SR - 53.9) / (DUR - 53.9 - 0.15)
+mu = mu * np.clip(1 - fo, 0, 1) ** 2                               # fade over the end card
+sf.write(str(R / "work/sound/music_bed.wav"), mu, SR)
+mix = v + sfx + mu
 mix = mix / max(1.0, np.abs(mix).max() / 0.89)
 sf.write(str(R / "work/sound/mix.wav"), mix, SR)
 print(len(rows), "cues; sfx peak", round(20 * np.log10(np.abs(sfx).max() + 1e-9), 1), "dBFS; voice peak", round(20 * np.log10(np.abs(v).max()), 1))
