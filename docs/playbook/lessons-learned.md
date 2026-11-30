@@ -1278,3 +1278,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   asks for an exact match (frame sheet + spec is enough for "move like this"); let him pick music from links before
   licensing and mixing; muxing with `-shortest` dropped the final's last 3 frames: pad audio with
   `apad=whole_dur=<video length>` instead.
+- **He liked reel-21, especially the text animation (2026-12-01):** blur-in words timed to speech, varied entrances
+  (rise, slide from either side, letter by letter, big Anton words rising straight up with outlined copies), a slow
+  drift while each word holds, Helvetica Neue + Anton, white + amber #E9A440, all on the chest zone clear of the face.
+  Reuse `projects/reel-21/work/text_fx.py` + `text_scene.py` as the starting kit for podcast clips in this look.
