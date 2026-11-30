@@ -46,6 +46,10 @@ with File > Replace Footage > File), then in After Effects File > Scripts > Run 
 `collect=True` copies everything (for moving a bundle between Macs).
 
 ## Safety and gotchas
+- **Frame rates always match (his rule, 2026-12-01):** every comp is built at the edit's own frame rate (the manifest's
+  `fps` = the delivered video's rate, never a round 30), and the builder sets both preview shortcuts' Frame Rate to
+  Auto (`previewFollowsComp()` in build_lib.jsx), so the preview plays at the comp's rate. The log prints each comp's
+  rate. When handing over, say the comp's frame rate in one line.
 - **"Chipmunk" voice in the After Effects preview (reel-21):** the Preview panel remembers a fixed Frame Rate per
   shortcut (Spacebar and Shift+Spacebar each have their own). Left at 30 from a 29.97 reel, a 23.976 comp plays
   25 % fast with the audio sped up. Renders are unaffected. Tell him when handing over a project whose frame rate

@@ -1267,3 +1267,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   Frame Rate of 30 left from the 29.97 reel-20, so the 23.976 comp played 25 % fast with sped-up audio. Each preview
   shortcut keeps its own setting; set Spacebar's Frame Rate to Auto. I first blamed Bluetooth headphones: read the
   preview prefs first next time (`tools/ae_export/README.md`).
+- **His rule (reel-21): After Effects projects match the video's frame rate.** He fixed the chipmunk preview by
+  setting the comp to 30 to match the preview; the clean fix is the other way (comp at the footage's 23.976, preview
+  Auto). The builder now sets both preview shortcuts to Auto on every build (`previewFollowsComp()`), and the
+  handover message states the comp's frame rate.

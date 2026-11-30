@@ -209,6 +209,9 @@ named `<project>-final.mp4`.
   adjustment layer, music ducking as keyframes, each SFX), `ae.run` builds and saves the `.aep` in his After Effects
   (local Mac, AE 2027), and it is checked against the video (frames within about 2 levels, audio identical) before he
   gets it. Cloud sessions send the bundle (`collect="small"`) for him to run. Reference: reel-18.
+  **Frame rates must match (his rule, 2026-12-01):** the comp uses the delivered video's own frame rate, and the
+  builder sets After Effects' preview to Auto so it plays at that rate (a preview fixed at 30 played a 23.976 reel
+  25 % fast, "chipmunky"). Say the comp's frame rate when handing over.
 - **Adobe Stock (user rule, 2026-11-30):** his Adobe Stock account is connected through the Adobe connector. When a beat
   needs real footage or a real photo he didn't film (places, crowds, products, 4K B-roll), load the `adobe-stock` skill.
   Searching is free; license only after his own yes to the exact asset IDs (it costs credits and can't be undone).
