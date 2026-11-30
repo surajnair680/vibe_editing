@@ -67,15 +67,39 @@ def ease(u, p):
 
 
 def composite(frame, im, x0, y0, op):
-    H, W = frame.shape[:2]
-    h, w = im.shape[:2]
-    xa, ya, xb, yb = max(x0, 0), max(y0, 0), min(x0 + w, W), min(y0 + h, H)
-    if xa >= xb or ya >= yb or op <= 0.003:
+    """Straight-alpha RGBA sprite onto the frame at an integer position (used for shadows)."""
+    place(frame, premul(im), float(x0), float(y0), 1.0, 0.0, op)
+
+
+def premul(im):
+    """RGBA uint8 -> premultiplied float32 (so blur and sub-pixel resampling never make dark fringes)."""
+    f = im.astype(np.float32) / 255.0
+    f[..., :3] *= f[..., 3:4]
+    return f
+
+
+def place(frame, pm, x, y, sc, blur, op):
+    """Draw a premultiplied sprite with its top-left at the exact (float) frame position x, y, scaled
+    by sc and blurred by sigma `blur` (frame pixels). Positions and sizes are never rounded, so slow
+    drifts and scale changes move smoothly instead of stepping a whole pixel at a time."""
+    if op <= 0.003:
         return
-    s = im[ya - y0:yb - y0, xa - x0:xb - x0].astype(np.float32)
-    a = s[..., 3:4] / 255.0 * op
+    if blur > 0.05:
+        pm = cv2.GaussianBlur(pm, (0, 0), blur / max(sc, 1e-3))
+    H, W = frame.shape[:2]
+    h, w = pm.shape[:2]
+    pad = 2
+    ix, iy = int(np.floor(x)) - pad, int(np.floor(y)) - pad
+    ow, oh = int(np.ceil(w * sc)) + 2 * pad + 1, int(np.ceil(h * sc)) + 2 * pad + 1
+    M = np.float32([[sc, 0, x - ix], [0, sc, y - iy]])
+    out = cv2.warpAffine(pm, M, (ow, oh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    xa, ya, xb, yb = max(ix, 0), max(iy, 0), min(ix + ow, W), min(iy + oh, H)
+    if xa >= xb or ya >= yb:
+        return
+    o = out[ya - iy:yb - iy, xa - ix:xb - ix]
+    a = o[..., 3:4] * op
     roi = frame[ya:yb, xa:xb].astype(np.float32)
-    frame[ya:yb, xa:xb] = (roi * (1 - a) + s[..., 2::-1] * a).astype(np.uint8)
+    frame[ya:yb, xa:xb] = np.clip(roi * (1 - a) + o[..., 2::-1] * 255.0 * op, 0, 255).astype(np.uint8)
 
 
 ENTER = {  # frames, ease power, from (dx_h, dy_h), scale0, blur0 (in h)
@@ -94,6 +118,7 @@ class Word:
     def __init__(self, text, fname, size, color, x, y, t_in, t_out, kind="rise", side=-1, alpha=1.0,
                  tracking=0.0, stroke=0, shadow=False, t_settle_extra=0.0):
         self.img, (self.ax, self.ay) = sprite(text, fname, size, color, tracking, stroke)
+        self.pm = premul(self.img)
         self.x, self.y, self.t_in, self.t_out, self.alpha = x, y, t_in, t_out, alpha
         self.h = cap_height(fname, size)
         self.k = ENTER[kind]
@@ -103,7 +128,7 @@ class Word:
         if shadow:
             sh = self.img.copy(); sh[..., :3] = 0
             sh[..., 3] = cv2.GaussianBlur(sh[..., 3], (0, 0), size * 0.18)
-            self.shadow = sh
+            self.shadow = premul(sh)
 
     def state(self, t):
         if t < self.t_in or t > self.t_out:
@@ -134,18 +159,13 @@ class Word:
         if s is None:
             return
         op, bl, sc, dx, dy = s
-        im = self.img
-        if abs(sc - 1) > 1e-3:
-            im = cv2.resize(im, None, fx=sc, fy=sc, interpolation=cv2.INTER_LINEAR)
-        if bl > 0.4:
-            im = cv2.GaussianBlur(im, (0, 0), bl)
-        cx = self.x + (self.img.shape[1] - 2 * self.ax) / 2 + dx
-        x0 = int(round(cx - im.shape[1] / 2))
-        y0 = int(round(self.y + dy - self.ay * sc))
+        h, w = self.img.shape[:2]
+        cx = self.x + (w - 2 * self.ax) / 2 + dx          # exact centre, never rounded
+        x0 = cx - w * sc / 2
+        y0 = self.y + dy - self.ay * sc
         if self.shadow is not None:
-            sh = cv2.resize(self.shadow, (im.shape[1], im.shape[0]))
-            composite(frame, sh, x0, y0, op * 0.75)
-        composite(frame, im, x0, y0, op)
+            place(frame, self.shadow, x0, y0, sc, bl, op * 0.75)
+        place(frame, self.pm, x0, y0, sc, bl, op)
 
 
 class Letters:
@@ -159,7 +179,7 @@ class Letters:
         self.parts = []
         for i, ch in enumerate(text):
             img, (ax, ay) = sprite(ch, fname, size, color)
-            self.parts.append((img, ax, ay, x, t_in + i * stagger * F))
+            self.parts.append((premul(img), ax, ay, x, t_in + i * stagger * F))
             x += f.getlength(ch) + tracking * size
         self.y, self.t_out, self.n, self.h = y, t_out, n, cap_height(fname, size)
         self.t_in = t_in
@@ -175,16 +195,21 @@ class Letters:
             u = ease((t - t0) / (self.n * F), 2.2)
             sx, sy = 0.35 + 0.65 * u, 1.35 - 0.35 * u
             op = min(1.0, (t - t0) / (2 * F) + 0.15)
-            im = cv2.resize(img, (max(1, int(img.shape[1] * sx)), max(1, int(img.shape[0] * sy))),
-                            interpolation=cv2.INTER_LINEAR)
             bl = (1 - u) * 0.12 * self.h
             if vo > 0:
                 op *= 1 - min(vo, 1)
                 bl += min(vo, 1) * 0.2 * self.h
-            if bl > 0.4:
-                im = cv2.GaussianBlur(im, (0, 0), bl)
-            cx = x + (img.shape[1] - 2 * ax) / 2
-            composite(frame, im, int(round(cx - im.shape[1] / 2)), int(round(self.y + drift - ay * sy)), op)
+            pm = cv2.GaussianBlur(img, (0, 0), bl) if bl > 0.05 else img
+            h, w = pm.shape[:2]
+            cx = x + (w - 2 * ax) / 2
+            M = np.float32([[sx, 0, 0], [0, sy, 0]])
+            # stretch around the letter's baseline centre, then place at the exact float position
+            x0, y0 = cx - w * sx / 2, self.y + drift - ay * sy
+            ix, iy = int(np.floor(x0)) - 2, int(np.floor(y0)) - 2
+            M[0, 2], M[1, 2] = x0 - ix, y0 - iy
+            ow, oh = int(np.ceil(w * sx)) + 5, int(np.ceil(h * sy)) + 5
+            out = cv2.warpAffine(pm, M, (ow, oh), flags=cv2.INTER_LINEAR, borderValue=0)
+            place(frame, out, float(ix), float(iy), 1.0, 0.0, op)
 
 
 def punch(text, size, cx, y, t_in, t_out, ghosts=3):
