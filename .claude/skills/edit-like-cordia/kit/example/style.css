@@ -1,0 +1,96 @@
+/* style.css: the cordia look on top of base.css. Every number is measured from the cordia study
+   (studies/cordia/notes.md, 19 reels, 1080 x 1920). Fonts are close free matches, not the originals:
+   Instrument Serif (narrowed with scaleX .95 over the A-roll) for the high-contrast condensed caps and the italic words,
+   Inter for small sans lines, Patrick Hand for marker labels on diagrams only. */
+@font-face { font-family: "Serif"; src: url("fonts/InstrumentSerif-Regular.ttf"); }
+@font-face { font-family: "Serif"; font-style: italic; src: url("fonts/InstrumentSerif-Italic.ttf"); }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Marker"; src: url("fonts/PatrickHand-Regular.ttf"); }
+
+:root {
+  --paper: #DEDEDB;      /* light paper, the default theme (user, 2026-11-29) */
+  --ink-paper: #1C1B1B;  /* dark paper, the second theme */
+  --accent: #B4302F;     /* the one fixed accent (user, 2026-11-29): number circles, key words, underlines */
+  --glow: #F2F066;       /* yellow glow, dark paper scenes only */
+  --label: #5B5C5A;      /* grey caps labels on paper */
+  --ink: #1B1A1A;        /* type on paper */
+  --cream: #E1DCDA;      /* big words over or behind the A-roll */
+  --title: #DFDCDE;      /* big title over the talking head */
+  --cap: .7315;          /* Instrument Serif cap height per font-size: size = cap px / .7315 */
+}
+
+/* themes: paper (default), ink (dark paper), key (pure black: screen-blended over the A-roll by compose.py) */
+.scene.paper { background: var(--paper) url("bg/paper-light.png") center / cover; color: var(--ink); }
+.scene.ink { background: var(--ink-paper) url("bg/paper-dark.png") center / cover; color: #fff; }
+.scene.key { background: #000; color: var(--cream); }
+
+.abs { position: absolute; }
+.center-x { left: 0; right: 0; text-align: center; }
+
+/* ---- condensed serif caps: the house title (HEAVY, THAT'S IT, THE VISUAL HOOK) ---- */
+.caps { font-family: "Serif"; font-weight: 400; text-transform: uppercase; line-height: .82; letter-spacing: -.005em;
+  display: inline-block; transform-origin: 50% 100%; transform: scaleX(.95); white-space: nowrap; }
+/* .caps over the A-roll are narrowed to .95 (HEAVY, LOVE measured); on paper and dark paper they run at full width (.w1).
+   Animated caps: stage.js overwrites transform, so add data-base="scaleX(.95)" (or "scaleX(1)") next to data-in */
+.caps.w1 { transform: none; }
+.caps.l { transform-origin: 0 100%; }
+/* small lead-in line before a big word ("and it's so"), Inter semibold, sentence case */
+.lead { font: 600 70px/1 "Inter"; letter-spacing: -.01em; color: #F4F1F2; white-space: nowrap; }
+/* spaced small caps words around a big word ("THAT  IS  THE / PROCESS") */
+.spaced { font: 600 34px/1 "Inter"; letter-spacing: .02em; word-spacing: .9em; text-transform: uppercase; color: #F4F1F2; }
+.ital { font-family: "Serif"; font-style: italic; }
+
+/* glow: yellow neon on dark paper; cream glow over A-roll */
+.glow { color: var(--glow); text-shadow: 0 0 6px rgba(242,240,102,.9), 0 0 26px rgba(242,240,102,.55), 0 0 60px rgba(242,200,60,.35); }
+.softglow { text-shadow: 0 0 18px rgba(255,250,240,.35); }
+
+/* ---- cards on paper ---- */
+/* a clip in a phone-shaped card: thin dark frame + soft drop shadow (measured 440 x 743 at 1080 wide) */
+.clipcard { position: absolute; background: #222; border: 6px solid #2a2a2a; border-radius: 6px; overflow: hidden;
+  box-shadow: 0 18px 34px rgba(0,0,0,.35), 0 3px 8px rgba(0,0,0,.25); }
+.clipcard > img, .clipcard > video, .clipcard > canvas, .clipcard > .ph { width: 100%; height: 100%; object-fit: cover; position: static; border-radius: 0; }
+/* a photo card: no frame, flat, a small caps name label above */
+.photo { position: absolute; overflow: hidden; background: #888; }
+.photo > img, .photo > .ph { width: 100%; height: 100%; object-fit: cover; position: static; border-radius: 0; }
+.namelabel { font: 500 30px/1 "Inter"; letter-spacing: .01em; text-transform: uppercase; color: #333331; }
+/* the red number circle with a white serif numeral (169 px) */
+.num { position: absolute; width: 169px; height: 169px; border-radius: 50%; background: var(--accent); color: #fff;
+  font: 400 128px/169px "Serif"; text-align: center; box-shadow: inset 0 -6px 12px rgba(0,0,0,.18); }
+.num.grey { background: #9b9b98; width: 96px; height: 96px; font-size: 74px; line-height: 96px; }
+/* grey caps label under a card (cap 113 px = font 154 px) */
+.label { color: var(--label); }
+.label .caps { letter-spacing: .015em; }   /* paper caps labels run a touch wider (THE VISUAL HOOK) */
+
+/* numbered fill-in list: italic serif "#1", a dashed underline, marker words written on the line */
+.list-row { position: absolute; left: 160px; width: 760px; height: 150px; }
+.list-row .n { position: absolute; left: 0; bottom: -8px; font: italic 400 172px/1 "Serif"; color: var(--ink); }
+.list-row .line { position: absolute; left: 150px; right: 0; bottom: 0; height: 6px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 52px, transparent 52px 66px); }
+.list-row .w { position: absolute; left: 190px; bottom: 14px; font: 400 84px/1 "Marker"; color: var(--ink); text-transform: uppercase; }
+
+/* head sticker: a cut-out head with a thick white outline (drop-shadow outline works on transparent PNGs) */
+.sticker { position: absolute; filter: drop-shadow(0 0 0 #fff) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff)
+  drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 10px 16px rgba(0,0,0,.35)); }
+.sticker.bw { filter: grayscale(1) contrast(1.15) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff); }
+
+/* torn paper label with marker text (dark paper diagrams) */
+.torn { position: absolute; background: #ECE9E2; color: #1b1b1b; font: 400 58px/1 "Marker"; text-transform: uppercase;
+  padding: 14px 26px 10px; clip-path: polygon(0 8%, 6% 0, 18% 6%, 33% 1%, 52% 5%, 70% 0, 86% 6%, 100% 2%, 98% 92%, 84% 100%,
+  63% 95%, 45% 100%, 27% 94%, 10% 100%, 1% 94%); box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+
+/* retro OS window ("Video player", File View Play Help) holding a clip */
+.win { position: absolute; background: #CFCAC0; border: 4px solid #1c1c1c; box-shadow: 6px 6px 0 rgba(0,0,0,.25); }
+.win .bar { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+  font: 700 32px/1 "Serif"; color: #111; border-bottom: 3px solid #1c1c1c; }
+.win .bar i { display: inline-block; width: 28px; height: 28px; border: 3px solid #111; margin-left: 6px; background: #E8E4DA; }
+.win .menu { font: 600 22px/40px "Serif"; padding-left: 22px; word-spacing: 26px; color: #222; }
+.win .view { position: absolute; left: 14px; right: 14px; top: 104px; bottom: 54px; background: #333; overflow: hidden; border: 3px solid #1c1c1c; }
+.win .view > * { width: 100%; height: 100%; object-fit: cover; position: static; border-radius: 0; }
+.win .prog { position: absolute; left: 14px; right: 14px; bottom: 14px; height: 26px; border: 3px solid #1c1c1c; background: #E8E4DA; }
+.win .prog b { display: block; height: 100%; width: 62%; background: #3a3a3a; }
+
+/* thin drawn lines (charts, diagrams) */
+svg.draw { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: visible; }
+svg.draw path, svg.draw line, svg.draw polyline { fill: none; stroke: #2b2b2b; stroke-width: 6; stroke-linecap: round; }
+svg.draw .accent { stroke: var(--accent); }
+svg.draw .glowline { stroke: #fff; filter: drop-shadow(0 0 8px rgba(255,255,255,.8)); }

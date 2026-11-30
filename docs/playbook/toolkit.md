@@ -12,6 +12,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Footage / ask | Skill |
 |---|---|
 | Him talking to camera, reply or reaction reels, podcasts, tutorials | `vibe-talking-head` (cuts, captions, punch-ins, B-roll) |
+| Podcast / interview clip in the cordia look: full talking head, punch words as huge serif caps on the chest or behind him, examples as cards on light paper (phone cards, photo + name, retro windows, charts, #1 ___ checklists), fast B-roll bursts | `edit-like-cordia` (22 scene types, kit with `title` / `behind` overlay layouts in `kit/compose.py`; light paper + red #B4302F by his choice) |
 | Education reel in the Kallaway look: top title, one graphic per line, him in a bottom strip with his head popping out, full-screen beats between | `edit-like-kallawaymarketing` (22 scene types, panel kit + `kit/compose.py`; cut with `vibe-talking-head` first) |
 | A new creator's editing style as a reusable skill (any ~20 reels: CSV, links or folder) | `style-to-skill` (parent skill: `tools/style_study/` fetch, scenes, measure, base kit; writes `edit-like-<creator>`; tested on kallawaymarketing, `studies/kallawaymarketing/COMPARE.md`) |
 | Vlog, day in my life, travel, camcorder REC look | `vibe-mini-vlog` (overlay pack, vertical) |
@@ -40,13 +41,18 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Comparing three AI outputs side by side | `model-showdown` | |
 | Turn a reference reel's moves into a plan | `reference-to-motion`, `motion-brief-writer`, `motion-prompt-writer` | |
 | Copy one animation he liked (title pop, transition, caption style) | `reanimate` | measured against the reference |
-| Missing footage, any image at all (food, gym, props, backgrounds, clean plates) | Codex image generation | `codex exec ... "Generate an image: ..."`, reach for it first |
+| Real footage or a real photo he didn't film (places, crowds, products, 4K B-roll) | `adobe-stock` skill (his Adobe Stock account via the Adobe connector) | search is free; licensing only on his yes to exact IDs; vertical first; log IDs in `assets/stock/STOCK.md` |
+| Missing footage, any image at all (food, gym, props, backgrounds, clean plates) | Codex image generation | `codex exec ... "Generate an image: ..."`, reach for it first (photoreal ones bring Instagram's AI label: C2PA tags) |
 | A manga look around real photos | reel-12 kit `projects/reel-12/work/mg/` | real food and photos stay unfiltered |
 | Retro game / 8-bit look | reel-11 pixel RPG layer + 8-bit music `projects/reel-11/scene.py`, `work/music.py` | |
 | Premium podcast look: gold serif keyword captions, halftone / gold / dark cutaway cards | reel-18 `projects/reel-18/work/style.py` + `render2.py` | Codex paints the cutaways |
-| Hand the edit over as an After Effects project (every layer editable) | reel-18 `projects/reel-18/ae/` (`export_ae.py` + `build_lib.jsx`, run in AE with osascript DoScriptFile; README) | local Mac with After Effects |
+| Hand the edit over as an After Effects project (every layer editable) | `ae-export` skill + `tools/ae_export/` (`ae.py` helpers, `build_lib.jsx`, README); reference build `projects/reel-18/ae/make_manifest.py` | local Mac builds the .aep; cloud sends a bundle |
 | Show the edit as a BEFORE / AFTER showcase (raw B&W next to the edit, orange paper) | reel-18 `projects/reel-18/work/showcase.py` (`SHOWCASE=1`) | |
 | Gym B-roll to ask for or tag | `docs/library/cinematic-gym-shotlist.md` | 35 named shots |
+| Before / after showcase INSIDE his After Effects project (light grey paper, raw "before" small left, final "after" right, rounded corners, handle) | `projects/reel-20/ae/add_showcase.jsx` (add-only DoScript, never rebuilds or saves; render via the app's render queue, 33 s) | style from his reference screenshot (reel-20) |
+| Literal B-roll for a line ("someone using an iPhone", "status quo") | his stock clips (compose `broll` segment) or a Codex photo with a slow push; slight cordia grunge `grunge()` in `projects/reel-20/work/compose.py` | he replaced drawn diagrams with these (reel-20) |
+| A page-made style edit on the Mac without Node | `projects/reel-20/work/render_panel.py` (headless Chrome per frame, timeout + retry) + compose copy reading PNG frames (`panel_dir`), low-res draft = every 3rd frame + scene-edge frames | |
+| Titles from a page into After Effects exactly | `projects/reel-20/mg/panel/measure.html` (measures every text node: box, baseline, font, timing) + `projects/reel-20/ae/make_manifest.py` | load web fonts first, install them for AE |
 
 ## Effects on his real footage
 | The moment | Tool |
@@ -67,6 +73,8 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Music, extra SFX, voice, voice clean-up | ElevenLabs (`/v1/music`, `/v1/sound-generation`, TTS, `/v1/audio-isolation`) |
 | Transcript with word timings | `tools/transcribe_elevenlabs.py` (never Whisper, unless he asks: mlx-whisper on the local Mac) |
 | Captions exactly on each spoken word | reel-18 `projects/reel-18/work/align_words.py` + key-word check (lessons section 6) |
+| Captions as one line per sentence, each word fading in as spoken (his reel-20 choice) | `reveal` mode + hand-set `caption.lines` in `projects/reel-20/work/compose.py`; word starts snapped to speech runs after pauses |
+| A full mix: music ducked under the voice, Openverse SFX on their frames, ambience bed, -14 LUFS | `projects/reel-20/work/mix.py` + two-pass loudnorm (lessons section 7) |
 | Original chiptune / code-made music | reel-11 `work/music.py` |
 
 ## Seeing and reviewing the edit

@@ -1,0 +1,945 @@
+## 01_DavJFiRJIEa (42.6s)
+s001 0.0 0.9 i L93 | What goes into a good hook?
+s002 0.9 1.9 f L35 | Hooks, and we're talking short form,
+s003 2.8 1.8 n L220 | there's really three pieces. You've got the
+s004 4.6 2.3 n L197 | visual hook, which is what's shown on the screen.
+s005 6.8 0.2 n L204 | You've
+s006 7.0 0.2 i L199 | You've
+s007 7.2 7.4 i L197 | got the text hook, which is the text shown on the screen. Could be captions, but also I call it title text. It's like bigger text. It's not captions. And
+s008 14.6 0.2 i L192 | And
+s009 14.8 0.2 n L200 | then you
+s010 14.9 2.9 n L197 | have the spoken hook, which is what's actually said. Those three
+s011 17.8 0.2 n L207 | three
+s012 18.0 6.0 n L215 | things have to align as much as possible. There's like a few principles that you want and we'll break down like of those pieces. But
+s013 24.1 0.2 n L216 | the
+s014 24.2 0.5 n L201 | number one is
+s015 24.7 2.5 n L200 | like, if your visual hook is not showing something that
+s016 27.2 0.2 i L186 | that
+s017 27.4 0.2 i L185 | you're
+s018 27.6 0.2 i L192 | also
+s019 27.7 1.3 i L196 | also saying in text
+s020 29.1 0.2 i L182 | that
+s021 29.2 0.2 i L181 | that
+s022 29.4 0.2 n L191 | matches
+s023 29.6 0.2 n L195 | matches what
+s024 29.7 1.8 i L195 | what you're saying verbally, you've
+s025 31.5 0.2 n L197 | you've
+s026 31.7 0.2 n L198 | got a
+s027 31.8 0.7 n L200 | huge problem because
+s028 32.5 3.2 f L33 | because people hear a thing and they see a thing and it doesn't match in their brain.
+s029 35.7 1.0 f L66 | They get confused and
+s030 36.7 0.7 f L65 | then they churn.
+s031 37.4 3.5 n L222 | Confusion leads to churn, right? So the opposite of confusion is comprehension. So
+s032 41.0 1.7 f L30 | So you need those to really be aligned.
+## 02_DboGuCNpKyM (44.3s)
+s001 0.0 0.2 f L141 | Pacing
+s002 0.2 1.5 f L142 | Pacing is probably the most underrated
+s003 1.7 0.7 n L88 | underrated clipping
+s004 2.3 0.2 n L130 | technique
+s005 2.5 0.2 n L135 | technique
+s006 2.7 0.2 n L136 | technique
+s007 2.8 0.2 n L139 | ever
+s008 3.0 0.6 n L77 | ever made ever
+s009 3.6 0.7 n L77 | in the history of
+s010 4.2 0.2 n L68 | of clipping.
+s011 4.4 0.3 n L73 | clipping.
+s012 4.8 0.6 i L109 | And the reason is simply
+s013 5.4 0.7 f L114 | simply because flipping
+s014 6.1 0.3 n L40 | flipping is
+s015 6.4 0.2 n L203 | is
+s016 6.6 0.2 n L35 | your pattern
+s017 6.8 0.2 n L218 | pattern interrupt.
+s018 7.0 0.5 n L44 | interrupt.
+s019 7.5 0.2 n L35 | In a world
+s020 7.8 0.2 n L40 | world of
+s021 8.0 0.2 i L98 | scrolling
+s022 8.2 0.2 i L93 | scrolling
+s023 8.3 0.2 n L164 | and
+s024 8.5 0.2 n L164 | scrolling
+s025 8.7 0.4 n L112 | scrolling and scrolling,
+s026 9.1 0.2 n L127 | scrolling,
+s027 9.2 0.1 n L133 | 
+s028 9.4 1.3 f L86 | when you watch something that's
+s029 10.7 0.2 i L207 | that's visually
+s030 10.8 3.7 i L179 | visually appealing, that feels like you're watching a satisfaction video,
+s031 14.5 0.2 i L151 | 
+s032 14.7 0.2 i L216 | when
+s033 14.8 5.9 i L203 | edit a clip, it has like the right momentum, the right pace, it's keeping up with the music, the sound effects are clicking, and everything just feels
+s034 20.8 1.7 i L156 | like the cleanest edit you've ever seen.
+s035 22.5 0.1 n L152 | It's
+s036 22.6 0.1 i L111 | It's
+s037 22.7 7.6 f L109 | It's really nice to watch, and that's the type of stuff that stops people watching. So your hook is not just about what can you say to keep someone watching, but it's also about
+s038 30.3 1.7 i L203 | how are you presenting your content to
+s039 32.0 1.2 i L177 | to keep someone watching. Because
+s040 33.2 0.9 f L133 | Because a lot of the time, people
+s041 34.1 10.2 i L219 | people would just re -watch something just because it's nice, sounds good, sound effects are working, the music is blowing, like these are good reasons. And when you watch like a satisfying piece of content, then it starts to click.
+## 03_DZu15rhpVbG (36.8s)
+s001 0.0 1.6 i L144 | If you want to start YouTube, you
+s002 1.6 1.5 f L90 | you have to know what you want to talk about. You
+s003 3.2 1.0 i L54 | have to know your story and
+s004 4.2 2.7 i L201 | and you have to know why. Your why is so important. And
+s005 6.9 1.0 f L81 | And it can be simple.
+s006 7.9 0.2 n L217 | When
+s007 8.0 6.1 n L207 | I started my vlog series, the concept was I want to document my life for one year. So simple. One line.
+s008 14.2 6.3 i L224 | And that's enough to anchor yourself and your audience. You have a clear goal that you want to do and that's
+s009 20.5 2.7 f L75 | what you talk about. So I think that you really need to know why
+s010 23.2 3.9 i L192 | why you want to do it, what you're talking about. That's how YouTube works, I think, is
+s011 27.1 2.5 n L51 | is when you start getting clear on what you want to do. They
+s012 29.6 1.3 f L71 | They know who to serve it to. They
+s013 30.9 1.4 f L94 | They know who you're talking to. And
+s014 32.2 2.5 f L88 | And you know who you're talking to most importantly.
+s015 34.7 2.0 f L67 | And that's like where you have to start.
+## 04_Daa1pMVpqW7 (60.1s)
+s001 0.0 1.6 f L112 | I'm a lazy filmmaker and I
+s002 1.6 0.6 f L76 | I don't like doing
+s003 2.2 0.5 n L111 | doing lots of camera
+s004 2.8 0.4 f L35 | camera setups
+s005 3.2 0.4 f L53 | setups and I
+s006 3.6 0.7 n L62 | don't like to do lots
+s007 4.3 0.1 n L72 | lots
+s008 4.4 0.1 n L76 | of
+s009 4.5 0.1 n L81 | editing
+s010 4.7 0.4 n L154 | editing and
+s011 5.0 0.1 i L58 | and
+s012 5.2 0.1 i L81 | and mixing
+s013 5.3 0.1 n L82 | mixing
+s014 5.4 0.1 i L83 | mixing
+s015 5.5 0.1 i L92 | and
+s016 5.7 0.5 i L83 | all of that stuff.
+s017 6.2 0.5 i L83 | stuff. So I
+s018 6.7 1.0 f L84 | try to do as
+s019 7.6 3.2 i L203 | as little production as I can for the most luck.
+s020 10.8 0.2 i L119 | So
+s021 11.0 0.2 n L122 | I
+s022 11.2 0.9 n L124 | sort of leverage the
+s023 12.1 9.2 n L220 | the writing side of filmmaking to get the story really good so that maybe you don't even need the visual if the story is good enough. Like it's a podcast or something. An
+s024 21.2 1.2 f L79 | An analogous scene
+s025 22.4 2.2 f L82 | scene for me is in Stand
+s026 24.6 0.2 i L212 | Stand
+s027 24.8 1.0 i L193 | Stand By Me where
+s028 25.8 0.2 i L188 | where
+s029 26.0 1.8 f L193 | where Gordy, the main character,
+s030 27.7 3.7 n L192 | is trying to jump the junkyard fence and then make it
+s031 31.4 2.4 i L193 | it across the junkyard and get
+s032 33.8 3.9 i L190 | out of the junkyard before the dog gets him. And
+s033 37.7 3.1 f L81 | And this sequence is so burned in my mind and
+s034 40.8 0.4 f L102 | and it's so
+s035 41.2 0.2 f L108 | so
+s036 41.4 0.4 f L108 | so heavy and
+s037 41.8 0.4 f L112 | and so
+s038 42.2 0.2 f L112 | so
+s039 42.4 0.8 f L106 | strong and so
+s040 43.2 0.2 f L107 | so much
+s041 43.4 0.2 f L106 | much
+s042 43.5 0.2 f L107 | drama.
+s043 43.7 0.5 f L108 | drama. It's
+s044 44.2 1.5 f L85 | It's like three or four shots.
+s045 45.7 0.2 n L213 | The
+s046 45.8 1.5 n L194 | shot of his feet and
+s047 47.3 2.2 i L193 | then it's the shot of his face and then
+s048 49.5 0.2 i L185 | it's
+s049 49.7 3.4 i L187 | the shot of his friends. Run Gordy, run! Three
+s050 53.1 1.3 i L206 | Three setups. You know
+s051 54.4 5.7 f L83 | when you're working on that scale like each setup God knows how many tens of thousand dollars each setup is.
+## 06_DbThRv3JFUD (45.8s)
+s001 0.0 1.0 n L223 | A format is the most powerful
+s002 1.0 1.0 i L48 | powerful thing in media,
+s003 2.0 0.2 i L40 | period.
+s004 2.2 0.3 i L43 | 
+s005 2.5 0.5 f L130 | Finding a format
+s006 3.0 1.9 f L137 | format is the whole thing.
+s007 4.9 1.3 f L113 | And when you find a format,
+s008 6.2 1.3 f L95 | you can get better at that
+s009 7.5 0.5 i L75 | format.
+s010 8.0 0.8 f L132 | You can collaborate
+s011 8.8 1.3 i L108 | collaborate within that format. You
+s012 10.2 2.9 n L216 | You can build a team around that format. You can build a brand
+s013 13.1 1.4 i L55 | brand around a format.
+s014 14.5 0.2 i L210 | 
+s015 14.7 3.9 i L185 | Formats are the key that unlocks success in media.
+s016 18.6 0.2 i L214 | Ryan
+s017 18.8 2.4 i L196 | Ryan Trahan, The Penny Series. That is a format.
+s018 21.2 0.9 f L178 | I am going to start
+s019 22.1 0.7 f L178 | start with a penny.
+s020 22.8 0.6 f L109 | I can only
+s021 23.4 1.6 i L85 | only get things through this penny,
+s022 25.0 1.0 i L115 | penny, and I am going to
+s023 26.0 0.1 n L164 | to achieve
+s024 26.1 0.1 n L150 | achieve
+s025 26.2 0.1 n L159 | achieve
+s026 26.4 0.1 n L164 | this
+s027 26.5 0.1 n L171 | this
+s028 26.6 0.1 n L152 | goal
+s029 26.8 0.1 n L140 | goal
+s030 26.9 0.1 n L136 | at
+s031 27.0 0.1 i L145 | the
+s032 27.1 0.1 n L136 | end
+s033 27.2 0.1 i L137 | of
+s034 27.4 0.1 n L148 | it.
+s035 27.5 0.1 i L133 | 
+s036 27.6 0.1 n L142 | That
+s037 27.8 0.1 n L138 | is
+s038 27.9 0.1 i L103 | a
+s039 28.0 0.1 n L103 | format.
+s040 28.1 0.1 n L96 | format.
+s041 28.2 0.1 n L75 | format.
+s042 28.4 0.1 n L95 | 
+s043 28.5 0.1 n L118 | Let's
+s044 28.6 0.1 n L110 | look
+s045 28.8 0.1 i L105 | at
+s046 28.9 0.1 i L126 | Mr.
+s047 29.0 0.1 i L124 | Mr.
+s048 29.1 0.1 n L123 | Mr.
+s049 29.2 0.1 i L128 | 
+s050 29.4 0.1 i L112 | Beast.
+s051 29.5 0.1 i L107 | Beast.
+s052 29.6 0.1 i L108 | 
+s053 29.8 0.1 i L110 | 
+s054 29.9 0.2 i L214 | 
+s055 30.0 2.6 i L196 | One dollar thing versus really expensive thing.
+s056 32.7 0.1 i L147 | That is
+s057 32.8 0.1 i L149 | is a
+s058 32.9 0.1 i L155 | format.
+s059 33.0 0.1 i L160 | format.
+s060 33.2 0.1 i L163 | format.
+s061 33.3 0.1 n L124 | 
+s062 33.4 0.1 n L119 | He
+s063 33.5 0.1 n L130 | is
+s064 33.7 0.1 n L142 | is replicating
+s065 33.8 0.1 n L146 | replicating
+s066 33.9 0.1 n L148 | replicating
+s067 34.0 0.2 n L151 | replicating
+s068 34.2 0.1 i L155 | a format
+s069 34.3 0.1 i L153 | format
+s070 34.5 0.7 i L148 | format and getting better
+s071 35.1 0.8 f L105 | at a format.
+s072 36.0 3.1 i L193 | Largely, I think if you want to make it as a creator, there is
+s073 39.0 0.2 i L141 | is an
+s074 39.2 1.8 i L135 | unlock, which is finding your format. Finding
+s075 41.0 4.8 f L121 | Finding that thing that you like to make, that the audience wants, and that the platform likes.
+## 07_DaLSEinJ7YZ (73.2s)
+s001 0.0 2.6 i L218 | I believe that if you're trying to optimize around
+s002 2.6 6.2 n L177 | trust, what you're trying to optimize around is giving people the actions necessary to get the
+s003 8.8 0.2 n L169 | outcome
+s004 9.0 2.1 n L170 | outcome that you're promising in your content.
+s005 11.1 1.8 i L132 | And so every single thing that you do, the
+s006 12.8 0.4 i L98 | the way you work
+s007 13.2 0.2 i L96 | at
+s008 13.5 0.2 i L93 | your
+s009 13.7 0.2 i L92 | hook,
+s010 13.8 0.3 i L90 | hook,
+s011 14.2 2.5 i L79 | the way that you structure the video,
+s012 16.7 2.7 i L121 | the examples you use, and in post -production, the graphics
+s013 19.3 0.2 n L94 | graphics
+s014 19.5 0.2 n L89 | graphics
+s015 19.7 0.2 n L86 | graphics
+s016 19.8 0.2 n L91 | that
+s017 20.0 0.2 n L95 | you
+s018 20.2 0.2 n L101 | do
+s019 20.3 0.2 n L100 | or do
+s020 20.5 0.2 n L102 | not
+s021 20.7 0.9 n L107 | use should all
+s022 21.6 0.3 n L95 | all be
+s023 21.9 0.2 n L94 | be
+s024 22.2 1.4 n L94 | answered by one question. Does
+s025 23.5 0.4 n L236 | Does this make
+s026 24.0 4.6 n L149 | make it easier for the viewer to change what they do or take action after consuming this?
+s027 28.6 0.3 f L99 | That's
+s028 28.9 0.4 f L97 | That's it.
+s029 29.3 7.6 i L103 | Because if you're an educational creator trying to grow your business, you want to build trust. And the way you build trust is by telling people what to do, they do it, and they get their outcome.
+s030 36.9 8.2 n L176 | There's almost this trust bar that we want to fill where every time Caleb tells me something or I see one of his clips, I learn something and I implement it and
+s031 45.0 0.2 n L151 | it works.
+s032 45.2 0.4 n L152 | works.
+s033 45.6 3.0 f L79 | And the goal is if you do that over and over again, when you suddenly make
+s034 48.7 7.6 n L225 | make your audience aware of an offer, they believe, oh, well, everything that Caleb's told me to do work. So why would I not do this? I
+s035 56.2 7.2 f L89 | I get more in return than what I invested with him. Why would it be any different now that he's charging me? If anything, it's going to be even better.
+s036 63.5 5.8 n L245 | That is the psychology or the thinking that you want to build in your audience. And
+s037 69.2 4.0 f L72 | And the way you do that is just make it easy for them to take action.
+## 08_DZ0Ab0gpYT4 (60.2s)
+s001 0.0 0.3 i L210 | In 2023,
+s002 0.3 0.2 i L187 | 2023,
+s003 0.4 0.2 i L183 | 2023,
+s004 0.7 0.1 i L169 | 
+s005 0.8 0.2 n L102 | I
+s006 0.9 0.2 i L104 | I
+s007 1.1 0.2 f L127 | I
+s008 1.3 0.2 f L142 | I made
+s009 1.5 0.2 i L123 | made
+s010 1.7 0.9 f L113 | made content or
+s011 2.6 0.2 n L108 | a
+s012 2.8 0.4 i L108 | a style
+s013 3.2 0.1 i L112 | or
+s014 3.3 0.2 i L127 | or a
+s015 3.4 1.1 n L218 | a format of content that
+s016 4.5 0.1 i L196 | that
+s017 4.6 0.2 i L181 | nobody
+s018 4.8 1.2 i L178 | nobody was making.
+s019 5.9 3.8 i L209 | Sure, I might have been inspired by other things, but it wasn't a content format.
+s020 9.8 1.8 f L101 | Sometimes I'd be disappointed that,
+s021 11.6 0.7 f L111 | oh, only X
+s022 12.2 0.1 f L118 | X
+s023 12.3 1.9 f L112 | amount of people enjoyed this, whereas a
+s024 14.2 1.8 f L112 | a lot more people are enjoying this thing.
+s025 16.1 9.3 i L200 | Why would I spend time and effort doing this thing when this thing is working? Why shouldn't I just bet heavier on this and drop this? But I enjoyed this thing so much. And
+s026 25.4 0.1 i L185 | And
+s027 25.5 0.1 n L181 | And
+s028 25.6 0.3 i L181 | there were multiple
+s029 26.0 0.2 i L179 | multiple
+s030 26.1 0.2 i L174 | multiple iterations
+s031 26.3 0.2 i L168 | iterations
+s032 26.5 0.2 i L166 | iterations
+s033 26.6 0.2 i L165 | iterations
+s034 26.8 0.2 i L165 | iterations of
+s035 27.0 0.2 i L172 | of
+s036 27.1 0.2 i L174 | of
+s037 27.3 0.2 i L168 | of
+s038 27.5 0.2 i L172 | what
+s039 27.6 0.2 i L170 | what
+s040 27.8 0.2 i L160 | what those
+s041 28.0 0.2 i L161 | those
+s042 28.1 0.2 n L172 | those
+s043 28.3 0.2 n L171 | versions
+s044 28.5 0.2 i L168 | versions
+s045 28.6 0.2 i L177 | versions
+s046 28.8 0.2 i L179 | versions
+s047 29.0 0.2 n L183 | of
+s048 29.1 0.2 i L185 | of
+s049 29.3 0.2 n L186 | formats
+s050 29.5 0.2 i L187 | formats
+s051 29.6 0.2 i L188 | formats
+s052 29.8 1.7 i L176 | of content was that are now,
+s053 31.5 0.1 i L171 | 
+s054 31.6 1.2 n L215 | it's everywhere.
+s055 32.8 2.0 f L105 | People don't know the origin of it.
+s056 34.8 0.3 f L108 | that's
+s057 35.2 0.6 f L113 | awesome. That's
+s058 35.8 0.1 f L110 | That's
+s059 35.9 0.1 f L110 | something
+s060 36.0 0.5 f L110 | something that,
+s061 36.5 0.8 f L110 | you know, money
+s062 37.3 0.1 f L111 | and
+s063 37.4 0.4 f L109 | and PR
+s064 37.8 1.2 f L99 | PR can't pay for.
+s065 39.0 3.8 i L203 | There was this quote that I saw on LinkedIn. Somebody asked someone at Nike and they said,
+s066 42.8 0.2 i L198 | said,
+s067 42.9 4.4 i L198 | said, how do you know when an idea becomes successful? And the answer was
+s068 47.3 0.1 i L191 | was
+s069 47.4 0.1 i L192 | when
+s070 47.5 0.1 n L156 | when
+s071 47.6 1.2 n L146 | when it's not just
+s072 48.9 1.3 n L158 | just the success of
+s073 50.1 1.3 n L141 | of the execution, it's
+s074 51.4 1.7 i L121 | it's if it moves culture. If
+s075 53.1 0.1 i L211 | If
+s076 53.2 0.2 i L211 | it
+s077 53.4 0.2 i L211 | supersedes
+s078 53.6 1.3 i L211 | supersedes a person who created
+s079 54.9 0.2 i L211 | created
+s080 55.1 0.2 i L195 | created
+s081 55.2 0.2 i L183 | it
+s082 55.4 2.6 i L181 | it and you can't quite pinpoint the origin, it's
+s083 58.0 0.6 f L108 | it's everywhere.
+s084 58.7 0.3 i L211 | And I love
+s085 58.9 0.2 i L211 | love that.
+s086 59.1 1.1 i L211 | that.
+## 09_DbgVYqoJINo (47.8s)
+s001 0.0 1.7 f L110 | If you're just starting out, pick a side, stand
+s002 1.7 3.4 i L219 | stand for something that not a lot of other people stand for or believe in and
+s003 5.1 0.2 i L134 | just double
+s004 5.3 4.7 i L47 | double down on it and try to own a specific corner of the internet. Because if
+s005 10.0 4.0 i L125 | you go broad, you're gonna get obviously more views. There's more top of funnel for that.
+s006 14.0 1.7 f L84 | If you think about this too with like products,
+s007 15.7 8.2 n L29 | beginners will buy courses, intermediate people will buy time with you to then implement it on their own. And the people who are like very far along will have you do it for them. It
+s008 23.9 0.2 i L36 | It really
+s009 24.1 5.7 i L33 | really just comes down to owning a phrase or a domain. Like become world -class in one specific thing. If
+s010 29.8 0.9 f L81 | If you think about even
+s011 30.7 1.1 f L82 | even bigger companies like Tesla,
+s012 31.8 1.7 f L11 | Tesla, what was Tesla's first car?
+s013 33.5 0.1 n L63 | 
+s014 33.6 0.1 n L60 | Roadster.
+s015 33.7 0.1 n L55 | Roadster.
+s016 33.8 0.1 n L57 | Roadster.
+s017 34.0 0.1 n L62 | How
+s018 34.1 0.1 n L62 | How
+s019 34.2 0.1 n L68 | How much
+s020 34.3 0.1 n L84 | much
+s021 34.5 0.1 n L83 | was
+s022 34.6 0.1 n L72 | that?
+s023 34.7 0.1 n L62 | that?
+s024 34.8 0.1 n L59 | It
+s025 35.0 0.1 n L54 | was for
+s026 35.1 0.1 n L51 | for
+s027 35.2 0.1 n L52 | like
+s028 35.3 0.1 n L52 | like
+s029 35.5 0.1 n L55 | people
+s030 35.6 0.1 n L60 | people
+s031 35.7 0.2 n L99 | people like
+s032 35.9 0.4 n L98 | like Leonardo
+s033 36.3 0.1 n L98 | Leonardo
+s034 36.4 0.2 n L98 | Leonardo DiCaprio.
+s035 36.7 0.5 n L82 | DiCaprio.
+s036 37.1 0.5 i L88 | DiCaprio.
+s037 37.7 0.2 n L94 | They
+s038 37.8 1.0 n L108 | They didn't just start with
+s039 38.8 0.1 n L162 | with
+s040 39.0 0.2 n L166 | Model
+s041 39.1 0.8 n L158 | Model 3. Like
+s042 39.9 0.1 n L149 | Like if
+s043 40.0 1.0 n L99 | if they did, like
+s044 41.1 0.1 n L104 | Tesla
+s045 41.2 0.9 n L113 | Tesla probably wouldn't have
+s046 42.1 0.8 n L105 | that appeal. They
+s047 42.9 4.9 f L104 | get very specific and then you ultimately make a version of that that's for more people.
+## 10_DbQ7mjrJtqB (62.9s)
+s001 0.0 3.5 i L79 | What are the key elements of creating a world -class short form clip?
+s002 3.5 4.0 i L26 | This is another thing a lot of creators get wrong, is they focus only on the hook.
+s003 7.5 0.6 n L95 | We just got to get
+s004 8.1 0.3 i L149 | their attention
+s005 8.4 0.2 i L153 | attention
+s006 8.6 0.2 i L157 | and
+s007 8.8 0.7 n L130 | and then we win.
+s008 9.5 2.2 n L179 | That is such a big part of the game, yes. But if
+s009 11.7 0.2 n L184 | you don't
+s010 11.8 0.1 n L181 | don't
+s011 11.9 0.2 n L175 | have
+s012 12.1 2.0 n L195 | the rest of it, you're going to get smoked. So at
+s013 14.1 6.1 f L45 | at the very, very, very basic level, you have to capture attention. Basically, everybody says in the first three seconds, I think it's the first one second.
+s014 20.2 2.2 n L180 | You got to capture their attention, yes. But then you have to maintain
+s015 22.4 0.3 n L182 | maintain
+s016 22.6 0.2 n L175 | that
+s017 22.8 3.6 n L192 | that attention. And that's through the storytelling elements that we can discuss. But at the
+s018 26.4 3.0 n L194 | end, you have to, have to, have to reward that attention. If
+s019 29.3 2.5 f L29 | If somebody watched you for 60 seconds and they feel satisfied,
+s020 31.8 0.1 i L190 | 
+s021 31.9 2.1 i L187 | damn, I learned something new. I'm inspired. I was
+s022 34.0 0.8 n L197 | was entertaining. They're
+s023 34.7 0.2 n L198 | They're
+s024 34.9 0.2 n L197 | to
+s025 35.1 2.9 n L199 | share it to a friend. They're going to save it. They're going to comment. They're
+s026 38.0 2.5 i L180 | going to like, they're going to follow, right? And then retention. So like
+s027 40.5 0.1 i L177 | like
+s028 40.6 0.2 n L194 | there's
+s029 40.7 0.2 n L198 | really
+s030 40.9 2.0 n L203 | six signals that make an algorithm happy. If
+s031 42.9 5.8 i L30 | If you just like over sensationalize something, bring in a ton of conflict and then don't offer any resolution, you're not rewarding their attention.
+s032 48.7 0.3 f L41 | attention. They're
+s033 49.0 8.9 i L26 | They're not going to reward you with the signals that make an algorithm happy. I mean, that's at the very, very, we can get into like the weeds, but that's the very, very high level basics of
+s034 57.9 4.9 n L224 | of what makes a good short form piece of content. Capture attention, maintain attention, reward attention.
+## 11_DcC1lbBJcEu (35.3s)
+s001 0.0 0.6 n L125 | The biggest thing is just
+s002 0.6 0.2 n L146 | just start
+s003 0.8 0.2 n L144 | putting
+s004 1.1 0.2 n L123 | out
+s005 1.3 0.2 n L125 | more
+s006 1.4 0.2 n L109 | narrative
+s007 1.6 0.2 f L133 | narrative work.
+s008 1.8 0.2 n L167 | work.
+s009 1.9 0.2 n L174 | work.
+s010 2.1 0.2 f L118 | 
+s011 2.3 0.2 f L118 | 
+s012 2.4 0.3 f L114 | put it
+s013 2.8 0.2 f L117 | out there
+s014 3.0 0.6 f L127 | in the world.
+s015 3.6 2.8 n L34 | Because we like to say that YouTube is the next film festival now.
+s016 6.4 0.2 n L120 | 
+s017 6.5 0.2 n L123 | 
+s018 6.7 0.2 n L124 | 
+s019 6.9 0.2 n L128 | 
+s020 7.0 0.2 n L130 | execs
+s021 7.3 0.4 n L138 | execs and
+s022 7.7 0.8 n L99 | people in studios will,
+s023 8.5 0.5 n L98 | will, who
+s024 9.0 0.8 n L209 | who can potentially
+s025 9.8 0.2 n L197 | potentially
+s026 10.0 0.2 n L192 | greenlight
+s027 10.1 0.2 n L191 | greenlight
+s028 10.3 0.2 n L198 | greenlight those
+s029 10.5 0.2 n L198 | those projects,
+s030 10.6 0.2 n L198 | projects,
+s031 10.8 0.6 n L198 | projects, right, or
+s032 11.4 0.2 n L185 | give you
+s033 11.6 0.2 n L190 | funding,
+s034 11.7 0.2 n L198 | funding,
+s035 11.9 0.2 n L205 | whether
+s036 12.1 2.8 f L95 | whether you do it yourself or whether you want to partner in that way, they're
+s037 14.9 0.2 n L240 | they're
+s038 15.1 0.2 n L216 | to
+s039 15.2 0.2 i L199 | find
+s040 15.4 0.2 i L192 | find these
+s041 15.6 2.2 i L193 | these stories on YouTube and be like, okay, that's IP
+s042 17.7 3.5 f L94 | IP that's tested. It obviously has an audience attached to it. Like,
+s043 21.2 0.8 i L190 | if it has a significant
+s044 22.0 0.2 i L167 | significant
+s045 22.1 2.2 n L164 | amount of reach, that people are like, okay, like, this, it's
+s046 24.4 1.1 f L92 | it's like the cane pixels thing
+s047 25.4 2.1 n L47 | thing with the back rooms and how 820 will pick that up. So
+s048 27.6 2.8 i L47 | So I'd say just, like, put more narrative work out there and
+s049 30.3 0.2 f L112 | and just
+s050 30.5 0.2 f L109 | just sort
+s051 30.7 0.2 f L106 | sort
+s052 30.8 0.2 f L107 | of start
+s053 31.0 0.2 f L111 | start
+s054 31.2 0.2 f L112 | start
+s055 31.3 0.2 f L113 | putting
+s056 31.5 0.2 f L121 | putting it
+s057 31.7 0.2 f L119 | it online.
+s058 31.9 0.4 f L119 | online.
+s059 32.3 0.2 f L117 | Because
+s060 32.5 0.2 f L114 | then,
+s061 32.7 0.5 f L119 | obviously,
+s062 33.2 0.2 f L118 | obviously,
+s063 33.3 0.4 f L117 | like, you
+s064 33.7 0.2 f L112 | know,
+s065 33.9 0.2 f L112 | you
+s066 34.1 0.2 f L112 | you never
+s067 34.2 0.2 f L118 | never
+s068 34.4 0.9 f L122 | know who's watching.
+## 12_Dc_rUa1zHJ1 (56.0s)
+s001 0.0 0.9 i L36 | At the end of the day, it's like,
+s002 0.9 0.4 f L190 | you got to think,
+s003 1.3 0.2 f L176 | think,
+s004 1.5 3.5 f L165 | what is the best possible way to visualize this sentence?
+s005 5.0 1.3 f L36 | Sometimes it's no visual. Sometimes it's
+s006 6.3 0.2 i L89 | it's just
+s007 6.5 0.2 i L138 | you
+s008 6.7 0.8 i L166 | you on the screen and
+s009 7.5 0.5 f L35 | and that's fine.
+s010 8.0 0.2 i L209 | But
+s011 8.3 2.7 i L219 | if there is a visual that will help add more absorption,
+s012 10.9 2.1 n L197 | absorption, add more clarity, add more comprehension,
+s013 13.1 0.9 f L46 | you want to use that visual.
+s014 14.0 2.6 i L164 | And if you use the wrong visuals at the wrong times,
+s015 16.6 1.2 f L37 | it confuses.
+s016 17.7 3.0 n L221 | Effectively, comprehension is just a decaying graph. So
+s017 20.7 1.6 n L221 | So when you first hit the video, it starts
+s018 22.3 0.8 n L208 | starts at 100%. Every
+s019 23.1 3.5 f L32 | Every word, pixel, sentence, frame that happens,
+s020 26.7 2.1 n L220 | that comprehension can only go down. It can say the same
+s021 28.8 4.0 n L221 | same or go down. So at some point, that comprehension hits a level where the viewer
+s022 32.7 3.3 f L35 | viewer is so confused that they bounce. That's why people churn, right?
+s023 36.0 0.2 i L211 | They
+s024 36.2 2.3 i L188 | don't churn because they're clear on what's happening and they're interested.
+s025 38.4 0.2 i L154 | They churn
+s026 38.6 3.3 i L143 | churn because they're unclear and or uninterested. And so as
+s027 41.8 3.8 i L37 | as that comprehension is decaying, that's when they leave. So you have to figure out,
+s028 45.6 5.3 i L210 | how do I make sure the visuals, especially in the first five to 10 seconds, are really, really tight with what I'm saying so
+s029 50.9 1.6 n L213 | so that comprehension stays high? If
+s030 52.5 3.5 f L35 | If they leave but they're clear on what the video is about, well, that's fine. It wasn't for them.
+s031 56.0 0.0 n L0 | 
+## 13_Db3CNuSpq-- (46.8s)
+s001 0.0 3.2 f L142 | There's always going to be trends. There's always going to be things that come and go.
+s002 3.2 4.9 n L26 | There's always going to be points in the brand where it like dips. It goes back up and dips and goes back up. And I think
+s003 8.1 0.3 n L72 | think to
+s004 8.5 1.3 n L28 | to withstand that,
+s005 9.8 0.2 i L102 | it's
+s006 9.9 0.2 i L102 | all
+s007 10.1 0.2 i L101 | about
+s008 10.2 0.2 i L103 | about creating
+s009 10.4 0.2 i L102 | creating
+s010 10.6 0.2 i L98 | creating
+s011 10.8 0.2 i L94 | something
+s012 10.9 0.2 i L93 | something
+s013 11.2 0.2 i L95 | something
+s014 11.3 0.2 i L94 | something
+s015 11.5 0.6 i L95 | that means
+s016 12.1 0.2 i L94 | means
+s017 12.2 0.2 n L102 | something
+s018 12.4 0.2 n L96 | something
+s019 12.6 0.2 f L95 | more
+s020 12.8 0.2 f L98 | more
+s021 12.9 0.2 i L94 | than
+s022 13.1 0.2 i L90 | just
+s023 13.2 0.2 i L89 | just product
+s024 13.4 0.3 i L85 | product
+s025 13.8 0.8 i L82 | to them. You know,
+s026 14.5 7.5 f L127 | there's so many brands that are blowing up at the moment that they're just a product brand and they've put it on TikTok. And they hire a load of influencers and they commission those influencers and sell
+s027 22.0 0.2 f L189 | sell
+s028 22.2 0.2 f L142 | sell
+s029 22.4 0.2 f L119 | fucking
+s030 22.5 0.2 n L116 | fucking
+s031 22.7 0.2 f L154 | hundreds
+s032 22.9 0.2 f L89 | hundreds
+s033 23.0 0.2 f L177 | of
+s034 23.2 0.2 f L163 | millions
+s035 23.4 0.2 n L179 | millions worth
+s036 23.5 0.2 f L168 | worth
+s037 23.7 0.2 f L173 | of
+s038 23.9 0.2 f L155 | stuff.
+s039 24.0 0.2 f L178 | stuff.
+s040 24.2 0.2 f L92 | 
+s041 24.4 0.2 f L140 | But as
+s042 24.5 5.1 f L108 | as soon as that hiring stops of those influencers or no one's talking about your brand on them social media channels, it's
+s043 29.6 1.1 n L220 | it's no longer a brand.
+s044 30.8 1.3 n L105 | So building a brand that
+s045 32.1 1.9 n L70 | then becomes legacy or can stand
+s046 34.0 0.8 n L115 | stand the test
+s047 34.8 0.2 n L85 | of
+s048 34.9 0.3 n L80 | of time
+s049 35.2 0.3 n L76 | means
+s050 35.6 1.6 n L93 | means you've got to do a lot of work on the
+s051 37.2 5.2 f L136 | the journey that that customer takes within your brand. From the moment they see it to the first purchase to
+s052 42.4 4.4 f L145 | to them sticking around for the next 10 years or 20 years or however long that would be.
+## 14_DZfetsZJZFs (71.5s)
+s001 0.0 0.2 n L38 | What
+s002 0.2 0.2 n L39 | is
+s003 0.3 0.2 n L40 | the
+s004 0.5 1.8 n L47 | the octopus metaphor? Basically,
+s005 2.3 1.5 i L118 | an octopus, for those who don't know,
+s006 3.7 0.7 n L40 | has eight arms.
+s007 4.4 0.6 f L114 | And every
+s008 5.0 0.2 n L41 | every
+s009 5.2 5.3 n L42 | creator, whether they know it or not, is doing a bunch of different jobs in one.
+s010 10.4 0.2 f L179 | Yes,
+s011 10.7 0.9 f L186 | you are trying
+s012 11.6 0.2 f L97 | to
+s013 11.8 0.8 f L97 | to make a
+s014 12.6 1.0 f L108 | a living by making
+s015 13.6 0.2 n L186 | making
+s016 13.8 0.2 n L178 | making videos
+s017 14.0 0.2 n L186 | videos
+s018 14.2 0.2 n L184 | videos or
+s019 14.3 0.2 n L184 | or whatever
+s020 14.5 0.3 f L168 | whatever that
+s021 14.8 0.2 f L160 | is.
+s022 15.0 0.2 f L154 | But
+s023 15.2 0.2 f L152 | that also
+s024 15.3 0.2 f L151 | also means
+s025 15.5 0.2 f L150 | means
+s026 15.7 0.2 f L150 | you're
+s027 15.9 2.7 n L34 | you're doing a lot of optimization in your writing process and
+s028 18.6 1.8 n L41 | a lot of creative shooting. And then
+s029 20.4 1.5 n L33 | you're also the editor. And then
+s030 21.9 4.7 n L43 | you're also the content strategy person who takes the edits and decides how to package them. And then that means
+s031 26.6 1.2 n L37 | means you're doing the thumbnails and titles
+s032 27.8 0.5 n L42 | titles and still graphics.
+s033 28.3 0.8 n L42 | graphics. And before
+s034 29.1 2.4 n L36 | you know it, you've got eight arms. You're doing a whole bunch of different stuff.
+s035 31.5 2.2 i L98 | And each arm gets a fraction of your attention.
+s036 33.7 0.4 f L143 | The goal
+s037 34.1 2.3 f L131 | goal for a creator is to, like,
+s038 36.4 7.1 n L25 | chop off one of the arms and hand it to someone who can spend 100 % of their time and intensity and intelligence on that thing.
+s039 43.5 5.8 f L109 | And no matter how good you think you are at that, you're going to be surprised at how much better they are with all of their time at that thing. So editing
+s040 49.3 4.9 i L116 | editing is one of the things you always see creators struggle with handing off. I've struggled with handing it off, but giving
+s041 54.2 0.2 n L222 | giving
+s042 54.4 0.2 i L190 | giving a
+s043 54.5 0.8 i L178 | a talented editor
+s044 55.3 4.5 i L192 | editor all of their time to catch up to, match, and surpass your own editing is
+s045 59.8 1.2 f L136 | is worth cutting it off.
+s046 61.0 1.1 f L136 | I end up cutting off still
+s047 62.1 4.1 n L29 | still graphics, motion graphics, inbox management, negotiating with brands,
+s048 66.2 4.2 i L95 | all these sorts of different things that I don't want to spend all of my bandwidth on. And now I'm back to what
+s049 70.4 0.2 f L47 | what
+s050 70.6 0.2 f L54 | what I
+s051 70.7 0.8 f L63 | I want to do. I end up cutting off.
+## 15_DcmOeZcz570 (42.8s)
+s001 0.0 0.2 f L121 | 
+s002 0.2 3.5 f L122 | interestingness is always in the eye of the beholder, but I don't think that
+s003 3.7 0.2 f L123 | that sensationalism
+s004 3.8 3.6 n L222 | sensationalism is the only path to interestingness. Think
+s005 7.4 1.3 i L160 | Think about Game of Thrones.
+s006 8.8 3.7 n L224 | The first couple of seasons were really about developing those characters. And then that fucking abomination
+s007 12.5 0.4 n L92 | abomination
+s008 12.9 0.2 n L91 | abomination
+s009 13.0 1.5 n L87 | of a final season. Every
+s010 14.5 0.2 n L107 | Every
+s011 14.7 0.2 n L115 | Every episode,
+s012 14.9 0.2 n L116 | episode,
+s013 15.1 0.2 n L126 | episode,
+s014 15.3 0.3 n L120 | some over
+s015 15.7 0.2 i L136 | over the
+s016 15.8 0.2 i L146 | the top,
+s017 16.0 0.2 i L149 | top,
+s018 16.2 0.2 i L147 | 
+s019 16.3 0.2 i L148 | huge
+s020 16.5 0.2 i L150 | huge
+s021 16.7 0.2 i L149 | battle
+s022 16.8 0.8 n L158 | battle with dragons and explosions.
+s023 17.7 0.2 n L216 | explosions.
+s024 17.8 0.2 n L240 | explosions.
+s025 18.0 0.2 n L178 | explosions.
+s026 18.2 0.1 n L251 | 
+s027 18.3 0.2 i L221 | It just
+s028 18.5 2.8 i L208 | just kept getting bigger and it meant less and less to me as a viewer.
+s029 21.2 0.9 f L23 | And then I'm rewatching
+s030 22.1 1.2 n L30 | rewatching The Sopranos.
+s031 23.3 0.2 i L216 | That
+s032 23.5 2.7 i L181 | show gets smaller and smaller and it got better and better,
+s033 26.2 0.3 n L23 | but it got
+s034 26.5 1.4 n L33 | less about sensationalism
+s035 28.0 0.7 i L40 | and more about developing
+s036 28.6 0.8 i L24 | developing these characters.
+s037 29.4 0.5 n L34 | characters. And
+s038 29.9 3.2 f L107 | And I think like in retrospect, looking back at the vlog,
+s039 33.1 0.2 n L205 | 
+s040 33.2 3.4 n L175 | interestingness stopped being about sort of the sensational things I was doing and
+s041 36.7 0.1 n L136 | and
+s042 36.8 0.2 i L216 | and much
+s043 37.0 0.2 i L195 | much more
+s044 37.2 0.2 f L163 | more about
+s045 37.4 0.2 f L93 | about
+s046 37.5 1.0 f L67 | sort of the intimacy and
+s047 38.5 1.4 n L59 | and the honesty in
+s048 39.9 2.9 f L105 | in this relationship that you can develop with the audience.
+## 16_DcRNzLIpxbK (72.9s)
+s001 0.0 0.2 f L84 | Content,
+s002 0.2 0.2 f L86 | Content,
+s003 0.3 2.3 f L84 | Content, one way to think about it is its
+s004 2.6 3.3 n L37 | its purpose is not necessarily the transference of an emotion
+s005 6.0 2.5 n L64 | emotion to another human that the creator
+s006 8.5 0.2 n L56 | creator of
+s007 8.6 0.2 n L42 | of
+s008 8.8 0.2 n L59 | of
+s009 9.0 0.2 n L64 | that
+s010 9.1 1.3 n L64 | piece had.
+s011 10.5 2.3 i L166 | The purpose is some intended outcome.
+s012 12.8 1.5 f L84 | That to me, I think of as like content.
+s013 14.3 0.2 f L84 | content.
+s014 14.5 3.3 f L80 | content. So like for Netflix, of course they call it content because
+s015 17.8 1.9 n L25 | because their purpose behind the content is
+s016 19.7 0.2 n L44 | is adding
+s017 19.9 0.2 n L39 | adding
+s018 20.0 2.9 n L37 | new subscribers to the system and increasing revenue. And like, so they
+s019 22.9 0.2 f L85 | they
+s020 23.1 0.2 f L85 | they think
+s021 23.2 0.2 f L86 | think
+s022 23.4 1.1 f L85 | think of it as content. It's
+s023 24.5 6.8 i L182 | It's more commoditized. It's more outcome oriented. It's more trying to achieve something. There's a goal behind it versus
+s024 31.3 3.0 f L75 | versus like when I think about art, I think about, I
+s025 34.3 9.8 i L42 | can never remember if it's Polstoy or Tchaikovsky who basically said art is when the person who's creating the art felt something and wanted to communicate that feeling to another person.
+s026 44.1 4.8 f L76 | And so you, you end up literally transferring that feeling you had into another person. That
+s027 49.0 0.2 f L81 | That
+s028 49.2 0.3 f L81 | is the process
+s029 49.5 0.9 f L85 | process of art.
+s030 50.4 1.6 f L67 | And like that has always stuck
+s031 52.0 1.0 n L78 | stuck with me because my
+s032 53.0 0.1 f L82 | my
+s033 53.2 0.2 f L83 | favorite
+s034 53.4 0.2 f L78 | favorite
+s035 53.5 0.2 f L81 | favorite art
+s036 53.7 0.6 n L104 | art is when
+s037 54.3 0.4 n L38 | I finish
+s038 54.8 0.4 n L36 | finish it and
+s039 55.1 8.0 f L72 | and I feel something. And when I feel something that I think maybe that person who made that thing wanted to get me to understand something in a way that was emotional,
+s040 63.1 4.0 f L59 | emotional, not logical even. And I'm like, I don't know if that's exactly what
+s041 67.2 4.1 f L71 | what they were feeling, but like they told me something emotionally there.
+s042 71.3 0.7 f L83 | That's my favorite art
+s043 71.9 1.0 f L91 | art in the world.
+## 17_DcOcOm7pp-- (64.0s)
+s001 0.0 1.8 f L83 | And I think that's the special thing about YouTube is
+s002 1.8 2.2 i L36 | the relationship that the creator has with their audience
+s003 4.0 0.2 i L49 | is
+s004 4.1 0.6 f L61 | is unique.
+s005 4.8 1.9 f L71 | I've cultivated my YouTube channel
+s006 6.7 4.5 i L54 | to be very much about my creative journey. I'm learning things and I'm trying things and
+s007 11.2 1.3 i L75 | I'm failing at things, but
+s008 12.5 2.0 f L69 | but I'm doing it in front of my audience all the time. There's
+s009 14.5 1.8 f L78 | There's tons of other YouTube creators that do things where
+s010 16.3 1.2 f L78 | it's like, I'm literally learning
+s011 17.5 1.5 f L75 | learning XYZ this week
+s012 19.0 0.2 f L76 | and
+s013 19.1 1.4 f L68 | I'm making a video about that.
+s014 20.5 2.9 n L28 | It's less about that. But it's more me trying to find creative
+s015 23.4 2.8 f L51 | creative fulfillment and chasing this dream and addiction
+s016 26.2 0.8 f L80 | addiction of making
+s017 26.9 1.2 f L84 | things, which I think all
+s018 28.1 5.9 f L67 | all of us creators in one way or another are addicted to some part of the cycle. Some people are addicted to the end result where the
+s019 34.0 2.5 f L73 | the audience gives feedback. I'm addicted,
+s020 36.6 1.9 f L116 | thankfully and horrifyingly,
+s021 38.4 1.4 f L63 | the worst part where I'm pulling
+s022 39.9 2.2 n L44 | pulling all -nighters and I'm working really hard on something
+s023 42.0 0.9 i L98 | something that I don't think I
+s024 43.0 0.7 i L122 | I can do.
+s025 43.7 2.5 i L45 | Because I'm addicted to the feeling of overcoming that doubt. I
+s026 46.2 4.9 i L48 | I entered YouTube coming from a very doubtful place at a really low point in my life. And
+s027 51.1 3.5 f L70 | And so the first bit of that addictive cycle started when I realized,
+s028 54.6 0.1 f L81 | 
+s029 54.7 0.4 f L81 | oh, I can
+s030 55.1 0.8 f L88 | make something and
+s031 55.9 0.3 f L88 | and it's
+s032 56.2 0.6 f L92 | it's mine and
+s033 56.8 0.6 f L69 | and it
+s034 57.4 0.5 f L72 | showcases
+s035 57.9 6.1 f L71 | what I can do. And so that has always been what I chased and thankfully there's been people that resonate with that idea.
+## 18_Da5fDpyJDR3 (60.8s)
+s001 0.0 0.2 f L94 | We are
+s002 0.2 0.2 f L97 | all
+s003 0.4 1.3 f L99 | all naturally born storytellers.
+s004 1.8 1.0 f L103 | storytellers. But
+s005 2.7 1.8 n L218 | But we all start off with impact. We all
+s006 4.5 1.3 i L214 | all kind of start off with a cold over.
+s007 5.9 0.1 i L208 | You'll
+s008 6.0 0.2 i L201 | You'll
+s009 6.2 3.7 i L163 | You'll never believe what happened to me yesterday. Okay, now we've got the impact.
+s010 9.8 0.1 f L128 | 
+s011 10.0 0.2 n L221 | Now we've
+s012 10.2 0.7 n L201 | we've sort of got
+s013 10.9 5.0 n L211 | your attention for a short period of time when we can communicate to make people care where you
+s014 15.9 0.2 f L78 | immediately
+s015 16.2 1.2 f L79 | immediately go into. I
+s016 17.4 3.3 i L222 | want to throw you into my boat with me. I want to find out like the similarities of
+s017 20.8 2.8 i L212 | of us so that you're going to care about what it is that I'm going to say next.
+s018 23.5 0.5 f L66 | You and I,
+s019 24.0 0.3 f L80 | I, if I
+s020 24.3 0.2 f L82 | told
+s021 24.5 0.3 f L76 | you, you
+s022 24.8 0.2 i L202 | won't
+s023 25.0 1.8 i L164 | believe what happened to me yesterday, we
+s024 26.8 1.2 i L160 | we were at this conference. I
+s025 28.0 4.0 i L170 | I was up that escalator that you went up and the thing stopped.
+s026 32.0 3.3 i L96 | Now I'm like, I know you've been up that escalator. We've been on a similar thing. As
+s027 35.2 2.7 i L219 | As soon as I'm relating to an audience and I know that
+s028 37.9 1.2 i L213 | that I've got them, then
+s029 39.1 3.5 n L220 | we can start to go and really hone in on the emotions. You
+s030 42.6 0.8 f L96 | You would start off with global
+s031 43.4 1.0 f L100 | global themes,
+s032 44.4 1.9 i L101 | themes, such as love,
+s033 46.3 0.8 i L101 | such as loss,
+s034 47.1 0.2 i L104 | 
+s035 47.2 0.4 i L104 | death,
+s036 47.7 0.5 i L104 | life.
+s037 48.2 0.8 n L225 | So you start off as
+s038 49.0 5.4 n L212 | wide as possible and then you start to bring it in and bring it in and you bring in your key character and
+s039 54.4 1.8 n L221 | transformation at the end. And that transformation
+s040 56.2 1.0 n L216 | transformation can come through quickly
+s041 57.2 1.4 f L71 | quickly if you want to go through some
+s042 58.7 0.6 f L74 | some sort of
+s043 59.2 1.5 f L80 | CTA at the end. Hmm.
+## 19_DbbITzOpTPi (55.5s)
+s001 0.0 0.2 f L128 | People
+s002 0.2 3.8 f L131 | get really caught up, especially people I meet who are like of a similar creator size to me,
+s003 4.0 3.0 n L28 | where they're like, hey, well, I don't wanna put out something that flops and obviously flops. And I'm like, well,
+s004 7.0 0.2 f L36 | well,
+s005 7.2 0.5 f L55 | my whole
+s006 7.7 0.2 f L59 | whole shit
+s007 7.9 0.9 f L63 | shit is experimental.
+s008 8.8 4.2 f L119 | Like the whole reason we're here is because I was like, I'm gonna keep experimenting, keep trying. And I'm like, you don't ever get any better.
+s009 13.0 4.2 n L28 | people will find their one format, their one video. And a lot of people preach this. I wanna make the same video, find your one thing.
+s010 17.2 2.6 f L118 | That doesn't actually make you interesting. That sets you up for one period of time and
+s011 19.9 0.2 f L116 | and then
+s012 20.0 1.2 f L120 | the end of your success.
+s013 21.2 6.2 f L120 | And I'm like, if you really wanna be interesting, you have to be constantly fishing for what these new things are. You need a couple formats. You have to be able to adapt to what's happening and have people still like you.
+s014 27.5 2.8 i L30 | So I am constantly like, can I do this type of thing? Can I do that type of thing? How do I make
+s015 30.3 0.7 i L36 | make it my own? If
+s016 31.0 2.2 n L35 | If I don't have like two flops on the timeline every week,
+s017 33.2 0.2 n L40 | week,
+s018 33.3 0.2 n L36 | I'm
+s019 33.5 0.2 n L36 | not
+s020 33.7 0.7 n L39 | doing my job.
+s021 34.4 3.1 f L118 | give it some shots. That's the other thing. People will try one thing and it doesn't work. And I'm like, it's four
+s022 37.5 1.7 f L112 | to six each time. I wouldn't like, I
+s023 39.2 0.9 i L112 | I really tried to put travel
+s024 40.1 0.8 n L122 | travel into my content. I
+s025 40.9 0.2 n L112 | I
+s026 41.1 0.2 i L112 | to
+s027 41.2 0.2 i L113 | make
+s028 41.4 0.2 i L114 | make
+s029 41.6 0.2 i L88 | travel
+s030 41.8 0.2 i L90 | travel vlogs.
+s031 41.9 0.2 i L89 | vlogs.
+s032 42.1 0.2 i L87 | Like
+s033 42.2 0.2 n L137 | travel is
+s034 42.5 0.7 n L136 | gonna be a thing for me.
+s035 43.2 0.2 i L87 | Like
+s036 43.3 0.2 i L87 | Like I want
+s037 43.6 0.2 i L88 | this to
+s038 43.8 0.2 f L95 | work.
+s039 44.0 0.2 n L95 | 
+s040 44.2 3.1 f L118 | My first three or four were like, didn't work at all. But five and six started to hit. And then
+s041 47.2 0.2 i L119 | now it's
+s042 47.5 0.2 f L115 | like,
+s043 47.7 0.2 f L86 | I can
+s044 47.8 0.2 i L94 | put
+s045 48.0 0.2 n L124 | up consistent
+s046 48.2 0.3 n L125 | consistent
+s047 48.6 0.8 i L139 | good content. That's
+s048 49.3 0.8 i L121 | the other thing. You gotta like stick
+s049 50.2 0.2 i L117 | stick with
+s050 50.3 0.2 i L114 | with shit.
+s051 50.5 0.2 i L111 | 
+s052 50.7 4.9 f L117 | That's hard. It's all in your head. Everything for creators and internet shit is so in brand owners and creators heads.
+## 20_DZFpIKUJHLE (51.9s)
+s001 0.0 2.4 i L128 | It is so easy to be put into a bucket. There's
+s002 2.4 0.2 f L159 | There's
+s003 2.6 0.2 f L159 | a
+s004 2.8 0.2 f L166 | certain
+s005 3.0 0.2 f L167 | set
+s006 3.2 0.9 f L50 | set of creators that
+s007 4.1 0.2 f L114 | that
+s008 4.2 0.2 f L105 | have
+s009 4.4 0.5 f L103 | really paved
+s010 4.9 0.8 f L51 | paved the path,
+s011 5.8 0.8 i L80 | that have defined a
+s012 6.6 0.2 f L171 | style
+s013 6.8 0.2 f L159 | style for
+s014 6.9 0.2 f L156 | for themselves,
+s015 7.1 0.3 f L162 | themselves,
+s016 7.4 0.2 f L179 | just
+s017 7.6 0.2 i L179 | just as
+s018 7.8 2.6 i L68 | as how I've done with my own style. And even nearing
+s019 10.3 1.8 i L41 | nearing that style, you're
+s020 12.2 0.2 i L99 | put into
+s021 12.4 0.7 i L44 | into a bucket.
+s022 13.1 3.5 f L62 | You're never going to be the next person if you keep falling into that bucket. And
+s023 16.5 1.7 f L84 | that was something that I was very cautious of. How
+s024 18.2 3.4 i L32 | How can I position myself, use all of the parameters that I have close to
+s025 21.6 0.2 i L42 | me,
+s026 21.8 1.6 i L43 | to my advantage, to curate
+s027 23.4 0.2 i L44 | curate
+s028 23.5 2.5 i L50 | curate this brand that is its own bucket? And
+s029 26.0 1.9 i L97 | And that's what I start doing. And obviously, like
+s030 27.9 0.2 f L120 | parameters
+s031 28.1 0.3 f L119 | parameters from
+s032 28.5 0.4 f L115 | speaking Chinese,
+s033 28.9 0.2 f L115 | Chinese,
+s034 29.0 0.6 f L117 | Chinese, living
+s035 29.6 0.2 f L89 | living
+s036 29.8 0.2 f L90 | living in
+s037 30.0 0.2 f L91 | a
+s038 30.1 0.2 f L103 | very
+s039 30.3 0.2 f L107 | very
+s040 30.5 0.2 f L106 | unique
+s041 30.6 0.2 f L115 | unique
+s042 30.8 0.2 f L118 | country
+s043 31.0 0.2 f L122 | country
+s044 31.2 0.2 f L123 | in
+s045 31.4 0.2 f L125 | the world,
+s046 31.5 0.2 f L125 | world,
+s047 31.7 0.2 f L125 | 
+s048 31.9 6.1 i L113 | having seen pretty much every single part in the world, and also just knowing my capabilities of being
+s049 38.0 0.2 f L55 | creative,
+s050 38.2 0.2 n L117 | creative,
+s051 38.4 0.2 n L21 | creative,
+s052 38.5 0.3 i L68 | the
+s053 38.9 0.2 n L51 | businesses
+s054 39.0 0.2 n L20 | businesses
+s055 39.2 0.2 f L154 | that
+s056 39.4 0.2 f L16 | that I
+s057 39.5 0.2 n L178 | run,
+s058 39.7 0.2 n L16 | 
+s059 39.9 0.2 n L80 | how I
+s060 40.1 0.3 n L49 | am with people,
+s061 40.5 0.2 n L24 | people,
+s062 40.6 0.2 n L90 | people,
+s063 40.8 0.2 i L39 | 
+s064 41.0 0.2 n L31 | 
+s065 41.1 0.2 n L78 | multiple
+s066 41.3 0.2 n L11 | multiple
+s067 41.5 0.2 n L136 | languages
+s068 41.6 0.2 n L46 | languages
+s069 41.8 0.2 n L89 | that
+s070 42.0 0.2 n L106 | that
+s071 42.1 0.2 n L46 | I speak,
+s072 42.3 0.2 n L23 | speak,
+s073 42.5 0.3 n L97 | speak, and
+s074 42.8 0.3 n L135 | just like everything
+s075 43.1 0.2 i L82 | everything
+s076 43.3 0.2 i L41 | everything
+s077 43.5 0.2 i L35 | that
+s078 43.6 0.2 n L48 | I have
+s079 43.8 0.2 n L88 | to
+s080 44.0 0.3 i L24 | give to
+s081 44.3 0.2 n L32 | to the
+s082 44.5 0.2 n L109 | world.
+s083 44.7 0.2 f L66 | world.
+s084 44.9 5.1 f L67 | That's what I all put on this whiteboard. And then I just put together this brand. Like, this is Daniel Daylon. This
+s085 50.0 1.9 i L126 | This is what I want to be remembered for.

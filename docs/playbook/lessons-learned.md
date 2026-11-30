@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -395,6 +395,22 @@ Other docs and when to read them: `docs/README.md`.
   Soft materials worked for his taste: cloth whooshes, paper card slides, marker strokes, soft ticks, one low boom on
   the two big words. Script: `projects/reel-13/work/sound/mix_sfx.py` (peak of each sound placed on its event frame).
 
+- **reel-20 v2 notes (cordia style on a TEDx clip).** He swapped every drawn diagram (the golden circle as the spine)
+  for literal visuals: someone on an iPhone, a crowd vs one red coat for "status quo", a MacBook whose screen spells the
+  spoken line word by word. Typed text goes straight on the paper with a vignette, no box. A two-part punch line
+  ("people don't buy what you do, they buy why you do it") gets two scenes, the key phrase of each big. Captions: white
+  with a soft drop shadow on all footage and photos (an auto dark caption over his light shirt was unreadable). He
+  reminded again to use Codex for images. [r20]
+
+- **How he ran reel-20 (a clip of someone else's talk):** "download and transcribe this video" (a YouTube link), then
+  "pick the best parts" with a hard length (30 s), raw cut first with no captions. He chose the full-screen 9:16 crop
+  over the whole 16:9 frame in the middle. For a style edit he asked for the planning table as an artifact with a
+  real reference frame from the style for every scene (`projects/reel-20/plan/build_page.py`), then gave notes per
+  draft time ("at 5 seconds...", "on the 18-second..."). He asks for a **low-res draft after every round of notes**
+  before the full render: offer it by default. He says "use whisper" when he wants it (overrides the Scribe rule for
+  that session; local Mac has no ElevenLabs key). He sends his own stock clips (Adobe Stock 1080x1920 .mov) for
+  B-roll beats and expects them used as the beat's whole picture. [r20]
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
@@ -491,6 +507,15 @@ Other docs and when to read them: `docs/README.md`.
 - **Whisper word times run 0.2 to 0.7 s early on podcast audio (reel-18, mlx large-v3-turbo).** Place cuts from the
   10 ms voice envelope (voiced regions above -40 dB, merged across gaps under 0.12 s), then re-transcribe the joined
   WAV to prove every word survived (it caught a stray "like" before "I've never"). [r18]
+
+- **Old talks from YouTube (reel-20):** a 2009 TEDx upload exists only up to 654x480; take the highest-bitrate format
+  (VP9 606 was 2.5x AV1's bitrate), say the resolution limit at once. A 9:16 crop of 480p is a 4x upscale: Lanczos plus
+  a light unsharp (amount 0.35, sigma 1.4) looked fine on a phone. Follow the face with YuNet
+  (`~/.cache/vibe/face_yunet.onnx`, `cv2.FaceDetectorYN`; the Mac's OpenCV 5 has no Haar cascades), smoothed over
+  1.5 s (`projects/reel-20/work/build.py`). Check every line for a camera cut to the wide shot: the key line
+  ("People don't buy what you do") sat on the wide shot, so the same line said later on a medium shot was used.
+  Whisper word times on a long talk drifted up to 0.5 s: cut from speech runs on the WAV envelope, never from word
+  times. [r20]
 
 ## 4. Cut-outs (mattes)
 - **No single model does it all.** Compare on the actual image before committing: [r03]
@@ -724,6 +749,22 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   4 words, so no orphan "hai." chunk. Narration box with the spoken word inverted (paper on ink). During spoken lists
   the item box (counter + text + red tick on its last word) is the caption. [r12]
 
+- **cordia titles over a light shirt need a normal blend, not screen (reel-20).** cordia screen-blends off-white caps
+  onto dark shirts; on a light salmon shirt they turned into grey ghosts. Luma-key the black "key" page and lay it OVER
+  the A-roll with a soft dark shadow (blur 22 of the alpha, 72 %), titles #F7F4F2; coloured words (red WHY) keep their
+  colour. Code: `overlay: "over"` in `projects/reel-20/work/compose.py`. On light paper set the caption `dark` colour to
+  ink (#1B1A1A); white captions vanish there. [r20]
+- **Word behind the speaker needs a head smaller than the frame (reel-20).** In a tight 9:16 crop of a 480p talk his
+  head filled the width and hid half of DIFFERENT. Check this in the stills; it works when the head covers under about
+  a third of the word. [r20]
+
+- **Captions he wants (reel-20 v3 note):** the whole sentence (or a natural half of it) on one line, each word fading
+  in as it is spoken, Inter Bold 42 with a soft drop shadow. Set the line breaks by hand (`caption.lines` in the plan,
+  `reveal` mode in `projects/reel-20/work/compose.py`); automatic splitting broke lines like "Everything we do, we".
+  Word starts must sit on the voice: after every pause, snap the word to the first speech run. [r20]
+- **cordia "grunge" on stills/B-roll (reel-20):** moving grain, a few dust specks, an occasional faint scratch, lifted
+  blacks, slight warm tint and desaturation (`grunge()` in `projects/reel-20/work/compose.py`). He asked for "slight". [r20]
+
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
   cross-correlation against audio decoded from the start. [r02]
@@ -846,6 +887,15 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   study measured (re-uploads, another editor's cut, 29 % full screen, median scene 1.42 s) in minutes. Read reels from
   the overview sheets (one tile per scene). Settle layout numbers over many frames: one frame or a guess gave the
   FULL caption 100 px too high and the strip corner radius twice too big in the hand-made Kallaway skill. [style]
+- **cordia study (2026-11-29), the second child, `edit-like-cordia`.** (1) A top account can be an *editor*: cordia's 19
+  reels have 19 different speakers, so the style is the editor's toolbox; per-client choices (accent colour, light vs
+  dark) must be fixed with him: he chose light paper as the default and one red accent #B4302F. (2) No fixed grid in
+  this style: the only fixed element is the small caption, and its height is set per reel (y 1272 in 7 reels, ~980 in 5),
+  so measure it per reel, not as one median. (3) Fonts: compare candidates at the measured cap height and width
+  (Oranienbaum looked right but was 22 % too wide; Instrument Serif at scaleX .95 landed within 8 px). (4) Titles over
+  the A-roll and words behind the speaker needed two new compose options (`overlay: "screen"`, `front: true`); the panel
+  draws those scenes on pure black. (5) A page copied by `new_page.sh` keeps its own `style.css`: re-copy after editing
+  the kit's CSS or the test renders the old look. (6) Sound was not measured in the study: do it on the first edit. [style]
 - Stills first, every time (contact sheet every 2.5 s + full-size changed frames), plus a short low-res draft clip when
   timing matters. For reel-03 the user approved from stills + a 2.6 s draft of the changed range. [all]
 - Style the key moments first (hook word, flurry, the special effect, the punch word), send stills + a short motion
@@ -1004,9 +1054,53 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Local Mac sessions (2026-11-27).** No cloud proxy here: ElevenLabs calls get 401 until the user stores a key on
   the Mac (tools need an `ELEVENLABS_API_KEY` fallback, not yet built). Codex: the account has device code sign-in
   off, so use plain `codex login` (browser). Tools installed to `~/.local/bin` (codex, yt-dlp, ffmpeg from
-  imageio-ffmpeg) and `mlx-whisper`. The gh account signed in here (seraphae-frogg) cannot push to the repo. [r18]
+  imageio-ffmpeg) and `mlx-whisper`. The gh account signed in here (seraphae-frogg) could not push on reel-18; on reel-20 (2026-11-29) `git push` worked. [r18][r20]
+
+- **Timing from Whisper on a cut is not enough (reel-20).** Whisper on the cut put "Meh" 0.3 s early and a lone "a"
+  before a cut (a one-word caption). Time rows and title words from speech runs measured on the source WAV, mapped
+  through the cut pieces. A title word that lands under 1 s before its scene ends: move the scene boundary into the
+  next pause instead (THINK DIFFERENT held to 23.25 s). [r20]
+- **Panel pages on the Mac without Node (reel-20):** headless Chrome per frame (`projects/reel-20/work/render_panel.py`,
+  frames named by index, 8 in parallel, about 1 s per frame) and a compose copy that reads PNG frames (`panel_dir`,
+  `matte_dir`). Matte only the frames a `behind` scene needs with `tools/style_study/mac_matte.swift` (92 frames, 16 s).
+  `data-cam` / `data-keys` are JSON: write 0.98, never .98, or the whole page stays black. [r20]
+
+- **Sound on the local Mac (reel-20):** Openverse downloads from Freesound work here (403 only from the cloud IP); run
+  `tools/openverse_sfx.py` with `SSL_CERT_FILE=~/.cache/vibe/mac-roots.pem`. A TEDx source voice sat at about -32 dB
+  speech RMS: mix at source level, then two-pass ffmpeg loudnorm to -14 LUFS / -1 dBTP. Mix code:
+  `projects/reel-20/work/mix.py` (peaks on frames, ducking keyed from the voice, 9 kHz-ish low-pass + soft limiter). [r20]
+- **Headless Chrome can hang on one frame (reel-20):** one screenshot stalled 10 minutes and held the whole panel render.
+  Give every Chrome call a timeout and retry once (`projects/reel-20/work/render_panel.py`). [r20]
+
+- **After Effects export of a cordia-style reel (reel-20).** Frame-exact talk pieces need whole-frame maths plus a
+  +0.4 frame aim (AE read 29.97 footage at 29.97 and rounded two pieces a frame late); YouTube VP9/AV1 must be
+  transcoded to H.264 first; page titles are measured from the page (`mg/panel/measure.html`), not retyped; the
+  fonts must be installed for AE. Dynamic loudness normalisation can't be rebuilt in AE (about 4.5 LU quieter). Detail:
+  `tools/ae_export/README.md`, project notes `projects/reel-20/ae/README.md`. [r20]
+
+- **After he edits the .aep by hand, never rebuild it (reel-20).** Add new things with a small add-only DoScript
+  (`projects/reel-20/ae/add_showcase.jsx`: checks the open file, wraps in an undo group, replaces only its own comp,
+  never saves) so his unsaved timeline tweaks stay. Before/after showcase in his reference style: light grey paper
+  (246 centre, 162 top-left, about 185 bottom corners), raw cut 360x640 at (51, 644) labelled "before", final 540x960
+  at (451, 427) labelled "after" (Inter SemiBold 52 / 60, near black), 28 px rounded corners, handle centred at y 1521.
+  `saveFrameToPng` works on an unsaved project (aerender needs it saved). [r20]
+
+- **Low-res draft of a page-based edit (reel-20):** render the panel only where a segment uses it, every 3rd frame,
+  plus 4 frames at every scene boundary (the PNG reader falls back to the previous frame, which crossed scene edges
+  and flashed black or the wrong title for 2 frames until edge frames were added); delete panel frames older than the
+  page before reusing them. Compose at full size, then scale to 540x960 crf 26: about 2.3 MB for 29 s, 4 to 6 minutes
+  in all. Check every scene edge for near-black frames and the voice at 0 ms before sending. [r20]
+- **Stock clips:** find the action by frame differences (the MacBook lid opens 1.7 to 3.5 s into the clip) and start
+  the clip so the action fills the scene. 25 fps stock plays fine through compose's fps filter. [r20]
 
 ## 9. Delivery and quality
+- **Instagram "AI info" label = C2PA tags from Codex images.** Every Codex / ChatGPT image carries OpenAI Content
+  Credentials (C2PA: "made with ChatGPT", trainedAlgorithmicMedia), and After Effects copies them into its renders
+  (ffmpeg encodes drop them). Instagram reads them and labels the reel. The label is accurate, so never strip the tags;
+  if he wants no label, replace the AI image with real footage (reel-20: the Codex crowd became Adobe Stock 563426743).
+  Check a file: `grep -a -c -i -E 'c2pa|jumb|trainedAlgorithmic' file` (Codex PNG 26 hits, clean video 0). When a beat
+  could use Codex for a photoreal scene, tell him up front that it brings the AI label; Adobe Stock or his own footage
+  doesn't. [r20]
 - File sizes with per-frame grain (1080x1920): reel-03, 22.2 s: crf 14 = 65 MB, crf 20 = 33 MB, crf 22 = 25 MB.
   reel-02 paper grain, 45 s: crf 18 = 435 MB, crf 25 = 57 MB. Grain is the size driver. [r02][r03]
 - crf 20 vs 22 measured 98.6% vs 98.2% SSIM to the master: invisible on a phone. Instagram re-encodes to about 3 to 5 Mbps,
@@ -1057,8 +1151,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (contrast 22, master black 0.012: about 1 level off). Checks: `saveFrameToPng` test frames vs the Python compositor,
   an aerender of a short range frame by frame, audio cross-correlated with the mix (0 ms, -59 dB residual). Gotchas:
   text layer positions are 3D (tangent arrays need 3 values); removing all time-remap keys fails (set values on the
-  existing keys); AE writes Auto-Save folders and logs next to the .aep, so ignore them in git. Code:
-  `projects/reel-18/ae/`. [r18]
+  existing keys); AE writes Auto-Save folders and logs next to the .aep, so ignore them in git. A stand-in (placeholder) layer
+  has no audio, so skip audio keys on it; if AE shows a dialog, osascript waits until it closes. Now the shared tool
+  `tools/ae_export/` + `ae-export` skill (2026-11-29, he asked to make it shared); reel-18 build:
+  `projects/reel-18/ae/make_manifest.py`. [r18]
+
+- reel-20 sizes (1080x1920, 28.95 s, grain only on one 3 s shot): crf 18 = 40 MB; two-pass 7.5 Mbps + AAC 256k =
+  28.0 MiB, SSIM 0.990 to the crf 18 file (the send version). Before/after showcase from After Effects: lossless 3.1 GB,
+  crf 18 = 16 MB. A quiet TEDx voice (-32 dB speech) needed two-pass loudnorm to reach -14 LUFS. [r20]
 
 ## 10. Mistakes made (so they never repeat)
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]
@@ -1122,4 +1222,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   assumed; check spacing on a full-size crop. My caption matcher treated "is" as "I" and an item time clamped words
   late; match words exactly and never clamp a word to a hand-set time. BSD `sed` does not take GNU `0,/re/`
   addresses on the Mac. [r18]
-
+- **reel-20 mistakes.** (1) Measured page text before the web fonts loaded (hidden scenes don't request fonts), so
+  every serif width was wrong: `document.fonts.load('400 100px "Serif"')` first, with the family quoted. (2) Wrote
+  `.98` in a `data-cam` JSON and the whole page rendered black. (3) An entrance (WHAT YOU DO, 0.6 s from 26.62) still
+  fading when its scene ended at 27.18: every `data-in + dur` must end at least 0.3 s before its scene ends. (4) Draft
+  frames reused across scene edges flashed a wrong frame (fixed with edge frames). (5) After Effects talk pieces a
+  frame late (fractional starts, 29.97 vs 30000/1001): whole-frame maths + 0.4. (6) Placed a caption word before a
+  cut (a lone "a"): words that cross a cut belong to the next line. [r20]

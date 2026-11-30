@@ -11,9 +11,9 @@ folder and add one line to `docs/README.md`. The two guides are the source of tr
   to name shots in footage requests, plan a gym shoot, tag the user's gym clips and order gym B-roll.
 
 The skills in `.claude/skills/` are the playbooks per video type (`vibe-editing-system` picks the type; `vibe-talking-head`
-for talking-head footage; `edit-like-kallawaymarketing` for education reels in the kallawaymarketing look (top title, one graphic per line, him in a rounded bottom strip with his head popping out); `style-to-skill`, the parent skill that studies any ~20 reels of one creator and writes a new `edit-like-<creator>` skill; `vibe-mini-vlog` for mini vlogs / day in my life with the camcorder overlay pack, vertical by
+for talking-head footage; `edit-like-kallawaymarketing` for education reels in the kallawaymarketing look (top title, one graphic per line, him in a rounded bottom strip with his head popping out); `edit-like-cordia` for podcast / interview clips in the cordia look (full talking head, punch words as huge serif caps on the chest or behind him, examples as cards on light paper); `style-to-skill`, the parent skill that studies any ~20 reels of one creator and writes a new `edit-like-<creator>` skill; `vibe-mini-vlog` for mini vlogs / day in my life with the camcorder overlay pack, vertical by
 default; `lemo-opuscar` for animated explainers and short films in one of 99 code-made film styles or the user's own;
-`voxel-reels` for blocky 3D cartoon dialogue reels, him as a voxel character plus a sidekick; `reanimate` to copy an animation from a reference reel, clip or site and measure the copy against it; `session-handoff` to write a full handoff of the chat into the repo so a new session continues with nothing lost; `photo-parallax` for Vox-style 2.5D camera moves that make a still photo feel like video; `timeline-editor` for the web timeline of every video, where he sees every track, trims cuts himself and pins notes; the 15-skill motion graphics pack, led by `vox-explainer` for Vox-style torn-paper explainers and `motion-effects` for premium UI, data and type effects). Follow the workflow below for the order of work, and the matching skill for the techniques.
+`voxel-reels` for blocky 3D cartoon dialogue reels, him as a voxel character plus a sidekick; `reanimate` to copy an animation from a reference reel, clip or site and measure the copy against it; `session-handoff` to write a full handoff of the chat into the repo so a new session continues with nothing lost; `photo-parallax` for Vox-style 2.5D camera moves that make a still photo feel like video; `adobe-stock` to find and license Adobe Stock photos and clips from his account; `timeline-editor` for the web timeline of every video, where he sees every track, trims cuts himself and pins notes; `ae-export` to hand any finished edit over as an After Effects project with every layer editable; the 15-skill motion graphics pack, led by `vox-explainer` for Vox-style torn-paper explainers and `motion-effects` for premium UI, data and type effects). Follow the workflow below for the order of work, and the matching skill for the techniques.
 
 ## The workflow (every video)
 1. **Workspace:** one project folder per video under `projects/<name>/` (`new_project.py`). Check tools and do a short test render.
@@ -44,6 +44,7 @@ default; `lemo-opuscar` for animated explainers and short films in one of 99 cod
 12. **Export:** render the approved edit, then open the actual MP4 and check start, end, captions, framing, voice, music,
     effect timing and no black frames. Deliver it with SendUserFile. Commit and push the editable project (source,
     brief, transcript, asset list, revision notes, render instructions). Report any blocked step honestly.
+    Then hand it over as an After Effects project (`ae-export` skill, rule below).
 
 Revisions: never re-render the whole video for a local note. Render only the affected time range
 (`Stage.render(..., start=a, end=b)` widened to whole seconds), splice it into the previous master, then
@@ -195,6 +196,18 @@ named `<project>-final.mp4`.
   and time-pinned notes save to the page database. Make it once the rough cut exists, republish it with every
   version, and when he says "done" read `edits/current` and `notes` with ArtifactData, restate, apply, then clear
   them. Code: `tools/timeline/`. First use: reel-13 (https://claude.ai/artifact/A7KL71kEmBsgwF6a57nTiF).
+- **After Effects handover (user rule, 2026-11-29):** he wants every finished video as an After Effects project he
+  can keep editing by hand, with control of every layer. Load the `ae-export` skill and use `tools/ae_export/`
+  (README there): `projects/<name>/ae/make_manifest.py` describes the layers from the edit's own data (one layer per
+  clip piece and punch-in, one text layer per caption word with its keyframes, cards as precomps, grade as an
+  adjustment layer, music ducking as keyframes, each SFX), `ae.run` builds and saves the `.aep` in his After Effects
+  (local Mac, AE 2027), and it is checked against the video (frames within about 2 levels, audio identical) before he
+  gets it. Cloud sessions send the bundle (`collect="small"`) for him to run. Reference: reel-18.
+- **Adobe Stock (user rule, 2026-11-30):** his Adobe Stock account is connected through the Adobe connector. When a beat
+  needs real footage or a real photo he didn't film (places, crowds, products, 4K B-roll), load the `adobe-stock` skill.
+  Searching is free; license only after his own yes to the exact asset IDs (it costs credits and can't be undone).
+  Downloads go to `projects/<name>/assets/stock/`, logged in `STOCK.md` (committed); the media is gitignored and is
+  re-downloaded by ID for free, never licensed twice. If the connector isn't signed in, tell him and stop.
 - **Rendering with HyperFrames:** `HYPERFRAMES_BROWSER_PATH` is set by the session start hook
   (the newest `/opt/pw-browsers/chromium_headless_shell-*` headless shell; `-1243` on 2026-11-13). CLI: `npx hyperframes@0.8.150`.
 - **Web/shader renders (`templates/web/render.mjs`):** never run `npx playwright install`. Chromium is preinstalled
@@ -423,6 +436,32 @@ Learned on reel-13 (2026-11-28/29), a bulking-series episode 0 in the Kallaway l
 Learned on the timeline editor (2026-11-27):
 - **He wants to see inside the edit, not just the output:** every video gets the timeline page (`timeline-editor`)
   once the rough cut exists, updated with every version; his trims and notes there are review notes like any other.
+
+Learned on the After Effects export (2026-11-29):
+- **A .aep is built by script, not written:** ExtendScript run in his After Effects through `osascript ... DoScriptFile`
+  builds and saves it. Rebuild code-only grades with Brightness & Contrast + Levels and fit them on frames; bake
+  code-only looks (halftone, paper, vignette) as still layers. Check frames, a short aerender and the audio before
+  handing it over. Tool and gotchas: `tools/ae_export/README.md`.
+
+Learned on the cordia style study (2026-11-29), the second style-to-skill child:
+- **A creator account can be an editor:** cordia posts other people's clips, so study the editor's toolbox across
+  speakers, and ask him which per-client choices to fix (he chose light paper and one red accent #B4302F).
+- **Titles over the A-roll and words behind him** are compose layouts now (`overlay: "screen"`, `front: true` in
+  `tools/style_study/base_kit/compose.py`). Pick fonts by width at the measured cap height, not by eye.
+
+Learned on reel-20 (2026-11-29), a 30 s Simon Sinek TEDx clip in the cordia look (first full cordia edit, local Mac):
+- **Offer a low-res draft after every round of notes** (he asked each time): panel every 3rd frame + exact frames at
+  every scene edge, 540x960, a few minutes. Every entrance must finish 0.3 s before its scene ends.
+- **Literal visuals over drawn diagrams:** he replaced the golden-circle diagrams with an iPhone clip, a crowd vs one
+  red coat (Codex) and a MacBook clip with the line on it. Use his stock clips as the whole picture of a beat.
+- **Captions: one line per sentence, words fade in as spoken, white Inter Bold 42 with a soft drop shadow** (hand-set
+  lines, word starts snapped to speech after pauses). Over a light shirt, titles go OVER with a shadow, never screen.
+- **Cut and time from the voice envelope, not Whisper words** (up to 0.5 s off on a long talk); check each line for a
+  camera cut to a wide shot and take the same line from a better shot.
+- **After Effects:** frame-exact needs whole-frame maths + 0.4 frame aim; once he edits the .aep by hand, only add
+  with add-only scripts (`projects/reel-20/ae/add_showcase.jsx`), never rebuild or save for him.
+- **Codex images bring Instagram's "AI info" label** (OpenAI C2PA tags, which After Effects carries into renders).
+  Say so before using a photoreal Codex image; to remove the label, swap it for real footage (Adobe Stock), never strip tags.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short

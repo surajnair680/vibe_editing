@@ -35,6 +35,8 @@ one line below. Don't nest deeper than these three folders.
   github.com/charlie947/motion-graphics-skills (MIT), with house rules on top. Rendered with `tools/seek_render.mjs`.
 - `.claude/skills/photo-parallax/`: Vox-style 2.5D parallax that makes a still photo feel like video (depth layers,
   patched holes, slow camera), with `tools/parallax.py`. Learned from the reel "How Vox makes images look like videos".
+- `.claude/skills/adobe-stock/`: find, license and download Adobe Stock photos and clips from his account into a project
+  (house rules on top of the Adobe connector's stock skill; licensed IDs logged in `assets/stock/STOCK.md`).
 - `.claude/skills/vibe-wrap-up/`: run at the end of every session (`/vibe-wrap-up`): reviews the session, explains what was
   learned and writes it into `playbook/lessons-learned.md` and `CLAUDE.md` for all future sessions.
 - `projects/<reel>/`: each video's brief, RENDER.md and code. The lessons file points to reusable recipes there.

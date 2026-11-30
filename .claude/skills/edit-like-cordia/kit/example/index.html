@@ -1,0 +1,70 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<title>cordia-style kit demo (15 s)</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+<!-- Six measured cordia moments, rebuilt with the kit (positions from studies/cordia/hires, see rules/layout.md).
+     .ph placeholders stand for his clips and photos; swap them for <img>/<canvas data-seq> in a real edit.
+     "key" scenes are drawn on pure black: compose.py screen-blends them over the talking head (layout "title" / "behind"). -->
+</head>
+<body>
+
+<!-- 1. Title over A-roll (04-title-over-aroll): lead-in + huge condensed caps, lower third. 0 to 2.5 s -->
+<section class="scene key" data-start="0" data-end="2.5">
+  <div class="abs lead" style="left:166px; top:1272px" data-in="0" data-anim="soft">and it's so</div>
+  <div class="abs center-x" style="top:1352px">
+    <span class="caps" style="font-size:406px; color:var(--title)" data-base="scaleX(.95)" data-in="0.35" data-anim="blur">Heavy</span>
+  </div>
+</section>
+
+<!-- 2. Word behind the speaker (06-word-behind-speaker): cream caps top, his head in front (layout "behind"). 2.5 to 5 s -->
+<section class="scene key" data-start="2.5" data-end="5">
+  <div class="abs center-x" style="top:124px; padding-right:58px">
+    <span class="caps" style="font-size:487px; color:var(--cream)" data-base="scaleX(.95)" data-in="2.5" data-anim="soft">Love</span>
+  </div>
+</section>
+
+<!-- 3. Clip card + number + caps label (08-clip-card-carousel). 5 to 7.5 s -->
+<section class="scene paper" data-start="5" data-end="7.5">
+  <div class="canvas" data-cam='[[5,1,0,0],[7.5,1.03,0,-10]]'>
+    <div class="clipcard" style="left:324px; top:136px; width:440px; height:743px" data-in="5" data-anim="soft">
+      <div class="ph"><div class="tag">HIS CLIP</div><div class="lab">example reel</div></div></div>
+    <div class="num" style="left:455px; top:972px" data-in="5.3" data-anim="soft">1</div>
+    <div class="abs center-x label" style="top:1175px; line-height:.925">
+      <span class="caps w1" style="font-size:154px; color:var(--label)">The visual</span><br>
+      <span class="caps w1" style="font-size:154px; color:var(--label)">hook</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Numbered fill-in list (12-numbered-checklist): #1 writes in, head stickers between rows 2 and 3. 7.5 to 10 s -->
+<section class="scene paper" data-start="7.5" data-end="10">
+  <div class="list-row" style="top:228px"><span class="n">#1</span><span class="line"></span>
+    <span class="w" data-in="7.9" data-anim="type">Cold open</span></div>
+  <div class="list-row" style="top:432px"><span class="n">#2</span><span class="line"></span></div>
+  <div class="ph" style="left:190px; top:700px; width:270px; height:330px; border-radius:50%" data-in="7.5" data-anim="soft"><div class="tag">HEAD</div></div>
+  <div class="ph" style="left:640px; top:700px; width:250px; height:330px; border-radius:50%" data-in="7.6" data-anim="soft"><div class="tag">HEAD</div></div>
+  <div class="list-row" style="top:1165px"><span class="n">#3</span><span class="line"></span></div>
+  <div class="list-row" style="top:1369px"><span class="n">#4</span><span class="line"></span></div>
+</section>
+
+<!-- 5. Photo card + name label (09-photo-card-name) + a sans / italic serif line. 10 to 12.5 s -->
+<section class="scene paper" data-start="10" data-end="12.5">
+  <div class="abs center-x namelabel" style="top:212px">Your name</div>
+  <div class="photo" style="left:176px; top:404px; width:778px; height:828px" data-in="10" data-anim="blur">
+    <div class="ph"><div class="tag">PHOTO</div><div class="lab">him at the desk</div></div></div>
+  <div class="abs" style="left:123px; top:1262px; font:400 75px/1.2 'Inter'; color:var(--ink); letter-spacing:-.02em" data-in="10.4" data-anim="soft">
+    Visually <span class="ital" style="font-size:84px">appealing</span></div>
+</section>
+
+<!-- 6. Dark paper + glow title + head sticker (16-dark-glow-title). 12.5 to 15 s -->
+<section class="scene ink" data-start="12.5" data-end="15">
+  <div class="ph" style="left:424px; top:311px; width:212px; height:276px; border-radius:46%" data-in="12.5" data-anim="soft"><div class="tag">HEAD</div></div>
+  <div class="abs center-x glow" style="top:929px; line-height:1.09">
+    <span class="caps w1" style="font-size:365px" data-base="scaleX(1)" data-in="12.6" data-anim="soft">Down</span><br>
+    <span class="caps w1" style="font-size:365px" data-base="scaleX(1)" data-in="12.8" data-anim="soft">On <i class="ital">it</i></span>
+  </div>
+</section>
+
+<script src="stage.js"></script>
+</body></html>

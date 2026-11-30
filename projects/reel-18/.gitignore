@@ -27,7 +27,8 @@ work/render/*.log
 ae/assets/
 ae/check/
 ae/*.aep
-ae/build_reel18.jsx
+ae/build.jsx
+ae/manifest.json
 ae/build_log.txt
 ae/Auto-Save/
 ae/*Logs/
