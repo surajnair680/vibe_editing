@@ -1248,3 +1248,6 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **His taste on punch words (reel-21):** big caps words come straight up from below like the small
   words, never diagonally from a corner and never scaling in, even when the reference does that.
   Outlined ghost copies under them are fine.
+- **"Keep the sfx subtle" (reel-21):** over a talking clip with music, impacts about 10 dB under the voice
+  and whooshes, pops and risers about 13 to 16 dB under (measured over each cue's stretch). A first pass
+  with impacts 3 to 4 dB under the voice was too present. Code: `projects/reel-21/work/sfx_mix.py`.
