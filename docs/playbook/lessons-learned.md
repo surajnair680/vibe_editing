@@ -1251,3 +1251,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **"Keep the sfx subtle" (reel-21):** over a talking clip with music, impacts about 10 dB under the voice
   and whooshes, pops and risers about 13 to 16 dB under (measured over each cue's stretch). A first pass
   with impacts 3 to 4 dB under the voice was too present. Code: `projects/reel-21/work/sfx_mix.py`.
+- **reel-21 workflow notes (YouTube podcast clip, local Mac):** scout a long episode for free with YouTube's
+  auto captions (`yt-dlp --write-auto-subs --sub-format json3`) and pick the moment before paying for any
+  transcription. Pinterest links download with `yt-dlp --compat-options no-certifi` plus
+  `SSL_CERT_FILE=~/.cache/vibe/mac-roots.pem` (Zscaler). Word snapping must never chain-push later words
+  (it drifted "change" 0.2 s late); snap to a nearby onset or take the neighbours' median correction
+  (`projects/reel-21/work/align_words.py`). Licensing through the Adobe connector needs his explicit yes to
+  the exact ID or the app blocks it; for a track he already licensed, he can download it and drop it in.
