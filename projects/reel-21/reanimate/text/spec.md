@@ -73,3 +73,21 @@ arrives a different way (rise, slide left, slide right, punch, letters, digits) 
 Limits found: the tracker needs one word that ends up sharp and alone in its box. For word groups
 and letter-by-letter builds (KAMPUS!, 100%) the check is the frame sheet plus a per-letter frame
 count read by eye.
+
+## 6. Sample v2 results (2026-12-01, `out/samples/text_style_sample_v2.mp4`)
+Entrances now: list words RISE, "is to run that" word by word, BACKWARDS LETTER BY LETTER, "behavior,"
+SLIDES from the left and "thoughts." from the right, BEHAVIOR PUNCHES from below-left with ghosts,
+thoughts / feelings / and perceptions SLIDE from the left and keep drifting, "follow." RISES, last frame
+held 0.8 s for the fade to black. Parameters in `work/text_fx.py` (ENTER, DRIFT).
+
+`check.py` round 1 failed the distances (rise 0.26 h vs 0.63 to 1.27 h). Round 2 (rise 2.0 h, punch 1.1 h
+from below and 0.35 h from the left, opacity full at about 60 % of the move):
+
+| Pair | duration | direction | distance | easing (half time) | hold drift |
+|---|---|---|---|---|---|
+| ISTALGAN vs BEHAVIOR (punch) | PASS 250 / 250 ms | PASS | PASS 0.49 / 0.53 h | PASS 0.60 / 0.66 | PASS |
+| allaqachon vs follow. (rise) | PASS 292 / 209 ms | PASS | 1.27 / 0.77 h (fail vs this word, inside the reference's own range 0.63 to 1.27) | 0.68 / 0.58 (just under) | PASS |
+| Yiroqda vs sensation (rise) | tracker lost the word under his hand: checked on the frame sheet instead (rises and sharpens like the reference) |||||
+| Hujjatini vs behavior, (slide) | tracker lost the word next to "thoughts.": checked on the frame sheet (slides in from the left about 1 word height while sharpening) |||||
+
+Frame sheet: `compare_v2.jpg` (reference row above ours, 42 ms per frame).

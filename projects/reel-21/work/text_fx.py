@@ -1,14 +1,18 @@
-"""reel-21 text layer, in the look of the Pinterest reference (refs/ref1.mp4).
+"""reel-21 text layer v2: varied entrances measured from the Pinterest reference.
 
-Measured from the reference (23.976 fps, 720x1280, scaled to 1080x1920 here):
-- every word appears on the frame it is spoken: blur-in about 7 frames (0.29 s), gaussian blur
-  from heavy to sharp, opacity 0 -> 1, slight scale down (1.10 -> 1.00), small upward drift
-- exit: blur-out about 5 frames (blur up, opacity down), shortly before the next phrase lands
-- hierarchy: one big white neo-grotesk word (Helvetica Neue Medium, tight tracking) with small
-  supporting words in amber light italic (#E9A440), or a light white line
-- punch words: heavy condensed caps (Anton) with a bigger blur-in and 3 outlined "ghost" copies
-  stacked under it that fade down (ISTALGAN, KAMPUS!, HAMYONBOP in the reference)
-- text sits in the empty space on the chest, never on the face
+Spec and numbers: reanimate/text/spec.md. Distances are in word heights (h = cap height of the word).
+Entrances (all with blur and opacity going 0 -> 1 while they move):
+  rise    from 2.0 h below, 9 frames, ease-out (power 2.5: ~51/82/97 % at 25/50/75 %)        ref E1
+  slide   from 1.6 h left or right, 7 frames, ease-out, then keeps drifting 0.5 h/s           ref E2 + H1
+  punch   Anton caps from 1.1 h below and 0.35 h left at 0.93x, heavy blur, 10 frames,
+          ease-out (power 2), outlined ghost copies 0.2 s after it lands                       ref E4
+  (opacity reaches full at about 60 % of the move, as in the reference: the word is seen travelling)
+  (h = cap height; v2 round 1 used 0.9 / 1.2 / 0.8 h and failed the distance check, see check.py)
+  letters each letter grows up from the baseline, tall and narrow then full width,
+          1 frame stagger, 4 frames per letter                                                 ref E5
+  fade    small word sharpens in place, 3 frames (word-by-word lines)                          ref E7
+Holds: rise and punch words float up 0.12 h/s, slides keep drifting their way.                ref H1/H2
+Exit: blur-fade in place over 3 frames (125 ms).                                               ref X1
 """
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
@@ -16,12 +20,13 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = "/Users/seraphae/Desktop/vibe_editing"
 HN = "/System/Library/Fonts/HelveticaNeue.ttc"
 FONTS = {
-    "medium": (HN, 10), "light": (HN, 7), "light_it": (HN, 8), "thin": (HN, 12),
+    "medium": (HN, 10), "light": (HN, 7), "light_it": (HN, 8),
     "anton": (f"{ROOT}/.claude/skills/vox-explainer/example/fonts/Anton-400.ttf", 0),
 }
 WHITE = (255, 255, 255)
 AMBER = (233, 164, 64)
 FPS = 24000 / 1001
+F = 1 / FPS
 
 
 def font(name, size):
@@ -29,15 +34,22 @@ def font(name, size):
     return ImageFont.truetype(p, size, index=i)
 
 
+def text_width(text, fname, size, tracking=0.0):
+    f = font(fname, size)
+    return sum(f.getlength(ch) + tracking * size for ch in text)
+
+
+def cap_height(fname, size):
+    return font(fname, size).getbbox("H")[3] - font(fname, size).getbbox("H")[1]
+
+
 def sprite(text, fname, size, color, tracking=0.0, stroke=0):
-    """RGBA sprite of one word, padded so blur has room. Returns (img, (ax, ay)) where ax/ay is the
-    left edge / baseline offset inside the sprite."""
+    """RGBA sprite, padded for blur. Returns img and (left, baseline) inside it."""
     f = font(fname, size)
     pad = int(size * 0.6)
     asc, desc = f.getmetrics()
-    w = int(sum(f.getlength(ch) + tracking * size for ch in text)) + 2 * pad
-    h = asc + desc + 2 * pad
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    w = int(sum(f.getlength(ch) + tracking * size for ch in text)) + 2 * pad + 2 * stroke
+    im = Image.new("RGBA", (w, asc + desc + 2 * pad), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     x = pad
     for ch in text:
@@ -49,30 +61,46 @@ def sprite(text, fname, size, color, tracking=0.0, stroke=0):
     return np.array(im), (pad, pad + asc)
 
 
-def text_width(text, fname, size, tracking=0.0):
-    f = font(fname, size)
-    return sum(f.getlength(ch) + tracking * size for ch in text)
-
-
-def ease_out(u):
+def ease(u, p):
     u = min(max(u, 0.0), 1.0)
-    return 1 - (1 - u) ** 3
+    return 1 - (1 - u) ** p
 
 
-class El:
-    """One word on screen. x = left edge, y = baseline (1080x1920 frame)."""
+def composite(frame, im, x0, y0, op):
+    H, W = frame.shape[:2]
+    h, w = im.shape[:2]
+    xa, ya, xb, yb = max(x0, 0), max(y0, 0), min(x0 + w, W), min(y0 + h, H)
+    if xa >= xb or ya >= yb or op <= 0.003:
+        return
+    s = im[ya - y0:yb - y0, xa - x0:xb - x0].astype(np.float32)
+    a = s[..., 3:4] / 255.0 * op
+    roi = frame[ya:yb, xa:xb].astype(np.float32)
+    frame[ya:yb, xa:xb] = (roi * (1 - a) + s[..., 2::-1] * a).astype(np.uint8)
 
-    def __init__(self, text, fname, size, color, x, y, t_in, t_out, tracking=0.0, punch=False,
-                 stroke=0, alpha=1.0, dur_in=None, dur_out=0.21, blur=None, drift=None, shadow=False):
+
+ENTER = {  # frames, ease power, from (dx_h, dy_h), scale0, blur0 (in h)
+    "rise":  dict(n=9, p=2.5, dx=0.0, dy=2.0, s0=1.0, b0=0.22),
+    "slide": dict(n=7, p=2.5, dx=1.6, dy=0.0, s0=1.0, b0=0.22),
+    "punch": dict(n=10, p=2.0, dx=-0.35, dy=1.1, s0=0.93, b0=0.32),
+    "fade":  dict(n=3, p=2.0, dx=0.0, dy=0.0, s0=1.0, b0=0.15),
+}
+DRIFT = {"rise": (0.0, -0.12), "punch": (0.0, -0.12), "slide": (0.5, 0.0), "fade": (0.0, 0.0)}  # h per second
+
+
+class Word:
+    """One word. x = left edge, y = baseline, in the 1080x1920 frame.
+    kind: rise | slide | punch | fade; side = +1 comes from the right, -1 from the left (slide)."""
+
+    def __init__(self, text, fname, size, color, x, y, t_in, t_out, kind="rise", side=-1, alpha=1.0,
+                 tracking=0.0, stroke=0, shadow=False, t_settle_extra=0.0):
         self.img, (self.ax, self.ay) = sprite(text, fname, size, color, tracking, stroke)
         self.x, self.y, self.t_in, self.t_out, self.alpha = x, y, t_in, t_out, alpha
-        self.dur_in = dur_in or (0.38 if punch else 0.29)
-        self.dur_out = dur_out
-        self.blur = blur or (size * (0.28 if punch else 0.22))
-        self.scale0 = 1.18 if punch else 1.10
-        self.drift = size * 0.12 if drift is None else drift
+        self.h = cap_height(fname, size)
+        self.k = ENTER[kind]
+        self.kind, self.side = kind, side
+        self.n_out = 3
         self.shadow = None
-        if shadow:  # soft dark glow behind the word so it reads over busy areas (ghost copies, hands)
+        if shadow:
             sh = self.img.copy(); sh[..., :3] = 0
             sh[..., 3] = cv2.GaussianBlur(sh[..., 3], (0, 0), size * 0.18)
             self.shadow = sh
@@ -80,57 +108,93 @@ class El:
     def state(self, t):
         if t < self.t_in or t > self.t_out:
             return None
-        u = ease_out((t - self.t_in) / self.dur_in)
-        op, bl, sc, dy = u, (1 - u) * self.blur, self.scale0 + (1 - self.scale0) * u, (1 - u) * self.drift
-        if t > self.t_out - self.dur_out:
-            v = (t - (self.t_out - self.dur_out)) / self.dur_out
-            v = v * v
-            op *= 1 - v
-            bl += v * self.blur * 0.7
-        return op * self.alpha, bl, sc, dy
+        k = self.k
+        u = (t - self.t_in) / (k["n"] * F)
+        e = ease(u, k["p"])
+        sgn = self.side if self.kind == "slide" else 1
+        dx = (1 - e) * k["dx"] * sgn * self.h
+        dy = (1 - e) * k["dy"] * self.h
+        sc = k["s0"] + (1 - k["s0"]) * e
+        bl = (1 - ease(u, 2.0)) * k["b0"] * self.h
+        op = ease(u * 1.6, 2.0)
+        # hold drift, continuing the entrance direction
+        ddx, ddy = DRIFT[self.kind]
+        held = max(0.0, t - self.t_in)
+        dx += -ddx * sgn * self.h * held if self.kind == "slide" else 0
+        dy += ddy * self.h * held
+        # exit: blur-fade in place
+        v = (t - (self.t_out - self.n_out * F)) / (self.n_out * F)
+        if v > 0:
+            op *= 1 - min(v, 1)
+            bl += min(v, 1) * 0.2 * self.h
+        return op * self.alpha, bl, sc, dx, dy
 
     def draw(self, frame, t):
         s = self.state(t)
-        if s is None or s[0] <= 0.003:
+        if s is None:
             return
-        op, bl, sc, dy = s
+        op, bl, sc, dx, dy = s
         im = self.img
         if abs(sc - 1) > 1e-3:
             im = cv2.resize(im, None, fx=sc, fy=sc, interpolation=cv2.INTER_LINEAR)
         if bl > 0.4:
             im = cv2.GaussianBlur(im, (0, 0), bl)
+        cx = self.x + (self.img.shape[1] - 2 * self.ax) / 2 + dx
+        x0 = int(round(cx - im.shape[1] / 2))
+        y0 = int(round(self.y + dy - self.ay * sc))
         if self.shadow is not None:
-            shd = cv2.resize(self.shadow, (im.shape[1], im.shape[0]))
-            cx_ = self.x + (self.img.shape[1] - 2 * self.ax) / 2
-            composite(frame, shd, int(round(cx_ - im.shape[1] / 2)), int(round(self.y - self.ay * sc + dy)), op * 0.75)
-        ax, ay = self.ax * sc, self.ay * sc
-        # scale around the word's centre so it settles in place
-        cx = self.x + (self.img.shape[1] - 2 * self.ax) / 2
-        x0 = int(round(cx - (im.shape[1] / 2)))
-        y0 = int(round(self.y - ay + dy - (self.img.shape[0] * (sc - 1)) * 0.0))
+            sh = cv2.resize(self.shadow, (im.shape[1], im.shape[0]))
+            composite(frame, sh, x0, y0, op * 0.75)
         composite(frame, im, x0, y0, op)
 
 
-def composite(frame, im, x0, y0, op):
-    H, W = frame.shape[:2]
-    h, w = im.shape[:2]
-    xa, ya, xb, yb = max(x0, 0), max(y0, 0), min(x0 + w, W), min(y0 + h, H)
-    if xa >= xb or ya >= yb:
-        return
-    s = im[ya - y0:yb - y0, xa - x0:xb - x0].astype(np.float32)
-    a = s[..., 3:4] / 255.0 * op
-    rgb = s[..., 2::-1]  # RGBA -> BGR
-    roi = frame[ya:yb, xa:xb].astype(np.float32)
-    frame[ya:yb, xa:xb] = (roi * (1 - a) + rgb * a).astype(np.uint8)
+class Letters:
+    """Word built letter by letter (ref KAMPUS!): each letter grows up from the baseline, starting tall
+    and narrow, 1 frame stagger, 4 frames each. Holds with a slow float up, exits with a blur-fade."""
+
+    def __init__(self, text, fname, size, color, cx, y, t_in, t_out, tracking=0.0, stagger=1, n=4):
+        f = font(fname, size)
+        total = text_width(text, fname, size, tracking)
+        x = cx - total / 2
+        self.parts = []
+        for i, ch in enumerate(text):
+            img, (ax, ay) = sprite(ch, fname, size, color)
+            self.parts.append((img, ax, ay, x, t_in + i * stagger * F))
+            x += f.getlength(ch) + tracking * size
+        self.y, self.t_out, self.n, self.h = y, t_out, n, cap_height(fname, size)
+        self.t_in = t_in
+
+    def draw(self, frame, t):
+        if t < self.t_in or t > self.t_out:
+            return
+        drift = -0.12 * self.h * (t - self.t_in)
+        vo = (t - (self.t_out - 3 * F)) / (3 * F)
+        for img, ax, ay, x, t0 in self.parts:
+            if t < t0:
+                continue
+            u = ease((t - t0) / (self.n * F), 2.2)
+            sx, sy = 0.35 + 0.65 * u, 1.35 - 0.35 * u
+            op = min(1.0, (t - t0) / (2 * F) + 0.15)
+            im = cv2.resize(img, (max(1, int(img.shape[1] * sx)), max(1, int(img.shape[0] * sy))),
+                            interpolation=cv2.INTER_LINEAR)
+            bl = (1 - u) * 0.12 * self.h
+            if vo > 0:
+                op *= 1 - min(vo, 1)
+                bl += min(vo, 1) * 0.2 * self.h
+            if bl > 0.4:
+                im = cv2.GaussianBlur(im, (0, 0), bl)
+            cx = x + (img.shape[1] - 2 * ax) / 2
+            composite(frame, im, int(round(cx - im.shape[1] / 2)), int(round(self.y + drift - ay * sy)), op)
 
 
 def punch(text, size, cx, y, t_in, t_out, ghosts=3):
-    """Anton caps word centred on cx with outlined ghost copies stacked beneath (reference ISTALGAN)."""
-    w = text_width(text, "anton", size, 0.0)
+    """Anton caps word from below + outlined ghost copies stacked under it, 0.2 s after it lands."""
+    w = text_width(text, "anton", size)
     x = cx - w / 2
-    els = [El(text, "anton", size, WHITE, x, y, t_in, t_out, punch=True)]
+    els = [Word(text, "anton", size, WHITE, x, y, t_in, t_out, kind="punch")]
+    land = t_in + 10 * F
     for k in range(1, ghosts + 1):
-        els.append(El(text, "anton", size, WHITE, x, y + k * size * 0.86, t_in + 0.10 + 0.06 * k, t_out,
-                      punch=True, stroke=2, alpha=[0.34, 0.18, 0.08][k - 1], drift=0))
+        g = Word(text, "anton", size, WHITE, x, y + k * size * 0.86, land + 0.2 + 0.07 * (k - 1), t_out,
+                 kind="rise", stroke=2, alpha=[0.34, 0.18, 0.08][k - 1])
+        els.append(g)
     return els
-
