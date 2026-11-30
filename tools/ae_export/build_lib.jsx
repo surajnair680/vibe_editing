@@ -101,7 +101,7 @@ function addLayer(C, s) {
         var sp = L.property("ADBE Text Properties").property("ADBE Text Document"), td = sp.value;
         td.resetCharStyle(); td.resetParagraphStyle();
         td.font = s.font; td.fontSize = s.size; td.tracking = s.tracking || 0;
-        td.applyFill = true; td.fillColor = s.fill || [1, 1, 1];
+        if (s.fill === null) td.applyFill = false; else { td.applyFill = true; td.fillColor = s.fill || [1, 1, 1]; }   // fill: null = outline only
         if (s.stroke) { td.applyStroke = true; td.strokeColor = s.stroke.color; td.strokeWidth = s.stroke.width; td.strokeOverFill = !!s.stroke.over; }
         else td.applyStroke = false;
         if (s.leading) { td.autoLeading = false; td.leading = s.leading; }

@@ -1258,3 +1258,8 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (it drifted "change" 0.2 s late); snap to a nearby onset or take the neighbours' median correction
   (`projects/reel-21/work/align_words.py`). Licensing through the Adobe connector needs his explicit yes to
   the exact ID or the app blocks it; for a track he already licensed, he can download it and drop it in.
+- **reel-21 After Effects export:** 84 layers, text motion sampled per frame from the code (position, opacity,
+  Gaussian Blur keys; letters with scale keys), outline copies as fill-less stroked text. Checks found three real
+  mismatches, each now in `tools/ae_export/README.md`: positive layer starts round toward zero, the held last frame
+  must start at the clip's exact end, a mono voice is 3 dB louder in After Effects than in an ffmpeg stereo mix.
+  Code: `projects/reel-21/ae/make_manifest.py`.
