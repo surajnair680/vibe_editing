@@ -8,4 +8,9 @@ Rebuild:
 2. `ffmpeg -i raw/huberman.mp4 -vn -ss 4300 -t 130 -ac 1 -ar 48000 work/audio/seg_4300.wav`
 3. `python3 work/make_cut.py draft` (or `full` for 1080x1920)
 
-Editing style not chosen yet; he is sending references.
+Style: blur-in text from the Pinterest reference (refs/, pin.it/7yuEmAia3), measured in reanimate/text/spec.md.
+4. `python3 work/align_words.py` (word times on the cut), then
+5. `python3 work/text_scene.py stills | draft | full` -> out/reel-21-text-v1.mp4 (master, crf 14)
+6. Delivery copy (under 30 MiB): `ffmpeg -i out/reel-21-text-v1.mp4 -c:v libx264 -crf 16 -preset slow -g 24 -keyint_min 24 -sc_threshold 0 -c:a copy -movflags +faststart out/reel-21-text-v1-deliver.mp4`
+
+Versions: text v1 (2026-12-01) delivered, no music or SFX yet.
