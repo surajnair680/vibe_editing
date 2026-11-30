@@ -64,7 +64,7 @@ try {
     var INK = [0.07, 0.07, 0.07];
     label("before", "Inter-SemiBold", 52, 55, 630, INK, ParagraphJustification.LEFT_JUSTIFY);
     label("after", "Inter-SemiBold", 60, 457, 412, INK, ParagraphJustification.LEFT_JUSTIFY);
-    label("@yourhandle", "Inter-Medium", 36, 540, 1521, [0.22, 0.22, 0.22], ParagraphJustification.CENTER_JUSTIFY);
+    label("DM \"Reels\" to get started", "Inter-Medium", 36, 540, 1521, [0.22, 0.22, 0.22], ParagraphJustification.CENTER_JUSTIFY);  // his line (2026-12-01)
 
     // his rule: the preview plays at the comp's own rate
     var T = PREFType.PREF_Type_MACHINE_SPECIFIC, secs = ["Unified Preview Options Spacebar", "Unified Preview Options Shift-Spacebar"];
