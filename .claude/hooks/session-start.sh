@@ -75,6 +75,20 @@ if [ ! -f "$VIBE_CACHE/reanimate.ok" ] && command -v bun >/dev/null 2>&1; then
   nohup bash -c 'bash "$0" && touch "$1/reanimate.ok"' "$RE_SETUP" "$VIBE_CACHE" > /tmp/reanimate-setup.log 2>&1 &
 fi
 
+# earshot (sound tool: makes soft SFX in code, listens back to mixes) in its own venv, with the CPU build of PyTorch
+# and its two listening models (about 1.1 GB, Hugging Face; HF_HUB_DISABLE_XET=1 avoids a transfer error here).
+# Done when ~/.cache/vibe/earshot.ok exists; log /tmp/earshot-install.log. Binary: ~/.local/earshot/bin/earshot.
+if [ ! -f "$VIBE_CACHE/earshot.ok" ]; then
+  nohup bash -c '
+    python3 -m venv ~/.local/earshot &&
+    ~/.local/earshot/bin/python -m pip install -q --upgrade pip &&
+    ~/.local/earshot/bin/python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu &&
+    ~/.local/earshot/bin/python -m pip install -q "earshot[listen,mcp,measure] @ git+https://github.com/Leonxlnx/earshot" &&
+    HF_HUB_DISABLE_XET=1 ~/.local/earshot/bin/earshot doctor --fetch &&
+    touch "$0/earshot.ok"
+  ' "$VIBE_CACHE" > /tmp/earshot-install.log 2>&1 &
+fi
+
 # OpenAI Codex CLI in the background (sign-in is per session: codex login --device-auth). Log in /tmp/codex-install.log.
 if ! command -v codex >/dev/null 2>&1; then
   nohup npm install -g @openai/codex > /tmp/codex-install.log 2>&1 &
