@@ -1245,3 +1245,6 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   let blur fade to zero instead of switching off below a threshold. Code: `place()` in
   `projects/reel-21/work/text_fx.py`. Verify by drawing on black frames and checking the per-frame
   centroid steps are even.
+- **His taste on punch words (reel-21):** big caps words come straight up from below like the small
+  words, never diagonally from a corner and never scaling in, even when the reference does that.
+  Outlined ghost copies under them are fine.
