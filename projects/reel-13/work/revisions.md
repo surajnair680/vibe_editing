@@ -46,3 +46,7 @@ image frames (now with a soft shadow); rounded strip; manga screentone backgroun
 no badge. Codex renders (made on black) shown as dark rounded tiles (`img/*_black.png`). Dark page kept as
 work/kal/index_v5_dark.html.
 - Excuses and 27 redrawn in manga ink by Codex (work/plan/codex_manga.sh), keyed white to alpha, no tiles; DNA without the red crack (he read it as blood). 2026-11-29.
+
+## Final (2026-11-30)
+out/reel-13-final.mp4 (55.93 s, 1080x1920, crf 18, keyframe every 1 s, -13.9 LUFS, peak -1.0 dBFS, 40 MiB) sent as
+two parts split at 29.0 s (video identical frame for frame to the full file, each part's audio at 0 ms vs the mix).
