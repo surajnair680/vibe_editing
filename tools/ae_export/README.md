@@ -46,6 +46,12 @@ with File > Replace Footage > File), then in After Effects File > Scripts > Run 
 `collect=True` copies everything (for moving a bundle between Macs).
 
 ## Safety and gotchas
+- **"Chipmunk" voice in the After Effects preview (reel-21):** the Preview panel remembers a fixed Frame Rate per
+  shortcut (Spacebar and Shift+Spacebar each have their own). Left at 30 from a 29.97 reel, a 23.976 comp plays
+  25 % fast with the audio sped up. Renders are unaffected. Tell him when handing over a project whose frame rate
+  differs from the last one: Window > Preview > Shortcut: Spacebar > Frame Rate: Auto. Check it in
+  `~/Library/Preferences/Adobe/After Effects/<ver>/... Prefs.txt`, section "Unified Preview Options Spacebar"
+  (written when After Effects quits).
 - The script replaces only its own earlier build, the target `.aep`, or an untitled project holding nothing but empty
   folders. Any other open project makes it stop with "ABORT" in `build_log.txt`: ask the user to save or close it.
 - Needs Settings > Scripting & Expressions > "Allow Scripts To Write Files And Access Network" (on, on this Mac).

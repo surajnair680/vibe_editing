@@ -1263,3 +1263,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   mismatches, each now in `tools/ae_export/README.md`: positive layer starts round toward zero, the held last frame
   must start at the clip's exact end, a mono voice is 3 dB louder in After Effects than in an ffmpeg stereo mix.
   Code: `projects/reel-21/ae/make_manifest.py`.
+- **AE preview sounded "chipmunky" (reel-21):** not the export. After Effects' Spacebar preview had a fixed
+  Frame Rate of 30 left from the 29.97 reel-20, so the 23.976 comp played 25 % fast with sped-up audio. Each preview
+  shortcut keeps its own setting; set Spacebar's Frame Rate to Auto. I first blamed Bluetooth headphones: read the
+  preview prefs first next time (`tools/ae_export/README.md`).
