@@ -1271,3 +1271,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   setting the comp to 30 to match the preview; the clean fix is the other way (comp at the footage's 23.976, preview
   Auto). The builder now sets both preview shortcuts to Auto on every build (`previewFollowsComp()`), and the
   handover message states the comp's frame rate.
+- **Faster next time (reel-21 retrospective, https://claude.ai/artifact/2BVxdTGn36g2D7YXan9xb3):** one brief at the
+  start (topic or timestamp, style ref, entrances varied or consistent, music link or "send me links", SFX level, AE
+  yes/no) saves about six round trips; scout long episodes by searching captions for a theme and download only the
+  needed minutes (`yt-dlp --download-sections "*72:00-74:00"`); measure a reference with the tracker only when he
+  asks for an exact match (frame sheet + spec is enough for "move like this"); let him pick music from links before
+  licensing and mixing; muxing with `-shortest` dropped the final's last 3 frames: pad audio with
+  `apad=whole_dur=<video length>` instead.
