@@ -1239,3 +1239,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   gives position, scale, blur and opacity per frame. Tool: `projects/reel-21/reanimate/text/track.py`
   (spec and pass bar in `spec.md` there). It needs one word alone in its box; groups and
   letter-by-letter builds still need the frame sheet.
+- **Choppy text = whole-pixel rounding (reel-21).** Slow drifts (0.3 px a frame) rounded to whole pixels
+  sit still 3 frames then jump; faster ones hitch 1-1-1-2 px. He felt it as "a little choppy". Draw text
+  with `cv2.warpAffine` at float positions and scales on premultiplied RGBA (no dark blur fringes), and
+  let blur fade to zero instead of switching off below a threshold. Code: `place()` in
+  `projects/reel-21/work/text_fx.py`. Verify by drawing on black frames and checking the per-frame
+  centroid steps are even.

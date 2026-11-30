@@ -469,6 +469,13 @@ Learned on reel-20 (2026-11-29), a 30 s Simon Sinek TEDx clip in the cordia look
 - **Codex images bring Instagram's "AI info" label** (OpenAI C2PA tags, which After Effects carries into renders).
   Say so before using a photoreal Codex image; to remove the label, swap it for real footage (Adobe Stock), never strip tags.
 
+Learned on reel-21 (2026-12-01), a Huberman podcast clip with blur-in text from a Pinterest reference:
+- **Moving text must be drawn at sub-pixel positions** (warpAffine on premultiplied RGBA, float x/y/scale),
+  never rounded to whole pixels: slow drifts stepped and he felt the sample was "choppy". `place()` in
+  `projects/reel-21/work/text_fx.py`. Let blur fade to zero, never switch it off at a threshold.
+- **"Vary the movement, not just fade":** measure each entrance type of the reference (rise, slide, punch,
+  letters) with `projects/reel-21/reanimate/text/track.py` + `check.py` and give each phrase its own.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.
