@@ -1229,3 +1229,13 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   frames reused across scene edges flashed a wrong frame (fixed with edge frames). (5) After Effects talk pieces a
   frame late (fractional starts, 29.97 vs 30000/1001): whole-frame maths + 0.4. (6) Placed a caption word before a
   cut (a lone "a"): words that cross a cut belong to the next line. [r20]
+
+### reel-21 (2026-12-01): measuring text animation in a reference reel
+- **"Vary the movement, not just fade"**: in the Pinterest blur-text reference the variety is in the
+  entrances and holds (rise, slide left/right, punch from below, letter by letter, digits, then a slow
+  drift during the hold); exits are all a quick 2 to 4 frame blur-fade. A blur-in in place reads flat.
+- **Template tracking measures blurred text**: a white-pixel threshold misses a word until it is
+  nearly sharp (starts measured late). Matching the sharp word against each frame over scale x blur
+  gives position, scale, blur and opacity per frame. Tool: `projects/reel-21/reanimate/text/track.py`
+  (spec and pass bar in `spec.md` there). It needs one word alone in its box; groups and
+  letter-by-letter builds still need the frame sheet.
