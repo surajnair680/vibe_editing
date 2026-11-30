@@ -16,6 +16,13 @@ default; `lemo-opuscar` for animated explainers and short films in one of 99 cod
 `voxel-reels` for blocky 3D cartoon dialogue reels, him as a voxel character plus a sidekick; `reanimate` to copy an animation from a reference reel, clip or site and measure the copy against it; `session-handoff` to write a full handoff of the chat into the repo so a new session continues with nothing lost; `photo-parallax` for Vox-style 2.5D camera moves that make a still photo feel like video; `adobe-stock` to find and license Adobe Stock photos and clips from his account; `timeline-editor` for the web timeline of every video, where he sees every track, trims cuts himself and pins notes; `ae-export` to hand any finished edit over as an After Effects project with every layer editable; the 15-skill motion graphics pack, led by `vox-explainer` for Vox-style torn-paper explainers and `motion-effects` for premium UI, data and type effects). Follow the workflow below for the order of work, and the matching skill for the techniques.
 
 ## The workflow (every video)
+**Start of every new video (his rule, 2026-12-01):** when he says "let's start a new video edit" (or sends a new
+video's footage, link or reference), the first reply asks the brief in `docs/playbook/new-video-brief.md` in ONE
+message, every question with a default in brackets (source and moment, length and frame, style reference and how
+close, text entrances, music by listening first, SFX level, After Effects yes/no, showcase yes/no, must keep / must
+cut), then says in two or three lines how the edit goes from there. Cheaper by default: search captions instead of
+reading whole transcripts, download only the needed minutes, no measuring tools unless he asks for an exact match,
+license and mix only the music he picked by ear.
 1. **Workspace:** one project folder per video under `projects/<name>/` (`new_project.py`). Check tools and do a short test render.
 2. **Reference:** the two guides above are already loaded. Also read `docs/playbook/lessons-learned.md` in full (everything
    learned on past videos: the user's taste, recipes, mistakes) and **`docs/playbook/toolkit.md`** (the menu of every

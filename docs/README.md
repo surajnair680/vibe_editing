@@ -14,6 +14,7 @@ one line below. Don't nest deeper than these three folders.
 |---|---|
 | `playbook/lessons-learned.md` | Every video, in full, at the start and again before stills. Taste, recipes, mistakes. |
 | `playbook/toolkit.md` | Every video, at the start (toolkit pass) and before the beat sheet: every skill, tool and recipe by what a moment needs. |
+| `playbook/new-video-brief.md` | The moment he says "let's start a new video edit": the questions to ask in the first reply (with defaults) and how the edit goes after. |
 
 ## library/ : outside references the user shared (read when the video needs them)
 | File | Read it when |
