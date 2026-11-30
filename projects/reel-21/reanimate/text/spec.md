@@ -91,3 +91,9 @@ from below and 0.35 h from the left, opacity full at about 60 % of the move):
 | Hujjatini vs behavior, (slide) | tracker lost the word next to "thoughts.": checked on the frame sheet (slides in from the left about 1 word height while sharpening) |||||
 
 Frame sheet: `compare_v2.jpg` (reference row above ours, 42 ms per frame).
+
+## 7. His note on v3 (2026-12-01): big words come straight up
+"BEHAVIOR" coming in from the lower left and scaling up felt wrong. Big punch words (BEHAVIOR, FOOLISH)
+now use the same move as "first.": straight up from 2.0 h below, no sideways move, no scaling, blur to
+sharp, slow float up while held. Outlined copies underneath stay. This overrides the reference's E4
+diagonal punch for this reel (sample v4).

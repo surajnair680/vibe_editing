@@ -4,8 +4,10 @@ Spec and numbers: reanimate/text/spec.md. Distances are in word heights (h = cap
 Entrances (all with blur and opacity going 0 -> 1 while they move):
   rise    from 2.0 h below, 9 frames, ease-out (power 2.5: ~51/82/97 % at 25/50/75 %)        ref E1
   slide   from 1.6 h left or right, 7 frames, ease-out, then keeps drifting 0.5 h/s           ref E2 + H1
-  punch   Anton caps from 1.1 h below and 0.35 h left at 0.93x, heavy blur, 10 frames,
-          ease-out (power 2), outlined ghost copies 0.2 s after it lands                       ref E4
+  punch   Anton caps, same move as rise: straight up from 2.0 h below, no sideways move, no
+          scaling, 9 frames; outlined ghost copies 0.2 s after it lands. His note (2026-12-01):
+          the diagonal-from-the-left + scale version of the reference punch felt wrong; big words
+          come straight up like "first."                                                       ref E4 (changed)
   (opacity reaches full at about 60 % of the move, as in the reference: the word is seen travelling)
   (h = cap height; v2 round 1 used 0.9 / 1.2 / 0.8 h and failed the distance check, see check.py)
   letters each letter grows up from the baseline, tall and narrow then full width,
@@ -105,7 +107,7 @@ def place(frame, pm, x, y, sc, blur, op):
 ENTER = {  # frames, ease power, from (dx_h, dy_h), scale0, blur0 (in h)
     "rise":  dict(n=9, p=2.5, dx=0.0, dy=2.0, s0=1.0, b0=0.22),
     "slide": dict(n=7, p=2.5, dx=1.6, dy=0.0, s0=1.0, b0=0.22),
-    "punch": dict(n=10, p=2.0, dx=-0.35, dy=1.1, s0=0.93, b0=0.32),
+    "punch": dict(n=9, p=2.5, dx=0.0, dy=2.0, s0=1.0, b0=0.22),  # = rise (his note, 2026-12-01)
     "fade":  dict(n=3, p=2.0, dx=0.0, dy=0.0, s0=1.0, b0=0.15),
 }
 DRIFT = {"rise": (0.0, -0.12), "punch": (0.0, -0.12), "slide": (0.5, 0.0), "fade": (0.0, 0.0)}  # h per second
@@ -217,7 +219,7 @@ def punch(text, size, cx, y, t_in, t_out, ghosts=3):
     w = text_width(text, "anton", size)
     x = cx - w / 2
     els = [Word(text, "anton", size, WHITE, x, y, t_in, t_out, kind="punch")]
-    land = t_in + 10 * F
+    land = t_in + 9 * F
     for k in range(1, ghosts + 1):
         g = Word(text, "anton", size, WHITE, x, y + k * size * 0.86, land + 0.2 + 0.07 * (k - 1), t_out,
                  kind="rise", stroke=2, alpha=[0.34, 0.18, 0.08][k - 1])

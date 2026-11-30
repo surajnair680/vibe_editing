@@ -66,7 +66,7 @@ if __name__ == "__main__":
     os.makedirs("out/samples", exist_ok=True)
     cap = cv2.VideoCapture(CUT)
     ranges = [(0.7, 5.2), (8.9, 12.9), (25.9, END)]
-    out = "work/pieces/sample3_v.mp4"
+    out = "work/pieces/sample4_v.mp4"
     W, H = 1080, 1920
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                           "-r", "24000/1001", "-i", "-", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast",
@@ -96,5 +96,5 @@ if __name__ == "__main__":
     flt += f";[a2]apad=pad_dur={TAIL}[a2p];[a0][a1][a2p]concat=n=3:v=0:a=1[a]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "work/audio/cut.wav", "-i", out, "-filter_complex", flt,
                     "-map", "1:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
-                    "out/samples/text_style_sample_v3.mp4"], check=True)
+                    "out/samples/text_style_sample_v4.mp4"], check=True)
     print("ok")
