@@ -2,6 +2,20 @@
 name: real-sound
 description: Build premium, realistic soundtracks for code-made videos and animations from real licensed recordings - launch films, product and feature videos, UI walkthroughs, logo stings, explainers, trailers and animated shorts made with Remotion, HyperFrames, three.js, GSAP or any renderer. Use this whenever a video or animation needs sound design, SFX, foley, ambience, music, a soundtrack, a score, UI click / whoosh / riser / impact / logo-sting sounds, or a music edit to picture; whenever a synthesized or "random" sounding soundtrack must be replaced with real recordings; or when the user asks to source, license, credit, mix, master, critique or mux audio for a film. It covers cue lists from the picture, sourcing from Freesound / Mixkit / composer libraries with licence checks, a music edit at bar lines, a JSON sound design rendered by a deterministic mixer, measured QA (clicks, masking, harshness, sync, loudness) plus earshot listening, a multi-agent critique, mastering, credits and the mux.
 ---
+## Vibe editing house rules (read first; they override the text below)
+- Sound sources in this order: Openverse CC0 / by (`tools/openverse_sfx.py`, credit lines into the caption), then
+  earshot renders (`~/.local/earshot/bin/earshot make "..." -o f.wav`: free, no credit), then ElevenLabs sound
+  generation (paid, ask first). Freesound needs a key here (ask the user before using one); no other downloads.
+- earshot is installed by the start-up hook in `~/.local/earshot` (done when `~/.cache/vibe/earshot.ok` exists, log
+  `/tmp/earshot-install.log`); its Python (`~/.local/earshot/bin/python`) has numpy, scipy, soundfile and soxr.
+  Listening (`rank`, `describe`, `critique`, `realness`) works here; run `earshot critique <film.mp4>` on every mix.
+- The user's level rule (reel-13): soft materials, clearly audible. Effects peak about -7 to -16 dBFS under a voice
+  peaking -1.5 dBFS (+17 dB over a first pass he "could barely hear"), 9 kHz low-pass, soft limiter on the effects bus,
+  each sound's peak on its event frame. Music about 18 dB under the voice while he talks, starting at 0:00.
+- real-sfx comes from github.com/Clipwing/skills (no licence file there; its bundled uisfx sounds are CC0). earshot and
+  real-sound are MIT (LICENSE in their folders).
+- Projects live in `projects/<name>/`; stills before any render; real working script example:
+  `projects/reel-13/work/sound/mix_sfx.py` (cue list -> SFX bus -> music bed with ducking -> mix).
 
 # real-sound
 

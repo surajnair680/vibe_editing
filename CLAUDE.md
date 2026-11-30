@@ -133,6 +133,12 @@ named `<project>-final.mp4`.
   upload them, then run `measure <file> --id <openverse-id>`. Use ElevenLabs sound generation only for what Openverse
   can't supply. Anonymous limit: 20 searches a minute, 200 a day (searches are cached). Commit `assets/sfx/openverse/`
   (check the project `.gitignore` does not drop `*.mp3`).
+- **Sound tools (user rule, 2026-11-29): Openverse, Real SFX, earshot.** `real-sfx` (Clipwing skill: finds the moments,
+  places real sounds on the exact frame, keeps voice and music; 78 CC0 UI sounds bundled), `earshot` (makes sounds in
+  code from public-domain recordings, free, and listens back: `rank`, `critique`, `realness`) and `real-sound` (a
+  sound-supervisor process: cue list, licence check, frame-exact mixer, measured QA). Read the house rules on top of
+  each skill. earshot lives in `~/.local/earshot` (start-up hook, `~/.cache/vibe/earshot.ok`). The environment allows
+  Hugging Face model files and download(-r2).pytorch.org for it.
 - **OpenAI Codex CLI:** the start-up hook installs it (`codex`, log `/tmp/codex-install.log`). It signs in with the
   user's **ChatGPT Go account, never an API key** (no API billing; there is no OPENAI_API_KEY and none is needed).
   auth.openai.com, chatgpt.com and api.openai.com are allowed in the network settings (curl on their home pages shows

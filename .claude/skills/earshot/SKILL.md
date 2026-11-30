@@ -2,6 +2,20 @@
 name: earshot
 description: Make sounds with earshot whenever a product, game, page, animation or film needs a sound and no recording is at hand - interface sounds (taps, toggles, hovers, typing, success, error, notifications), everyday foley for games, 3D and video (footsteps, doors, drawers, switches, keys, cloth, glass, water, metal, swings, punches, explosions, animals, kitchen and street sounds), ambience beds (fire, sea, rain, wind, crickets, a cafe, a street), game sounds (coins, fanfares, 8-bit), drums, motion-design effects and a few short music loops, one at a time (earshot make) or as one family (earshot make --set / make_set), and build what the catalogue lacks from recorded parts named in words, heard and tuned by earshot's ears (earshot build, recipes). Listen with earshot whenever you must judge, choose, trim, verify or compare sound you cannot hear - picking a sound effect, music or ambience from candidates, finding the cleanest moment in a recording, checking whether audio reads as a real recording or as code-synthesized, reviewing a soundtrack or a video's audio (what happens when, sync to picture, loudness, mix), A/B-ing a mix change, searching a recipe by listening (earshot forge), or giving a code-made film its sound effects from the shipped bank (earshot sfx / kit). Use it before telling anyone how audio sounds.
 ---
+## Vibe editing house rules (read first; they override the text below)
+- Sound sources in this order: Openverse CC0 / by (`tools/openverse_sfx.py`, credit lines into the caption), then
+  earshot renders (`~/.local/earshot/bin/earshot make "..." -o f.wav`: free, no credit), then ElevenLabs sound
+  generation (paid, ask first). Freesound needs a key here (ask the user before using one); no other downloads.
+- earshot is installed by the start-up hook in `~/.local/earshot` (done when `~/.cache/vibe/earshot.ok` exists, log
+  `/tmp/earshot-install.log`); its Python (`~/.local/earshot/bin/python`) has numpy, scipy, soundfile and soxr.
+  Listening (`rank`, `describe`, `critique`, `realness`) works here; run `earshot critique <film.mp4>` on every mix.
+- The user's level rule (reel-13): soft materials, clearly audible. Effects peak about -7 to -16 dBFS under a voice
+  peaking -1.5 dBFS (+17 dB over a first pass he "could barely hear"), 9 kHz low-pass, soft limiter on the effects bus,
+  each sound's peak on its event frame. Music about 18 dB under the voice while he talks, starting at 0:00.
+- real-sfx comes from github.com/Clipwing/skills (no licence file there; its bundled uisfx sounds are CC0). earshot and
+  real-sound are MIT (LICENSE in their folders).
+- Projects live in `projects/<name>/`; stills before any render; real working script example:
+  `projects/reel-13/work/sound/mix_sfx.py` (cue list -> SFX bus -> music bed with ducking -> mix).
 
 # earshot: making and hearing sound
 
