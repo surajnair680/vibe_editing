@@ -16,3 +16,7 @@ match). Audio: 0 ms offset, same loudness (-23.89 vs -23.90 dB), music and SFX g
 Fixes found by the checks: piece C a frame ahead (After Effects drops the fraction of a positive layer start, aim
 -0.4 frame away from zero), one black frame before the held last frame (hold must start at the clip's exact end),
 voice 3 dB loud (the approved mix read the mono voice through ffmpeg as stereo at 0.7071; layer set to -3.01 dB).
+
+His edit (2026-12-01): he set the MAIN comp to 30 fps by hand and chose to keep it (footage stays 23.976, so
+After Effects repeats about one frame in four at 30). Don't rebuild or save over his project: any later addition goes
+in with an add-only script (reel-20 pattern).
