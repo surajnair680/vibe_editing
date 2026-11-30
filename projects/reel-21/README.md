@@ -13,4 +13,8 @@ Style: blur-in text from the Pinterest reference (refs/, pin.it/7yuEmAia3), meas
 5. `python3 work/text_scene.py stills | draft | full` -> out/reel-21-text-v1.mp4 (master, crf 14)
 6. Delivery copy (under 30 MiB): `ffmpeg -i out/reel-21-text-v1.mp4 -c:v libx264 -crf 16 -preset slow -g 24 -keyint_min 24 -sc_threshold 0 -c:a copy -movflags +faststart out/reel-21-text-v1-deliver.mp4`
 
-Versions: text v1 (2026-12-01) delivered, no music or SFX yet.
+7. Music: `python3 work/music_mix.py assets/stock/2186270898-a-moment-forever.wav D` (track: assets/stock/STOCK.md)
+8. SFX: `python3 work/sfx_mix.py` -> out/reel-21-v1.mp4 (Openverse sounds in assets/sfx/openverse/, cues in the script)
+
+Versions: text v1, music options A to D, **v1 approved as final 2026-12-01** (out/reel-21-final.mp4, 31.5 s, 1080x1920).
+Caption credit: "BUBBLE POP .wav" by Ch0cchi (freesound.org), CC BY 3.0.
