@@ -13,3 +13,10 @@ work/pieces/
 work/scout/
 reanimate/text/ref_sheets/
 reanimate/text/measure/
+# showcase build outputs (rebuild with showcase/build_showcase.jsx; media copied from out/ and reel-13/showcase/media)
+showcase/media/
+showcase/stills/
+showcase/*.aep
+showcase/build_log.txt
+showcase/Auto-Save/
+showcase/*Logs/

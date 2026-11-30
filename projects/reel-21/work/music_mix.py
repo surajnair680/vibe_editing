@@ -103,7 +103,8 @@ def main(track, tag):
     with wave.open(out, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", VIDEO, "-i", out, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", f"out/reel-21-music-{tag}.mp4"],
+                    "-af", f"apad=whole_dur={756 * 1001 / 24000:.6f}", "-c:a", "aac", "-b:a", "256k",  # keep all 756 frames (-shortest dropped 3)
+                    "-movflags", "+faststart", f"out/reel-21-music-{tag}.mp4"],
                    check=True)
     # report
     under = 20 * np.log10(np.sqrt(np.mean(env(music, vwin)[speaking[:len(env(music, vwin))]] ** 2)) / v_rms)

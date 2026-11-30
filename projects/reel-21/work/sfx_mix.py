@@ -74,7 +74,8 @@ def write(path, x):
 write("work/audio/sfx_layer.wav", layer)
 write("work/audio/mix_DS.wav", mix)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "out/reel-21-text-v1-deliver.mp4", "-i", "work/audio/mix_DS.wav",
-                "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest",
+                "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", f"apad=whole_dur={756 * 1001 / 24000:.6f}", "-c:a", "aac", "-b:a", "256k",  # keep all 756 frames (-shortest dropped 3)
+                   
                 "-movflags", "+faststart", "out/reel-21-v1.mp4"], check=True)
 json.dump(dict(cues=report, peak_scaled=bool(peak > 0.98)), open("work/audio/sfx_cues.json", "w"), indent=1)
 for r in report:
