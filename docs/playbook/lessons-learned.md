@@ -1093,6 +1093,21 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Stock clips:** find the action by frame differences (the MacBook lid opens 1.7 to 3.5 s into the clip) and start
   the clip so the action fills the scene. 25 fps stock plays fine through compose's fps filter. [r20]
 
+- **Kallaway reference frames by meaning, not just type (reel-22).** He asked to pick each planning row's reference
+  from all ~20 Kallaway reels "since you might find a reference frame that is relevant to what is being said". The
+  reels themselves are not in git and instagram.com is not on the network allowlist (its video CDN hosts change per
+  request, so only a wildcard he adds in Settings would work). What worked: pair every committed frame
+  (`references/frames/*/NN_sSSS_T.jpg`: reel NN at time T) with what Kallaway says there from
+  `studies/kallawaymarketing/words/NN_*.json`, then match by meaning ("only one of four steps" -> his "those four
+  steps combine" hub, "Step three is surplus" -> "Step three in the framework is called urgency"). Show his words
+  under each frame. Episode look column: render the earlier episode's panel page with `tools/seek_render.mjs`.
+  Builder: `projects/reel-22/work/plan/build_plan_page.py`. Also check the longest SPLIT run in the builder (a 19 s run
+  slipped into the first draft; the rule is about 12 s). [r22]
+- **Phone split seams can hold 5 to 10 ms of digital silence (reel-22).** Each part's audio ran 16 / 4 ms past its
+  picture and the next started that late, but the overflow tail itself ended in zeros (AAC padding), leaving a hole
+  mid-word at a seam ("Every week / your lifts"). Fill the gap with the previous part's overflow, then crossfade any
+  remaining zero run from the sound on both sides: `projects/reel-22/work/join.py`. [r22]
+
 ## 9. Delivery and quality
 - **Instagram "AI info" label = C2PA tags from Codex images.** Every Codex / ChatGPT image carries OpenAI Content
   Credentials (C2PA: "made with ChatGPT", trainedAlgorithmicMedia), and After Effects copies them into its renders
