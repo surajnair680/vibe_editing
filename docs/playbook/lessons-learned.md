@@ -1153,6 +1153,16 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   Key white to alpha with `projects/reel-22/work/key_white.py`. Prompt: `projects/reel-22/work/plan/codex_bodies.sh`.
   Also: "no extra text apart from the caption" means drop titles and labels on that scene, only a tick and a cross. [r22]
 
+- **Lyrics in his music clash with his voice: make an instrumental with ElevenLabs (reel-22).** "The music has some
+  lyrics, can you remove that? See if elevenlabs can help." ElevenLabs audio isolation returns only the vocal stem, so
+  send just the song section the edit uses (one request), then mask the vocal out of the song's spectrum (mask =
+  1 - 2.2 |vocal| / |song|, floor 0.02, 3x3 smoothing; `projects/reel-22/work/music/remove_vocals.py`). Measure it with
+  ElevenLabs as the ears: isolate 20 s of the result again (singing went from -17 to -36 dB). Overall energy only drops
+  about 1 dB, so judge by the second isolation, not by loudness or earshot. Song derivatives stay out of git. [r22]
+- **Music for one edit that becomes several reels (three hooks + one body, reel-22).** Put the song's drop on the body's
+  first frame and give each hook the build-up that ends exactly at the drop, cut to its length; fade the music in from
+  silence over each hook so the hook line is clearly heard. `projects/reel-22/work/sound/mix_music.py [all|A|B|C]`. [r22]
+
 ## 9. Delivery and quality
 - **Instagram "AI info" label = C2PA tags from Codex images.** Every Codex / ChatGPT image carries OpenAI Content
   Credentials (C2PA: "made with ChatGPT", trainedAlgorithmicMedia), and After Effects copies them into its renders
