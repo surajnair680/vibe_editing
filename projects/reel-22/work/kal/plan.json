@@ -101,7 +101,9 @@
   {
    "start": 22.57,
    "end": 24.5,
-   "layout": "panel"
+   "layout": "broll",
+   "src": "../broll/pullup_back.mp4",
+   "src_start": 0
   },
   {
    "start": 24.5,

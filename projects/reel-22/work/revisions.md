@@ -46,3 +46,4 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
   1.95-3.35 then him eating a piece 11.6-13.05, hard cut, work/broll/eat_hook.mp4 (86 frames) -> hook A right card.
 - Small copies of every B-roll kept in git for later episodes: assets/broll/ (720 wide, crf 22).
 - Cut physique photo (his, 3000x4000 mirror selfie) -> rows 9 and 12 (mg/panel/img/me_cut_card.jpg, crop x 110, full height); small copy assets/photos/me_cut.jpg. Leader line now ends on the navel.
+- Pull-up back photo (his, 1080x1920 inside phone bars) set as row 10 B-roll with a slow push (work/still_push.py -> work/broll/pullup_back.mp4); he is sending a video for this beat instead, photo kept in assets/photos/me_pullup_back.jpg.
