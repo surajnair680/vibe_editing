@@ -47,3 +47,4 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
 - Small copies of every B-roll kept in git for later episodes: assets/broll/ (720 wide, crf 22).
 - Cut physique photo (his, 3000x4000 mirror selfie) -> rows 9 and 12 (mg/panel/img/me_cut_card.jpg, crop x 110, full height); small copy assets/photos/me_cut.jpg. Leader line now ends on the navel.
 - Pull-up back photo (his, 1080x1920 inside phone bars) set as row 10 B-roll with a slow push (work/still_push.py -> work/broll/pullup_back.mp4); he is sending a video for this beat instead, photo kept in assets/photos/me_pullup_back.jpg.
+- b04 pull-ups (16 Nov, 11 s, from behind) -> row 10 (22.57-24.5): src 4.35-6.28 (pulling up at the cut, full contraction at 4.9, next rep peaks at the end), body-only HDR (reel-17 recipe, work/hdr_broll.py) -> work/broll/pullups_hdr.mp4. Compare: out/hdr_compare.jpg.
