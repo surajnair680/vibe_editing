@@ -53,3 +53,8 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
 - b07 machine chest fly (9.1 s, full body, small in frame) -> row 20 (47.57-49.63): src 2.7-4.77 (one full rep), punch-in 1.18 around (0.44, 0.42) so the wide arms stay in frame (1.3 cut the hand off), body-only HDR -> work/broll/fly_hdr.mp4. hdr_broll.py now takes [zoom cx cy].
 - Row 22 (his note: manga style for 0:53): Codex manga ink tape around a flexed arm + feet on a bathroom scale (assets/codex/manga/tape_manga.png, weighin_manga.png; work/plan/codex_manga_2.sh) in the two cards; a 300x450 white card behind the shrunk lift graph so the three cards match.
 - Last scene (row 26): his physique photo (mirror, brick wall, 1080x1622) left and a Toji fan illustration (736x1104) right, both 2:3 cards (mg/panel/img/me_now_card.jpg, toji_card.jpg; small copies assets/photos/).
+- Day 60 card (0:12.2): b01 flex clip from 1.9 s (seq flex_now, 61 frames, holds the last frame). Episode 1 card
+  (0:16.9): the end card pair (his photo + Toji), his yes.
+
+## draft v4 (2026-12-01), low res: his B-roll and photos in; placeholders left at 6.03 (flex 2), 41.8 (eating card),
+44.1 and 61.8 (doing something). No black frames, 1965 frames.
