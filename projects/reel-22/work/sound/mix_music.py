@@ -13,17 +13,14 @@ import numpy as np, soundfile as sf
 
 R = Path(__file__).resolve().parents[2]; SR = 48000
 V = sys.argv[1] if len(sys.argv) > 1 else "all"
-DROP_SRC, BODY = 93.996, 16.9
+DROP_SRC, BODY = 11.25, 16.9   # instrumental: intro without hi-hats, the beat drops in at 11.25 s (hi-hats +20 dB)
 HOOKS = {"A": (0.0, 6.03), "B": (6.03, 12.17), "C": (12.17, 16.9)}
 END = 65.5
-trk = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(R / "raw/music/butterfly_effect_mike_dean.mp3"), "-ac", "2", "-ar", str(SR),
+trk = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(R / "raw/music/butterfly_effect_instrumental.mp3"), "-ac", "2", "-ar", str(SR),
                                     "-f", "f32le", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2).astype(float)
 
-# his note on draft v9: lyrics clashed with his voice -> 87.5-143.0 s replaced by the instrumental made from the
-# ElevenLabs vocal stem (work/music/remove_vocals.py; ElevenLabs re-check: 19 dB less singing)
-inst = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(R / "raw/music/section_instrumental.wav"), "-ac", "2", "-ar", str(SR),
-                                     "-f", "f32le", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2).astype(float)
-i0 = int(round(87.5 * SR)); trk[i0:i0 + len(inst)] = inst[:len(trk) - i0]
+# his note on draft v10: replaced by the instrumental he sent (raw/music/butterfly_effect_instrumental.mp3, no vocals);
+# the ElevenLabs lyric removal (work/music/remove_vocals.py) is no longer used
 
 def piece(src0, dur):
     a = trk[int(round(src0 * SR)):int(round(src0 * SR)) + int(round(dur * SR))].copy()

@@ -100,3 +100,7 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
   work/music/remove_vocals.py masks it out of the song spectrum (beta 2.2, floor 0.02, 3x3 smoothing). Check by a
   second isolation on 20 s of the result: singing -17.1 -> -36.2 dB (19 dB less). Song derivatives stay in raw/music
   (not in git). out/reel-22-draft-v10.mp4 (-10.3 LUFS, peak -1.2).
+- His instrumental replaces the song (raw/music/butterfly_effect_instrumental.mp3, 190.8 s, no vocals): intro without
+  hi-hats, beat drops in at 11.25 s (hi-hats +20 dB, measured on a decode from the start), breaks 68-81 and 136-149.
+  Drop on the body (16.9); hooks use the intro (A 5.22, B 5.11, C 6.52 -> 11.25); body 11.25-59.85 stays inside the
+  first beat section. Fades, +4 dB voice and master gain unchanged. out/reel-22-draft-v11.mp4 (-10.3 LUFS, -1.4 peak).
