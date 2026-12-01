@@ -3,7 +3,7 @@
  "duration": 65.5003,
  "speaker": "../../out/reel-22-rough-v1.mp4",
  "matte": "../matte/cut_alpha.mp4",
- "panel": "../../out/panel_v1.mp4",
+ "panel": "../../out/panel_v2.mp4",
  "words": "../words_cut.json",
  "strip": {
   "scale": 0.7,
@@ -23,8 +23,8 @@
  "serif": [],
  "caption_hold": 0.6,
  "caption_phrases": {
-  "max_words": 3,
-  "max_chars": 20,
+  "max_words": 4,
+  "max_chars": 26,
   "gap": 0.25
  },
  "cuts": [

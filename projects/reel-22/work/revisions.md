@@ -19,3 +19,15 @@
 ## draft v1 (2026-12-01), low res 540x960
 - Full matte (3 parallel chunks, about 50 min) work/matte/cut_alpha.mp4; panel render out/panel_v1.mp4 (2 min, --jpeg);
   compose 5 min. Voice at 0 ms vs rough v1, no black frames, every scene edge checked.
+
+## draft v1 -> draft v2 (2026-12-01)
+His note: "The viewer is not getting breathing space ... before the viewer has the time to register what is being shown,
+the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s (median 0.75 s).
+- One idea per scene: hook A = two cards, then the four steps with step 3 lit + "I'm here" (card shrink and drop-back
+  cut); hook B = all four pills together, "skipped?" only; plates on the barbell cut; measuring + weigh-in cards together;
+  one eating card in step 3 (food footage plays inside the same card).
+- Everything on screen from the cut (data-in about 0.15 s before the scene), whole title lines, one title per scene
+  where the line allows.
+- work/check_holds.py: every change holds >= 0.95 s and the last lands >= 0.95 s before the scene end (all pass).
+- Captions: phrases up to 4 words / 26 characters (was 3 / 20).
+- v1 page kept as work/kal/index_draft_v1.html.
