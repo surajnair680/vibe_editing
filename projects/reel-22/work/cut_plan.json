@@ -1,0 +1,188 @@
+{
+ "fps": 30,
+ "length": 65.5003,
+ "segments": [
+  {
+   "src_in": 0.9667,
+   "src_out": 3.7333,
+   "text": "You think bulking just means eating a lot,",
+   "audio": "iso",
+   "edit_in": 0.0
+  },
+  {
+   "src_in": 4.0667,
+   "src_out": 6.2,
+   "text": "but that's only one of four steps,",
+   "audio": "iso",
+   "edit_in": 2.7666
+  },
+  {
+   "src_in": 6.4333,
+   "src_out": 7.5667,
+   "text": "and I am on step three.",
+   "audio": "iso",
+   "edit_in": 4.8999
+  },
+  {
+   "src_in": 10.2667,
+   "src_out": 11.9333,
+   "text": "Bulking has four steps,",
+   "audio": "iso",
+   "edit_in": 6.0333
+  },
+  {
+   "src_in": 12.2,
+   "src_out": 14.0667,
+   "text": "and you probably skipped two of them.",
+   "audio": "iso",
+   "edit_in": 7.6999
+  },
+  {
+   "src_in": 14.5333,
+   "src_out": 16.2,
+   "text": "The first one isn't eating more;",
+   "audio": "iso",
+   "edit_in": 9.5666
+  },
+  {
+   "src_in": 16.5667,
+   "src_out": 17.5,
+   "text": "it's the opposite.",
+   "audio": "iso",
+   "edit_in": 11.2333
+  },
+  {
+   "src_in": 19.4,
+   "src_out": 23.4667,
+   "text": "I am two months into a bulk, and I did not start by eating more.",
+   "audio": "iso",
+   "edit_in": 12.1666
+  },
+  {
+   "src_in": 26.5,
+   "src_out": 30.0,
+   "text": "This is episode one of bulking till I look like an anime villain.",
+   "audio": "iso",
+   "edit_in": 16.2333
+  },
+  {
+   "src_in": 30.7333,
+   "src_out": 33.5667,
+   "text": "Step one is a cut to get as lean as possible.",
+   "audio": "iso",
+   "edit_in": 19.7333
+  },
+  {
+   "src_in": 34.0667,
+   "src_out": 37.9333,
+   "text": "You will gain some fat on a bulk, So start with less of that fat.",
+   "audio": "iso",
+   "edit_in": 22.5667
+  },
+  {
+   "src_in": 39.7,
+   "src_out": 43.0333,
+   "text": "Because less body fat means high insulin sensitivity.",
+   "audio": "iso",
+   "edit_in": 26.4333
+  },
+  {
+   "src_in": 44.6667,
+   "src_out": 49.5333,
+   "text": "And high insulin sensitivity means more calories will be used to build muscle and not fat.",
+   "audio": "iso",
+   "edit_in": 29.7666
+  },
+  {
+   "src_in": 51.5333,
+   "src_out": 55.4333,
+   "text": "Step two is maintenance. Eat just enough to keep your weight the same.",
+   "audio": "iso",
+   "edit_in": 34.6332
+  },
+  {
+   "src_in": 55.8333,
+   "src_out": 58.0667,
+   "text": "Then you slowly push your calories up.",
+   "audio": "iso",
+   "edit_in": 38.5332
+  },
+  {
+   "src_in": 60.4333,
+   "src_out": 62.2,
+   "text": "Step three is surplus,",
+   "audio": "iso",
+   "edit_in": 40.7666
+  },
+  {
+   "src_in": 62.3333,
+   "src_out": 63.5667,
+   "text": "eating more than you burn.",
+   "audio": "iso",
+   "edit_in": 42.5333
+  },
+  {
+   "src_in": 63.8333,
+   "src_out": 65.1667,
+   "text": "That's where I am right now.",
+   "audio": "iso",
+   "edit_in": 43.7667
+  },
+  {
+   "src_in": 65.6333,
+   "src_out": 68.1,
+   "text": "That extra is the fuel for building muscle.",
+   "audio": "iso",
+   "edit_in": 45.1001
+  },
+  {
+   "src_in": 68.7333,
+   "src_out": 70.8,
+   "text": "But how do you know it's actually muscle?",
+   "audio": "iso",
+   "edit_in": 47.5668
+  },
+  {
+   "src_in": 71.3,
+   "src_out": 73.2667,
+   "text": "Every week- your lifts should go up.",
+   "audio": "iso",
+   "edit_in": 49.6335
+  },
+  {
+   "src_in": 73.6333,
+   "src_out": 77.8,
+   "text": "I also track measurements and body weight, and ideally, these should go up too.",
+   "audio": "iso",
+   "edit_in": 51.6002
+  },
+  {
+   "src_in": 80.0333,
+   "src_out": 84.2333,
+   "text": "Step four is a mini cut around month six to drop the body fat I have gained.",
+   "audio": "iso",
+   "edit_in": 55.7669
+  },
+  {
+   "src_in": 84.5333,
+   "src_out": 85.8667,
+   "text": "Then back to step three.",
+   "audio": "iso",
+   "edit_in": 59.9669
+  },
+  {
+   "src_in": 86.4,
+   "src_out": 87.9,
+   "text": "Let's see how far it takes me.",
+   "audio": "iso",
+   "edit_in": 61.3003
+  },
+  {
+   "src_in": 88.4,
+   "src_out": 91.1,
+   "text": "Follow me on this journey and see you in the next one.",
+   "audio": "iso",
+   "edit_in": 62.8003
+  }
+ ]
+}
