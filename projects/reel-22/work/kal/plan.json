@@ -2,8 +2,8 @@
  "fps": 30,
  "duration": 65.5003,
  "speaker": "../../out/reel-22-rough-v1.mp4",
- "matte": "../sparse/matte.mp4",
- "panel": "../sparse/panel.mp4",
+ "matte": "../matte/cut_alpha.mp4",
+ "panel": "../../out/panel_v1.mp4",
  "words": "../words_cut.json",
  "strip": {
   "scale": 0.7,

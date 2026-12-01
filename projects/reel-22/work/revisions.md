@@ -15,3 +15,7 @@
   exact at the still times; compose copy work/kal/compose.py keeps only the pop-out piece joined to the head,
   popout_limit 96 (66 cut his hair flat). Sheets: out/stills_v1/sheet.jpg (every 2.5 s), out/stills_land/sheet_landed.jpg.
 - Known: "Eat" label sat on the drawn food at 43.6 (moved down, shows in the next render).
+
+## draft v1 (2026-12-01), low res 540x960
+- Full matte (3 parallel chunks, about 50 min) work/matte/cut_alpha.mp4; panel render out/panel_v1.mp4 (2 min, --jpeg);
+  compose 5 min. Voice at 0 ms vs rough v1, no black frames, every scene edge checked.
