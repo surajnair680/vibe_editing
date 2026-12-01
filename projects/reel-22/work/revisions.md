@@ -59,3 +59,12 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
 ## draft v4 (2026-12-01), low res: his B-roll and photos in; placeholders left at 6.03 (flex 2), 41.8 (eating card),
 44.1 and 61.8 (doing something). No black frames, 1965 frames.
 - Row 11 (his note: bars made no sense): two Toji-style manga bodies by Codex, style from his Toji image (-i ref), faces like Toji (his OK), ripped + green tick, fatter + red cross at 25.47, no title or labels (assets/codex/manga/bodies_manga.png, work/plan/codex_bodies.sh).
+
+## draft v4 -> draft v5 (2026-12-01), his notes on v4
+- Hook cards held to 3.45 (was 2.6); hook B card = tripod flex (b01 from 0.3 s, seq flex2).
+- Dip scene: his eating clip (b02 11.6 s) in a card above the dip, red cross drawn on "start" (15.0, 1 s after it
+  appears so it reads); "first, a cut" removed.
+- Insulin scene held to 30.9 (jars from 30.9, fills 31.2-33.5).
+- Step 3 card: b02 eating from 1.5 s (seq eat_s3), continuing full screen 3.85-4.85 s for "That's where I am right now"
+  (work/broll/eat_cont.mp4, upscaled from the 478x850 WhatsApp copy).
+- Row 11: Toji-style manga bodies (see above). All holds pass. 1965 frames, no black frames.
