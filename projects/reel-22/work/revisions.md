@@ -91,3 +91,8 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
   ending exactly at the drop (A 87.966, B 87.856, C 89.266 -> 93.996). work/sound/mix_music.py [all|A|B|C] writes the
   combined mix or one reel's own music. Bed 12 dB under the voice while he talks + 6 dB voice-keyed duck; master -14 LUFS.
   out/reel-22-draft-v8-music.mp4.
+- His notes on the music draft: music fades in from silence over each hook (smoothstep, full at the drop) so the hook
+  is clearly audible; voice +4 dB for the whole video with music and SFX unchanged (ducking keyed from the voice before
+  the boost, master gain fixed to the previous preview's -3.73 dB, limiter 0.83 instead of re-normalising). Voice now
+  16 dB over the music while he talks. -10.2 LUFS, peak -1.3 dBFS. Isolation was already applied (assets/el).
+  out/reel-22-draft-v9.mp4.

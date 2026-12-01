@@ -38,6 +38,14 @@ for i, (a, b, s0) in enumerate(parts):
     if i < len(parts) - 1: p[-X:] *= np.linspace(1, 0, X)[:, None]
     n = min(len(p), len(mus) - st); mus[st:st + n] += p[:n]
 f = SR; mus[-f:] *= np.linspace(1, 0, f)[:, None]
+# his note on draft v8: fade the music in over each hook so the hook is clearly audible (silence -> full by the drop)
+import os
+FADE = os.environ.get("FADE", "1") == "1"
+VOICE_DB = float(os.environ.get("VOICE_DB", "4"))   # his note: voice louder for the whole video, music and SFX unchanged
+if FADE:
+    for a, b, s0 in parts[:-1]:
+        i0, i1 = int(round(a * SR)), int(round(b * SR)); u = np.linspace(0, 1, i1 - i0)
+        mus[i0:i1] *= (u * u * (3 - 2 * u))[:, None]
 
 # voice on the same timeline
 v, _ = sf.read(str(R / "work/audio/rough_v1.wav"))
@@ -62,9 +70,9 @@ sfx, _ = sf.read(str(sfx_path))
 if V != "all":
     a, b = HOOKS[V]; sfx = np.concatenate([sfx[int(a * SR):int(b * SR)], sfx[int(BODY * SR):int(END * SR)]])
 sfx = np.pad(sfx, (0, max(0, len(mus) - len(sfx))))[:len(mus)]
-mix = mus + (v + sfx)[:, None]
-pk = np.abs(mix).max(); mix *= min(1.0, 0.95 / pk)
-sf.write(str(R / f"work/sound/mix_full_{V}.wav"), mix, SR, subtype="PCM_24")
+# levels and ducking above are keyed from the voice before the boost, so the music stays where it was
+mix = mus + (v * 10 ** (VOICE_DB / 20) + sfx)[:, None]
+sf.write(str(R / f"work/sound/mix_full_{V}.wav"), mix.astype(np.float32), SR, subtype="FLOAT")   # float: no clipping before the master
 mt = mus.mean(1)
 print(V, f"{total:.2f} s; music under voice while talking {20*np.log10(vr/np.sqrt(np.mean(mt[talk]**2))):.1f} dB, in pauses "
       f"{20*np.log10(vr/np.sqrt(np.mean(mt[~talk & (np.arange(len(mt)) < len(mt)-SR)]**2)+1e-12)):.1f} dB; music pieces {[(round(a,2),round(b,2),round(s,3)) for a,b,s in parts]}")
