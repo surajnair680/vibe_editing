@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>reel-13 colour and type</title>
+<style>
+@font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.ttf"); font-weight: 100 900; }
+@font-face { font-family: "ISerif"; src: url("fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { background: #070707 url("bg/bg-dark.png") center/cover; color: #fff; font-family: "Inter"; padding: 90px 70px; }
+.eyebrow { font: 600 22px "Inter"; letter-spacing: .22em; color: #9a9a9a; text-transform: uppercase; }
+h1 { font: 800 92px/0.95 "Inter"; letter-spacing: -0.045em; margin-top: 18px; }
+h1 em, .serif { font-family: "ISerif"; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+h1 em { font-size: 1.1em; }
+.sec { margin-top: 70px; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 26px; }
+.sw { border-radius: 18px; overflow: hidden; border: 1px solid #2a2a2a; background: #111; }
+.chip { height: 170px; position: relative; }
+.chip.split { display: flex; } .chip.split i { flex: 1; }
+.meta { padding: 14px 16px 18px; }
+.meta b { display: block; font: 700 24px "Inter"; letter-spacing: -0.02em; }
+.meta span { display: block; font: 500 19px "Inter"; color: #9a9a9a; margin-top: 4px; }
+.type { margin-top: 26px; display: grid; gap: 22px; }
+.row { background: #121212; border: 1px solid #2a2a2a; border-radius: 18px; padding: 26px 30px; display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: center; }
+.row .lab { font: 500 19px/1.35 "Inter"; color: #9a9a9a; text-align: right; }
+.row .lab b { color: #fff; font-weight: 700; display: block; font-size: 21px; }
+.redbox { display: inline-block; background: #8D0003; color: #fff; padding: 2px 22px 8px; border-radius: 8px; font: 800 52px "Inter"; letter-spacing: -0.03em; }
+.ktag { display: inline-block; padding: 6px 20px 9px; border-radius: 8px; background: #8D0003; font: italic 400 46px "ISerif"; }
+.pill { display: inline-block; padding: 10px 26px; border-radius: 99px; font: 600 30px "Inter"; background: #161616; border: 1px solid #333; margin-right: 12px; }
+.pill.on { border-color: #E0102A; box-shadow: inset 6px 0 0 #E0102A; }
+.pill.blur { filter: blur(6px); opacity: .4; }
+.foot { position: absolute; left: 70px; right: 70px; bottom: 70px; display: flex; justify-content: space-between; font: 500 20px "Inter"; color: #6a6a6a; }
+</style></head><body>
+<div class="eyebrow">Bulking series · Episode 0 · Style</div>
+<h1>Colour and <em>type</em></h1>
+
+<div class="sec"><div class="eyebrow">Palette</div>
+<div class="swatches">
+  <div class="sw"><div class="chip" style="background:#070707 url('bg/bg-dark.png') center/cover"></div><div class="meta"><b>#070707</b><span>Background</span></div></div>
+  <div class="sw"><div class="chip" style="background:#FFFFFF"></div><div class="meta"><b>#FFFFFF</b><span>Text</span></div></div>
+  <div class="sw"><div class="chip" style="background:#8D0003"></div><div class="meta"><b>#8D0003</b><span>Deep red, boxes</span></div></div>
+  <div class="sw"><div class="chip" style="background:#E0102A; box-shadow: inset 0 0 60px rgba(255,255,255,.12)"></div><div class="meta"><b>#E0102A</b><span>Bright red, lines, glow</span></div></div>
+  <div class="sw"><div class="chip split"><i style="background:#121212"></i><i style="background:#2A2A2A"></i></div><div class="meta"><b>#121212 / #2A2A2A</b><span>Cards, border</span></div></div>
+  <div class="sw"><div class="chip split"><i style="background:#161616"></i><i style="background:#333333"></i></div><div class="meta"><b>#161616 / #333333</b><span>Pills, border</span></div></div>
+  <div class="sw"><div class="chip split"><i style="background:#9A9A9A"></i><i style="background:#CFCFCF"></i></div><div class="meta"><b>#9A9A9A to #CFCFCF</b><span>Greys, dim text</span></div></div>
+  <div class="sw"><div class="chip" style="background:#22C55E"></div><div class="meta"><b>#22C55E</b><span>Green, growth only</span></div></div>
+</div></div>
+
+<div class="sec"><div class="eyebrow">Typography</div>
+<div class="type">
+  <div class="row"><div style="font:800 84px/0.95 Inter; letter-spacing:-0.045em">Bulking until<br>an <span class="serif" style="font-size:1.1em">anime villain</span></div>
+    <div class="lab"><b>Title</b>Inter ExtraBold 800<br>+ Instrument Serif Italic accent</div></div>
+  <div class="row"><div style="font:700 56px Inter; letter-spacing:-0.03em">to bulk until</div>
+    <div class="lab"><b>Caption</b>Inter Bold 700, 56 px<br>2 to 3 word phrases</div></div>
+  <div class="row"><div><span class="pill blur">Bad genetics</span><span class="pill on">No time</span></div>
+    <div class="lab"><b>Pills</b>Inter SemiBold 600, 30 px<br>lit one has the red tab</div></div>
+  <div class="row"><div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap"><span class="redbox">this <span class="serif" style="font-size:1.1em; font-weight:400">journey</span></span><span class="ktag">Wide back</span></div>
+    <div class="lab"><b>Red box and tag</b>#8D0003, 8 px radius</div></div>
+</div></div>
+
+<div class="foot"><span>Kallaway look · dark ground, one red focus</span><span>Inter · Instrument Serif</span></div>
+<script>window.seek = () => {}; window.ready = document.fonts.ready;</script>
+</body></html>

@@ -1,0 +1,147 @@
+{
+ "fps": 30,
+ "duration": 55.95,
+ "speaker": "../../out/reel-13-rough-v2.mp4",
+ "matte": "../matte/reel-13-rough-v2_alpha.mp4",
+ "panel": "../../out/panel.mp4",
+ "words": "words_cut.json",
+ "strip": {
+  "scale": 0.7,
+  "band_top": "auto",
+  "popout": 60,
+  "popout_limit": 66
+ },
+ "full": {
+  "zoom": 1.1,
+  "anchor": [
+   0.5,
+   0.33
+  ],
+  "caption_y": 400
+ },
+ "serif": [],
+ "caption_hold": 0.6,
+ "segments": [
+  {
+   "start": 0,
+   "end": 9.57,
+   "layout": "split"
+  },
+  {
+   "start": 9.57,
+   "end": 13.0,
+   "layout": "full"
+  },
+  {
+   "start": 13.0,
+   "end": 19.8,
+   "layout": "split"
+  },
+  {
+   "start": 19.8,
+   "end": 22.43,
+   "layout": "full"
+  },
+  {
+   "start": 22.43,
+   "end": 24.97,
+   "layout": "split"
+  },
+  {
+   "start": 24.97,
+   "end": 27.67,
+   "layout": "full"
+  },
+  {
+   "start": 27.67,
+   "end": 29.25,
+   "layout": "split"
+  },
+  {
+   "start": 29.25,
+   "end": 30.85,
+   "layout": "broll",
+   "src": "../broll/work.mp4",
+   "src_start": 0
+  },
+  {
+   "start": 30.85,
+   "end": 32.5,
+   "layout": "broll",
+   "src": "../broll/coach.mp4",
+   "src_start": 0
+  },
+  {
+   "start": 32.5,
+   "end": 36.2,
+   "layout": "broll",
+   "src": "../broll/insulin.mp4",
+   "src_start": 0,
+   "tag": "Type 1 diabetic since age *12*",
+   "tag_in": 32.6,
+   "tag_y": 190,
+   "caption_y": 1290
+  },
+  {
+   "start": 36.2,
+   "end": 38.5,
+   "layout": "full"
+  },
+  {
+   "start": 38.5,
+   "end": 40.77,
+   "layout": "split"
+  },
+  {
+   "start": 40.77,
+   "end": 41.87,
+   "layout": "full"
+  },
+  {
+   "start": 41.87,
+   "end": 53.95,
+   "layout": "split"
+  },
+  {
+   "start": 53.95,
+   "end": 55.95,
+   "layout": "panel",
+   "captions": false
+  }
+ ],
+ "caption_phrases": {
+  "max_words": 3,
+  "max_chars": 20,
+  "gap": 0.25
+ },
+ "cuts": [
+  0.0,
+  2.9,
+  4.7,
+  5.5333,
+  9.5666,
+  13.0,
+  15.3333,
+  18.1666,
+  19.8,
+  22.4333,
+  24.9666,
+  27.6666,
+  32.5,
+  36.2,
+  37.7333,
+  38.4999,
+  40.7665,
+  41.8665,
+  43.2665,
+  44.0665,
+  44.6999,
+  45.5332,
+  47.7999,
+  48.9332,
+  50.5999,
+  51.2999
+ ],
+ "caption_accent": "#E0102A",
+ "accent_font": "marker"
+}
