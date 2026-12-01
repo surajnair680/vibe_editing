@@ -19,7 +19,8 @@ reference for a full edit (clips with punch-ins, word-by-word captions, card pre
      eased slide in from the right and out to the left (the house caption motion). Fonts by PostScript name
      (Bodoni 72 Book Italic = `BodoniSvtyTwoITCTT-BookIta`, Bold = `BodoniSvtyTwoITCTT-Bold`, `HelveticaNeue-Medium`,
      `HelveticaNeue-Bold`); the log reports any font After Effects doesn't have.
-   - Looks: `ae.drop_shadow`, `ae.gradient_fill` (gold text), `ae.effect(matchName, name, {prop: value})` for any
+   - Outline-only text (ghost copies, reel-21): a text layer with `fill=None` (JSON null) and a `stroke`.
+- Looks: `ae.drop_shadow`, `ae.gradient_fill` (gold text), `ae.effect(matchName, name, {prop: value})` for any
      effect, `ae.rounded_mask`, `blend="add"`, `ae.keys([[t, v], ...], "linear"|"bezier"|"hold")`,
      `ae.ease_out(t0, t1, v0, v1)` (exact cubic ease-out), `ae.thin_db(times, dB)` (ducking curve to few keyframes).
    - Anything only code can draw (halftone, paper, grain, vignette, a browser-rendered Vox/Lemo/voxel segment) goes in
@@ -45,6 +46,16 @@ with File > Replace Footage > File), then in After Effects File > Scripts > Run 
 `collect=True` copies everything (for moving a bundle between Macs).
 
 ## Safety and gotchas
+- **Frame rates always match (his rule, 2026-12-01):** every comp is built at the edit's own frame rate (the manifest's
+  `fps` = the delivered video's rate, never a round 30), and the builder sets both preview shortcuts' Frame Rate to
+  Auto (`previewFollowsComp()` in build_lib.jsx), so the preview plays at the comp's rate. The log prints each comp's
+  rate. When handing over, say the comp's frame rate in one line.
+- **"Chipmunk" voice in the After Effects preview (reel-21):** the Preview panel remembers a fixed Frame Rate per
+  shortcut (Spacebar and Shift+Spacebar each have their own). Left at 30 from a 29.97 reel, a 23.976 comp plays
+  25 % fast with the audio sped up. Renders are unaffected. Tell him when handing over a project whose frame rate
+  differs from the last one: Window > Preview > Shortcut: Spacebar > Frame Rate: Auto. Check it in
+  `~/Library/Preferences/Adobe/After Effects/<ver>/... Prefs.txt`, section "Unified Preview Options Spacebar"
+  (written when After Effects quits).
 - The script replaces only its own earlier build, the target `.aep`, or an untitled project holding nothing but empty
   folders. Any other open project makes it stop with "ABORT" in `build_log.txt`: ask the user to save or close it.
 - Needs Settings > Scripting & Expressions > "Allow Scripts To Write Files And Access Network" (on, on this Mac).
@@ -58,6 +69,14 @@ with File > Replace Footage > File), then in After Effects File > Scripts > Run 
   Work in whole source frames and aim at the middle of the frame: `src_in = (frame - offset_frames + 0.4) / fps`.
   Verify with `aerender` of the whole comp against the video (k-1, k, k+1 per piece), not only the check stills (those
   round the time down to a frame and can look a frame off when nothing is).
+- **Layer starts round toward zero (reel-21):** After Effects drops the fraction of a layer's start frame. reel-20's
+  +0.4 aim only works for layers that start before 0 (-142.4 -> -142); a piece that starts after 0 came out a frame
+  ahead (408.6 -> 408). Aim 0.4 frame away from zero: `start = S + 0.4 if S >= 0 else S - 0.4` (S = whole start frame).
+- **A held last frame starts at the clip's exact end** (the clip's whole-frame out point), not at the edit's rounded
+  end time, or one black frame shows between them (reel-21).
+- **Mono voice level (reel-21):** a mix made in code that reads a mono WAV through ffmpeg as stereo puts each side at
+  0.7071 (-3.01 dB), while After Effects plays a mono layer at full level on both sides: match with `db=-3.01`.
+  Split the AE render's audio into voice / music / SFX gains by least squares to find which layer is off.
 - **AE can't open VP9/AV1/MKV** (YouTube downloads): transcode the used range to H.264 + PCM `.mov` and keep the
   offset a whole number of frames.
 - **Browser-made titles (reel-20):** measure every text node from the page itself (`projects/reel-20/mg/panel/measure.html`:

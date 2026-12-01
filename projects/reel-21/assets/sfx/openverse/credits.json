@@ -1,0 +1,602 @@
+{
+  "whoosh-01": {
+    "openverse_id": "f1dc6045-7965-41de-87f8-4731d2583fd2",
+    "title": "Swosh swoosh whoosh air sound, free, high quality",
+    "creator": "qubodup",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/qubodup/sounds/60026",
+    "attribution": "\"Swosh swoosh whoosh air sound, free, high quality\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/whoosh-01.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/whoosh-01.wav"
+    },
+    "measure": {
+      "length_s": 0.49,
+      "sound_s": 0.48,
+      "peak_dbfs": -7.3,
+      "loudness_db": -22.4,
+      "attack_ms": 70,
+      "peak_at_s": 0.07,
+      "tail_ms": 400,
+      "brightness_hz": 2071,
+      "tone": "mid",
+      "low_end": 0.05,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  },
+  "whoosh-02": {
+    "openverse_id": "b7ae7822-8ec5-4a82-b6f8-d539b51caa61",
+    "title": "Swipe Whoosh",
+    "creator": "qubodup",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/qubodup/sounds/60007",
+    "attribution": "\"Swipe Whoosh\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/whoosh-02.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/whoosh-02.wav"
+    },
+    "measure": {
+      "length_s": 0.448,
+      "sound_s": 0.27,
+      "peak_dbfs": -0.3,
+      "loudness_db": -18.6,
+      "attack_ms": 50,
+      "peak_at_s": 0.05,
+      "tail_ms": 210,
+      "brightness_hz": 1860,
+      "tone": "mid",
+      "low_end": 0.08,
+      "hits": 1,
+      "shape": "hit"
+    }
+  },
+  "whoosh-03": {
+    "openverse_id": "edf585a5-7c4f-48ac-9587-49d492c86de8",
+    "title": "Melee Combat Whoosh",
+    "creator": "EminYILDIRIM",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/EminYILDIRIM/sounds/539172",
+    "attribution": "\"Melee Combat Whoosh\" by EminYILDIRIM is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/whoosh-03.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/whoosh-03.wav"
+    },
+    "measure": {
+      "length_s": 0.8,
+      "sound_s": 0.62,
+      "peak_dbfs": -6.4,
+      "loudness_db": -25.0,
+      "attack_ms": 50,
+      "peak_at_s": 0.06,
+      "tail_ms": 560,
+      "brightness_hz": 1520,
+      "tone": "mid",
+      "low_end": 0.46,
+      "hits": 2,
+      "shape": "hit"
+    }
+  },
+  "whoosh-04": {
+    "openverse_id": "416a411f-c8e5-4279-a985-466c19f21794",
+    "title": "13th Whoosh Swing Sound",
+    "creator": "qubodup",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/qubodup/sounds/60000",
+    "attribution": "\"13th Whoosh Swing Sound\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/whoosh-04.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/whoosh-04.wav"
+    },
+    "measure": {
+      "length_s": 0.522,
+      "sound_s": 0.42,
+      "peak_dbfs": -0.3,
+      "loudness_db": -17.9,
+      "attack_ms": 100,
+      "peak_at_s": 0.11,
+      "tail_ms": 310,
+      "brightness_hz": 2071,
+      "tone": "mid",
+      "low_end": 0.33,
+      "hits": 2,
+      "shape": "swoosh"
+    }
+  },
+  "swish-01": {
+    "openverse_id": "2aeffeb3-a80d-43a4-9e49-3360e75b8ab3",
+    "title": "Knife Swish 2.wav",
+    "creator": "jawbutch",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/jawbutch/sounds/344408",
+    "attribution": "\"Knife Swish 2.wav\" by jawbutch is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/swish-01.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/swish-01.wav"
+    },
+    "measure": {
+      "length_s": 0.588,
+      "sound_s": 0.06,
+      "peak_dbfs": -16.9,
+      "loudness_db": -27.8,
+      "attack_ms": 20,
+      "peak_at_s": 0.17,
+      "tail_ms": 30,
+      "brightness_hz": 1022,
+      "tone": "dark",
+      "low_end": 0.69,
+      "hits": 1,
+      "shape": "hit"
+    }
+  },
+  "swish-02": {
+    "openverse_id": "ca936844-d958-44fe-86ff-2f0d9f20019a",
+    "title": "swish Bamboo pole w insect net 12.wav",
+    "creator": "ra_gun",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/ra_gun/sounds/75544",
+    "attribution": "\"swish Bamboo pole w insect net 12.wav\" by ra_gun is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/swish-02.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/swish-02.wav"
+    },
+    "measure": {
+      "length_s": 0.434,
+      "sound_s": 0.39,
+      "peak_dbfs": -3.5,
+      "loudness_db": -21.4,
+      "attack_ms": 140,
+      "peak_at_s": 0.17,
+      "tail_ms": 240,
+      "brightness_hz": 5790,
+      "tone": "bright",
+      "low_end": 0.32,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  },
+  "swish-03": {
+    "openverse_id": "19731735-db73-46ce-bbe6-2cc613a49132",
+    "title": "Funny Swish",
+    "creator": "deleted_user_6479820",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/deleted_user_6479820/sounds/388005",
+    "attribution": "\"Funny Swish\" by deleted_user_6479820 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/swish-03.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/swish-03.wav"
+    },
+    "measure": {
+      "length_s": 0.575,
+      "sound_s": 0.31,
+      "peak_dbfs": -14.9,
+      "loudness_db": -29.4,
+      "attack_ms": 60,
+      "peak_at_s": 0.06,
+      "tail_ms": 240,
+      "brightness_hz": 1785,
+      "tone": "mid",
+      "low_end": 0.42,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  },
+  "swish-04": {
+    "openverse_id": "45227812-7d9d-46f2-8ac5-50a3b6737f52",
+    "title": "Swish 5",
+    "creator": "ihitokage",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/ihitokage/sounds/395368",
+    "attribution": "\"Swish 5\" by ihitokage is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/swish-04.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/swish-04.wav"
+    },
+    "measure": {
+      "length_s": 0.301,
+      "sound_s": 0.23,
+      "peak_dbfs": -10.2,
+      "loudness_db": -27.3,
+      "attack_ms": 70,
+      "peak_at_s": 0.07,
+      "tail_ms": 150,
+      "brightness_hz": 3518,
+      "tone": "mid",
+      "low_end": 0.02,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  },
+  "impact-01": {
+    "openverse_id": "210a2965-2408-40d4-a1fc-97caed05f251",
+    "title": "Impact",
+    "creator": "chriskalos",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/chriskalos/sounds/172779",
+    "attribution": "\"Impact\" by chriskalos is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/impact-01.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/impact-01.wav"
+    },
+    "measure": {
+      "length_s": 2.624,
+      "sound_s": 2.23,
+      "peak_dbfs": 0.1,
+      "loudness_db": -12.2,
+      "attack_ms": 530,
+      "peak_at_s": 0.75,
+      "tail_ms": 1690,
+      "brightness_hz": 1593,
+      "tone": "mid",
+      "low_end": 0.43,
+      "hits": 3,
+      "shape": "swell"
+    }
+  },
+  "impact-02": {
+    "openverse_id": "f29163f7-cbc2-45e2-a266-ede2fd6f4ad0",
+    "title": "Shield Bash Impact",
+    "creator": "Hybrid_V",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/Hybrid_V/sounds/319590",
+    "attribution": "\"Shield Bash Impact\" by Hybrid_V is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/impact-02.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/impact-02.wav"
+    },
+    "measure": {
+      "length_s": 0.899,
+      "sound_s": 0.62,
+      "peak_dbfs": 0.8,
+      "loudness_db": -10.9,
+      "attack_ms": 150,
+      "peak_at_s": 0.16,
+      "tail_ms": 460,
+      "brightness_hz": 3883,
+      "tone": "mid",
+      "low_end": 0.22,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  },
+  "impact-03": {
+    "openverse_id": "117fb482-12a0-4cdc-ae0a-30725a77ce5f",
+    "title": "Impact-LeatherBelt-001.wav",
+    "creator": "DWOBoyle",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/DWOBoyle/sounds/144266",
+    "attribution": "\"Impact-LeatherBelt-001.wav\" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/impact-03.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/impact-03.wav"
+    },
+    "measure": {
+      "length_s": 0.461,
+      "sound_s": 0.36,
+      "peak_dbfs": -3.4,
+      "loudness_db": -21.0,
+      "attack_ms": 90,
+      "peak_at_s": 0.1,
+      "tail_ms": 260,
+      "brightness_hz": 3654,
+      "tone": "mid",
+      "low_end": 0.2,
+      "hits": 2,
+      "shape": "swoosh"
+    }
+  },
+  "impact-04": {
+    "openverse_id": "4c99d7d3-4987-46f3-9637-bfd9b4cc66b9",
+    "title": "BOOM IMPACT 2",
+    "creator": "XHALE303",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/XHALE303/sounds/535592",
+    "attribution": "\"BOOM IMPACT 2\" by XHALE303 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/impact-04.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/impact-04.wav"
+    },
+    "measure": {
+      "length_s": 1.997,
+      "sound_s": 1.78,
+      "peak_dbfs": -1.0,
+      "loudness_db": -16.7,
+      "attack_ms": 290,
+      "peak_at_s": 0.29,
+      "tail_ms": 1480,
+      "brightness_hz": 616,
+      "tone": "dark",
+      "low_end": 0.41,
+      "hits": 2,
+      "shape": "swoosh"
+    }
+  },
+  "riser-01": {
+    "openverse_id": "96a9062b-be8d-42ae-aacc-f64d3a34294a",
+    "title": "Riser",
+    "creator": "Rizzard",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/Rizzard/sounds/561207",
+    "attribution": "\"Riser\" by Rizzard is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/riser-01.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/riser-01.wav"
+    },
+    "measure": {
+      "length_s": 1.886,
+      "sound_s": 1.75,
+      "peak_dbfs": -0.3,
+      "loudness_db": -22.9,
+      "attack_ms": 1730,
+      "peak_at_s": 1.86,
+      "tail_ms": 10,
+      "brightness_hz": 844,
+      "tone": "dark",
+      "low_end": 0.16,
+      "hits": 0,
+      "shape": "swell"
+    }
+  },
+  "riser-02": {
+    "openverse_id": "347c4963-5553-481c-a0ba-3a2ba27a10a7",
+    "title": "Riser 26",
+    "creator": "Eelke",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/Eelke/sounds/213833",
+    "attribution": "\"Riser 26\" by Eelke is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/riser-02.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/riser-02.wav"
+    },
+    "measure": {
+      "length_s": 0.535,
+      "sound_s": 0.5,
+      "peak_dbfs": 1.0,
+      "loudness_db": -16.1,
+      "attack_ms": 480,
+      "peak_at_s": 0.49,
+      "tail_ms": 10,
+      "brightness_hz": 3675,
+      "tone": "mid",
+      "low_end": 0.12,
+      "hits": 1,
+      "shape": "swell"
+    }
+  },
+  "riser-03": {
+    "openverse_id": "dd07153a-ca3d-4693-a6c8-fbe1338bce06",
+    "title": "Energy Riser",
+    "creator": "magnuswaker",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/magnuswaker/sounds/522095",
+    "attribution": "\"Energy Riser\" by magnuswaker is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/riser-03.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/riser-03.wav"
+    },
+    "measure": {
+      "length_s": 1.469,
+      "sound_s": 1.29,
+      "peak_dbfs": -0.1,
+      "loudness_db": -13.9,
+      "attack_ms": 760,
+      "peak_at_s": 0.8,
+      "tail_ms": 520,
+      "brightness_hz": 1723,
+      "tone": "mid",
+      "low_end": 0.45,
+      "hits": 2,
+      "shape": "swell"
+    }
+  },
+  "riser-04": {
+    "openverse_id": "fccf16a0-e077-47f0-b402-57ce2ec7930f",
+    "title": "Riser 11",
+    "creator": "Eelke",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/Eelke/sounds/213809",
+    "attribution": "\"Riser 11\" by Eelke is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/riser-04.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/riser-04.wav"
+    },
+    "measure": {
+      "length_s": 0.58,
+      "sound_s": 0.33,
+      "peak_dbfs": 0.3,
+      "loudness_db": -13.3,
+      "attack_ms": 310,
+      "peak_at_s": 0.53,
+      "tail_ms": 10,
+      "brightness_hz": 1783,
+      "tone": "mid",
+      "low_end": 0.05,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  },
+  "pop-01": {
+    "openverse_id": "130a70f2-4fa5-4600-8bca-eeec3c82edd3",
+    "title": "Pop, High, A (H1).wav",
+    "creator": "InspectorJ",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/InspectorJ/sounds/411642",
+    "attribution": "\"Pop, High, A (H1).wav\" by InspectorJ is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/pop-01.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/pop-01.wav"
+    },
+    "measure": {
+      "length_s": 0.322,
+      "sound_s": 0.05,
+      "peak_dbfs": -3.8,
+      "loudness_db": -19.7,
+      "attack_ms": 0,
+      "peak_at_s": 0.01,
+      "tail_ms": 40,
+      "brightness_hz": 1946,
+      "tone": "mid",
+      "low_end": 0.03,
+      "hits": 1,
+      "shape": "hit"
+    }
+  },
+  "pop-02": {
+    "openverse_id": "86a83b0f-2d95-45e6-a366-dc13fd8fdeae",
+    "title": "Pop, Low, A (H1).wav",
+    "creator": "InspectorJ",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/InspectorJ/sounds/411639",
+    "attribution": "\"Pop, Low, A (H1).wav\" by InspectorJ is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/pop-02.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/pop-02.wav"
+    },
+    "measure": {
+      "length_s": 0.243,
+      "sound_s": 0.06,
+      "peak_dbfs": -2.8,
+      "loudness_db": -16.8,
+      "attack_ms": 0,
+      "peak_at_s": 0.01,
+      "tail_ms": 50,
+      "brightness_hz": 1493,
+      "tone": "mid",
+      "low_end": 0.06,
+      "hits": 1,
+      "shape": "hit"
+    }
+  },
+  "pop-03": {
+    "openverse_id": "7b1f829e-4a99-41bc-9b65-50e39c074751",
+    "title": "Pop 2",
+    "creator": "greenvwbeetle",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/greenvwbeetle/sounds/244654",
+    "attribution": "\"Pop 2\" by greenvwbeetle is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/pop-03.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/pop-03.wav"
+    },
+    "measure": {
+      "length_s": 0.138,
+      "sound_s": 0.09,
+      "peak_dbfs": -4.3,
+      "loudness_db": -16.7,
+      "attack_ms": 30,
+      "peak_at_s": 0.04,
+      "tail_ms": 50,
+      "brightness_hz": 1094,
+      "tone": "dark",
+      "low_end": 0.05,
+      "hits": 1,
+      "shape": "hit"
+    }
+  },
+  "pop-04": {
+    "openverse_id": "8a497b13-ca1d-46d1-be3e-921343a03e4f",
+    "title": "BUBBLE POP .wav",
+    "creator": "Ch0cchi",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/Ch0cchi/sounds/15348",
+    "attribution": "\"BUBBLE POP .wav\" by Ch0cchi is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-21/assets/sfx/openverse/orig/pop-04.mp3",
+      "wav": "projects/reel-21/assets/sfx/openverse/pop-04.wav"
+    },
+    "measure": {
+      "length_s": 0.122,
+      "sound_s": 0.08,
+      "peak_dbfs": -1.0,
+      "loudness_db": -15.1,
+      "attack_ms": 10,
+      "peak_at_s": 0.02,
+      "tail_ms": 60,
+      "brightness_hz": 1109,
+      "tone": "dark",
+      "low_end": 0.03,
+      "hits": 1,
+      "shape": "hit"
+    }
+  }
+}

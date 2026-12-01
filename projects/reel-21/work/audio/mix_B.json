@@ -1,0 +1,10 @@
+{
+ "track": "assets/stock/462871480-inspiring-delicate.wav",
+ "track_s": 170.2,
+ "bpm": 70.6,
+ "beat_strength": 0.09,
+ "window_start_s": 5.5,
+ "music_under_voice_db": -17.6,
+ "peak_scaled": false,
+ "window_start_s_float": 5.5
+}

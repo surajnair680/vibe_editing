@@ -101,7 +101,7 @@ function addLayer(C, s) {
         var sp = L.property("ADBE Text Properties").property("ADBE Text Document"), td = sp.value;
         td.resetCharStyle(); td.resetParagraphStyle();
         td.font = s.font; td.fontSize = s.size; td.tracking = s.tracking || 0;
-        td.applyFill = true; td.fillColor = s.fill || [1, 1, 1];
+        if (s.fill === null) td.applyFill = false; else { td.applyFill = true; td.fillColor = s.fill || [1, 1, 1]; }   // fill: null = outline only
         if (s.stroke) { td.applyStroke = true; td.strokeColor = s.stroke.color; td.strokeWidth = s.stroke.width; td.strokeOverFill = !!s.stroke.over; }
         else td.applyStroke = false;
         if (s.leading) { td.autoLeading = false; td.leading = s.leading; }
@@ -147,6 +147,20 @@ function prepareProject() {
     return true;
 }
 
+// His rule (reel-21): the preview must play at the comp's own frame rate. A fixed preview rate left from another
+// reel (30 from a 29.97 one) played a 23.976 comp 25 % fast with chipmunk audio. Both preview shortcuts -> Auto.
+function previewFollowsComp() {
+    var T = PREFType.PREF_Type_MACHINE_SPECIFIC, secs = ["Unified Preview Options Spacebar", "Unified Preview Options Shift-Spacebar"];
+    try {
+        for (var i = 0; i < secs.length; i++) {
+            var was = app.preferences.getPrefAsString(secs[i], "Frame Rate", T);
+            if (was != "Auto") { app.preferences.savePrefAsString(secs[i], "Frame Rate", "Auto", T); log("preview frame rate " + secs[i] + ": " + was + " -> Auto"); }
+        }
+        app.preferences.saveToDisk(); app.preferences.reload();
+    } catch (e) { log("WARNING could not set the preview frame rate to Auto: " + e.toString()); }
+    for (var c in COMPS) log("comp frame rate " + COMPS[c].name + ": " + COMPS[c].frameRate.toFixed(3) + " fps (preview: Auto)");
+}
+
 function build() {
     if (!prepareProject()) return;
     for (var i = 0; i < D.comps.length; i++) {          // precomps first: the manifest lists them before their users
@@ -164,6 +178,7 @@ function build() {
         log("comp " + c.name + ": " + C.numLayers + " layers");
     }
     if (D.open) COMPS[D.open].openInViewer();
+    previewFollowsComp();
     app.project.save(new File(abs(D.aep)));
     log("saved " + abs(D.aep));
     if (D.check && D.check.times && D.check.times.length) {

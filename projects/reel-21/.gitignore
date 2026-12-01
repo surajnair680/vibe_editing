@@ -1,0 +1,22 @@
+# After Effects build outputs (rebuild with ae/make_manifest.py)
+ae/assets/
+ae/check/
+ae/*.aep
+ae/build.jsx
+ae/manifest.json
+ae/build_log.txt
+ae/Auto-Save/
+ae/*Logs/
+ae/*_AME/
+# scratch
+work/pieces/
+work/scout/
+reanimate/text/ref_sheets/
+reanimate/text/measure/
+# showcase build outputs (rebuild with showcase/build_showcase.jsx; media copied from out/ and reel-13/showcase/media)
+showcase/media/
+showcase/stills/
+showcase/*.aep
+showcase/build_log.txt
+showcase/Auto-Save/
+showcase/*Logs/

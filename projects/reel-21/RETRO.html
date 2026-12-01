@@ -1,0 +1,192 @@
+<title>reel-21 Retrospective</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column like an edit log; a ranked effort chart up top, then phase cards, then the fix list. */
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --fg: #1c1d1f; --muted: #5d6066; --line: #dfddd7;
+  --accent: #d9822b;      /* amber, the reel's own caption colour */
+  --bar: #2f3237; --bar-soft: #c9c6bf; --good: #2f7d55;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #16171a; --panel: #1f2024; --fg: #ecebe7; --muted: #a3a5ab; --line: #34363b;
+  --accent: #e9a440; --bar: #d8d6d0; --bar-soft: #4a4c52; --good: #6cc394; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #16171a; --panel: #1f2024; --fg: #ecebe7; --muted: #a3a5ab; --line: #34363b;
+  --accent: #e9a440; --bar: #d8d6d0; --bar-soft: #4a4c52; --good: #6cc394; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 44px; }
+h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; }
+h3 { font-family: var(--body); font-weight: 600; font-size: 1.02rem; margin: 0; }
+p { margin: 0; max-width: 66ch; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lede { color: var(--muted); font-size: 1.08rem; }
+header { display: flex; flex-direction: column; gap: 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--mono); font-size: .82rem; color: var(--muted); }
+.facts b { color: var(--fg); font-weight: 500; }
+section { display: flex; flex-direction: column; gap: 16px; }
+
+/* effort chart */
+.chart { display: flex; flex-direction: column; gap: 10px; }
+.row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 3.2rem; gap: 12px; align-items: center; }
+.row .name { font-size: .92rem; }
+.track { height: 14px; background: var(--bar-soft); border-radius: 2px; overflow: hidden; }
+.fill { height: 100%; background: var(--bar); }
+.row.top .fill { background: var(--accent); }
+.pct { font-family: var(--mono); font-size: .85rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.note { font-size: .85rem; color: var(--muted); }
+@media (max-width: 560px) { .row { grid-template-columns: minmax(0, 1fr) 3rem; } .row .track { grid-column: 1 / -1; grid-row: 2; } }
+
+/* phase cards */
+.phases { display: flex; flex-direction: column; gap: 12px; }
+.phase { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.phase .head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.tag { font-family: var(--mono); font-size: .75rem; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.tag.high { border-color: var(--accent); color: var(--accent); }
+.phase .why { color: var(--muted); font-size: .94rem; }
+.phase .fast { font-size: .94rem; }
+.phase .fast::before { content: "Faster: "; font-weight: 600; color: var(--good); }
+
+/* fix list */
+ol.fixes { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 12px; max-width: 70ch; }
+ol.fixes li::marker { font-family: var(--mono); color: var(--accent); }
+.saved { font-family: var(--mono); font-size: .8rem; color: var(--good); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.tablewrap { overflow-x: auto; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-weight: 500; font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.brief { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; padding: 16px 18px; font-family: var(--mono); font-size: .86rem; white-space: pre-wrap; overflow-x: auto; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Edit retrospective · reel-21</div>
+    <h1>Where the effort went on the Huberman reel</h1>
+    <p class="lede">A 31.5 s clip from a 2 h 12 min podcast took one long session. Most of the time did not go into the edit itself.
+      It went into measuring things, round trips on choices that could have been settled at the start, and one After Effects detour.
+      Below: what cost the most, and how the same reel can be done faster and cheaper next time.</p>
+    <div class="facts">
+      <span>Source <b>2:12:41 podcast</b></span><span>Result <b>31.5 s, 1080×1920, 23.976 fps</b></span>
+      <span>Versions sent <b>4 text samples, 4 music mixes, v1 final</b></span><span>Paid credits used <b>0</b> (Stock tracks were free, no ElevenLabs)</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="effort">
+    <h2 id="effort">Share of the session's effort, by phase</h2>
+    <p class="note">Estimated from the number of steps and the size of what was read or produced in each phase (frames, transcripts, renders). Not a billing figure.</p>
+    <div class="chart">
+      <div class="row top"><span class="name">After Effects export + debugging</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="pct">~24%</span></div>
+      <div class="row top"><span class="name">Measuring the reference's animation</span><div class="track"><div class="fill" style="width:75%"></div></div><span class="pct">~18%</span></div>
+      <div class="row"><span class="name">Re-animating text (v2 to v4, choppiness)</span><div class="track"><div class="fill" style="width:58%"></div></div><span class="pct">~14%</span></div>
+      <div class="row"><span class="name">Scouting the 2 h transcript</span><div class="track"><div class="fill" style="width:46%"></div></div><span class="pct">~11%</span></div>
+      <div class="row"><span class="name">Music (3 licensed, 4 mixes)</span><div class="track"><div class="fill" style="width:38%"></div></div><span class="pct">~9%</span></div>
+      <div class="row"><span class="name">Cut, crop, word timing</span><div class="track"><div class="fill" style="width:34%"></div></div><span class="pct">~8%</span></div>
+      <div class="row"><span class="name">Text plan + first sample</span><div class="track"><div class="fill" style="width:25%"></div></div><span class="pct">~6%</span></div>
+      <div class="row"><span class="name">Full text pass + render</span><div class="track"><div class="fill" style="width:21%"></div></div><span class="pct">~5%</span></div>
+      <div class="row"><span class="name">Sound effects</span><div class="track"><div class="fill" style="width:13%"></div></div><span class="pct">~3%</span></div>
+      <div class="row"><span class="name">Before/after showcase (so far)</span><div class="track"><div class="fill" style="width:8%"></div></div><span class="pct">~2%</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="phases">
+    <h2 id="phases">The expensive parts, and what would have been faster</h2>
+    <div class="phases">
+      <article class="phase">
+        <div class="head"><h3>After Effects export</h3><span class="tag high">most effort</span></div>
+        <p class="why">The build worked first time, but the checks found a frame slip in piece C, one black frame, a voice 3 dB too loud and a
+          3-frame-short final. Then the "chipmunk" preview took four round trips, and I first blamed your Bluetooth headphones.
+          The real cause was After Effects' Spacebar preview fixed at 30 fps on a 23.976 fps comp.</p>
+        <p class="fast">All four bugs are now fixed in the shared export tool, and the builder sets the preview to Auto on every build. Next time it's one build and one check.
+          When something sounds wrong, read the app's settings first, before guessing at hardware.</p>
+      </article>
+      <article class="phase">
+        <div class="head"><h3>Measuring the reference's animation</h3><span class="tag high">high</span></div>
+        <p class="why">Eleven frame sheets, then two measuring tools: a white-pixel one that failed on blurred text, then template tracking.
+          The tracker lost words under his hand and in groups, and a grading script came on top. The numbers mostly confirmed what the frame sheet already showed.</p>
+        <p class="fast">For "make it move like this" (not "match exactly"), one frame sheet read by eye plus a short motion spec is enough. Keep the tracker for when you ask for proof or an exact match.
+          That alone would have cut this phase by about two thirds.</p>
+      </article>
+      <article class="phase">
+        <div class="head"><h3>Re-animating the text</h3><span class="tag">medium</span></div>
+        <p class="why">Four samples. v1 only faded words in place. v2 added varied entrances, but the travel was too short and was tuned twice.
+          v3 fixed choppiness from whole-pixel rounding. v4 changed BEHAVIOR to rise straight up.</p>
+        <p class="fast">Sub-pixel drawing and "big words straight up, never from a corner" are now saved rules. Asking one question up front ("varied entrances or one consistent move?") would have skipped v1.</p>
+      </article>
+      <article class="phase">
+        <div class="head"><h3>Scouting the 2 h transcript</h3><span class="tag">medium</span></div>
+        <p class="why">I read the full YouTube caption transcript (about 25,700 words) to find the strongest moment, and downloaded the whole 2.2 GB video at 1080p.</p>
+        <p class="fast">Search the captions for a theme first (behavior, dopamine, quit, sleep) and read only the candidate windows. Or you give a rough timestamp or topic.
+          Download only the needed minutes with <code>yt-dlp --download-sections "*72:00-74:00"</code>.</p>
+      </article>
+      <article class="phase">
+        <div class="head"><h3>Music</h3><span class="tag">medium</span></div>
+        <p class="why">I can't hear music. So I licensed 3 free Stock tracks, fitted and mixed all 3, and sent 3 full versions. Then you picked a fourth track you already liked.</p>
+        <p class="fast">Send Stock links to listen to first. License and mix only the one you choose. If you already have a track in mind, say so in the brief.</p>
+      </article>
+      <article class="phase">
+        <div class="head"><h3>Cut and word timing</h3><span class="tag">low to medium</span></div>
+        <p class="why">There's no ElevenLabs key on this Mac, so word times came from YouTube captions snapped to the voice. My first snapping pushed later words up to 0.2 s late, and it was only caught at the full-text step.</p>
+        <p class="fast">Store an ElevenLabs key on the Mac. Scribe on the 2-minute stretch costs very little and gives exact word times. That skips the alignment work and its bug.</p>
+      </article>
+      <article class="phase">
+        <div class="head"><h3>Sound effects</h3><span class="tag">low</span></div>
+        <p class="why">The first pass had the impacts only 3 to 4 dB under his voice. You said "keep the sfx subtle" mid-pass.</p>
+        <p class="fast">Ask subtle, moderate or bold in the brief (workflow step 8). Your "subtle" levels are now saved: impacts about 10 dB under the voice, everything else 13 to 16 dB under.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="fixes">
+    <h2 id="fixes">The fastest way to do this reel again</h2>
+    <ol class="fixes">
+      <li><b>One brief at the start</b> (template below). Topic or timestamp, style reference, music, sound-effect level, After Effects yes or no.
+        It settles in one message what took about six round trips this time.</li>
+      <li><b>Cheap scouting:</b> search the captions for a theme, read only candidate windows, and download only the needed minutes.</li>
+      <li><b>Scribe on the chosen 2 minutes</b> once a key is stored on the Mac. Exact word timing, no alignment work.</li>
+      <li><b>Frame sheet, then build.</b> Measure the reference with tools only when you ask for an exact match.</li>
+      <li><b>One styled still and a 5 s motion sample</b> using the saved rules (sub-pixel text, straight-up punch words, varied entrances). Then the full pass.</li>
+      <li><b>Music by listening:</b> you pick from links, then one license and one mix.</li>
+      <li><b>After Effects in one go:</b> frame-rate, rounding, black-frame and voice-level fixes are now built into the tool.</li>
+    </ol>
+    <p class="saved">Already saved to the repo so the next session starts with them: sub-pixel text, varied entrances, big words straight up, subtle SFX levels, the preview frame rate rule, the three AE export fixes, keeping all frames (no -shortest), and Pinterest and YouTube download notes.</p>
+  </section>
+
+  <section aria-labelledby="where">
+    <h2 id="where">What each fix saves</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Change</th><th>Saves</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td>Brief settled up front</td><td>About 6 round trips (style, music, SFX level, punch direction, frame rate)</td><td class="num">free</td></tr>
+          <tr><td>Skip the tracker unless "match exactly"</td><td>Most of the measuring phase</td><td class="num">free</td></tr>
+          <tr><td>Theme search + section download</td><td>Reading 25,700 words and a 2.2 GB download</td><td class="num">free</td></tr>
+          <tr><td>Music chosen from links</td><td>2 extra licenses and 3 mixes</td><td class="num">free</td></tr>
+          <tr><td>ElevenLabs key on the Mac</td><td>Alignment work and its timing bug</td><td class="num">a few cents of Scribe</td></tr>
+          <tr><td>AE fixes now in the tool</td><td>The 4 bugs and the preview detour</td><td class="num">done</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="brief">
+    <h2 id="brief">Brief to paste at the start of the next clip</h2>
+    <div class="brief">Video: &lt;link&gt;  Topic or timestamp: &lt;e.g. "behavior first" or 72:00-74:00&gt;
+Length: 30 s   Frame: 9:16, speaker only
+Style: &lt;reference link&gt;  (motion like it / match exactly)
+Text entrances: varied / one consistent move
+Music: &lt;Stock link or "send me 3 links to listen"&gt;
+SFX: subtle / moderate / bold
+After Effects project: yes (frame rate = the video's)
+Before/after showcase: yes / no</div>
+  </section>
+</div>

@@ -1093,6 +1093,29 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Stock clips:** find the action by frame differences (the MacBook lid opens 1.7 to 3.5 s into the clip) and start
   the clip so the action fills the scene. 25 fps stock plays fine through compose's fps filter. [r20]
 
+- **Kallaway reference frames by meaning, not just type (reel-22).** He asked to pick each planning row's reference
+  from all ~20 Kallaway reels "since you might find a reference frame that is relevant to what is being said". The
+  reels themselves are not in git and instagram.com is not on the network allowlist (its video CDN hosts change per
+  request, so only a wildcard he adds in Settings would work). What worked: pair every committed frame
+  (`references/frames/*/NN_sSSS_T.jpg`: reel NN at time T) with what Kallaway says there from
+  `studies/kallawaymarketing/words/NN_*.json`, then match by meaning ("only one of four steps" -> his "those four
+  steps combine" hub, "Step three is surplus" -> "Step three in the framework is called urgency"). Show his words
+  under each frame. Episode look column: render the earlier episode's panel page with `tools/seek_render.mjs`.
+  Builder: `projects/reel-22/work/plan/build_plan_page.py`. Also check the longest SPLIT run in the builder (a 19 s run
+  slipped into the first draft; the rule is about 12 s). [r22]
+- **Phone split seams can hold 5 to 10 ms of digital silence (reel-22).** Each part's audio ran 16 / 4 ms past its
+  picture and the next started that late, but the overflow tail itself ended in zeros (AAC padding), leaving a hole
+  mid-word at a seam ("Every week / your lifts"). Fill the gap with the previous part's overflow, then crossfade any
+  remaining zero run from the sound on both sides: `projects/reel-22/work/join.py`. [r22]
+
+- **Breathing space (reel-22 draft v1).** "The viewer is not getting breathing space ... before the viewer has the
+  time to register what is being shown, the next thing appears." Measured: 44 of 64 visual changes held under 1 s
+  (median 0.75 s), hooks packed 8 changes into 6 s, titles built word by word and swapped mid-scene, scenes opened
+  empty and filled late. Fix he approved: one idea per scene, content already on screen at the cut (data-in about 0.15 s
+  before the scene start), whole title lines, captions up to 4 words, and a script check that every change holds at
+  least 1 s and the last lands 1 s before the scene end (`projects/reel-22/work/check_holds.py`, run it before every
+  stills or draft round of a panel page). [r22]
+
 ## 9. Delivery and quality
 - **Instagram "AI info" label = C2PA tags from Codex images.** Every Codex / ChatGPT image carries OpenAI Content
   Credentials (C2PA: "made with ChatGPT", trainedAlgorithmicMedia), and After Effects copies them into its renders
@@ -1229,3 +1252,56 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   frames reused across scene edges flashed a wrong frame (fixed with edge frames). (5) After Effects talk pieces a
   frame late (fractional starts, 29.97 vs 30000/1001): whole-frame maths + 0.4. (6) Placed a caption word before a
   cut (a lone "a"): words that cross a cut belong to the next line. [r20]
+
+### reel-21 (2026-12-01): measuring text animation in a reference reel
+- **"Vary the movement, not just fade"**: in the Pinterest blur-text reference the variety is in the
+  entrances and holds (rise, slide left/right, punch from below, letter by letter, digits, then a slow
+  drift during the hold); exits are all a quick 2 to 4 frame blur-fade. A blur-in in place reads flat.
+- **Template tracking measures blurred text**: a white-pixel threshold misses a word until it is
+  nearly sharp (starts measured late). Matching the sharp word against each frame over scale x blur
+  gives position, scale, blur and opacity per frame. Tool: `projects/reel-21/reanimate/text/track.py`
+  (spec and pass bar in `spec.md` there). It needs one word alone in its box; groups and
+  letter-by-letter builds still need the frame sheet.
+- **Choppy text = whole-pixel rounding (reel-21).** Slow drifts (0.3 px a frame) rounded to whole pixels
+  sit still 3 frames then jump; faster ones hitch 1-1-1-2 px. He felt it as "a little choppy". Draw text
+  with `cv2.warpAffine` at float positions and scales on premultiplied RGBA (no dark blur fringes), and
+  let blur fade to zero instead of switching off below a threshold. Code: `place()` in
+  `projects/reel-21/work/text_fx.py`. Verify by drawing on black frames and checking the per-frame
+  centroid steps are even.
+- **His taste on punch words (reel-21):** big caps words come straight up from below like the small
+  words, never diagonally from a corner and never scaling in, even when the reference does that.
+  Outlined ghost copies under them are fine.
+- **"Keep the sfx subtle" (reel-21):** over a talking clip with music, impacts about 10 dB under the voice
+  and whooshes, pops and risers about 13 to 16 dB under (measured over each cue's stretch). A first pass
+  with impacts 3 to 4 dB under the voice was too present. Code: `projects/reel-21/work/sfx_mix.py`.
+- **reel-21 workflow notes (YouTube podcast clip, local Mac):** scout a long episode for free with YouTube's
+  auto captions (`yt-dlp --write-auto-subs --sub-format json3`) and pick the moment before paying for any
+  transcription. Pinterest links download with `yt-dlp --compat-options no-certifi` plus
+  `SSL_CERT_FILE=~/.cache/vibe/mac-roots.pem` (Zscaler). Word snapping must never chain-push later words
+  (it drifted "change" 0.2 s late); snap to a nearby onset or take the neighbours' median correction
+  (`projects/reel-21/work/align_words.py`). Licensing through the Adobe connector needs his explicit yes to
+  the exact ID or the app blocks it; for a track he already licensed, he can download it and drop it in.
+- **reel-21 After Effects export:** 84 layers, text motion sampled per frame from the code (position, opacity,
+  Gaussian Blur keys; letters with scale keys), outline copies as fill-less stroked text. Checks found three real
+  mismatches, each now in `tools/ae_export/README.md`: positive layer starts round toward zero, the held last frame
+  must start at the clip's exact end, a mono voice is 3 dB louder in After Effects than in an ffmpeg stereo mix.
+  Code: `projects/reel-21/ae/make_manifest.py`.
+- **AE preview sounded "chipmunky" (reel-21):** not the export. After Effects' Spacebar preview had a fixed
+  Frame Rate of 30 left from the 29.97 reel-20, so the 23.976 comp played 25 % fast with sped-up audio. Each preview
+  shortcut keeps its own setting; set Spacebar's Frame Rate to Auto. I first blamed Bluetooth headphones: read the
+  preview prefs first next time (`tools/ae_export/README.md`).
+- **His rule (reel-21): After Effects projects match the video's frame rate.** He fixed the chipmunk preview by
+  setting the comp to 30 to match the preview; the clean fix is the other way (comp at the footage's 23.976, preview
+  Auto). The builder now sets both preview shortcuts to Auto on every build (`previewFollowsComp()`), and the
+  handover message states the comp's frame rate.
+- **Faster next time (reel-21 retrospective, https://claude.ai/artifact/2BVxdTGn36g2D7YXan9xb3):** one brief at the
+  start (topic or timestamp, style ref, entrances varied or consistent, music link or "send me links", SFX level, AE
+  yes/no) saves about six round trips; scout long episodes by searching captions for a theme and download only the
+  needed minutes (`yt-dlp --download-sections "*72:00-74:00"`); measure a reference with the tracker only when he
+  asks for an exact match (frame sheet + spec is enough for "move like this"); let him pick music from links before
+  licensing and mixing; muxing with `-shortest` dropped the final's last 3 frames: pad audio with
+  `apad=whole_dur=<video length>` instead.
+- **He liked reel-21, especially the text animation (2026-12-01):** blur-in words timed to speech, varied entrances
+  (rise, slide from either side, letter by letter, big Anton words rising straight up with outlined copies), a slow
+  drift while each word holds, Helvetica Neue + Anton, white + amber #E9A440, all on the chest zone clear of the face.
+  Reuse `projects/reel-21/work/text_fx.py` + `text_scene.py` as the starting kit for podcast clips in this look.

@@ -16,6 +16,13 @@ default; `lemo-opuscar` for animated explainers and short films in one of 99 cod
 `voxel-reels` for blocky 3D cartoon dialogue reels, him as a voxel character plus a sidekick; `reanimate` to copy an animation from a reference reel, clip or site and measure the copy against it; `session-handoff` to write a full handoff of the chat into the repo so a new session continues with nothing lost; `photo-parallax` for Vox-style 2.5D camera moves that make a still photo feel like video; `adobe-stock` to find and license Adobe Stock photos and clips from his account; `timeline-editor` for the web timeline of every video, where he sees every track, trims cuts himself and pins notes; `ae-export` to hand any finished edit over as an After Effects project with every layer editable; the 15-skill motion graphics pack, led by `vox-explainer` for Vox-style torn-paper explainers and `motion-effects` for premium UI, data and type effects). Follow the workflow below for the order of work, and the matching skill for the techniques.
 
 ## The workflow (every video)
+**Start of every new video (his rule, 2026-12-01):** when he says "let's start a new video edit" (or sends a new
+video's footage, link or reference), the first reply asks the brief in `docs/playbook/new-video-brief.md` in ONE
+message, every question with a default in brackets (source and moment, length and frame, style reference and how
+close, text entrances, music by listening first, SFX level, After Effects yes/no, showcase yes/no, must keep / must
+cut), then says in two or three lines how the edit goes from there. Cheaper by default: search captions instead of
+reading whole transcripts, download only the needed minutes, no measuring tools unless he asks for an exact match,
+license and mix only the music he picked by ear.
 1. **Workspace:** one project folder per video under `projects/<name>/` (`new_project.py`). Check tools and do a short test render.
 2. **Reference:** the two guides above are already loaded. Also read `docs/playbook/lessons-learned.md` in full (everything
    learned on past videos: the user's taste, recipes, mistakes) and **`docs/playbook/toolkit.md`** (the menu of every
@@ -209,6 +216,9 @@ named `<project>-final.mp4`.
   adjustment layer, music ducking as keyframes, each SFX), `ae.run` builds and saves the `.aep` in his After Effects
   (local Mac, AE 2027), and it is checked against the video (frames within about 2 levels, audio identical) before he
   gets it. Cloud sessions send the bundle (`collect="small"`) for him to run. Reference: reel-18.
+  **Frame rates must match (his rule, 2026-12-01):** the comp uses the delivered video's own frame rate, and the
+  builder sets After Effects' preview to Auto so it plays at that rate (a preview fixed at 30 played a 23.976 reel
+  25 % fast, "chipmunky"). Say the comp's frame rate when handing over.
 - **Adobe Stock (user rule, 2026-11-30):** his Adobe Stock account is connected through the Adobe connector. When a beat
   needs real footage or a real photo he didn't film (places, crowds, products, 4K B-roll), load the `adobe-stock` skill.
   Searching is free; license only after his own yes to the exact asset IDs (it costs credits and can't be undone).
@@ -468,6 +478,13 @@ Learned on reel-20 (2026-11-29), a 30 s Simon Sinek TEDx clip in the cordia look
   with add-only scripts (`projects/reel-20/ae/add_showcase.jsx`), never rebuild or save for him.
 - **Codex images bring Instagram's "AI info" label** (OpenAI C2PA tags, which After Effects carries into renders).
   Say so before using a photoreal Codex image; to remove the label, swap it for real footage (Adobe Stock), never strip tags.
+
+Learned on reel-21 (2026-12-01), a Huberman podcast clip with blur-in text from a Pinterest reference:
+- **Moving text must be drawn at sub-pixel positions** (warpAffine on premultiplied RGBA, float x/y/scale),
+  never rounded to whole pixels: slow drifts stepped and he felt the sample was "choppy". `place()` in
+  `projects/reel-21/work/text_fx.py`. Let blur fade to zero, never switch it off at a threshold.
+- **"Vary the movement, not just fade":** measure each entrance type of the reference (rise, slide, punch,
+  letters) with `projects/reel-21/reanimate/text/track.py` + `check.py` and give each phrase its own.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short

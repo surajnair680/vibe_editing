@@ -1,0 +1,10 @@
+{
+ "track": "assets/stock/2186270898-a-moment-forever.wav",
+ "track_s": 118.7,
+ "bpm": 120.0,
+ "beat_strength": 0.16,
+ "window_start_s": 71.0,
+ "music_under_voice_db": -17.4,
+ "peak_scaled": false,
+ "window_start_s_float": 71.0
+}
