@@ -58,3 +58,4 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
 
 ## draft v4 (2026-12-01), low res: his B-roll and photos in; placeholders left at 6.03 (flex 2), 41.8 (eating card),
 44.1 and 61.8 (doing something). No black frames, 1965 frames.
+- Row 11 (his note: bars made no sense): two Toji-style manga bodies by Codex, style from his Toji image (-i ref), faces like Toji (his OK), ripped + green tick, fatter + red cross at 25.47, no title or labels (assets/codex/manga/bodies_manga.png, work/plan/codex_bodies.sh).
