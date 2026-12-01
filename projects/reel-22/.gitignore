@@ -18,3 +18,5 @@ work/**/*.jpg
 *.aac
 work/*.log
 *.mbtree
+mg/panel/seq/
+!assets/broll/*.mp4

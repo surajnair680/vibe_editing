@@ -39,3 +39,9 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
 - Step 4 graph runs M0 to M9: after the month 6 dip it climbs again ("surplus" tag), drawn on "Then back to step
   three" (59.97), chart no longer dimmed, held to 61.8; "Let's see" B-roll 61.8-62.8.
 - check_holds: all pass. Graphics run 49.63-61.8 is 12.2 s (rough guide 12 s) because of the requested hold.
+
+## B-roll in (2026-12-01)
+- b01 flex (gym mirror, 4.0 s) -> hook A left card: seq flex1 from 0.9 s, tight crop (--ch 0.62 --cy 0.40).
+- b02 snacks (WA0008, 23.7 s) + b03 burger (WA0009, 6.1 s), his note "combine both, best moments": burger bun lifting
+  1.95-3.35 then him eating a piece 11.6-13.05, hard cut, work/broll/eat_hook.mp4 (86 frames) -> hook A right card.
+- Small copies of every B-roll kept in git for later episodes: assets/broll/ (720 wide, crf 22).
