@@ -19,6 +19,12 @@ END = 65.5
 trk = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(R / "raw/music/butterfly_effect_mike_dean.mp3"), "-ac", "2", "-ar", str(SR),
                                     "-f", "f32le", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2).astype(float)
 
+# his note on draft v9: lyrics clashed with his voice -> 87.5-143.0 s replaced by the instrumental made from the
+# ElevenLabs vocal stem (work/music/remove_vocals.py; ElevenLabs re-check: 19 dB less singing)
+inst = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(R / "raw/music/section_instrumental.wav"), "-ac", "2", "-ar", str(SR),
+                                     "-f", "f32le", "-"], capture_output=True).stdout, np.float32).reshape(-1, 2).astype(float)
+i0 = int(round(87.5 * SR)); trk[i0:i0 + len(inst)] = inst[:len(trk) - i0]
+
 def piece(src0, dur):
     a = trk[int(round(src0 * SR)):int(round(src0 * SR)) + int(round(dur * SR))].copy()
     return np.pad(a, ((0, int(round(dur * SR)) - len(a)), (0, 0)))

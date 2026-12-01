@@ -96,3 +96,7 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
   the boost, master gain fixed to the previous preview's -3.73 dB, limiter 0.83 instead of re-normalising). Voice now
   16 dB over the music while he talks. -10.2 LUFS, peak -1.3 dBFS. Isolation was already applied (assets/el).
   out/reel-22-draft-v9.mp4.
+- His note: lyrics clashed with his voice. ElevenLabs isolation on the used section (87.5-143.0) gave the vocal stem;
+  work/music/remove_vocals.py masks it out of the song spectrum (beta 2.2, floor 0.02, 3x3 smoothing). Check by a
+  second isolation on 20 s of the result: singing -17.1 -> -36.2 dB (19 dB less). Song derivatives stay in raw/music
+  (not in git). out/reel-22-draft-v10.mp4 (-10.3 LUFS, peak -1.2).
