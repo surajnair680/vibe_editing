@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -391,7 +391,7 @@ Other docs and when to read them: `docs/README.md`.
   them as "blood" and dropped them. Prompts: `projects/reel-13/work/plan/codex_manga.sh`. [r13]
 - **SFX level: soft but clearly audible (reel-13).** He wants effects "not obnoxious, satisfying, suiting the vibe",
   but pass 1 at 21 dB under his voice peak (effects peaking -23 dBFS, voice -1.5 dBFS) was "too low, I can barely hear
-  it". Pass 2: +9 dB (effects peak about -14 to -24 dBFS, impacts loudest), keep the 9 kHz low-pass so they stay soft.
+  it". Pass 2: +9 dB was "still too low"; pass 3 at +17 dB over pass 1 (`GAIN = 17.0` plus a tanh bus limiter so peaks never clip) was kept. Keep the 9 kHz low-pass so they stay soft. Start new edits near pass 3, not pass 1.
   Soft materials worked for his taste: cloth whooshes, paper card slides, marker strokes, soft ticks, one low boom on
   the two big words. Script: `projects/reel-13/work/sound/mix_sfx.py` (peak of each sound placed on its event frame).
 
@@ -410,6 +410,18 @@ Other docs and when to read them: `docs/README.md`.
   before the full render: offer it by default. He says "use whisper" when he wants it (overrides the Scribe rule for
   that session; local Mac has no ElevenLabs key). He sends his own stock clips (Adobe Stock 1080x1920 .mov) for
   B-roll beats and expects them used as the beat's whole picture. [r20]
+
+- **When he dislikes an element, give him options in the picker, not a suggestion (reel-13).** On the cursive accent
+  font ("a bit too overly polished") he said "don't suggest an alternative, just put them within the artifact so that I
+  can choose". Add 4 to 6 candidates to the style picker and let him pick (he chose Permanent Marker). The same for
+  "make it look original" (he asked about the "3 % change" idea): list small concrete changes per element, not theory.
+  He also cut decoration that carried no meaning: the 1 2 3 numbers in front of the excuse names ("completely
+  unnecessary"), a cartoony 27 ("immature"), the red "blood break" crack. [r13]
+- **Words that could be misread get a tag (reel-13).** After the excuse "not possible naturally" with a syringe, the
+  insulin B-roll could read as steroids, so it carries a red tag "Type 1 diabetic since age 12" from 0.1 s in. Think
+  about what a viewer could wrongly assume on sensitive topics (injections, pills, money) and label it. [r13]
+- **The ending reuses the hook's assets (reel-13).** He wanted the CTA card "Follow me on this journey" with the same
+  photos of him and Toji, not text only, so the reel closes where it opened. [r13]
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
@@ -765,6 +777,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **cordia "grunge" on stills/B-roll (reel-20):** moving grain, a few dust specks, an occasional faint scratch, lifted
   blacks, slight warm tint and desaturation (`grunge()` in `projects/reel-20/work/compose.py`). He asked for "slight". [r20]
 
+- **Kallaway captions (reel-13):** 2 to 3 word phrases (`caption_phrases` max 3 words / 20 chars, split evenly per
+  sentence and at every cut), one red key word per phrase (the longest word not on the STOP list; add fillers like
+  "like", "until", "going" to STOP when they get picked). Silent end cards set `"captions": false` so the last line
+  does not linger. `projects/reel-13/work/kal/compose.py` + `plan.json`. [r13]
+
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
   cross-correlation against audio decoded from the start. [r02]
@@ -880,6 +897,18 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   landed under "And the second one is: but I'll know" with the track started at 0:00. Ducked 10 dB under the voice
   while talking, 6 dB in pauses (`projects/reel-18/work/mix2.py`), SFX only on cutaway cuts (no repeated whoosh in a
   row) and a swell hit with its peak on the last line; -16.8 LUFS. [r18]
+
+- **His own music track: line the drop up with a scene cut (reel-13).** He sent a trap track and said "the beat
+  drops at 15 seconds". Skip the intro so the drop lands on the first big change (`MUSIC_SKIP` 1.7 s, drop at edit
+  13.0 s, the cut into the three excuses). The build-up plays 8 dB louder than the bed so it carries the hook; after the
+  drop the bed sits 12 dB under the voice and ducks a further 6 dB while he speaks (50 ms attack, 350 ms release),
+  fading out from 53.9 s under the silent end card. `projects/reel-13/work/sound/mix_sfx.py`. [r13]
+- **Sound tool setup (reel-13, 2026-11-29): Openverse, real-sfx, earshot.** earshot needs the CPU build of PyTorch
+  from download.pytorch.org AND download-r2.pytorch.org (both added to the environment; without them pip falls back to a
+  2.5 GB GPU build) and its Hugging Face models fetched with `HF_HUB_DISABLE_XET=1` (xet transfer error otherwise).
+  System Python lacks soxr, so run mix scripts that use it with `~/.local/earshot/bin/python`. Openverse items hosted
+  on Freesound give 401 on the full download, so earshot made those sounds instead (card, marker stroke, soft whooshes,
+  impact, tick, paper). An earshot critique of the SFX mix scored realness 0.95 and passed loudness and sync. [r13]
 
 ## 8. Workflow and process
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
@@ -1190,6 +1219,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - reel-20 sizes (1080x1920, 28.95 s, grain only on one 3 s shot): crf 18 = 40 MB; two-pass 7.5 Mbps + AAC 256k =
   28.0 MiB, SSIM 0.990 to the crf 18 file (the send version). Before/after showcase from After Effects: lossless 3.1 GB,
   crf 18 = 16 MB. A quiet TEDx voice (-32 dB speech) needed two-pass loudnorm to reach -14 LUFS. [r20]
+
+- reel-13 sizes (1080x1920, 55.93 s, light screentone panel + room footage): crf 18 preset slow = 42.3 MB, sent as
+  two parts split at 29.0 s (20.5 + 21.8 MB); -13.9 LUFS, peak -1.0 dBFS. **`seek_render.mjs` runs out of memory near the
+  end of a long panel with many frame sequences** (canvas `data-seq` clips): render the panel in two halves
+  (0 to 28 s and 28 s to the end) and join them with the concat demuxer. [r13]
 
 ## 10. Mistakes made (so they never repeat)
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]
