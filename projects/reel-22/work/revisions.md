@@ -75,3 +75,11 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
 - One section 61.8-65.5: photo full screen 61.8-62.8, then shrinks into the end card's left slot 62.8-63.4 (data-keys +
   new data-inset clip with rounded corners), Toji rises beside it, title behind the photo from 63.15, badge 64.3.
 - Compose: 61.8-63.3 panel (no strip), strip from 63.3 once the photo is out of the way. All holds pass.
+
+## sound effects pass (2026-12-01), his note: "add sound effects, music not yet"
+- 44 cues on the event frames (work/sound/mix_sfx.py, cues.json): episode 0's Openverse CC0 whooshes and pops +
+  earshot catalogue recordings (page flick for cards, marker for the crosses and tags, cloth rustle for line draws,
+  rocker switch on/off for tick and cross, soft air swell for the gauges, low boom on 'the opposite' and Toji's glow,
+  three-note chime on the green arrows, reverse cymbal swell into the end card). GAIN +17 as episode 0 ended; earshot
+  made-from-words sounds failed `earshot match`, so catalogue ids were used. earshot critique: repeated card sounds
+  -3 dB (too many salient hits); no music yet is expected. Master -14.0 LUFS, -1.0 dBTP. out/reel-22-draft-v7-sfx.mp4.

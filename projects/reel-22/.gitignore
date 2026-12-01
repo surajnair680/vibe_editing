@@ -20,3 +20,4 @@ work/*.log
 *.mbtree
 mg/panel/seq/
 !assets/broll/*.mp4
+!assets/sfx/earshot/*.wav
