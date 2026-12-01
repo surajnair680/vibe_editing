@@ -135,7 +135,9 @@
   {
    "start": 47.57,
    "end": 49.63,
-   "layout": "panel"
+   "layout": "broll",
+   "src": "../broll/fly_hdr.mp4",
+   "src_start": 0
   },
   {
    "start": 49.63,

@@ -2,7 +2,7 @@
 Recipe copied from reel-17 (approved on the same kind of shot, pull-ups from behind in gym light):
 matte = rembg u2net_human_seg x MediaPipe person classes 1-4 (class 5 grabs rings and bars), holes filled, edge
 decontaminated; hdr = L + 0.9 (L - blur 25) + 0.7 (L - blur 6) + 0.35 (L - blur 1.2), saturation x1.08.
-Usage: python3 work/hdr_broll.py raw/broll/x.mp4 start dur out.mp4 [k=1.0]"""
+Usage: python3 work/hdr_broll.py raw/broll/x.mp4 start dur out.mp4 [k=1.0] [zoom cx cy]  (zoom: punch-in around cx, cy)"""
 import subprocess, sys
 import numpy as np, cv2
 from rembg import new_session, remove
@@ -11,6 +11,7 @@ from mediapipe.tasks import python as mpt
 from mediapipe.tasks.python import vision
 src, start, dur, out = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
 K = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
+Z, CX, CY = (float(x) for x in sys.argv[6:9]) if len(sys.argv) > 8 else (1.0, 0.5, 0.5)
 W, H, FPS = 1080, 1920, 30
 N = int(round(dur * FPS))
 seg_r = new_session("u2net_human_seg")
@@ -47,7 +48,7 @@ def hdr(rgb, k):
     lab[..., 0] = np.clip(L + k * 0.9 * (L - big) + k * 0.7 * (L - mid) + k * 0.35 * (L - fine), 0, 255)
     lab[..., 1:] = 128 + (lab[..., 1:] - 128) * (1 + 0.08 * k)
     return cv2.cvtColor(np.clip(lab, 0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB).astype(np.float32)
-dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-i", src, "-frames:v", str(N), "-vf", f"scale={W}:{H}",
+dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-i", src, "-frames:v", str(N), "-vf", (f"crop=iw/{Z}:ih/{Z}:'max(0,min(iw-ow,iw*{CX}-ow/2))':'max(0,min(ih-oh,ih*{CY}-oh/2))',scale={W}:{H}:flags=lanczos,unsharp=5:5:0.35" if Z > 1 else f"scale={W}:{H}"),
                         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                         "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
