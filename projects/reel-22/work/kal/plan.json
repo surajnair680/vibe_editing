@@ -3,7 +3,7 @@
  "duration": 65.5003,
  "speaker": "../../out/reel-22-rough-v1.mp4",
  "matte": "../matte/cut_alpha.mp4",
- "panel": "../../out/panel_v5.mp4",
+ "panel": "../../out/panel_v6.mp4",
  "words": "../words_cut.json",
  "strip": {
   "scale": 0.7,
@@ -147,11 +147,11 @@
   },
   {
    "start": 61.8,
-   "end": 62.8,
+   "end": 63.3,
    "layout": "panel"
   },
   {
-   "start": 62.8,
+   "start": 63.3,
    "end": 65.5,
    "layout": "split"
   }

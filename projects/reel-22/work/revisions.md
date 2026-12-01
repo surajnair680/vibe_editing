@@ -68,3 +68,10 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
 - Step 3 card: b02 eating from 1.5 s (seq eat_s3), continuing full screen 3.85-4.85 s for "That's where I am right now"
   (work/broll/eat_cont.mp4, upscaled from the 478x850 WhatsApp copy).
 - Row 11: Toji-style manga bodies (see above). All holds pass. 1965 frames, no black frames.
+
+## draft v5 -> draft v6 (2026-12-01), his note: last placeholder = the last physique photo with parallax, smooth into the end card
+- me_now cropped to 9:16 (x 150, 912x1622), parallax layers with --subject + Codex plate (work/parallax/me_now),
+  gentle dolly 0.06 toward (0.45, 0.45) over 1.6 s (0.12 cropped his head by the end) -> seq me_par.
+- One section 61.8-65.5: photo full screen 61.8-62.8, then shrinks into the end card's left slot 62.8-63.4 (data-keys +
+  new data-inset clip with rounded corners), Toji rises beside it, title behind the photo from 63.15, badge 64.3.
+- Compose: 61.8-63.3 panel (no strip), strip from 63.3 once the photo is out of the way. All holds pass.

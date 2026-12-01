@@ -296,15 +296,18 @@
   </div>
 </section>
 
-<!-- O. 62.80 to 65.50: end card at the cut; "Episode 2 next" on "see you", 1.2 s before the end -->
-<section class="k-scene light tone" data-start="62.8" data-end="65.5">
-  <div class="layer" data-ease="out" data-keys='[[62.55,0,700,0.94,1],[63.35,0,0,0.94,1],[65.5,-2,-4,0.96,1]]'>
-    <img class="media" src="img/me_now_card.jpg" style="left:50px; top:260px; width:470px; height:705px"></div>
-  <div class="layer" data-ease="out" data-keys='[[62.6,0,760,0.94,1],[63.4,0,0,0.94,1],[65.5,2,-4,0.96,1]]'>
-    <div class="glow" style="left:556px; top:256px; width:478px; height:713px"></div>
+<!-- O. 61.80 to 65.50 (his note on draft v5): his last physique photo full screen with a parallax push
+     (work/parallax/me_now, Codex plate) for "Let's see how far it takes me", then it shrinks smoothly into its card in
+     the end card (62.8 to 63.4) while Toji rises beside it; "Episode 2 next" on "see you" -->
+<section class="k-scene light tone" data-start="61.8" data-end="65.5">
+  <h1 class="k-title" style="top:990px; font-size:92px"><span class="line"><span class="w" data-in="63.15" data-anim="rise">Follow me on</span></span>
+    <span class="line" style="margin-top:20px"><span class="k-redbox w" data-in="63.15" data-anim="soft">this <em>journey</em></span></span></h1>
+  <div class="layer" data-keys='[[62.85,0,760,0.94,1],[63.6,0,0,0.94,1],[65.5,2,-4,0.96,1]]'>
+    <div class="glow" style="left:556px; top:256px; width:478px; height:713px" data-in="63.15" data-anim="fade" data-dur="0.5"></div>
     <img class="media" src="img/toji_card.jpg" style="left:560px; top:260px; width:470px; height:705px"></div>
-  <h1 class="k-title" style="top:990px; font-size:92px"><span class="line"><span class="w" data-in="62.65" data-anim="rise">Follow me on</span></span>
-    <span class="line" style="margin-top:20px"><span class="k-redbox w" data-in="62.65" data-anim="soft">this <em>journey</em></span></span></h1>
+  <div class="layer" data-ease="smooth" data-keys='[[61.8,0,0,1,1],[62.8,0,0,1.0,1],[63.4,-239.7,-326.7,0.409,1],[65.5,-244.8,-333.6,0.4178,1]]'>
+    <canvas width="1080" height="1920" style="position:absolute; left:0; top:0; width:1080px; height:1920px"
+      data-seq="seq/me_par/,48,30,61.8" data-inset='[[62.8,0,0],[63.4,150,54],[65.5,150,54]]'></canvas></div>
   <div class="badge" style="top:150px; background:#111" data-base="translateX(-50%)" data-in="64.3" data-anim="soft">EPISODE 2 NEXT</div>
 </section>
 
@@ -313,7 +316,6 @@
 <section class="k-scene light tone" data-start="36.38" data-end="38.53"><div class="ph full"><div class="tag">PLACEHOLDER B-ROLL</div><div class="lab">YOU DOING<br>SOMETHING</div><div class="sub">"keep your weight the same"</div></div></section>
 <section class="k-scene light tone" data-start="44.1" data-end="45.1"><div class="ph full"><div class="tag">PLACEHOLDER B-ROLL</div><div class="lab">YOU DOING<br>SOMETHING</div><div class="sub">"That's where I am right now"</div></div></section>
 <section class="k-scene light tone" data-start="47.57" data-end="49.63"><div class="ph full"><div class="tag">PLACEHOLDER B-ROLL</div><div class="lab">YOU DOING<br>SOMETHING</div><div class="sub">"how do you know it's actually muscle?"</div></div></section>
-<section class="k-scene light tone" data-start="61.8" data-end="62.8"><div class="ph full"><div class="tag">PLACEHOLDER B-ROLL</div><div class="lab">YOU DOING<br>SOMETHING</div><div class="sub">"Let's see how far it takes me"</div></div></section>
 
 <script src="kallaway.js"></script>
 <script>
@@ -334,10 +336,12 @@
     `<div class="lbl" style="left:${108 + i * 108}px; top:1195px; width:108px; font-size:22px; color:#777">W${i + 1}</div>`).join('');
   const fills = [...document.querySelectorAll('[data-fill]')].map(el => ({ el, k: JSON.parse(el.dataset.fill) }));
   const dials = [...document.querySelectorAll('[data-dial]')].map(el => ({ el, k: JSON.parse(el.dataset.dial), L: +el.getAttribute('stroke-dasharray') }));
+  const insets = [...document.querySelectorAll('[data-inset]')].map(el => ({ el, k: JSON.parse(el.dataset.inset) }));
   const rots = [...document.querySelectorAll('[data-rot]')].map(el => ({ el, k: JSON.parse(el.dataset.rot) }));
   const draw = t => {
     fills.forEach(({ el, k }) => { const p = val(k, t), full = parseFloat(el.style.height) || 100; el.style.clipPath = `inset(${Math.max(0, 100 - p / full * 100)}% 0 0 0)`; });
     dials.forEach(({ el, k, L }) => { el.style.strokeDashoffset = L * (1 - val(k, t)); });
+    insets.forEach(({ el, k }) => { const v = val(k.map(x => [x[0], x[1]]), t), r = val(k.map(x => [x[0], x[2]]), t); el.style.clipPath = `inset(${v}px 0 ${v}px 0 round ${r}px)`; });
     rots.forEach(({ el, k }) => { el.style.transform = `rotate(${val(k, t)}deg)`; });
   };
   const base = window.seek;

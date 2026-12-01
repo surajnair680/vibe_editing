@@ -1,0 +1,27 @@
+{
+  "source": "/home/user/vibe_editing/projects/reel-22/work/broll/me_now_916.jpg",
+  "size": [
+    912,
+    1622
+  ],
+  "layers": [
+    "layer_0.png",
+    "layer_1.png",
+    "layer_2.png"
+  ],
+  "layers_web": [],
+  "z": [
+    4.7957,
+    3.604,
+    1.0
+  ],
+  "nearness": [
+    0.0044,
+    0.0886,
+    0.9702
+  ],
+  "cuts": [
+    0.04645124077796936
+  ],
+  "subject": true
+}
