@@ -31,3 +31,11 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
 - work/check_holds.py: every change holds >= 0.95 s and the last lands >= 0.95 s before the scene end (all pass).
 - Captions: phrases up to 4 words / 26 characters (was 3 / 20).
 - v1 page kept as work/kal/index_draft_v1.html.
+
+## draft v2 -> draft v3 (2026-12-01), his notes on four frames
+- "Bulking has 4 steps / skipped?" held into "The first one isn't" (scene end 9.57 -> 10.6; FULL beat 10.6-12.17).
+- "Did not start eating more" dip held to 16.9 (series card 16.9-19.73, entrances moved with it).
+- Step 3: eating card on "surplus" (41.75) instead of "eating more"; scene to 44.1, "right now" B-roll 44.1-45.1 (1 s).
+- Step 4 graph runs M0 to M9: after the month 6 dip it climbs again ("surplus" tag), drawn on "Then back to step
+  three" (59.97), chart no longer dimmed, held to 61.8; "Let's see" B-roll 61.8-62.8.
+- check_holds: all pass. Graphics run 49.63-61.8 is 12.2 s (rough guide 12 s) because of the requested hold.
