@@ -1108,6 +1108,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   mid-word at a seam ("Every week / your lifts"). Fill the gap with the previous part's overflow, then crossfade any
   remaining zero run from the sound on both sides: `projects/reel-22/work/join.py`. [r22]
 
+- **Breathing space (reel-22 draft v1).** "The viewer is not getting breathing space ... before the viewer has the
+  time to register what is being shown, the next thing appears." Measured: 44 of 64 visual changes held under 1 s
+  (median 0.75 s), hooks packed 8 changes into 6 s, titles built word by word and swapped mid-scene, scenes opened
+  empty and filled late. Fix he approved: one idea per scene, content already on screen at the cut (data-in about 0.15 s
+  before the scene start), whole title lines, captions up to 4 words, and a script check that every change holds at
+  least 1 s and the last lands 1 s before the scene end (`projects/reel-22/work/check_holds.py`, run it before every
+  stills or draft round of a panel page). [r22]
+
 ## 9. Delivery and quality
 - **Instagram "AI info" label = C2PA tags from Codex images.** Every Codex / ChatGPT image carries OpenAI Content
   Credentials (C2PA: "made with ChatGPT", trainedAlgorithmicMedia), and After Effects copies them into its renders
