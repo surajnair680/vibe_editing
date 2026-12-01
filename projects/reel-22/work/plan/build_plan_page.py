@@ -17,20 +17,20 @@ CUT = ROOT / "out/reel-22-rough-v1.mp4"
 
 # (start, end, spoken, layout, scene type, on screen, episode 0 still or "", Kallaway frame, needs)
 ROWS = [
- (0.00, 2.77, "You think bulking just means eating a lot,", "SPLIT", "9 Old idea vs truth (hook A)",
-  "Title builds word by word: <b>Bulking =</b> <i>eating a lot?</i> A manga ink drawing of a plate piled far too high fills the middle (Codex, ink on screentone, one red element).",
-  "t015.2.png", "09-before-after/09_s017_025.57.jpg", "Codex manga: overloaded plate"),
+ (0.00, 2.77, "You think bulking just means eating a lot,", "SPLIT", "2 Word-by-word hook, two cards (hook A)",
+  "Title builds word by word: <b>Bulking =</b> <i>eating a lot?</i> Two big cards side by side, rising from below like the episode 0 hook: your flex clip on \"bulking\", your eating clip on \"eating a lot\".",
+  "t00002.png", "09-before-after/09_s017_025.57.jpg", "B-roll: you flexing, you eating"),
  (2.77, 4.90, "but that's only one of four steps,", "SPLIT", "5c Tracker, first look",
-  "The plate shrinks into slot 3 of a four step row: <b>Cut</b>, <b>Maintain</b>, <b>Surplus</b>, <b>Mini cut</b>. The other three pills appear blurred. Title <b>Bulking has</b> <i>4 steps</i>.",
+  "The eating card shrinks and slides into slot 3 of a four step row (<b>Cut</b>, <b>Maintain</b>, <b>Surplus</b>, <b>Mini cut</b>): eating a lot is only one of them. The other three pills appear blurred. Title <b>Bulking has</b> <i>4 steps</i>.",
   "t017.6.png", "05c-tracker-hub/09_s041_104.77.jpg", ""),
  (4.90, 6.03, "and I am on step three.", "SPLIT", "5a Tracker pills",
-  "Pill 3 <b>Surplus</b> gets the red tab and a small tag drops onto it: <i>I'm here</i>.",
+  "Your flex card drops onto pill 3 <b>Surplus</b>, which gets the red tab, with a small tag: <i>I'm here</i>.",
   "t017.6.png", "05a-tracker-pills/10_s021_037.33.jpg", ""),
- (6.03, 9.57, "Bulking has four steps, and you probably skipped two of them.", "SPLIT", "5a Tracker pills (hook B)",
-  "The four pills land one after another on \"four steps\". On \"skipped two\" pills 1 and 2 fade to grey with a small <i>skipped?</i> tag. No red strike-throughs.",
-  "t017.6.png", "14-audience-icons/01_s009_015.64.jpg", ""),
+ (6.03, 9.57, "Bulking has four steps, and you probably skipped two of them.", "SPLIT", "8 B-roll card + tracker (hook B)",
+  "Your flex clip in a big card on the left, the four pills stacked on the right, landing one by one on \"four steps\". On \"skipped two\" pills 1 and 2 fade to grey with a small <i>skipped?</i> tag. No red strike-throughs.",
+  "t017.6.png", "14-audience-icons/01_s009_015.64.jpg", "B-roll: you flexing (a different moment from row 1)"),
  (9.57, 12.17, "The first one isn't eating more; it's the opposite.", "FULL", "21 Full A-roll beat",
-  "Snap back to you. The caption lands <i>the opposite.</i> with the accent word in red.",
+  "Stays on your face, full screen: the one place you talk to camera full size, on the punch word. Caption <i>the opposite.</i> with the accent in red.",
   "", "21-full-aroll/03_s013_047.38.jpg", ""),
  (12.17, 14.05, "I am two months into a bulk,", "SPLIT", "16 Line path (hook C)",
   "Title <b>Two months</b> <i>in</i>. A line draws from <b>Day 1</b> to a red dot <b>Day 60, today</b>, with your physique photo now in a rounded card at the dot.",
@@ -41,57 +41,57 @@ ROWS = [
  (16.23, 19.73, "This is episode one of bulking till I look like an anime villain.", "SPLIT", "8 Series card",
   "Series card in the episode 0 look: small <b>Episode 1</b> badge, title <b>Bulking until I look like</b> / an <i>anime villain</i>. You on the left, Toji on the right, the same pairing that ended episode 0.",
   "t00008.png", "02-word-by-word-hook/16_s003_001.37.jpg", "Toji image (the ones from episode 0), your physique photo"),
- (19.73, 22.57, "Step one is a cut to get as lean as possible.", "SPLIT", "5b Tracker, step object",
-  "Tracker returns, pill 1 <b>Cut</b> lit. Big <b>1</b> with the word <i>Cut</i>. Under it a manga ink waist with a tape measure pulling in.",
-  "t017.6.png", "05b-tracker-hero-object/02_s012_011.01.jpg", "Codex manga: tape around a waist"),
- (22.57, 24.50, "You will gain some fat on a bulk,", "FULL", "21 Full A-roll beat",
-  "Honest beat on your face. Keeps the graphics run under about 10 s.",
-  "", "21-full-aroll/01_s008_012.56.jpg", ""),
+ (19.73, 22.57, "Step one is a cut to get as lean as possible.", "SPLIT", "5b Tracker + photo",
+  "Tracker returns, pill 1 <b>Cut</b> lit. Your physique photo from your last cut in a big card with a slow parallax push, and a red tag with a leader line to your waist: <i>as lean as possible</i>.",
+  "t017.6.png", "05b-tracker-hero-object/02_s012_011.01.jpg", "Your physique photo from your last cut (face showing)"),
+ (22.57, 24.50, "You will gain some fat on a bulk,", "BROLL", "20 Full-screen B-roll",
+  "Your B-roll full screen (training or something you do), 2 to 3 word captions running.",
+  "", "20-broll-burst/10_s013_012.58.jpg", "B-roll: you training or doing something"),
  (24.50, 26.43, "So start with less of that fat.", "SPLIT", "10 Gauge",
   "Two body fat bars side by side. Both fill up by the same amount during the bulk: the one that starts high ends in the red, the one that starts low ends still lean. Title <b>Start</b> <i>lean</i>.",
   "t046.9.png", "10-graph-gauge/09_s025_063.31.jpg", ""),
- (26.43, 29.77, "Because less body fat means high insulin sensitivity.", "SPLIT", "15 Body mechanism",
-  "Title <b>Less fat =</b> <i>insulin sensitivity</i>. A body outline with a dial on it: as the fat level drops, the needle swings up to <b>High</b>. Small label so a child gets it: <b>your body uses food better</b>.",
-  "t046.9.png", "15-brain/14_s027_076.12.jpg", ""),
+ (26.43, 29.77, "Because less body fat means high insulin sensitivity.", "SPLIT", "8 Photo + gauge",
+  "The same cut photo from row 9 on the left, a dial on the right: the needle swings up to <b>High</b>. Title <b>Less fat =</b> <i>insulin sensitivity</i>, small label so a child gets it: <b>your body uses food better</b>.",
+  "t046.9.png", "15-brain/14_s027_076.12.jpg", "(same cut photo as row 9)"),
  (29.77, 34.63, "And high insulin sensitivity means more calories will be used to build muscle and not fat.", "SPLIT", "17 Metaphor",
   "Calories pour in from the top and split between two manga ink jars, <b>Muscle</b> and <b>Fat</b>. The Muscle jar fills (red), the Fat jar barely moves (grey).",
   "t015.2.png", "17-metaphor/17_s024_040.58.jpg", "Codex manga: two jars"),
  (34.63, 36.38, "Step two is maintenance.", "SPLIT", "5d Tracker, step number",
   "Tracker returns, pill 2 <b>Maintain</b> lit, big <b>2</b>.",
   "t017.6.png", "05d-tracker-arc/04_s013_036.08.jpg", ""),
- (36.38, 38.53, "Eat just enough to keep your weight the same.", "FULL", "21 Full A-roll beat",
-  "You full screen, caption <i>the same.</i> Breaks up the graphics so no run goes past about 12 s.",
-  "", "21-full-aroll/03_s013_047.38.jpg", ""),
+ (36.38, 38.53, "Eat just enough to keep your weight the same.", "BROLL", "20 Full-screen B-roll",
+  "Your B-roll full screen, captions running, <i>the same</i> in red.",
+  "", "20-broll-burst/02_s056_079.08.jpg", "B-roll: you doing something"),
  (38.53, 40.77, "Then you slowly push your calories up.", "SPLIT", "10 Graph, steps",
   "Tracker stays on <b>Maintain</b>. Calorie bars week by week: the first ones level (maintenance), then each a little taller than the last, small <b>+100</b> tags on each step.",
   "t046.9.png", "10-graph-gauge/16_s017_016.27.jpg", ""),
- (40.77, 43.77, "Step three is surplus, eating more than you burn.", "SPLIT", "5c Tracker + metaphor",
-  "Tracker returns, pill 3 <b>Surplus</b> lit. A manga ink balance scale: <b>Eat</b> side heavier than <b>Burn</b>.",
-  "t017.6.png", "05c-tracker-hub/09_s023_060.77.jpg", "Codex manga: balance scale"),
- (43.77, 45.10, "That's where I am right now.", "FULL", "21 Full A-roll beat",
-  "You full screen, caption <i>right now.</i>",
-  "", "21-full-aroll/01_s008_012.56.jpg", ""),
- (45.10, 47.57, "That extra is the fuel for building muscle.", "SPLIT", "17 Metaphor",
-  "Title <b>Extra =</b> <i>fuel</i>. A fuel gauge needle climbs to F, with a flexed arm drawn in manga ink beside it.",
-  "t015.2.png", "17-metaphor/01_s034_094.48.jpg", "Codex manga: fuel gauge + arm (or your training clip)"),
- (47.57, 49.63, "But how do you know it's actually muscle?", "FULL", "21 Full A-roll beat",
-  "The question on your face, caption <i>actually muscle?</i>",
-  "", "21-full-aroll/03_s013_047.38.jpg", ""),
- (49.63, 51.60, "Every week your lifts should go up.", "SPLIT", "10 Graph, real data",
-  "Title <b>Lifts</b> <i>go up</i>. Your real lift numbers from your Hevy log over the last two months, drawn as a rising line, every value as logged.",
-  "t046.9.png", "10-graph-gauge/01_s016_033.56.jpg", "Your OK to read your Hevy history"),
- (51.60, 55.77, "I also track measurements and body weight, and ideally, these should go up too.", "SPLIT", "18 Carousel",
-  "Three cards slide in: <b>Lifts</b>, <b>Measurements</b>, <b>Body weight</b>, each with a green up arrow on \"go up too\" (green only means growth).",
-  "t015.2.png", "18-listicle-carousel/03_s028_069.71.jpg", "Optional clips: you on a scale, a tape on your arm"),
+ (40.77, 43.77, "Step three is surplus, eating more than you burn.", "SPLIT", "5c Tracker + metaphor + B-roll",
+  "Tracker returns, pill 3 <b>Surplus</b> lit. A manga ink balance scale tips to <b>Eat</b> over <b>Burn</b>. On \"eating more\" cards of you eating and food clips slide in beside it, about 0.8 s each.",
+  "t017.6.png", "05c-tracker-hub/09_s023_060.77.jpg", "Codex manga: balance scale; B-roll: you eating; food clips"),
+ (43.77, 45.10, "That's where I am right now.", "BROLL", "20 Full-screen B-roll",
+  "Your B-roll full screen, caption <i>right now.</i>",
+  "", "20-broll-burst/10_s013_012.58.jpg", "B-roll: you doing something"),
+ (45.10, 47.57, "That extra is the fuel for building muscle.", "SPLIT", "8 B-roll card + gauge",
+  "Your hard training clip big in the middle; a fuel gauge tag in its corner climbs to <b>F</b> on \"fuel\". Title <b>Extra =</b> <i>fuel</i>.",
+  "t015.2.png", "17-metaphor/01_s034_094.48.jpg", "B-roll: you training hard"),
+ (47.57, 49.63, "But how do you know it's actually muscle?", "BROLL", "20 Full-screen B-roll",
+  "Your B-roll full screen, caption <i>actually muscle?</i>",
+  "", "20-broll-burst/02_s056_079.08.jpg", "B-roll: you doing something"),
+ (49.63, 51.60, "Every week your lifts should go up.", "SPLIT", "10 Graph",
+  "Title <b>Lifts</b> <i>go up</i>. A plain line climbs week by week (W1 to W8), no numbers, plates stacking on a small barbell as it rises.",
+  "t046.9.png", "10-graph-gauge/01_s016_033.56.jpg", ""),
+ (51.60, 55.77, "I also track measurements and body weight, and ideally, these should go up too.", "SPLIT", "18 Carousel, three cards",
+  "Three cards in a row: the lift line from row 21 (small), your measuring clip on \"measurements\", your weigh-in clip on \"body weight\". On \"go up too\" a green up arrow lands on each (green only means growth).",
+  "t015.2.png", "18-listicle-carousel/03_s028_069.71.jpg", "B-roll: you stepping on a scale, you taking a measurement"),
  (55.77, 59.97, "Step four is a mini cut around month six to drop the body fat I have gained.", "SPLIT", "5a Tracker + line",
   "Tracker returns, pill 4 <b>Mini cut</b> lit. Then a months line 0 to 6: body fat creeps up, and at <b>Month 6</b> it dips. Tag <i>mini cut</i>.",
   "t049.6.png", "05a-tracker-pills/01_s007_010.60.jpg", ""),
  (59.97, 61.30, "Then back to step three.", "SPLIT", "13 Loop recap",
   "All four pills lit together, an arrow loops from <b>Mini cut</b> back to <b>Surplus</b>: the cycle.",
   "t017.6.png", "13-orbit/07_s051_114.00.jpg", ""),
- (61.30, 62.80, "Let's see how far it takes me.", "FULL", "21 Full A-roll beat",
-  "You full screen.",
-  "", "21-full-aroll/01_s008_012.56.jpg", ""),
+ (61.30, 62.80, "Let's see how far it takes me.", "BROLL", "20 Full-screen B-roll",
+  "Your B-roll full screen, captions running.",
+  "", "20-broll-burst/10_s013_012.58.jpg", "B-roll: you doing something"),
  (62.80, 65.50, "Follow me on this journey and see you in the next one.", "SPLIT", "22 CTA card",
   "The episode 0 end card: you and Toji side by side, <b>Follow me on this</b> <i>journey</i> in the red box, then a small <b>Episode 2 next</b>.",
   "t054.9.png", "22-cta/15_s070_104.19.jpg", ""),
@@ -120,7 +120,7 @@ cards = []
 for i, (a, b, spoken, lay, typ, screen, ep0, ref, need) in enumerate(ROWS, 1):
     said, reel = kal_said(ref)
     ep0_fig = (f'<figure><img src="{thumb(Image.open(EP0 / ep0), crop_top=0.74)}" alt="Episode 0 look"><figcaption>Episode 0 look</figcaption></figure>'
-               if ep0 else '<figure class="none"><div>Full screen,<br>no graphic</div><figcaption>Episode 0 look</figcaption></figure>')
+               if ep0 else '<figure class="none"><div>{"Your B-roll,<br>full screen" if lay == "BROLL" else "Full screen,<br>no graphic"}</div><figcaption>Episode 0 look</figcaption></figure>')
     cards.append(f"""
 <article class="row {lay.lower()}">
   <div class="meta"><span class="num">{i:02d}</span><span class="time">{ts(a)} to {ts(b)}</span><span class="dur">{b - a:.1f} s</span><span class="lay">{lay}</span></div>
@@ -158,16 +158,17 @@ h1 em{{font-family:"Permanent Marker",cursive;font-style:normal;font-weight:400;
 .stats{{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}}
 .stats b{{color:var(--ink)}}
 .bar{{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden}}
-.seg.split{{background:#9B9B98}}.seg.full{{background:var(--red)}}
+.seg.split{{background:#9B9B98}}.seg.full{{background:var(--red)}}.seg.broll{{background:var(--green)}}
 .key{{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--dim)}}
 .key span::before{{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}}
-.key .k1::before{{background:#9B9B98}}.key .k2::before{{background:var(--red)}}
+.key .k1::before{{background:#9B9B98}}.key .k2::before{{background:var(--red)}}.key .k3::before{{background:var(--green)}}
 .row{{display:grid;grid-template-columns:118px minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 1px 0 rgba(0,0,0,.05)}}
 .row.full{{border-left:4px solid var(--red)}}
 .meta{{display:grid;gap:3px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}}
 .num{{font-size:24px;font-weight:800;color:var(--ink)}}
 .lay{{justify-self:start;font-size:11px;font-weight:600;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink);background:#fff}}
 .full .lay{{background:var(--red);border-color:var(--red);color:#fff}}
+.row.broll{{border-left:4px solid var(--green)}}.broll .lay{{background:var(--green);border-color:var(--green);color:#fff}}
 .words p{{margin:0 0 8px}}
 .spoken{{font-weight:800;font-size:18px;line-height:1.3!important;letter-spacing:-.01em}}
 .type{{font-size:12px;font-weight:600;color:var(--red)}}
@@ -186,17 +187,21 @@ figcaption{{font-size:11px;color:var(--dim);margin-top:5px;text-align:center;lin
 </style>
 <div class="wrap">
   <h1>Reel-22 <em>planning table</em></h1>
-  <p class="lede">Bulking series, episode 1, in the episode 0 look (light grey, manga screentone, red key words, marker accent). One row per line of rough cut v1, with all three hooks still in. Each row shows the episode 0 graphic it borrows from, the Kallaway frame whose moment is closest to what you say (with his words at that moment), and your cut now.</p>
-  <div class="stats"><span><b>{tot:.1f} s</b> long</span><span><b>{len(ROWS)}</b> scenes</span><span>Graphics (SPLIT) <b>{split / tot:.0%}</b></span><span>You full screen <b>{1 - split / tot:.0%}</b></span><span>Longest graphics run <b>{max(runs):.1f} s</b></span></div>
+  <p class="lede">Bulking series, episode 1, in the episode 0 look (light grey, manga screentone, red key words, marker accent). One row per line of rough cut v1, with all three hooks still in. Version 2 with your notes. Each row shows the episode 0 graphic it borrows from, the Kallaway frame whose moment is closest to what you say (with his words at that moment), and your cut now.</p>
+  <div class="stats"><span><b>{tot:.1f} s</b> long</span><span><b>{len(ROWS)}</b> scenes</span><span>Graphics (SPLIT) <b>{split / tot:.0%}</b></span><span>Full screen, you or B-roll <b>{1 - split / tot:.0%}</b></span><span>Longest graphics run <b>{max(runs):.1f} s</b></span></div>
   <div class="bar">{bar}</div>
-  <div class="key"><span class="k1">SPLIT: graphic on top, you in the strip with your head popping out</span><span class="k2">FULL: you full screen</span></div>
+  <div class="key"><span class="k1">SPLIT: graphic on top, you in the strip with your head popping out</span><span class="k2">FULL: you talking, full screen</span><span class="k3">B-ROLL: your footage full screen</span></div>
   {''.join(cards)}
-  <section class="notes"><h2>Open questions</h2><ul>
-    <li>The three hooks (rows 1 to 4, 6 to 7) each work alone, so whichever you keep needs no redesign. Kept in order, the four steps get introduced twice (rows 2 and 4).</li>
-    <li>Row 21: OK to read your Hevy workout history so the lift graph shows your real numbers? Otherwise I draw a plain rising line with no numbers.</li>
-    <li>Photos: your physique now (face showing) for rows 6 and 8, and the Toji images from episode 0 (rows 8 and 26), since raw files don't carry over between chats.</li>
-    <li>Drawings by Codex in manga ink (plate, waist and tape, two jars, balance scale, fuel gauge), matching episode 0's excuse drawings.</li>
-    <li>Sound and captions as in episode 0: soft paper and cloth sounds clearly audible, 2 to 3 word captions with the key word in red, music you pick from 3 links.</li>
+  <section class="notes"><h2>Footage and photos to send (v2, your notes applied 1 Dec)</h2><ul>
+    <li><b>Flexing</b>, two different moments: rows 1 and 3 (one clip), row 4 (another).</li>
+    <li><b>Eating</b>: rows 1 and 2, plus a second moment for row 17.</li>
+    <li><b>Food footage</b> for row 17: your own clips (a plate being served, a scoop of rice, chicken in a pan), or I search your Adobe Stock and you pick before anything is licensed.</li>
+    <li><b>Training hard</b>, row 19: a heavy top set or the last grinding reps.</li>
+    <li><b>"Doing something"</b>, rows 10, 15, 18, 20, 25 (5 different clips, 2 to 3 s each is enough): walking into the gym, a warm-up set, meal prep, shaker, packing your gym bag, a walk, at your desk. Any mix works; I'll match each to its line.</li>
+    <li><b>Weigh-in and measuring</b>, row 22: stepping on the scale (the number can show), a tape around your arm or waist.</li>
+    <li><b>Photos</b>: your physique from your last cut (rows 9 and 12), your physique now (rows 6 and 8), the Toji images from episode 0 (rows 8 and 26). Face showing in your physique photos.</li>
+    <li><b>Made by Codex</b> in manga ink, matching episode 0: two jars (row 13), balance scale (row 17).</li>
+    <li>Vertical clips are best. Send them in parts under 30 MB; I'll report each one as it lands and keep a "still needed" list.</li>
   </ul></section>
 </div>
 """
