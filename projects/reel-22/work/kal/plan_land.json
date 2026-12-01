@@ -1,0 +1,152 @@
+{
+ "fps": 30,
+ "duration": 65.5003,
+ "speaker": "../../out/reel-22-rough-v1.mp4",
+ "matte": "../sparse/matte_land.mp4",
+ "panel": "../sparse/panel_land.mp4",
+ "words": "../words_cut.json",
+ "strip": {
+  "scale": 0.7,
+  "band_top": "auto",
+  "popout": 60,
+  "popout_limit": 96,
+  "popout_dark": 105
+ },
+ "full": {
+  "zoom": 1.1,
+  "anchor": [
+   0.5,
+   0.33
+  ],
+  "caption_y": 400
+ },
+ "serif": [],
+ "caption_hold": 0.6,
+ "caption_phrases": {
+  "max_words": 3,
+  "max_chars": 20,
+  "gap": 0.25
+ },
+ "cuts": [
+  0.0,
+  2.7666,
+  2.77,
+  4.8999,
+  4.9,
+  6.03,
+  6.0333,
+  7.6999,
+  9.5666,
+  9.57,
+  11.2333,
+  12.1666,
+  12.17,
+  14.05,
+  16.23,
+  16.2333,
+  19.73,
+  19.7333,
+  22.5667,
+  22.57,
+  24.5,
+  26.43,
+  26.4333,
+  29.7666,
+  29.77,
+  34.63,
+  34.6332,
+  36.38,
+  38.53,
+  38.5332,
+  40.7666,
+  40.77,
+  42.5333,
+  43.7667,
+  43.77,
+  45.1,
+  45.1001,
+  47.5668,
+  47.57,
+  49.63,
+  49.6335,
+  51.6,
+  51.6002,
+  55.7669,
+  55.77,
+  59.9669,
+  59.97,
+  61.3,
+  61.3003,
+  62.8,
+  62.8003
+ ],
+ "caption_accent": "#E0102A",
+ "accent_font": "marker",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 9.57,
+   "layout": "split"
+  },
+  {
+   "start": 9.57,
+   "end": 12.17,
+   "layout": "full"
+  },
+  {
+   "start": 12.17,
+   "end": 22.57,
+   "layout": "split"
+  },
+  {
+   "start": 22.57,
+   "end": 24.5,
+   "layout": "panel"
+  },
+  {
+   "start": 24.5,
+   "end": 36.38,
+   "layout": "split"
+  },
+  {
+   "start": 36.38,
+   "end": 38.53,
+   "layout": "panel"
+  },
+  {
+   "start": 38.53,
+   "end": 43.77,
+   "layout": "split"
+  },
+  {
+   "start": 43.77,
+   "end": 45.1,
+   "layout": "panel"
+  },
+  {
+   "start": 45.1,
+   "end": 47.57,
+   "layout": "split"
+  },
+  {
+   "start": 47.57,
+   "end": 49.63,
+   "layout": "panel"
+  },
+  {
+   "start": 49.63,
+   "end": 61.3,
+   "layout": "split"
+  },
+  {
+   "start": 61.3,
+   "end": 62.8,
+   "layout": "panel"
+  },
+  {
+   "start": 62.8,
+   "end": 65.5,
+   "layout": "split"
+  }
+ ]
+}

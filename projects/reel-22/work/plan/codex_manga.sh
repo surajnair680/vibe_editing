@@ -1,0 +1,7 @@
+#!/bin/sh
+# Manga ink drawings for reel-22 (episode 0 style, reel-13 codex_manga.sh). Run from projects/reel-22/assets/codex/manga.
+# White ground is keyed to alpha later (work/key_white.py).
+STYLE="Japanese manga ink style, like an object in a seinen manga panel: bold black brush and pen linework, cross-hatching and halftone screentone dots for shading, slightly rough hand-inked edges. Pure flat white background (#FFFFFF), no panel border, no frame, no text, no letters, no numbers, no labels, no signature, no watermark, no grey background, no gradient."
+codex exec --skip-git-repo-check --sandbox workspace-write "Generate an image: Two identical tall glass storage jars standing side by side with a small gap between them, seen straight from the front, lids off, both completely EMPTY (nothing inside), black ink linework. $STYLE Wide 3:2 composition, the two jars centred and filling about 80% of the frame height. Save it here as jars_manga.png" < /dev/null
+codex exec --skip-git-repo-check --sandbox workspace-write "Generate an image: A classic two-pan balance scale (old brass weighing scale) seen from the front, tipped clearly to the LEFT: the left pan sits low, heaped with food (a bowl of rice, a chicken leg, bread, an egg), the right pan is high and empty. Black ink only, except the food on the left pan in one flat bright red (#E0102A). $STYLE Square 1:1, the scale centred and filling about 80% of the frame. Save it here as scale_manga.png" < /dev/null
+ls -la

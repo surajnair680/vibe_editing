@@ -7,3 +7,11 @@
   (assets/el/voice_isolated.mp3), aligned within about 1 ms (work/align_voice.py).
 - Cut (work/plan_cut.py, reel-14 rules): every pause over 0.38 s removed, in-points no earlier than 0.10 s before
   the first word (mic up), out-points before the mic drop. 92.1 s raw -> 65.5 s, 26 pieces.
+
+## stills v1 (2026-12-01), placeholders for his B-roll and photos
+- Panel page mg/panel/index.html (light-tone, episode 0 kit), 15 SPLIT scenes + 5 full-frame B-roll placeholders.
+- Codex manga ink: jars, balance scale (assets/codex/manga, keyed by work/key_white.py into mg/panel/img).
+- Stills made before the full matte/panel render exist: work/sparse_inputs.py builds stand-in panel and matte videos
+  exact at the still times; compose copy work/kal/compose.py keeps only the pop-out piece joined to the head,
+  popout_limit 96 (66 cut his hair flat). Sheets: out/stills_v1/sheet.jpg (every 2.5 s), out/stills_land/sheet_landed.jpg.
+- Known: "Eat" label sat on the drawn food at 43.6 (moved down, shows in the next render).
