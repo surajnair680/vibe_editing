@@ -448,6 +448,9 @@ Learned on reel-13 (2026-11-28/29), a bulking-series episode 0 in the Kallaway l
   style picker he chose it from (accent font Permanent Marker, not cursive).
 - **Sound effects: soft materials but clearly audible** (+17 dB over a first pass he "could barely hear"); illustrations
   must match the look (manga ink on light screentone, not glossy 3D tiles; typographic numbers, not cartoon ones).
+- **When he dislikes an element, put 4 to 6 options in the style picker instead of suggesting one** ("don't suggest,
+  just put them within the artifact"). His own music: skip the intro so the drop lands on a big scene cut; SFX
+  ended at +17 dB over the first pass. Long panels with frame sequences: render in two halves (renderer runs out of memory).
 
 Learned on the timeline editor (2026-11-27):
 - **He wants to see inside the edit, not just the output:** every video gets the timeline page (`timeline-editor`)
