@@ -1116,6 +1116,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   least 1 s and the last lands 1 s before the scene end (`projects/reel-22/work/check_holds.py`, run it before every
   stills or draft round of a panel page). [r22]
 
+- **Manga drawings of people: give Codex a real manga illustration as the style reference (reel-22).** He said "AI
+  generated manga characters look trash" and asked for inspiration from real panels, "in fact from Toji himself". Passing
+  his Toji image with `-i toji_ref.jpg` (after the prompt) plus "draw in exactly the hand-drawn style of the attached
+  reference: loose ink lines with tapered weight, flat grey washes, rough edges; NOT glossy, NOT 3D, no shiny anime eyes"
+  gave two Toji-like figures (ripped vs fat, same pose, faces OK) that read as a real artist's work on the first try.
+  Key white to alpha with `projects/reel-22/work/key_white.py`. Prompt: `projects/reel-22/work/plan/codex_bodies.sh`.
+  Also: "no extra text apart from the caption" means drop titles and labels on that scene, only a tick and a cross. [r22]
+
 ## 9. Delivery and quality
 - **Instagram "AI info" label = C2PA tags from Codex images.** Every Codex / ChatGPT image carries OpenAI Content
   Credentials (C2PA: "made with ChatGPT", trainedAlgorithmicMedia), and After Effects copies them into its renders
