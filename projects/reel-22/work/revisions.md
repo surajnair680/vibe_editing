@@ -83,3 +83,11 @@ the next thing appears." Measured on v1: 44 of 64 visual changes held under 1 s 
   three-note chime on the green arrows, reverse cymbal swell into the end card). GAIN +17 as episode 0 ended; earshot
   made-from-words sounds failed `earshot match`, so catalogue ids were used. earshot critique: repeated card sounds
   -3 dB (too many salient hits); no music yet is expected. Master -14.0 LUFS, -1.0 dBTP. out/reel-22-draft-v7-sfx.mp4.
+
+## music (2026-12-01), his track: Butterfly Effect (Travis Scott, Mike Dean version), raw/music (not in git)
+- Measured: quiet intro to 26 s, beat in at 27.5, break near 79, bass pull-back 89.5-90.5, drop at 93.996 (highs +20 dB
+  on a beat), full energy to about 150 s.
+- His note: the 3 hooks become 3 reels later. Drop on the body's first frame (edit 16.9); each hook plays the build-up
+  ending exactly at the drop (A 87.966, B 87.856, C 89.266 -> 93.996). work/sound/mix_music.py [all|A|B|C] writes the
+  combined mix or one reel's own music. Bed 12 dB under the voice while he talks + 6 dB voice-keyed duck; master -14 LUFS.
+  out/reel-22-draft-v8-music.mp4.
