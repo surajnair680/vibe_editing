@@ -4,10 +4,11 @@ import cv2, numpy as np, os, sys, subprocess
 from rembg import new_session, remove
 W,H=1080,1920
 OFF=58/30            # part1 time = hook time + OFF (measured against the original)
-CX,CY,R=300,1390,225 # circle on the left, clear of the IG caption zone and right-side buttons
+CX,CY,R=360,1520,400 # big circle filling the bottom-left corner (runs off the left edge)
+HS=0.82             # her clip scale, flush in the top-right corner
 RING=12
-SC=0.65; HX,HY=400,1150  # his nose in the source frame lands on...
-TX,TY=CX,CY+30          # ...this screen point
+SC=1.0; HX,HY=400,1150  # his nose in the source frame lands on...
+TX,TY=CX-10,CY+40       # ...this screen point; his frame edge (arm) lands off-screen left
 sess=None
 def frame(path,t):
     cap=cv2.VideoCapture(path); cap.set(cv2.CAP_PROP_POS_MSEC,t*1000); ok,f=cap.read(); return f
@@ -42,9 +43,17 @@ def person(bgr,thresh=0.3,grow=6):
 yy,xx=np.mgrid[0:H,0:W]; d=np.sqrt((xx+.5-CX)**2+(yy+.5-CY)**2)
 circ=np.clip(R-d+.5,0,1)                       # anti-aliased disc
 ring=np.clip(R+RING-d+.5,0,1)
-free=(yy<CY).astype(np.float32)                # above the centre line the head is free
+free=(yy<CY).astype(np.float32)                # above the centre line the head is free (his arm runs off the left edge)
+free=cv2.GaussianBlur(free,(0,0),3)
 def compose(t):
-    her=frame("raw/video-7007.mp4",t); her=cv2.resize(her,(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    src=frame("raw/video-7007.mp4",t)
+    bg=cv2.GaussianBlur(cv2.resize(src,(W,H)),(0,0),40).astype(np.float32)*0.35   # dark blurred copy behind
+    hw,hh=int(W*HS),int(H*HS); clip=cv2.resize(src,(hw,hh),interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    m=np.zeros((hh,hw),np.float32); cv2.rectangle(m,(0,0),(hw,hh),1,-1)
+    rr=40; m[-rr:,:rr]=0; cv2.circle(m,(rr,hh-rr),rr,1,-1,cv2.LINE_AA)            # rounded bottom-left corner
+    her=bg.copy(); x0=W-hw
+    sh=np.zeros((H,W),np.float32); sh[:hh,x0:]=m; sh=cv2.GaussianBlur(sh,(0,0),20)*0.6; her*=1-np.roll(np.roll(sh,-12,1),12,0)[...,None]
+    her[:hh,x0:]=her[:hh,x0:]*(1-m[...,None])+clip*m[...,None]
     me=frame("raw/grandma-part1.mp4",t+OFF); a=matte(me,f"{int(round((t+OFF)*30)):05d}").astype(np.float32)/255
     M=np.float32([[SC,0,TX-HX*SC],[0,SC,TY-HY*SC]])
     me_s=cv2.warpAffine(me,M,(W,H),flags=cv2.INTER_AREA).astype(np.float32)
