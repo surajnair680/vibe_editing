@@ -1,2 +1,5 @@
 raw/
 out/*.mp4
+work/matte/
+work/*.mp4
+work/*.log

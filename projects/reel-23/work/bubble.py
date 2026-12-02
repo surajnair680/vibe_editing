@@ -17,8 +17,9 @@ def matte(img,key):
     p=f"work/matte/{key}.png"
     if os.path.exists(p): return cv2.imread(p,0)
     sess=sess or new_session("u2net_human_seg")
-    a=remove(img,session=sess,only_mask=True,post_process_mask=True)
-    a=np.array(a)
+    small=cv2.resize(img,(img.shape[1]//2,img.shape[0]//2),interpolation=cv2.INTER_AREA)   # half res: 4x faster, edges still fine
+    a=np.array(remove(small,session=sess,only_mask=True,post_process_mask=True))
+    a=cv2.resize(a,(img.shape[1],img.shape[0]),interpolation=cv2.INTER_LINEAR)
     n,lab,st,_=cv2.connectedComponentsWithStats((a>128).astype(np.uint8))
     if n>1:                                    # keep only him (biggest blob): drops the wall photo and lamp
         keep=(lab==1+np.argmax(st[1:,cv2.CC_STAT_AREA])).astype(np.uint8)
@@ -46,7 +47,8 @@ ring=np.clip(R+RING-d+.5,0,1)
 free=(yy<CY).astype(np.float32)                # above the centre line the head is free (his arm runs off the left edge)
 free=cv2.GaussianBlur(free,(0,0),3)
 def compose(t):
-    src=frame("raw/video-7007.mp4",t)
+    return compose_f(frame("raw/video-7007.mp4",t),frame("raw/grandma-part1.mp4",t+OFF),f"{int(round((t+OFF)*30)):05d}")
+def compose_f(src,me,key):
     bg=cv2.GaussianBlur(cv2.resize(src,(W,H)),(0,0),40).astype(np.float32)*0.35   # dark blurred copy behind
     hw,hh=int(W*HS),int(H*HS); clip=cv2.resize(src,(hw,hh),interpolation=cv2.INTER_CUBIC).astype(np.float32)
     m=np.zeros((hh,hw),np.float32); cv2.rectangle(m,(0,0),(hw,hh),1,-1)
@@ -54,7 +56,7 @@ def compose(t):
     her=bg.copy(); x0=W-hw
     sh=np.zeros((H,W),np.float32); sh[:hh,x0:]=m; sh=cv2.GaussianBlur(sh,(0,0),20)*0.6; her*=1-np.roll(np.roll(sh,-12,1),12,0)[...,None]
     her[:hh,x0:]=her[:hh,x0:]*(1-m[...,None])+clip*m[...,None]
-    me=frame("raw/grandma-part1.mp4",t+OFF); a=matte(me,f"{int(round((t+OFF)*30)):05d}").astype(np.float32)/255
+    a=matte(me,key).astype(np.float32)/255
     M=np.float32([[SC,0,TX-HX*SC],[0,SC,TY-HY*SC]])
     me_s=cv2.warpAffine(me,M,(W,H),flags=cv2.INTER_AREA).astype(np.float32)
     a_s=cv2.warpAffine(cv2.GaussianBlur(a,(3,3),0),M,(W,H))
