@@ -489,6 +489,14 @@ Learned on reel-21 (2026-12-01), a Huberman podcast clip with blur-in text from 
 - **"Vary the movement, not just fade":** measure each entrance type of the reference (rise, slide, punch,
   letters) with `projects/reel-21/reanimate/text/track.py` + `check.py` and give each phrase its own.
 
+Learned on reel-23 (2026-12-02), a trial-reel remake of his viral Hyrox grandma reel:
+- **Head-pop facecam: his arm must run off-screen,** or a hand entering from his camera's edge looks stuck on ("somebody
+  else's palm"). Composite in one pass; gate rembg with MediaPipe. `projects/reel-23/work/bubble.py`.
+- **No project for an old reel? Recolour the render:** un-composite from black, re-composite on white, protect photos
+  and his cut-out. `projects/reel-23/work/recolor.py`.
+- **Give a time estimate when a render starts and start parallel matte workers up front;** he asked "how long?" and
+  "is it done?" three times. Check a full-res frame of every graphic type before a recolour preview.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.
