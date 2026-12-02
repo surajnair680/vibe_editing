@@ -423,6 +423,10 @@ Other docs and when to read them: `docs/README.md`.
 - **The ending reuses the hook's assets (reel-13).** He wanted the CTA card "Follow me on this journey" with the same
   photos of him and Toji, not text only, so the reel closes where it opened. [r13]
 
+- **Trial reels of a viral reel [reel-23]:** he reposts a winner as an Instagram trial reel with a new layout so it
+  isn't flagged as reused content: same reaction and clip, new layout (her clip at 90% in the top-right corner, his
+  facecam bubble filling the bottom-left), inverted palette, 1.1x speed (`setpts` + `atempo`).
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
@@ -573,6 +577,14 @@ Other docs and when to read them: `docs/README.md`.
   blurred hair loses its wall-coloured fringe. The bar knob inside his fist stays in the matte (a fist around nothing
   looks wrong). About 0.7 s a frame at 1080x1920. `matte()` and `decontam()` in `projects/reel-17/work/render.py`. [r17]
 
+- **Facecam bubble with the head popping out [reel-23]:** circle in the bottom-left corner (it can run off the left and
+  bottom edges), his video inside, his head and hand free above the circle's centre line. Composite once with
+  `alpha = circle + (1 - circle) * matte * free`, never in two passes (two passes left a faint ring line through his
+  hair). rembg alone kept the wall photo behind him: gate it with the MediaPipe person mask, then keep the biggest blob.
+  **A hand that enters from the edge of his camera frame looks like "somebody else's palm stuck on my head"** when the
+  arm ends inside the canvas: place his frame so that edge lands off-screen. Code: `projects/reel-23/work/bubble.py`.
+  rembg at half resolution plus 2 parallel workers (`work/matte_worker.py`) took the hook from ~17 to ~7 min.
+
 ## 5. Effects that worked (copy the code from the project, never import across projects)
 All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Deterministic (seeded) so re-renders match.
 - Light-snap silhouette from one photo: normal for a beat, flash to blown-out white with rays, body to black, one
@@ -717,6 +729,13 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   showing the speaker during cutaways), 18 px rounded corners, soft drop shadows, labels in Helvetica Neue Bold
   (AFTER 84 px, BEFORE 62 px) in ink BGR 5,16,90 that fade in letter by letter (0.07 s stagger from 0.1 s) and erase
   right to left in the last 0.6 s. Code: `projects/reel-18/work/showcase.py`, render with `SHOWCASE=1`. [r18]
+
+- **Palette swap of a finished reel without its project [reel-23]:** black-and-red graphics turned white-and-red on
+  the rendered video: un-composite each pixel from black and re-composite on white (neutral ink -> near black, red ink
+  keeps its red), but keep photos and his cut-out untouched. Photo detection: solid textured blocks that have real
+  content (not just black + red, which is type) and few dark pixels or real colour. His old keyed cut-out gets a
+  MediaPipe matte, eroded 2 px to drop the dark fringe; white caption words on his hair stay type.
+  Code: `projects/reel-23/work/recolor.py`. He allows rebuilding an element when editing it directly looks bad.
 
 ## 6. Text and captions
 - **Captions must appear exactly as each word is spoken (reel-18 v4).** Hand-set item times and Whisper times
