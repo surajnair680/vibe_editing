@@ -32,7 +32,9 @@ def photo_mask(f):
         x,y,w,h,a=st[k]
         if w>40 and h>40 and a>0.55*w*h and y+h<g.shape[0]-4:   # solid block, not his box at the bottom
             gg=g[y:y+h,x:x+w]; sat=hsv[y:y+h,x:x+w,1].mean()
-            if (gg<25).mean()<0.3 or sat>20:                   # photos/illustrations; type and dark cards get recoloured
+            r=f[y:y+h,x:x+w].astype(int); red=(r[...,2]-np.maximum(r[...,0],r[...,1]))>25
+            content=((gg>=25)&~red).mean()                     # red type on black has almost no other content
+            if content>0.35 and ((gg<25).mean()<0.3 or sat>20): # photos/illustrations; type and dark cards get recoloured
                 out[y:y+h,x:x+w]=1
     return out
 def recolor(f):
