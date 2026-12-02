@@ -1,0 +1,2 @@
+file '/home/user/vibe_editing/projects/reel-23/work/vpart0.mp4'
+file '/home/user/vibe_editing/projects/reel-23/work/vpart1.mp4'
