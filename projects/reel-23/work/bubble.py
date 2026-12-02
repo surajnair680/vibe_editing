@@ -5,7 +5,7 @@ from rembg import new_session, remove
 W,H=1080,1920
 OFF=58/30            # part1 time = hook time + OFF (measured against the original)
 CX,CY,R=360,1520,400 # big circle filling the bottom-left corner (runs off the left edge)
-HS=0.82             # her clip scale, flush in the top-right corner
+HS=0.90             # her clip scale, flush in the top-right corner
 RING=12
 SC=1.0; HX,HY=400,1150  # his nose in the source frame lands on...
 TX,TY=CX-10,CY+40       # ...this screen point; his frame edge (arm) lands off-screen left
