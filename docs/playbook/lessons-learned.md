@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -427,6 +427,11 @@ Other docs and when to read them: `docs/README.md`.
   isn't flagged as reused content: same reaction and clip, new layout (her clip at 90% in the top-right corner, his
   facecam bubble filling the bottom-left), inverted palette, 1.1x speed (`setpts` + `atempo`).
 
+- **He wants to see progress fast and asks "is it done?" / "how long?" [reel-23]:** give a real time estimate when a
+  render starts (frames x seconds per frame), and report progress as frames done of total. He interrupts to clarify
+  mid-task and says "if you don't understand, ask me questions": restate his layout idea in one line, then show one
+  still instead of a long question list. "Make the low res preview" counts as his go for that preview.
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
@@ -532,6 +537,11 @@ Other docs and when to read them: `docs/README.md`.
   ("People don't buy what you do") sat on the wide shot, so the same line said later on a medium shot was used.
   Whisper word times on a long talk drifted up to 0.5 s: cut from speech runs on the WAV envelope, never from word
   times. [r20]
+
+- **Re-syncing a reaction to the clip it reacts to [reel-23]:** correlate frame-difference motion series (48x48 gray
+  crops of his face region in the old edit vs his raw take) over +-60 frames; 58 frames came out and a 4-frame visual
+  check confirmed it. Find an old edit's cut points with a frame-diff jump detector (hook ended at frame 567).
+  Code: `projects/reel-23/work/sync.py`.
 
 ## 4. Cut-outs (mattes)
 - **No single model does it all.** Compare on the actual image before committing: [r03]
@@ -1185,6 +1195,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   first frame and give each hook the build-up that ends exactly at the drop, cut to its length; fade the music in from
   silence over each hook so the hook line is clearly heard. `projects/reel-22/work/sound/mix_music.py [all|A|B|C]`. [r22]
 
+- **Rembg on every hook frame is the slow step [reel-23]:** about 1.8 s per frame single-process even at half res
+  (567 frames, ~17 min). Start parallel matte workers at once (`projects/reel-23/work/matte_worker.py`, atomic rename
+  into the cache) instead of after he asks how long. The palette swap of 1200 frames (MediaPipe + numpy) took ~3 min.
+
 ## 9. Delivery and quality
 - **Instagram "AI info" label = C2PA tags from Codex images.** Every Codex / ChatGPT image carries OpenAI Content
   Credentials (C2PA: "made with ChatGPT", trainedAlgorithmicMedia), and After Effects copies them into its renders
@@ -1256,6 +1270,12 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   two parts split at 29.0 s (20.5 + 21.8 MB); -13.9 LUFS, peak -1.0 dBFS. **`seek_render.mjs` runs out of memory near the
   end of a long panel with many frame sequences** (canvas `data-seq` clips): render the panel in two halves
   (0 to 28 s and 28 s to the end) and join them with the concat demuxer. [r13]
+
+- **Numbers [reel-23]:** 58.5 s 1080x1920 (main section upscaled from 720p) = 33.6 MiB at crf 20 preset slower,
+  32.5 MiB at crf 20 veryfast, 35.7 MiB at crf 21 with a keyframe every second. Two parts (25.2 + 8.4 MiB) worked.
+  `-force_key_frames 29` did not make the segment muxer split at 29 s (it split at the next keyframe, 37.3 s); read the
+  real part length with ffprobe and cut the WAV from that. Compare parts with DECODED framemd5: `-c copy` framemd5
+  hashes differ after segmenting even when every frame is identical.
 
 ## 10. Mistakes made (so they never repeat)
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]
@@ -1379,3 +1399,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (rise, slide from either side, letter by letter, big Anton words rising straight up with outlined copies), a slow
   drift while each word holds, Helvetica Neue + Anton, white + amber #E9A440, all on the chest zone clear of the face.
   Reuse `projects/reel-21/work/text_fx.py` + `text_scene.py` as the starting kit for podcast clips in this look.
+
+- **[reel-23] First bubble still had his head too low:** I guessed the face position in his raw frame. Measure the face
+  (eyes, chin, hair top) on a real frame first, then place it.
+- **[reel-23] Red "10 YEARS YOUNGER" came out in a black box in preview 1:** the photo detector took red type for a
+  photo. Before any preview of a recolour, check a full-res frame of every graphic type (red type, cards, photos,
+  bars), not just a few sample frames.

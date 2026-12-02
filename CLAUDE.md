@@ -494,6 +494,8 @@ Learned on reel-23 (2026-12-02), a trial-reel remake of his viral Hyrox grandma 
   else's palm"). Composite in one pass; gate rembg with MediaPipe. `projects/reel-23/work/bubble.py`.
 - **No project for an old reel? Recolour the render:** un-composite from black, re-composite on white, protect photos
   and his cut-out. `projects/reel-23/work/recolor.py`.
+- **Give a time estimate when a render starts and start parallel matte workers up front;** he asked "how long?" and
+  "is it done?" three times. Check a full-res frame of every graphic type before a recolour preview.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
