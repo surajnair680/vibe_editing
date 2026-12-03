@@ -4,7 +4,7 @@ placed so each sound's measured peak lands on its frame (impacts ~10 dB under th
 import json, subprocess, wave, numpy as np
 from pathlib import Path
 P = Path(__file__).resolve().parents[1]; FF = str(Path.home() / ".local/bin/ffmpeg"); SR = 48000
-END, TAIL = 27.16, 0.6
+END, TAIL = 27.16, 0.0   # no tail or fade at the end (his note)
 N = int(round((END + TAIL) * SR))
 SFX = P / "assets/sfx/openverse"
 
@@ -34,10 +34,11 @@ t = np.arange(N) / SR
 env = np.sqrt(np.convolve(voice ** 2, np.ones(SR // 50) / (SR // 50), "same"))
 talk = (env > 10 ** (-40 / 20)).astype(np.float32)
 k = int(0.25 * SR); talk = np.convolve(talk, np.ones(k) / k, "same").clip(0, 1)
-m = read(P / "assets/music/violin-b-legato-swell.mp3")[:N]; m = np.pad(m, (0, N - len(m)))
-m *= 10 ** ((VOICE_DB - rms_db(m)) / 20)
+m_all = read(P / "assets/music/violin-b-legato-swell.mp3")
+m_gain = 10 ** ((VOICE_DB - rms_db(m_all[:int(27.76 * SR)])) / 20)   # level as approved (measured over 27.76 s)
+m = m_all[:N]; m = np.pad(m, (0, N - len(m))) * m_gain
 m *= 10 ** ((-18 * talk - 8 * (1 - talk)) / 20)
-m *= np.clip((END + TAIL - t) / 1.4, 0, 1)                    # fades out with the picture
+m *= np.clip((END + TAIL - t) / 1.2, 0, 1)                    # music fades out by the last frame
 
 # SFX cues: (file, edit time the peak lands on, dB under the voice)
 LAND = 0.30      # rise/punch entrances land ~9 frames after they start; peak a touch before full stop

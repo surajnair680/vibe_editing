@@ -12,7 +12,7 @@ FF = os.path.expanduser("~/.local/bin/ffmpeg")
 ROOT = os.path.dirname(os.path.dirname(P))
 INTER = f"{ROOT}/.claude/skills/vox-explainer/example/fonts/Inter-600.ttf"
 BEFORE, AFTER = f"{P}/out/cut_1080.mp4", f"{P}/out/reel-24-final.mp4"
-FPS, DUR = 25, 27.76
+FPS, DUR = 25, 27.16
 INK = (17, 17, 17)
 
 # background: paper + vignette + labels + panel shadows, drawn once
