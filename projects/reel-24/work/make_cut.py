@@ -3,6 +3,7 @@ python3 work/make_cut.py [--size 540x960] -> out/rough_video.mp4 + work/audio/vo
 import json, subprocess, sys, wave, numpy as np
 from pathlib import Path
 P = Path(__file__).resolve().parents[1]; FF = str(Path.home() / ".local/bin/ffmpeg")
+out_v = sys.argv[sys.argv.index("--out")+1] if "--out" in sys.argv else "out/rough_video.mp4"
 size = sys.argv[sys.argv.index("--size")+1] if "--size" in sys.argv else "540x960"
 W, H = map(int, size.split("x"))
 cut = json.load(open(P / "work/cut.json"))
@@ -27,8 +28,8 @@ for i, p in enumerate(vpieces):
 n = len(vpieces)
 fc.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1[v]")
 (P / "out").mkdir(exist_ok=True)
-subprocess.run(args + ["-filter_complex", ";".join(fc), "-map", "[v]", "-fps_mode", "passthrough", "-video_track_timescale", "12800", "-c:v", "libx264", "-crf", "20",
-                       "-preset", "veryfast", "-pix_fmt", "yuv420p", str(P / "out/rough_video.mp4")], check=True)
+subprocess.run(args + ["-filter_complex", ";".join(fc), "-map", "[v]", "-fps_mode", "passthrough", "-video_track_timescale", "12800", "-c:v", "libx264", "-crf", "20" if W < 1000 else "12",
+                       "-preset", "veryfast", "-pix_fmt", "yuv420p", str(P / out_v)], check=True)
 # voice from WAV, 8 ms fades at each join
 w = wave.open(str(P / "work/audio/src_full.wav")); sr = w.getframerate()
 y = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
