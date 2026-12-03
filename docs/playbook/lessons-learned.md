@@ -954,6 +954,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **ffmpeg `alimiter` turns the level up on its own** [r22]: its `level` option (auto level) is on by default and pushes the output to full scale, so `volume=-3.73dB,alimiter=limit=0.83` came out at -8.9 LUFS / +0.2 dBFS instead of the approved -10.3 LUFS / -1.4 dBFS. Always write `alimiter=limit=0.83:level=disabled` and measure the final file's LUFS and peak against the approved preview before sending. `projects/reel-22/work/final/make_reels.py`.
 - **Multi-hook reels: cut finals from one full-quality master by frame number** [r22] (`select=between(n,a,b)+between(n,507,1964)`), audio from each reel's own mix WAV; check every frame against the master and the voice at 0 ms. When checking split parts, take part 2's offset from part 1's video duration (the segmenter moves the cut to the next keyframe), never from part 1's decoded audio length.
 
+- **A deep boom on a card change is "too jarring" (reel-24, 2026-12-03).** The black text card first came in on
+  BOOM IMPACT 2 (dark, 1.5 s tail) 10 dB under the voice; he asked for "something a little softer". A soft airy
+  whoosh (Openverse whoosh-01, cc0) 17 dB under the voice replaced it. Keep booms off card swaps. [r24]
+
 ## 8. Workflow and process
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
   turned into an `edit-like-<creator>` skill. Run `style-to-skill`: tools in `tools/style_study/` measure what a hand
