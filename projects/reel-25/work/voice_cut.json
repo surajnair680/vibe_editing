@@ -1,0 +1,17 @@
+{
+ "source": "assets/el/voice_isolated.mp3",
+ "segments": [
+  [
+   6.3,
+   25.2
+  ],
+  [
+   26.4,
+   47.62
+  ],
+  [
+   64.3,
+   106.1
+  ]
+ ]
+}
