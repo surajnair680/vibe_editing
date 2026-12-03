@@ -41,22 +41,13 @@ m *= np.clip((END + TAIL - t) / 1.4, 0, 1)                    # fades out with t
 
 # SFX cues: (file, edit time the peak lands on, dB under the voice)
 LAND = 0.30      # rise/punch entrances land ~9 frames after they start; peak a touch before full stop
-CUES = [
-    ("whoosh-01", 1.98 + 0.14, 15),    # comparing (slide)
-    ("thud-03",   3.92 + LAND, 14),    # tools
-    ("whoosh-04", 7.58 + 0.14, 16),    # myself (slide)
-    ("whoosh-01", 9.00 + 0.10, 17),    # black card dissolves in (was hit-03 boom: "too jarring", his note)
-    ("swish-03",  9.80 + 0.20, 15),    # INSPIRATION wipes in
-    ("whoosh-02", 12.52 + LAND, 11),   # POSSIBLE (punch)
-    ("thud-02",   14.54 + LAND, 11),   # SCARCITY (punch)
-    ("swish-01",  15.02 + 0.14, 16),   # mindset
-    ("thud-03",   16.76 + LAND, 14),   # less for you
-    ("whoosh-01", 18.28 + 0.14, 15),   # someone else
-    ("thud-02",   20.54 + LAND, 11),   # WATCH
-    ("whoosh-04", 22.66 + 0.06, 14),   # grid card in
-    ("thud-03",   23.68 + LAND, 14),   # possible?
-    ("hit-03",    25.70 + LAND, 10),   # HEAL
-    ("swish-01",  26.52 + 0.14, 16),   # in myself
+CUES = [   # his note (2026-12-03): not on every word, only a few key moments
+    ("swish-01",  8.22, 18),           # paint texture flicker (very soft)
+    ("whoosh-01", 8.96, 17),           # light leak into the black card
+    ("whoosh-02", 12.52 + LAND, 13),   # POSSIBLE
+    ("whoosh-01", 17.24, 17),          # light leak to the wide shot
+    ("whoosh-04", 22.66 + 0.06, 15),   # grid card in
+    ("thud-02",   25.70 + LAND, 13),   # HEAL
 ]
 meta = {}
 cr = json.load(open(SFX / "credits.json"))

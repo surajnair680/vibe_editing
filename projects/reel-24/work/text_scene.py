@@ -197,13 +197,9 @@ class LightLeak:
 
 
 # light leaks between the cuts (his note: "textures between the cuts, like the reference")
-LEAKS = [LightLeak(3.28, 0.5), LightLeak(5.68, 0.5), LightLeak(8.24, 0.45),   # soft leaks on the jump cuts
-         LightLeak(8.96, 1.0),                    # into the black card (hides the 8.92 cut too)
-         LightLeak(10.43, 1.0),                   # out of the black card
-         LightLeak(14.04, 0.5),
-         LightLeak(17.24, 1.0), LightLeak(17.52, 0.5),   # close-up -> wide, then a soft leak on the 17.52 jump cut
-         LightLeak(22.66, 1.0),                   # into the grid card
-         LightLeak(24.26, 1.0)]                   # out of the grid card
+LEAKS = [LightLeak(8.96, 1.0),                    # into the black card (hides the 8.92 cut too)
+         LightLeak(17.24, 1.0)]                   # close-up -> wide shot
+# his note (2026-12-03): light leaks only twice in the whole video, not on every cut                   # out of the grid card
 els += LEAKS
 
 
@@ -273,7 +269,7 @@ class PaintBurst:
 
 
 # paint bursts on two punch words only (his ask: brush / paint texture, "or will it look too much?")
-BURSTS = [PaintBurst(at("scarcity") + 0.02, seed=3), PaintBurst(at("watch") + 0.02, seed=7, cx=0.72, cy=0.30)]
+BURSTS = [PaintBurst(8.20, seed=3)]   # once, between "myself" and the black card (his note); hides the 8.24 cut
 els += BURSTS
 
 
@@ -315,7 +311,7 @@ def encode(path, size, crf, t0=0.0, t1=None, audio="work/audio/mix_final.wav"):
     print("wrote", path)
 
 
-def stills(tag="v1"):
+def stills(tag="v2"):
     d = f"out/stills/{tag}"; os.makedirs(d, exist_ok=True)
     grid = [round(x, 2) for x in np.arange(0, END + TAIL, 2.5)]
     beats = [2.9, 4.6, 7.9, 10.2, 13.0, 15.4, 17.2, 19.3, 21.8, 24.0, 26.8]
