@@ -196,19 +196,29 @@ class PaintBurst:
     """Grunge paint burst (ref 8.43-8.8 s, over "CHORA nao"): ~8 frames, each a different hand-made-looking
     texture, with clean frames between: dry-brush white wash, thin rough ring, black/white photocopy speckle
     with a white ring, a scratchy white disc, a disc of vertical scratches. Built in code per frame (seeded)."""
-    SEQ = ["ring", "wash", None, "speckle", None, "scratch"]          # toned down (his note): 6 frames, no white disc
-    MIX = {"ring": 0.7, "wash": 0.55, "speckle": 0.4, "disc": 0.5, "scratch": 0.55}   # how much texture shows
+    SEQ = ["dust", "wash", None, "speckle", None, "scratch"]          # toned down (his note): 6 frames
+    MIX = {"dust": 0.8, "wash": 0.55, "speckle": 0.4, "scratch": 0.55}   # how much texture shows
+    # no ring or circle shapes (his note: "I don't like the ring... a little dots here and there or a rough
+    # texture is fine"): every texture is shaped by soft noise patches instead
 
     def __init__(self, t0, seed=1, cx=0.62, cy=0.36):
         self.t0, self.seed, self.cx, self.cy = t0, seed, cx, cy
-        H, W = 1920, 1080
-        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        self.xx, self.yy = xx, yy
 
     def _rough(self, rng, shape, sx, sy, k=1.0):
         """Anisotropic noise: blurred along one axis so it reads as brush or scratch streaks."""
         n = rng.random(shape).astype(np.float32)
         return cv2.GaussianBlur(n, (0, 0), sigmaX=sx, sigmaY=sy) * k
+
+    def _patches(self, rng, H, W, cover=0.45):
+        """Soft irregular patches (0..1) where the texture shows, so nothing reads as a shape."""
+        n = cv2.GaussianBlur(rng.random((H // 16, W // 16)).astype(np.float32), (0, 0), 3)
+        n = (n - n.min()) / (n.max() - n.min() + 1e-6)
+        return cv2.resize(np.clip((n - (1 - cover)) / 0.2, 0, 1), (W, H), interpolation=cv2.INTER_CUBIC)
+
+    def _dots(self, rng, H, W, density, size):
+        d = (rng.random((H // 2, W // 2)) > 1 - density).astype(np.float32)
+        d = cv2.resize(cv2.GaussianBlur(d, (0, 0), size), (W, H))
+        return np.clip(d * (6 / max(size, 0.6)), 0, 1)
 
     def draw(self, f, t):
         i = int(round((t - self.t0) * FPS))
@@ -217,52 +227,31 @@ class PaintBurst:
         kind = self.SEQ[i]
         rng = np.random.default_rng(self.seed * 100 + i)
         H, W = f.shape[:2]
-        # rough circle around the subject, its edge broken up by brush noise
-        r0 = 470 + 40 * rng.random()
-        cx, cy = self.cx * W + rng.normal(0, 25), self.cy * H + rng.normal(0, 25)
-        d = np.sqrt((self.xx - cx) ** 2 + (self.yy - cy) ** 2)
-        edge_n = self._rough(rng, (H, W), 6, 1.5) * 0 + cv2.resize(
-            self._rough(rng, (H // 4, W // 4), 3, 0.6), (W, H)) - 0.5
-        dd = d + cv2.GaussianBlur(edge_n, (0, 0), 3) * 110
-        ring = np.clip(1 - np.abs(dd - r0) / (10 + 14 * rng.random()), 0, 1)
         x = f.astype(np.float32) / 255
         lum = x.mean(2, keepdims=True)
-        if kind == "ring":
-            out = x * (1 - ring[..., None] * 0.9) + ring[..., None] * 0.95
-        elif kind == "wash":
-            brush = cv2.resize(self._rough(rng, (H // 4, W // 4), 16, 1.6), (W, H))  # long soft dry-brush strokes
+        if kind == "dust":            # a few dots and specks here and there, light and dark
+            light = np.maximum(self._dots(rng, H, W, 0.0009, 0.9), self._dots(rng, H, W, 0.00012, 2.2))
+            dark = self._dots(rng, H, W, 0.0006, 0.8) * 0.8
+            out = x * (1 - dark[..., None]) * (1 - light[..., None]) + light[..., None] * 0.96
+        elif kind == "wash":          # soft dry-brush strokes in a few patches
+            brush = cv2.resize(self._rough(rng, (H // 4, W // 4), 16, 1.6), (W, H))
             brush = cv2.warpAffine(brush, cv2.getRotationMatrix2D((W / 2, H / 2), -28, 1.25), (W, H),
                                    borderMode=cv2.BORDER_REFLECT)
-            m = np.clip((brush - 0.48) * 9 + (1 - d / (r0 * 1.6)) * 1.0, 0, 1)
-            m = np.maximum(m, ring)
+            m = np.clip((brush - 0.5) * 9, 0, 1) * self._patches(rng, H, W, 0.55)
             out = x * (1 - m[..., None] * 0.86) + m[..., None] * np.array([0.93, 0.97, 0.98])
-        elif kind == "speckle":
-            g = rng.random((H // 2, W // 2)).astype(np.float32)
-            g = cv2.resize(g, (W, H), interpolation=cv2.INTER_NEAREST)
-            photo = (lum > (0.25 + 0.5 * g[..., None])).astype(np.float32)       # photocopy dither
-            outside = np.clip((dd - r0) / 40, 0, 1)[..., None]
-            tint = x * 0.55 + photo * 0.45
-            inside = np.clip(1 - outside - 0.0, 0, 1)
-            mix = photo * 0.85 + x * 0.15
-            out = mix * (0.55 + 0.45 * outside) + tint * (0.45 - 0.45 * outside) * inside
-            out = out * (1 - ring[..., None]) + ring[..., None]
-            dots = (rng.random((H, W)) > 0.9993).astype(np.float32)
-            out = np.maximum(out, cv2.GaussianBlur(dots, (0, 0), 2.2)[..., None] * 6)
-        elif kind == "disc":
-            disc = np.clip((r0 * 0.85 - dd) / 30, 0, 1)
-            scr = cv2.resize(self._rough(rng, (H // 2, W // 2), 0.6, 14), (W, H))
-            dark = (scr < 0.47).astype(np.float32) * disc
-            out = x * (1 - disc[..., None] * 0.62) + disc[..., None] * 0.62   # her face still shows through
-            out = out * (1 - dark[..., None] * 0.75)
-            out = out * (1 - ring[..., None]) + ring[..., None]
-        else:  # scratch: vertical scratches inside a disc, picture still readable
-            disc = np.clip((r0 * 1.05 - dd) / 30, 0, 1)
+        elif kind == "speckle":       # photocopy grain in patches, plus dots
+            g = cv2.resize(rng.random((H // 2, W // 2)).astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST)
+            photo = (lum > (0.25 + 0.5 * g[..., None])).astype(np.float32)
+            m = self._patches(rng, H, W, 0.6)[..., None]
+            out = x * (1 - m) + (photo * 0.85 + x * 0.15) * m
+            out = np.maximum(out, self._dots(rng, H, W, 0.0007, 1.2)[..., None] * 0.95)
+        else:                         # scratch: fine vertical scratches in patches, picture readable
             scr = cv2.resize(self._rough(rng, (H // 2, W // 2), 0.5, 20), (W, H))
-            light = np.clip((scr - 0.52) * 25, 0, 1) * disc
-            dark = np.clip((0.48 - scr) * 25, 0, 1) * disc
+            m = self._patches(rng, H, W, 0.5)
+            light = np.clip((scr - 0.52) * 25, 0, 1) * m
+            dark = np.clip((0.48 - scr) * 25, 0, 1) * m
             out = x * (1 - dark[..., None] * 0.7)
             out = out * (1 - light[..., None] * 0.7) + light[..., None] * 0.7
-            out = out * (1 - ring[..., None] * 0.8) + ring[..., None] * 0.8
         k = self.MIX[kind]
         out = x * (1 - k) + out * k
         f[:] = (np.clip(out, 0, 1) * 255).astype(np.uint8)
