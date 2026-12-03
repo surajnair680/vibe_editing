@@ -958,6 +958,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   BOOM IMPACT 2 (dark, 1.5 s tail) 10 dB under the voice; he asked for "something a little softer". A soft airy
   whoosh (Openverse whoosh-01, cc0) 17 dB under the voice replaced it. Keep booms off card swaps. [r24]
 
+- **Effects are spice, not on every cut or word (reel-24, 2026-12-03).** After a pass with a light leak on all 11
+  cuts, a sound effect on 15 words and a paint texture on two punch words, he asked: light leaks "twice in the
+  entire video", the texture "just once somewhere in between", and sound effects not on each word. Final: 2 full
+  light leaks (into the black card, close-up to wide), 1 paint burst (hiding a jump cut before the card), 6 soft
+  sounds (the 2 leaks, the texture, the grid card, the 2 glow punch words). Start every edit this sparse; add only
+  if he asks. Light leak + paint burst code: `LightLeak`, `PaintBurst` in `projects/reel-24/work/text_scene.py`
+  (paint burst: no ring or circle shapes, he disliked the ring; dots and rough patches at 40 to 80 % strength). [r24]
+
 ## 8. Workflow and process
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
   turned into an `edit-like-<creator>` skill. Run `style-to-skill`: tools in `tools/style_study/` measure what a hand

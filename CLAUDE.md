@@ -497,6 +497,13 @@ Learned on reel-23 (2026-12-02), a trial-reel remake of his viral Hyrox grandma 
 - **Give a time estimate when a render starts and start parallel matte workers up front;** he asked "how long?" and
   "is it done?" three times. Check a full-res frame of every graphic type before a recolour preview.
 
+Learned on reel-24 (2026-12-03), a Roxie Nafousi podcast clip in a Brazilian reference's look (local Mac):
+- **Effects sparingly:** light leaks about twice per video, a texture burst once, sound effects on a few key moments
+  (not every cut or word). He cut a first pass that had them everywhere. `LightLeak` / `PaintBurst` in
+  `projects/reel-24/work/text_scene.py`. Never a boom on a card change ("too jarring"), never ring shapes in textures.
+- **ElevenLabs on the Mac:** key in `~/.config/elevenlabs/key` via `tools/eleven_key.py`; save it with a hidden-input
+  script in a Terminal panel tab (a `!` command can't take input). Count frames with `-c copy -f framemd5`.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.
