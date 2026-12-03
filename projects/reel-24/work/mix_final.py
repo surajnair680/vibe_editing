@@ -45,7 +45,7 @@ CUES = [
     ("whoosh-01", 1.98 + 0.14, 15),    # comparing (slide)
     ("thud-03",   3.92 + LAND, 14),    # tools
     ("whoosh-04", 7.58 + 0.14, 16),    # myself (slide)
-    ("hit-03",    9.00 + 0.06, 10),    # black card cuts in
+    ("whoosh-01", 9.00 + 0.10, 17),    # black card dissolves in (was hit-03 boom: "too jarring", his note)
     ("swish-03",  9.80 + 0.20, 15),    # INSPIRATION wipes in
     ("whoosh-02", 12.52 + LAND, 11),   # POSSIBLE (punch)
     ("thud-02",   14.54 + LAND, 11),   # SCARCITY (punch)

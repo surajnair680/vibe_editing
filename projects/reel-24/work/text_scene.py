@@ -102,7 +102,7 @@ els.append(centred("I'VE USED THEM", "anton", 70, CX, 1120, at("used"), 8.12, tr
 els.append(centred("myself.", "bodoni_it", 170, CX, 1280, at("myself", 7.0), 8.12, color=WHITE, kind="slide", side=-1,
                    shadow=True))
 # 4. 9.0-10.4 black card: TURN ENVY / INTO / INSPIRATION
-els.append(Card("black", at("is", 8.9), 10.42))
+els.append(Card("black", 8.96 - 2 * F, 10.43 + 2 * F))      # swaps under the light leak whiteouts
 els.append(Wipe("TURN ENVY", 118, 540, 880, at("turn"), 10.42))
 els.append(Wipe("INTO", 118, 540, 1010, at("into"), 10.42))
 els.append(Wipe("INSPIRATION", 118, 540, 1140, at("inspiration"), 10.42, color=YELLOW, dur=0.42))
@@ -114,8 +114,8 @@ els.append(centred("POSSIBLE", "anton", 220, CX, 1310, at("possible", 12.0), 13.
 els.append(centred("SCARCITY", "anton", 220, CX, 1190, at("scarcity"), 16.45, kind="punch", shadow=True))
 els.append(centred("mindset", "bodoni_it", 150, CX + 40, 1290, at("mindset"), 16.45, color=YELLOW, kind="slide",
                    side=+1, shadow=True))
-els.append(centred("MIGHT MEAN", "anton", 70, CX, 1110, at("might"), 17.44, tracking=0.04, shadow=True))
-els.append(centred("less for you", "bodoni_it", 150, CX, 1260, at("less"), 17.44, color=YELLOW, kind="rise",
+els.append(centred("MIGHT MEAN", "anton", 70, CX, 1110, at("might"), 17.26, tracking=0.04, shadow=True))
+els.append(centred("less for you", "bodoni_it", 150, CX, 1260, at("less"), 17.26, color=YELLOW, kind="rise",
                    shadow=True))
 # 7. wide shot 18.3-19.6 "allowing someone else to show you what's possible"
 els.append(centred("someone else", "bodoni_it", 150, CXW, 1420, at("someone", 18.0), 19.62, color=YELLOW,
@@ -127,7 +127,7 @@ els.append(centred("WATCH", "anton", 200, CXW, 1400, at("watch"), 22.62, kind="p
 els.append(centred("your envy", "bodoni_it", 150, CXW, 1530, at("your", 20.6), 22.62, color=YELLOW, kind="slide",
                    side=+1, shadow=True))
 # 9. 22.66-24.25 grid card: "what is this showing me is possible?"
-els.append(Card("grid", at("what", 22.6), 24.26))
+els.append(Card("grid", 22.66 - 2 * F, 24.26 + 2 * F))
 els.append(centred("WHAT IS THIS SHOWING ME", "anton", 70, 540, 880, at("what", 22.6) + 0.06, 24.26,
                    color=(40, 40, 40), tracking=0.04))
 els.append(centred("possible?", "bodoni_it", 200, 540, 1080, at("possible", 23.0), 24.26, color=(240, 190, 0),
@@ -137,6 +137,59 @@ els.append(centred("I NEED TO", "anton", 70, CXW, 1260, at("need"), END + TAIL, 
 els.append(centred("HEAL", "anton", 260, CXW, 1530, at("heal"), END + TAIL, color=YELLOW, kind="punch", glow=YELLOW))
 els.append(centred("in myself", "bodoni_it", 120, CXW, 1650, at("myself", 26.0), END + TAIL, kind="slide", side=-1,
                    shadow=True))
+
+
+class LightLeak:
+    """Light leak flash on a cut (ref 2.9 s, 6.3 s, 8.5 s): a warm amber flare sweeps in diagonally from the
+    top right with soft light rays, blooms to near white on the cut (`peak`), then cools to a blue-white
+    glow as the next shot comes back. Screen blend over picture and text. strength 1 = full white-out
+    (card and shot changes), ~0.5 = a soft warm leak that only hides a jump cut. hold = extra white frames."""
+
+    def __init__(self, peak, strength=1.0, hold=0.0, pre=0.16, post=0.24):
+        self.peak, self.s, self.hold, self.pre, self.post = peak, strength, hold, pre, post
+        h, w = 480, 270                                   # built small, smooth by nature, resized up
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        self.u, self.v = xx / w, yy / h
+
+    def draw(self, f, t):
+        a, b = self.peak - self.pre, self.peak + self.hold + self.post
+        if t < a or t > b:
+            return
+        if t <= self.peak:
+            p = (t - a) / self.pre; env = p ** 1.6; warm = 1.0          # building, warm
+        elif t <= self.peak + self.hold:
+            p = 1.0; env = 1.0; warm = 1.0
+        else:
+            p = min(2.0, 1 + (t - self.peak - self.hold) / self.post); env = max(0.0, 2 - p) ** 1.4; warm = 2 - p   # cooling
+        u, v = self.u, self.v
+        # flare centre travels from top right towards the middle
+        cx, cy = 1.05 - 0.45 * min(p, 1.6), -0.05 + 0.35 * min(p, 1.6)
+        d = np.sqrt(((u - cx) * 1.0) ** 2 + ((v - cy) * 0.56) ** 2)
+        blob = np.exp(-(d / (0.22 + 0.35 * env)) ** 2)
+        rays = 0.5 + 0.5 * np.cos((u * 0.8 + v * 0.45) * 38 + p * 3.0)          # diagonal light bands
+        rays = rays ** 3 * np.exp(-(d / 0.75) ** 2)
+        lum = np.clip(blob * 1.1 + rays * 0.35, 0, 1) * env
+        whiteout = max(0.0, env - 0.55) / 0.45 * (1.0 if self.s >= 0.9 else 0.0)   # full flashes only
+        lum = np.clip(lum + whiteout * 0.95, 0, 1) * self.s
+        warmc = np.array([90, 175, 255], np.float32) / 255                       # BGR amber
+        coolc = np.array([255, 225, 205], np.float32) / 255                      # BGR blue-white
+        col = warmc * warm + coolc * (1 - warm)
+        col = col + (1 - col) * whiteout                                          # white at the peak
+        layer = lum[..., None] * col[None, None, :]
+        layer = cv2.resize(layer, (f.shape[1], f.shape[0]), interpolation=cv2.INTER_CUBIC)
+        x = f.astype(np.float32) / 255
+        f[:] = (np.clip(1 - (1 - x) * (1 - np.clip(layer, 0, 1)), 0, 1) * 255).astype(np.uint8)
+
+
+# light leaks between the cuts (his note: "textures between the cuts, like the reference")
+LEAKS = [LightLeak(3.28, 0.5), LightLeak(5.68, 0.5), LightLeak(8.24, 0.45),   # soft leaks on the jump cuts
+         LightLeak(8.96, 1.0),                    # into the black card (hides the 8.92 cut too)
+         LightLeak(10.43, 1.0),                   # out of the black card
+         LightLeak(14.04, 0.5),
+         LightLeak(17.24, 1.0), LightLeak(17.52, 0.5),   # close-up -> wide, then a soft leak on the 17.52 jump cut
+         LightLeak(22.66, 1.0),                   # into the grid card
+         LightLeak(24.26, 1.0)]                   # out of the grid card
+els += LEAKS
 
 
 def frames(size=(1080, 1920), t0=0.0, t1=None):
