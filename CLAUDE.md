@@ -435,7 +435,8 @@ Learned on reel-18 (2026-11-27), a podcast clip reel in a Pinterest reference's 
 - **Snap every cut to the frame grid** and verify against frames decoded from the start (unsnapped cuts left the
   video 0.15 s short of the voice; the `fps` filter added a 33 ms lag).
 - **His text taste:** each word slides in from the right with an eased fade, tight line spacing, captions clear of
-  the face, only two fonts per reel, no fast frame transitions, end on a fade to black (no hold, no zoom).
+  the face, only two fonts per reel, no fast frame transitions, no hold or zoom at the end. Fade to black: he
+  wanted it on reel-18/21 but asked for none on reel-24 ("Don't add fade to black at the end"); ask at the stills.
 - **He dictates notes by voice:** read them phonetically ("Houdini" = Bodoni), restate and confirm before building.
 - **Local Mac sessions:** no ElevenLabs proxy (calls 401 until a key is stored), Zscaler needs the Mac's root
   certificates via `SSL_CERT_FILE`, Codex needs `codex-code-mode-host` and `< /dev/null` in scripts. Detail in

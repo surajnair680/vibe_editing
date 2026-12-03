@@ -966,6 +966,12 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   if he asks. Light leak + paint burst code: `LightLeak`, `PaintBurst` in `projects/reel-24/work/text_scene.py`
   (paint burst: no ring or circle shapes, he disliked the ring; dots and rough patches at 40 to 80 % strength). [r24]
 
+- **No fade to black on reel-24 (2026-12-03).** Earlier reels ended on a fade to black; here he said "Don't add
+  fade to black at the end. Rest is good." The reel now ends on the frame after her last word decays, the music fading
+  out over the last 1.2 s. Ask about the ending at the stills step instead of assuming the fade. Revision done without
+  a re-render: the first 679 frames copied from v1 (framemd5 identical), audio remixed. Keep a music level fixed
+  when the length changes (measure its RMS over the approved length, not the new one), or the whole mix shifts. [r24]
+
 ## 8. Workflow and process
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
   turned into an `edit-like-<creator>` skill. Run `style-to-skill`: tools in `tools/style_study/` measure what a hand
