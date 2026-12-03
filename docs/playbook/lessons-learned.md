@@ -811,10 +811,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   "like", "until", "going" to STOP when they get picked). Silent end cards set `"captions": false` so the last line
   does not linger. `projects/reel-13/work/kal/compose.py` + `plan.json`. [r13]
 
-- **Reel covers: design for Instagram's cover editor crop, not the 9:16 frame (thumb-bulking-day60, 2026-12-03).** The
-  editor zooms a 1080x1920 cover to about its middle x 130-950, y 230-1690, so a full-width "Day 60" got cut on both
-  sides. Keep all cover text inside about x 170-910, y 300-1620 and send a crop preview with the cover. Look and code:
-  `projects/thumb-bulking-day60/thumb.html` (reel-22 light-tone type, Playwright screenshot via `render.cjs`).
+- **Reel covers: design for the profile grid tile, not the 9:16 frame (thumb-bulking-day60, 2026-12-03).** Measured
+  from his phone: the grid tile shows only about x 150-945, y 360-1420 of a 1080x1920 cover (the cover editor shows
+  more, about x 130-950, y 230-1690). v1 and v2 lost the title on the grid. Keep all cover text inside about
+  x 190-890, y 400-1380, leave the top right clear for the play icon, and send a grid-tile crop preview with every
+  cover. Look and code: `projects/thumb-bulking-day60/thumb.html` (reel-22 light-tone type, `render.cjs`).
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
