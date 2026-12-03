@@ -196,7 +196,8 @@ class PaintBurst:
     """Grunge paint burst (ref 8.43-8.8 s, over "CHORA nao"): ~8 frames, each a different hand-made-looking
     texture, with clean frames between: dry-brush white wash, thin rough ring, black/white photocopy speckle
     with a white ring, a scratchy white disc, a disc of vertical scratches. Built in code per frame (seeded)."""
-    SEQ = ["ring", "wash", None, "speckle", "speckle", "disc", None, "scratch"]
+    SEQ = ["ring", "wash", None, "speckle", None, "scratch"]          # toned down (his note): 6 frames, no white disc
+    MIX = {"ring": 0.7, "wash": 0.55, "speckle": 0.4, "disc": 0.5, "scratch": 0.55}   # how much texture shows
 
     def __init__(self, t0, seed=1, cx=0.62, cy=0.36):
         self.t0, self.seed, self.cx, self.cy = t0, seed, cx, cy
@@ -262,6 +263,8 @@ class PaintBurst:
             out = x * (1 - dark[..., None] * 0.7)
             out = out * (1 - light[..., None] * 0.7) + light[..., None] * 0.7
             out = out * (1 - ring[..., None] * 0.8) + ring[..., None] * 0.8
+        k = self.MIX[kind]
+        out = x * (1 - k) + out * k
         f[:] = (np.clip(out, 0, 1) * 255).astype(np.uint8)
 
 
