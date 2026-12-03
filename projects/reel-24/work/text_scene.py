@@ -117,10 +117,25 @@ els.append(centred("mindset", "bodoni_it", 150, CX + 40, 1290, at("mindset"), 16
 els.append(centred("MIGHT MEAN", "anton", 70, CX, 1110, at("might"), 17.26, tracking=0.04, shadow=True))
 els.append(centred("less for you", "bodoni_it", 150, CX, 1260, at("less"), 17.26, color=YELLOW, kind="rise",
                    shadow=True))
+class WideShade:
+    """Soft dark gradient over the lower part of the wide shot (from the 17.24 shot change to the end) so
+    white words stay readable over the cream chair. Fades in over the light leak."""
+    def __init__(self, t0, t1):
+        self.t0, self.t1 = t0, t1
+        y = np.arange(1920, dtype=np.float32)
+        self.g = (1 - 0.5 * np.clip((y - 1050) / 600, 0, 1) ** 1.3)[:, None, None]
+
+    def draw(self, f, t):
+        if self.t0 <= t <= self.t1:
+            a = min(1.0, (t - self.t0) / 0.2)
+            f[:] = (f * (1 - a + a * self.g)).astype(np.uint8)
+
+
+els.append(WideShade(17.24, END + TAIL))
 # 7. wide shot 18.3-19.6 "allowing someone else to show you what's possible"
 els.append(centred("someone else", "bodoni_it", 150, CXW, 1420, at("someone", 18.0), 19.62, color=YELLOW,
                    kind="slide", side=-1, shadow=True))
-els.append(centred("SHOWS YOU THE WAY", "anton", 64, CXW, 1520, at("show", 18.5), 19.62, tracking=0.04,
+els.append(centred("SHOW YOU WHAT'S POSSIBLE", "anton", 60, CXW, 1520, at("show", 18.5), 19.62, tracking=0.04,
                    shadow=True))
 # 8. 20.5-22.6 "watch your envy"
 els.append(centred("WATCH", "anton", 200, CXW, 1400, at("watch"), 22.62, kind="punch", shadow=True))
