@@ -192,6 +192,84 @@ LEAKS = [LightLeak(3.28, 0.5), LightLeak(5.68, 0.5), LightLeak(8.24, 0.45),   # 
 els += LEAKS
 
 
+class PaintBurst:
+    """Grunge paint burst (ref 8.43-8.8 s, over "CHORA nao"): ~8 frames, each a different hand-made-looking
+    texture, with clean frames between: dry-brush white wash, thin rough ring, black/white photocopy speckle
+    with a white ring, a scratchy white disc, a disc of vertical scratches. Built in code per frame (seeded)."""
+    SEQ = ["ring", "wash", None, "speckle", "speckle", "disc", None, "scratch"]
+
+    def __init__(self, t0, seed=1, cx=0.62, cy=0.36):
+        self.t0, self.seed, self.cx, self.cy = t0, seed, cx, cy
+        H, W = 1920, 1080
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        self.xx, self.yy = xx, yy
+
+    def _rough(self, rng, shape, sx, sy, k=1.0):
+        """Anisotropic noise: blurred along one axis so it reads as brush or scratch streaks."""
+        n = rng.random(shape).astype(np.float32)
+        return cv2.GaussianBlur(n, (0, 0), sigmaX=sx, sigmaY=sy) * k
+
+    def draw(self, f, t):
+        i = int(round((t - self.t0) * FPS))
+        if i < 0 or i >= len(self.SEQ) or self.SEQ[i] is None:
+            return
+        kind = self.SEQ[i]
+        rng = np.random.default_rng(self.seed * 100 + i)
+        H, W = f.shape[:2]
+        # rough circle around the subject, its edge broken up by brush noise
+        r0 = 470 + 40 * rng.random()
+        cx, cy = self.cx * W + rng.normal(0, 25), self.cy * H + rng.normal(0, 25)
+        d = np.sqrt((self.xx - cx) ** 2 + (self.yy - cy) ** 2)
+        edge_n = self._rough(rng, (H, W), 6, 1.5) * 0 + cv2.resize(
+            self._rough(rng, (H // 4, W // 4), 3, 0.6), (W, H)) - 0.5
+        dd = d + cv2.GaussianBlur(edge_n, (0, 0), 3) * 110
+        ring = np.clip(1 - np.abs(dd - r0) / (10 + 14 * rng.random()), 0, 1)
+        x = f.astype(np.float32) / 255
+        lum = x.mean(2, keepdims=True)
+        if kind == "ring":
+            out = x * (1 - ring[..., None] * 0.9) + ring[..., None] * 0.95
+        elif kind == "wash":
+            brush = cv2.resize(self._rough(rng, (H // 4, W // 4), 16, 1.6), (W, H))  # long soft dry-brush strokes
+            brush = cv2.warpAffine(brush, cv2.getRotationMatrix2D((W / 2, H / 2), -28, 1.25), (W, H),
+                                   borderMode=cv2.BORDER_REFLECT)
+            m = np.clip((brush - 0.48) * 9 + (1 - d / (r0 * 1.6)) * 1.0, 0, 1)
+            m = np.maximum(m, ring)
+            out = x * (1 - m[..., None] * 0.86) + m[..., None] * np.array([0.93, 0.97, 0.98])
+        elif kind == "speckle":
+            g = rng.random((H // 2, W // 2)).astype(np.float32)
+            g = cv2.resize(g, (W, H), interpolation=cv2.INTER_NEAREST)
+            photo = (lum > (0.25 + 0.5 * g[..., None])).astype(np.float32)       # photocopy dither
+            outside = np.clip((dd - r0) / 40, 0, 1)[..., None]
+            tint = x * 0.55 + photo * 0.45
+            inside = np.clip(1 - outside - 0.0, 0, 1)
+            mix = photo * 0.85 + x * 0.15
+            out = mix * (0.55 + 0.45 * outside) + tint * (0.45 - 0.45 * outside) * inside
+            out = out * (1 - ring[..., None]) + ring[..., None]
+            dots = (rng.random((H, W)) > 0.9993).astype(np.float32)
+            out = np.maximum(out, cv2.GaussianBlur(dots, (0, 0), 2.2)[..., None] * 6)
+        elif kind == "disc":
+            disc = np.clip((r0 * 0.85 - dd) / 30, 0, 1)
+            scr = cv2.resize(self._rough(rng, (H // 2, W // 2), 0.6, 14), (W, H))
+            dark = (scr < 0.47).astype(np.float32) * disc
+            out = x * (1 - disc[..., None] * 0.62) + disc[..., None] * 0.62   # her face still shows through
+            out = out * (1 - dark[..., None] * 0.75)
+            out = out * (1 - ring[..., None]) + ring[..., None]
+        else:  # scratch: vertical scratches inside a disc, picture still readable
+            disc = np.clip((r0 * 1.05 - dd) / 30, 0, 1)
+            scr = cv2.resize(self._rough(rng, (H // 2, W // 2), 0.5, 20), (W, H))
+            light = np.clip((scr - 0.52) * 25, 0, 1) * disc
+            dark = np.clip((0.48 - scr) * 25, 0, 1) * disc
+            out = x * (1 - dark[..., None] * 0.7)
+            out = out * (1 - light[..., None] * 0.7) + light[..., None] * 0.7
+            out = out * (1 - ring[..., None] * 0.8) + ring[..., None] * 0.8
+        f[:] = (np.clip(out, 0, 1) * 255).astype(np.uint8)
+
+
+# paint bursts on two punch words only (his ask: brush / paint texture, "or will it look too much?")
+BURSTS = [PaintBurst(at("scarcity") + 0.02, seed=3), PaintBurst(at("watch") + 0.02, seed=7, cx=0.72, cy=0.30)]
+els += BURSTS
+
+
 def frames(size=(1080, 1920), t0=0.0, t1=None):
     t1 = END + TAIL if t1 is None else t1
     cap = cv2.VideoCapture(CUT)
