@@ -1,0 +1,349 @@
+<title>Bulking Series Style Picker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,500;0,600;0,700;0,800;0,900;1,900&family=Barlow+Condensed:ital,wght@1,800&family=Big+Shoulders+Display:wght@900&family=Teko:wght@600&family=JetBrains+Mono:wght@700&family=Instrument+Serif:ital@1&family=Playfair+Display:ital,wght@1,600&family=DM+Serif+Display:ital@1&family=Permanent+Marker&family=Bebas+Neue&family=Archivo+Black&family=Anton&family=Space+Grotesk:wght@700&display=swap">
+<style>
+/* Layout: live 9:16 reel frame on the left (sticky), option groups on the right; one column on phones. Deliberately dark. */
+:root {
+  --page: #0b0b0c; --panel: #141416; --line: #26262a; --fg: #f3f3f4; --dim: #9b9ba2; --sel: #f3f3f4;
+  --ui: "Inter", system-ui, sans-serif;
+  color-scheme: dark;
+  /* reel tokens, set by the picker */
+  --acc: #E0102A; --accBox: #8D0003; --accFont: "Instrument Serif", Georgia, serif; --accStyle: italic; --accWeight: 400; --accScale: 1.1;
+  --titleFont: "Inter", sans-serif; --titleWeight: 800; --titleTrack: -0.045em; --titleCase: none;
+  --ground: #070707; --ink: #FFFFFF; --vig: rgba(0,0,0,.55); --frame: rgba(255,255,255,.92); --frameShadow: none; --grain: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--fg); font-family: var(--ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 60px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header h1 { margin: 0; font: 800 clamp(28px, 4.4vw, 42px)/1.02 var(--ui); letter-spacing: -0.035em; text-wrap: balance; }
+header h1 em { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 1.12em; letter-spacing: 0; }
+header p { margin: 10px 0 0; color: var(--dim); max-width: 62ch; line-height: 1.5; font-size: 15px; }
+.grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 32px; margin-top: 26px; align-items: start; }
+.stage { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); display: grid; gap: 12px; }
+.frameBox { width: 100%; aspect-ratio: 9 / 16; position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.stageBar { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font: 600 14px var(--ui); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+button:hover { border-color: #44444a; }
+button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+button.primary { background: var(--fg); color: #0b0b0c; border-color: var(--fg); }
+.groups { display: grid; gap: 18px; min-width: 0; }
+.group { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 18px; }
+.group h2 { margin: 0 0 4px; font: 700 17px var(--ui); letter-spacing: -0.01em; }
+.group .hint { margin: 0 0 12px; color: var(--dim); font-size: 13px; line-height: 1.4; }
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.opt { text-align: left; padding: 10px; display: grid; gap: 8px; background: #0f0f11; border-radius: 12px; }
+.opt .sw { height: 46px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; background: var(--ground); color: var(--ink); border: 1px solid #2a2a2e; }
+.opt .nm { font: 600 13px var(--ui); line-height: 1.25; }
+.opt .tag { font: 600 10.5px var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.opt[aria-pressed="true"] { border-color: var(--sel); box-shadow: 0 0 0 1px var(--sel) inset; }
+.summary { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.summary h2 { margin: 0 0 10px; font: 700 17px var(--ui); }
+.summary ul { margin: 0; padding-left: 18px; color: var(--dim); font-size: 14px; line-height: 1.6; }
+.summary ul b { color: var(--fg); font-weight: 600; }
+.status { font-size: 13px; color: var(--dim); min-height: 18px; margin-top: 8px; }
+.warn { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #5a4a1a; background: #1d1808; color: #f1d58a; font-size: 13px; line-height: 1.45; }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+  .stage { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 6px); z-index: 5; background: var(--page); padding-bottom: 8px;
+    grid-template-columns: 150px 1fr; align-items: end; }
+  .stageBar { flex-direction: column; }
+}
+
+/* ---------- the reel frame (1080 x 1920, scaled to fit) ---------- */
+.reel { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden; background: var(--ground); font-family: "Inter", sans-serif; color: var(--ink); }
+.bg { position: absolute; inset: 0; }
+.bg.dots { background: var(--ground) radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1.5px, transparent 1.6px) 0 0 / 14px 14px; }
+.bg.tone { background: radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 3px, transparent 3.2px) 0 0 / 18px 18px, var(--ground);
+  -webkit-mask: linear-gradient(160deg, #000 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.6) 100%); mask: linear-gradient(160deg, #000 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.6) 100%); }
+.bg.grain { background: var(--grain) 0 0 / 220px 220px, var(--ground); }
+.bg.plain { background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--ground) 88%, var(--ink)) 0%, var(--ground) 70%); }
+.bg.glow { background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--acc) 22%, transparent) 0%, transparent 55%), var(--ground); }
+.vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, var(--vig) 100%); }
+.scene { position: absolute; inset: 0; }
+.title { position: absolute; left: 60px; right: 60px; top: 170px; text-align: center; font-family: var(--titleFont); font-weight: var(--titleWeight);
+  font-size: 88px; line-height: .98; letter-spacing: var(--titleTrack); text-transform: var(--titleCase); }
+.title .l { display: block; }
+.title .acc { font-family: var(--accFont); font-style: var(--accStyle); font-weight: var(--accWeight); font-size: calc(var(--accScale) * 1em); letter-spacing: 0; color: var(--ink); }
+.cards { position: absolute; left: 35px; right: 35px; top: 430px; height: 735px; display: flex; gap: 30px; }
+.card { position: relative; flex: 1; }
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* image shapes */
+.shape-round .card img { border-radius: 22px; border: 3px solid var(--frame); box-shadow: var(--frameShadow); }
+.shape-sharp .card img { border-radius: 0; border: 4px solid var(--acc); }
+.shape-brackets .card img { border-radius: 4px; }
+.shape-brackets .card::before, .shape-brackets .card::after { content: ""; position: absolute; width: 90px; height: 90px; border: 7px solid var(--acc); }
+.shape-brackets .card::before { left: -12px; top: -12px; border-right: 0; border-bottom: 0; }
+.shape-brackets .card::after { right: -12px; bottom: -12px; border-left: 0; border-top: 0; }
+.shape-slant .card img { clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%); }
+.shape-arch .card img { border-radius: 230px 230px 18px 18px; border: 3px solid var(--frame); box-shadow: var(--frameShadow); }
+.glow2 { position: absolute; inset: -4px; border-radius: 26px; box-shadow: 0 0 60px 16px color-mix(in srgb, var(--acc) 55%, transparent), inset 0 0 0 3px var(--acc); pointer-events: none; }
+.shape-sharp .glow2, .shape-brackets .glow2 { border-radius: 0; }
+.shape-slant .glow2 { display: none; }
+.shape-arch .glow2 { border-radius: 234px 234px 22px 22px; }
+/* caption */
+.cap { position: absolute; left: 0; right: 0; top: 1252px; text-align: center; font: 700 58px "Inter"; letter-spacing: -0.03em; }
+.cap span { display: inline-block; }
+.cap-plain .k { }
+.cap-accent .k { color: var(--acc); }
+.cap-under .k { box-shadow: inset 0 -12px 0 color-mix(in srgb, var(--acc) 85%, transparent); }
+.cap-pill span.all { background: color-mix(in srgb, var(--ink) 14%, transparent); padding: 4px 26px 10px; border-radius: 999px; }
+.cap-box span.all { background: var(--ink); color: var(--ground); padding: 2px 20px 8px; border-radius: 8px; }
+.cap-box .k { color: var(--accBox); }
+/* strip */
+.strip { position: absolute; left: 68px; right: 68px; top: 1403px; height: 600px; overflow: hidden; }
+.strip img { width: 100%; height: auto; display: block; }
+.strip-round .strip { border-radius: 50px; }
+.strip-square .strip { border-radius: 6px; }
+.strip-border .strip { border-radius: 50px; box-shadow: inset 0 0 0 6px var(--acc); }
+.strip-border .strip img { position: relative; z-index: -1; }
+.strip-full .strip { left: 0; right: 0; border-radius: 0; top: 1390px; border-top: 6px solid var(--acc); }
+.strip-bubble .strip { left: 330px; right: 330px; top: 1430px; height: 420px; border-radius: 50%; border: 6px solid var(--acc); }
+.strip-bubble .strip img { height: 100%; width: auto; margin-left: -50%; }
+/* badges */
+.badge { position: absolute; display: none; }
+.badge-ep .badge.ep, .badge-day .badge.day, .badge-stamp .badge.stamp { display: block; }
+.badge.ep { left: 48px; top: 64px; font: 800 30px "Inter"; letter-spacing: .06em; padding: 8px 16px; border-radius: 8px; background: var(--accBox); color: #fff; }
+.badge.day { right: 48px; top: 64px; font: 700 28px "Inter"; letter-spacing: .04em; padding: 8px 18px 8px 40px; border-radius: 99px; background: color-mix(in srgb, var(--ground) 75%, transparent); color: var(--ink); border: 2px solid var(--acc); }
+.badge.day::before { content: ""; position: absolute; left: 16px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--acc); }
+.badge.stamp { left: 40px; top: 52px; font: 400 40px "Bebas Neue"; letter-spacing: .12em; padding: 4px 18px; border: 4px solid var(--acc); color: var(--acc); transform: rotate(-6deg); }
+/* tag on scene 2 */
+.ktag { position: absolute; padding: 6px 20px 10px; border-radius: 8px; background: var(--accBox); color: #fff; font-family: var(--accFont); font-style: var(--accStyle); font-weight: var(--accWeight); font-size: 46px; }
+.single { position: absolute; left: 220px; top: 470px; width: 640px; height: 623px; }
+/* transitions */
+.wipe { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Bulking series <em>style picker</em></h1>
+    <p>Tap an option in each group and the reel frame updates. Light grounds flip the text and textures to dark on their own. The first option in every group is Kallaway's original. Press Play transition to see the move between two scenes. When you like a combination, press Save my picks and tell me in the chat.</p>
+  </header>
+
+  <div class="grid">
+    <div class="stage">
+      <div class="frameBox" id="frameBox">
+        <div class="reel" id="reel">
+          <div class="bg dots" id="bg"></div>
+          <div class="vig"></div>
+          <div class="scene" id="sceneA">
+            <h2 class="title"><span class="l">Bulking until I look like</span><span class="l">an <span class="acc">anime villain</span></span></h2>
+            <div class="cards"><div class="card"><img src="IMG_YOU" alt="You, gym flex"></div><div class="card"><div class="glow2"></div><img src="IMG_TOJI" alt="Toji"></div></div>
+          </div>
+          <div class="scene" id="sceneB" hidden>
+            <h2 class="title"><span class="l">This is</span><span class="l"><span class="acc">Toji Fushiguro</span></span></h2>
+            <div class="cards" style="justify-content:center"><div class="card" style="flex:0 0 640px; height:623px"><img src="IMG_TOJI2" alt="Toji shirtless"></div></div>
+            <div class="ktag" style="left:740px; top:600px">Wide back</div>
+          </div>
+          <div class="cap" id="cap"><span class="all"><span>to bulk&nbsp;</span><span class="k">until</span></span></div>
+          <div class="strip"><img src="IMG_FACE" alt="You talking"></div>
+          <div class="badge ep">EP 0</div>
+          <div class="badge day">DAY 60</div>
+          <div class="badge stamp">Bulk series</div>
+          <div class="wipe" id="wipe"></div>
+        </div>
+      </div>
+      <div class="stageBar">
+        <button class="primary" id="play" type="button">Play transition</button>
+        <button id="swap" type="button">Show scene 2</button>
+      </div>
+    </div>
+
+    <div class="groups" id="groups"></div>
+  </div>
+</div>
+
+<script>
+const GROUPS = [
+  { id: "accent", name: "Accent colour", hint: "Boxes, glow, lines, the lit item.", opts: [
+    { v: "red", nm: "Kallaway red", tag: "original", acc: "#E0102A", box: "#8D0003" },
+    { v: "green", nm: "Toxic green", tag: "villain", acc: "#2BE07A", box: "#0B6B3A" },
+    { v: "purple", nm: "Cursed purple", tag: "villain", acc: "#A25BFF", box: "#4B1A8F" },
+    { v: "blue", nm: "Electric blue", tag: "clean", acc: "#3D8BFF", box: "#123A86" },
+    { v: "gold", nm: "Gold", tag: "premium", acc: "#FFC23D", box: "#8A5A00" } ] },
+  { id: "ground", name: "Ground colour", hint: "The base colour behind every graphic. Light grounds flip the text to dark.", opts: [
+    { v: "black", nm: "Black", tag: "original", g: "#070707", ink: "#FFFFFF" },
+    { v: "charcoal", nm: "Charcoal", tag: "softer dark", g: "#1C1C1F", ink: "#F3F3F4" },
+    { v: "navy", nm: "Midnight navy", tag: "cool dark", g: "#0B1220", ink: "#EEF2FF" },
+    { v: "grey", nm: "Light grey", tag: "Kallaway light", g: "#E2E2E1", ink: "#111111" },
+    { v: "white", nm: "White", tag: "bright", g: "#FAFAFA", ink: "#0E0E10" },
+    { v: "sand", nm: "Warm sand", tag: "soft light", g: "#EAE3D6", ink: "#1C1813" } ] },
+  { id: "ink", name: "Text colour", hint: "Auto picks the readable colour for the ground. Pick one yourself to override it.", opts: [
+    { v: "auto", nm: "Auto", tag: "original" },
+    { v: "white", nm: "Pure white", tag: "dark grounds", c: "#FFFFFF" },
+    { v: "offwhite", nm: "Off-white", tag: "dark grounds", c: "#E9E6DF" },
+    { v: "black", nm: "Near-black", tag: "light grounds", c: "#111111" },
+    { v: "graphite", nm: "Graphite", tag: "light grounds", c: "#34343A" } ] },
+  { id: "accFont", name: "Accent font", hint: "The highlighted word in titles and labels. Only the first three are cursive; the rest are upright or sporty.", opts: [
+    { v: "instrument", nm: "Instrument Serif Italic", tag: "original", f: '"Instrument Serif", Georgia, serif', s: "italic", w: 400, k: 1.1 },
+    { v: "playfair", nm: "Playfair Display Italic", tag: "elegant", f: '"Playfair Display", Georgia, serif', s: "italic", w: 600, k: 1.0 },
+    { v: "dmserif", nm: "DM Serif Display Italic", tag: "bold serif", f: '"DM Serif Display", Georgia, serif', s: "italic", w: 400, k: 1.02 },
+    { v: "marker", nm: "Permanent Marker", tag: "manga brush", f: '"Permanent Marker", cursive', s: "normal", w: 400, k: 0.95 },
+    { v: "bebas", nm: "Bebas Neue", tag: "poster caps", f: '"Bebas Neue", Impact, sans-serif', s: "normal", w: 400, k: 1.22 },
+    { v: "barlow", nm: "Barlow Condensed ExtraBold Italic", tag: "athletic", f: '"Barlow Condensed", "Arial Narrow", sans-serif', s: "italic", w: 800, k: 1.12 },
+    { v: "interitalic", nm: "Inter Black Italic", tag: "same family, heavy", f: '"Inter", sans-serif', s: "italic", w: 900, k: 1.0 },
+    { v: "shoulders", nm: "Big Shoulders Display Black", tag: "gym poster", f: '"Big Shoulders Display", Impact, sans-serif', s: "normal", w: 900, k: 1.12 },
+    { v: "anton", nm: "Anton", tag: "condensed heavy", f: '"Anton", Impact, sans-serif', s: "normal", w: 400, k: 1.0 },
+    { v: "teko", nm: "Teko SemiBold", tag: "scoreboard", f: '"Teko", "Arial Narrow", sans-serif', s: "normal", w: 600, k: 1.25 },
+    { v: "mono", nm: "JetBrains Mono Bold", tag: "tracker, data", f: '"JetBrains Mono", ui-monospace, monospace', s: "normal", w: 700, k: 0.82 } ] },
+  { id: "titleFont", name: "Title font", hint: "The main words of every title.", opts: [
+    { v: "inter", nm: "Inter ExtraBold", tag: "original", f: '"Inter", sans-serif', w: 800, t: "-0.045em", c: "none" },
+    { v: "archivo", nm: "Archivo Black", tag: "heavy", f: '"Archivo Black", sans-serif', w: 400, t: "-0.03em", c: "none" },
+    { v: "anton", nm: "Anton caps", tag: "condensed", f: '"Anton", Impact, sans-serif', w: 400, t: "0.005em", c: "uppercase" },
+    { v: "grotesk", nm: "Space Grotesk Bold", tag: "techy", f: '"Space Grotesk", sans-serif', w: 700, t: "-0.04em", c: "none" } ] },
+  { id: "caption", name: "Caption style", hint: "The 2 to 3 word phrases above the strip.", opts: [
+    { v: "plain", nm: "Plain white", tag: "original" },
+    { v: "accent", nm: "Key word in accent", tag: "recommended" },
+    { v: "under", nm: "Accent underline", tag: "marker" },
+    { v: "pill", nm: "Dark pill", tag: "readable" },
+    { v: "box", nm: "Solid box", tag: "loud" } ] },
+  { id: "shape", name: "Image shape", hint: "How your photos and Toji's are framed.", opts: [
+    { v: "round", nm: "Rounded, white border", tag: "original" },
+    { v: "sharp", nm: "Sharp, accent outline", tag: "hard" },
+    { v: "brackets", nm: "Corner brackets", tag: "viewfinder" },
+    { v: "slant", nm: "Slanted cut", tag: "manga panel" },
+    { v: "arch", nm: "Arch top", tag: "soft" } ] },
+  { id: "strip", name: "Talking strip", hint: "The window you sit in at the bottom.", opts: [
+    { v: "round", nm: "Rounded window", tag: "original" },
+    { v: "square", nm: "Square corners", tag: "clean" },
+    { v: "border", nm: "Accent border", tag: "framed" },
+    { v: "full", nm: "Full width, accent line", tag: "edge to edge" },
+    { v: "bubble", nm: "Face bubble", tag: "compact" } ] },
+  { id: "bg", name: "Background", hint: "The ground behind every graphic.", opts: [
+    { v: "dots", nm: "Dot grid", tag: "original" },
+    { v: "tone", nm: "Manga screentone", tag: "anime" },
+    { v: "grain", nm: "Film grain", tag: "cinematic" },
+    { v: "plain", nm: "Plain, vignette", tag: "minimal" },
+    { v: "glow", nm: "Accent glow", tag: "moody" } ] },
+  { id: "trans", name: "Signature transition", hint: "Press Play transition to see it.", opts: [
+    { v: "cut", nm: "Hard cut", tag: "original" },
+    { v: "slash", nm: "Slash wipe", tag: "sharp" },
+    { v: "iris", nm: "Circle reveal", tag: "smooth" },
+    { v: "push", nm: "Zoom push with blur", tag: "punchy" } ] },
+  { id: "badge", name: "Series badge", hint: "Same corner mark every episode.", opts: [
+    { v: "none", nm: "No badge", tag: "original" },
+    { v: "ep", nm: "EP 0 chip", tag: "recommended" },
+    { v: "day", nm: "DAY 60 counter", tag: "progress" },
+    { v: "stamp", nm: "Bulk series stamp", tag: "manga" } ] }
+];
+const pick = Object.fromEntries(GROUPS.map(g => [g.id, g.opts[0].v]));
+const reel = document.getElementById('reel'), root = document.documentElement;
+
+function swatch(g, o) {
+  const acc = (GROUPS[0].opts.find(x => x.v === pick.accent) || GROUPS[0].opts[0]);
+  const sw = document.createElement('div'); sw.className = 'sw';
+  if (g.id === 'accent') { sw.style.background = `linear-gradient(90deg, ${o.box} 0 50%, ${o.acc} 50% 100%)`; }
+  else if (g.id === 'ground') { sw.style.background = o.g; sw.style.color = o.ink; sw.innerHTML = '<b style="font:800 20px Inter; letter-spacing:-0.03em">Aa</b>'; }
+  else if (g.id === 'ink') { sw.innerHTML = `<b style="font:800 20px Inter; letter-spacing:-0.03em; color:${o.c || 'var(--ink)'}">Aa</b>`; }
+  else if (g.id === 'accFont') { sw.textContent = 'villain'; sw.style.cssText += `font-family:${o.f}; font-style:${o.s}; font-weight:${o.w}; font-size:24px`; }
+  else if (g.id === 'titleFont') { sw.textContent = 'Bulking'; sw.style.cssText += `font-family:${o.f}; font-weight:${o.w}; letter-spacing:${o.t}; text-transform:${o.c}; font-size:22px`; }
+  else if (g.id === 'caption') { const m = { plain: '<b style="font:700 15px Inter">to bulk until</b>', accent: '<b style="font:700 15px Inter">to bulk <span style="color:var(--acc)">until</span></b>',
+      under: '<b style="font:700 15px Inter">to bulk <span style="box-shadow:inset 0 -4px 0 var(--acc)">until</span></b>', pill: '<b style="font:700 13px Inter; background:rgba(255,255,255,.12); padding:3px 10px; border-radius:99px">to bulk until</b>',
+      box: '<b style="font:700 13px Inter; background:#fff; color:#111; padding:2px 8px; border-radius:4px">to bulk until</b>' }; sw.innerHTML = m[o.v]; }
+  else if (g.id === 'shape') { const s = { round: 'border-radius:6px; border:2px solid #fff', sharp: 'border:2px solid var(--acc)', brackets: 'outline:2px solid var(--acc); outline-offset:3px; border-radius:2px',
+      slant: 'clip-path:polygon(15% 0,100% 0,85% 100%,0 100%)', arch: 'border-radius:20px 20px 4px 4px; border:2px solid #fff' }; sw.innerHTML = `<i style="display:block; width:26px; height:36px; background:#555; ${s[o.v]}"></i>`; }
+  else if (g.id === 'strip') { const s = { round: 'width:70px; height:26px; border-radius:10px', square: 'width:70px; height:26px; border-radius:2px', border: 'width:70px; height:26px; border-radius:10px; box-shadow:inset 0 0 0 2px var(--acc)',
+      full: 'width:100%; height:24px; border-top:2px solid var(--acc); align-self:end', bubble: 'width:30px; height:30px; border-radius:50%; border:2px solid var(--acc)' }; sw.innerHTML = `<i style="display:block; background:#6a5a50; ${s[o.v]}"></i>`; if (o.v === 'full') sw.style.alignItems = 'end'; }
+  else if (g.id === 'bg') { const b = document.createElement('div'); b.className = 'bg ' + o.v; b.style.position = 'static'; b.style.width = '100%'; b.style.height = '100%'; sw.appendChild(b); }
+  else if (g.id === 'trans') { sw.innerHTML = { cut: '<b style="font:700 13px Inter">A | B</b>', slash: '<b style="font:700 13px Inter">A ⧸ B</b>', iris: '<b style="font:700 13px Inter">A ◯ B</b>', push: '<b style="font:700 13px Inter">A » B</b>' }[o.v]; }
+  else if (g.id === 'badge') { sw.innerHTML = { none: '<span style="color:#666; font:600 12px Inter">none</span>', ep: '<b style="font:800 12px Inter; background:var(--accBox); padding:3px 7px; border-radius:4px">EP 0</b>',
+      day: '<b style="font:700 11px Inter; border:1.5px solid var(--acc); padding:2px 8px; border-radius:99px">DAY 60</b>', stamp: '<b style="font:400 15px Bebas Neue; letter-spacing:.1em; color:var(--acc); border:2px solid var(--acc); padding:0 6px; transform:rotate(-6deg)">BULK SERIES</b>' }[o.v]; }
+  return sw;
+}
+
+function buildGroups() {
+  const box = document.getElementById('groups'); box.textContent = '';
+  for (const g of GROUPS) {
+    const sec = document.createElement('section'); sec.className = 'group';
+    const h = document.createElement('h2'); h.textContent = g.name; const p = document.createElement('p'); p.className = 'hint'; p.textContent = g.hint;
+    const opts = document.createElement('div'); opts.className = 'opts';
+    for (const o of g.opts) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.id = `opt-${g.id}-${o.v}`;
+      b.setAttribute('aria-pressed', String(pick[g.id] === o.v));
+      b.appendChild(swatch(g, o));
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = o.nm; b.appendChild(nm);
+      const tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = o.tag; b.appendChild(tg);
+      b.addEventListener('click', () => { pick[g.id] = o.v; apply(); buildGroups(); });
+      opts.appendChild(b);
+    }
+    sec.append(h, p, opts); box.appendChild(sec);
+  }
+  const sum = document.createElement('section'); sum.className = 'summary';
+  sum.innerHTML = '<h2>Your combination</h2><ul id="sumList"></ul><div class="stageBar" style="margin-top:12px"><button class="primary" id="save" type="button">Save my picks</button><button id="copy" type="button">Copy as text</button><button id="reset" type="button">Reset to Kallaway</button><button id="rec" type="button">Claude’s pick</button></div><div class="status" id="status"></div>';
+  box.appendChild(sum);
+  const ul = sum.querySelector('#sumList');
+  for (const g of GROUPS) { const o = g.opts.find(x => x.v === pick[g.id]); const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = g.name + ': '; li.append(b, document.createTextNode(o.nm)); ul.appendChild(li); }
+  const gr = GROUPS.find(x => x.id === 'ground').opts.find(x => x.v === pick.ground), ik = GROUPS.find(x => x.id === 'ink').opts.find(x => x.v === pick.ink);
+  const acc = GROUPS[0].opts.find(x => x.v === pick.accent), warns = [];
+  if (contrast(ik.c || gr.ink, gr.g) < 4.5) warns.push('Text is hard to read on this ground. Set Text colour to Auto.');
+  if (contrast(acc.acc, gr.g) < 2.2 && ['accent', 'under'].includes(pick.caption)) warns.push('The accent word in the captions is faint on this ground. Try a darker accent or another caption style.');
+  if (warns.length) { const w = document.createElement('div'); w.className = 'warn'; w.textContent = warns.join(' '); sum.appendChild(w); }
+  sum.querySelector('#save').addEventListener('click', save);
+  sum.querySelector('#copy').addEventListener('click', copyText);
+  sum.querySelector('#reset').addEventListener('click', () => { for (const g of GROUPS) pick[g.id] = g.opts[0].v; apply(); buildGroups(); });
+  sum.querySelector('#rec').addEventListener('click', () => { Object.assign(pick, { ground: 'black', ink: 'auto', accent: 'purple', caption: 'accent', badge: 'ep', shape: 'round', strip: 'round', bg: 'dots', accFont: 'instrument', titleFont: 'inter', trans: 'cut' }); apply(); buildGroups(); });
+}
+
+function apply() {
+  const a = GROUPS[0].opts.find(x => x.v === pick.accent); root.style.setProperty('--acc', a.acc); root.style.setProperty('--accBox', a.box);
+  const f = GROUPS.find(x => x.id === 'accFont').opts.find(x => x.v === pick.accFont);
+  root.style.setProperty('--accFont', f.f); root.style.setProperty('--accStyle', f.s); root.style.setProperty('--accWeight', f.w); root.style.setProperty('--accScale', f.k);
+  const t = GROUPS.find(x => x.id === 'titleFont').opts.find(x => x.v === pick.titleFont);
+  root.style.setProperty('--titleFont', t.f); root.style.setProperty('--titleWeight', t.w); root.style.setProperty('--titleTrack', t.t); root.style.setProperty('--titleCase', t.c);
+  const gr = GROUPS.find(x => x.id === 'ground').opts.find(x => x.v === pick.ground);
+  const ik = GROUPS.find(x => x.id === 'ink').opts.find(x => x.v === pick.ink);
+  const ink = ik.c || gr.ink, light = lum(gr.g) > 0.4;
+  root.style.setProperty('--ground', gr.g); root.style.setProperty('--ink', ink);
+  root.style.setProperty('--vig', light ? 'rgba(0,0,0,.10)' : 'rgba(0,0,0,.55)');
+  root.style.setProperty('--frame', light ? '#FFFFFF' : 'rgba(255,255,255,.92)');
+  root.style.setProperty('--frameShadow', light ? '0 14px 40px rgba(0,0,0,.18)' : 'none');
+  root.style.setProperty('--grain', light ? 'url("GRAINDARK")' : 'url("GRAINLIGHT")');
+  reel.className = `reel cap-${pick.caption} shape-${pick.shape} strip-${pick.strip} badge-${pick.badge}`;
+  document.getElementById('bg').className = 'bg ' + pick.bg;
+}
+
+function lum(hex) { const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+function fit() { const fb = document.getElementById('frameBox'); reel.style.transform = `scale(${fb.clientWidth / 1080})`; }
+new ResizeObserver(fit).observe(document.getElementById('frameBox'));
+
+let scene = 'A';
+function showScene(s) { scene = s; document.getElementById('sceneA').hidden = s !== 'A'; document.getElementById('sceneB').hidden = s !== 'B';
+  document.getElementById('swap').textContent = s === 'A' ? 'Show scene 2' : 'Show scene 1'; }
+document.getElementById('swap').addEventListener('click', () => showScene(scene === 'A' ? 'B' : 'A'));
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('play').addEventListener('click', () => {
+  const next = scene === 'A' ? 'B' : 'A', w = document.getElementById('wipe'), cur = document.getElementById('scene' + scene), nx = document.getElementById('scene' + next);
+  if (pick.trans === 'cut' || reduce) { showScene(next); return; }
+  if (pick.trans === 'slash') {
+    w.style.cssText = `opacity:1; background:var(--acc); clip-path:polygon(-40% 0, -20% 0, -60% 100%, -80% 100%)`;
+    w.animate([{ clipPath: 'polygon(-40% 0,-20% 0,-60% 100%,-80% 100%)' }, { clipPath: 'polygon(-40% 0,140% 0,100% 100%,-80% 100%)', offset: .5 }, { clipPath: 'polygon(160% 0,140% 0,100% 100%,120% 100%)' }],
+      { duration: 520, easing: 'cubic-bezier(.65,0,.35,1)' }).onfinish = () => { w.style.opacity = 0; };
+    setTimeout(() => showScene(next), 260);
+  } else if (pick.trans === 'iris') {
+    nx.hidden = false; nx.style.clipPath = 'circle(0% at 50% 45%)';
+    nx.animate([{ clipPath: 'circle(0% at 50% 45%)' }, { clipPath: 'circle(120% at 50% 45%)' }], { duration: 620, easing: 'cubic-bezier(.22,1,.36,1)' })
+      .onfinish = () => { nx.style.clipPath = ''; showScene(next); };
+  } else if (pick.trans === 'push') {
+    cur.animate([{ transform: 'scale(1)', filter: 'blur(0)', opacity: 1 }, { transform: 'scale(1.18)', filter: 'blur(14px)', opacity: 0 }], { duration: 260, easing: 'cubic-bezier(.5,0,.75,0)' })
+      .onfinish = () => { showScene(next); nx.animate([{ transform: 'scale(.88)', filter: 'blur(14px)', opacity: 0 }, { transform: 'scale(1)', filter: 'blur(0)', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.22,1,.36,1)' }); };
+  }
+});
+
+function text() { return GROUPS.map(g => `${g.name}: ${g.opts.find(x => x.v === pick[g.id]).nm}`).join('\n'); }
+function status(m) { document.getElementById('status').textContent = m; }
+async function copyText() { try { await navigator.clipboard.writeText(text()); status('Copied. Paste it in the chat.'); } catch { status(text().replace(/\n/g, ' · ')); } }
+let dbp = null; try { dbp = window.claude?.use?.('db'); } catch {}
+async function save() {
+  const db = dbp ? await dbp : null;
+  if (!db) { status('Saving is not available here. Use Copy as text and paste it in the chat.'); return; }
+  try { await db.doc('picks/current').set({ ...pick, labels: text(), savedAt: new Date().toISOString() }); status('Saved. Tell me in the chat and I will apply it.'); }
+  catch (e) { status('Could not save (' + (e && e.code || 'error') + '). Use Copy as text instead.'); }
+}
+(async () => { const db = dbp ? await dbp : null; if (!db) return; try { const s = await db.doc('picks/current').get(); if (s.exists) { const d = s.data();
+  for (const g of GROUPS) if (d[g.id] && g.opts.some(o => o.v === d[g.id])) pick[g.id] = d[g.id]; apply(); buildGroups(); status('Loaded your saved picks.'); } } catch {} })();
+
+apply(); buildGroups(); fit();
+</script>

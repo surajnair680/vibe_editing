@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -391,7 +391,7 @@ Other docs and when to read them: `docs/README.md`.
   them as "blood" and dropped them. Prompts: `projects/reel-13/work/plan/codex_manga.sh`. [r13]
 - **SFX level: soft but clearly audible (reel-13).** He wants effects "not obnoxious, satisfying, suiting the vibe",
   but pass 1 at 21 dB under his voice peak (effects peaking -23 dBFS, voice -1.5 dBFS) was "too low, I can barely hear
-  it". Pass 2: +9 dB (effects peak about -14 to -24 dBFS, impacts loudest), keep the 9 kHz low-pass so they stay soft.
+  it". Pass 2: +9 dB was "still too low"; pass 3 at +17 dB over pass 1 (`GAIN = 17.0` plus a tanh bus limiter so peaks never clip) was kept. Keep the 9 kHz low-pass so they stay soft. Start new edits near pass 3, not pass 1.
   Soft materials worked for his taste: cloth whooshes, paper card slides, marker strokes, soft ticks, one low boom on
   the two big words. Script: `projects/reel-13/work/sound/mix_sfx.py` (peak of each sound placed on its event frame).
 
@@ -410,6 +410,27 @@ Other docs and when to read them: `docs/README.md`.
   before the full render: offer it by default. He says "use whisper" when he wants it (overrides the Scribe rule for
   that session; local Mac has no ElevenLabs key). He sends his own stock clips (Adobe Stock 1080x1920 .mov) for
   B-roll beats and expects them used as the beat's whole picture. [r20]
+
+- **When he dislikes an element, give him options in the picker, not a suggestion (reel-13).** On the cursive accent
+  font ("a bit too overly polished") he said "don't suggest an alternative, just put them within the artifact so that I
+  can choose". Add 4 to 6 candidates to the style picker and let him pick (he chose Permanent Marker). The same for
+  "make it look original" (he asked about the "3 % change" idea): list small concrete changes per element, not theory.
+  He also cut decoration that carried no meaning: the 1 2 3 numbers in front of the excuse names ("completely
+  unnecessary"), a cartoony 27 ("immature"), the red "blood break" crack. [r13]
+- **Words that could be misread get a tag (reel-13).** After the excuse "not possible naturally" with a syringe, the
+  insulin B-roll could read as steroids, so it carries a red tag "Type 1 diabetic since age 12" from 0.1 s in. Think
+  about what a viewer could wrongly assume on sensitive topics (injections, pills, money) and label it. [r13]
+- **The ending reuses the hook's assets (reel-13).** He wanted the CTA card "Follow me on this journey" with the same
+  photos of him and Toji, not text only, so the reel closes where it opened. [r13]
+
+- **Trial reels of a viral reel [reel-23]:** he reposts a winner as an Instagram trial reel with a new layout so it
+  isn't flagged as reused content: same reaction and clip, new layout (her clip at 90% in the top-right corner, his
+  facecam bubble filling the bottom-left), inverted palette, 1.1x speed (`setpts` + `atempo`).
+
+- **He wants to see progress fast and asks "is it done?" / "how long?" [reel-23]:** give a real time estimate when a
+  render starts (frames x seconds per frame), and report progress as frames done of total. He interrupts to clarify
+  mid-task and says "if you don't understand, ask me questions": restate his layout idea in one line, then show one
+  still instead of a long question list. "Make the low res preview" counts as his go for that preview.
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
@@ -517,6 +538,11 @@ Other docs and when to read them: `docs/README.md`.
   Whisper word times on a long talk drifted up to 0.5 s: cut from speech runs on the WAV envelope, never from word
   times. [r20]
 
+- **Re-syncing a reaction to the clip it reacts to [reel-23]:** correlate frame-difference motion series (48x48 gray
+  crops of his face region in the old edit vs his raw take) over +-60 frames; 58 frames came out and a 4-frame visual
+  check confirmed it. Find an old edit's cut points with a frame-diff jump detector (hook ended at frame 567).
+  Code: `projects/reel-23/work/sync.py`.
+
 ## 4. Cut-outs (mattes)
 - **No single model does it all.** Compare on the actual image before committing: [r03]
   - MediaPipe selfie_multiclass: good person region, rough edges, lumpy heads. Class 1 = hair (useful), 0 = background.
@@ -560,6 +586,14 @@ Other docs and when to read them: `docs/README.md`.
   by flooding the background from the frame border, erode 1 px, and push body colour into the 8 px edge band so the
   blurred hair loses its wall-coloured fringe. The bar knob inside his fist stays in the matte (a fist around nothing
   looks wrong). About 0.7 s a frame at 1080x1920. `matte()` and `decontam()` in `projects/reel-17/work/render.py`. [r17]
+
+- **Facecam bubble with the head popping out [reel-23]:** circle in the bottom-left corner (it can run off the left and
+  bottom edges), his video inside, his head and hand free above the circle's centre line. Composite once with
+  `alpha = circle + (1 - circle) * matte * free`, never in two passes (two passes left a faint ring line through his
+  hair). rembg alone kept the wall photo behind him: gate it with the MediaPipe person mask, then keep the biggest blob.
+  **A hand that enters from the edge of his camera frame looks like "somebody else's palm stuck on my head"** when the
+  arm ends inside the canvas: place his frame so that edge lands off-screen. Code: `projects/reel-23/work/bubble.py`.
+  rembg at half resolution plus 2 parallel workers (`work/matte_worker.py`) took the hook from ~17 to ~7 min.
 
 ## 5. Effects that worked (copy the code from the project, never import across projects)
 All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Deterministic (seeded) so re-renders match.
@@ -706,6 +740,13 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (AFTER 84 px, BEFORE 62 px) in ink BGR 5,16,90 that fade in letter by letter (0.07 s stagger from 0.1 s) and erase
   right to left in the last 0.6 s. Code: `projects/reel-18/work/showcase.py`, render with `SHOWCASE=1`. [r18]
 
+- **Palette swap of a finished reel without its project [reel-23]:** black-and-red graphics turned white-and-red on
+  the rendered video: un-composite each pixel from black and re-composite on white (neutral ink -> near black, red ink
+  keeps its red), but keep photos and his cut-out untouched. Photo detection: solid textured blocks that have real
+  content (not just black + red, which is type) and few dark pixels or real colour. His old keyed cut-out gets a
+  MediaPipe matte, eroded 2 px to drop the dark fringe; white caption words on his hair stay type.
+  Code: `projects/reel-23/work/recolor.py`. He allows rebuilding an element when editing it directly looks bad.
+
 ## 6. Text and captions
 - **Captions must appear exactly as each word is spoken (reel-18 v4).** Hand-set item times and Whisper times
   were both off (Whisper early by 0.2 to 0.8 s, and once 0.8 s late across a pause), and he saw "But I'll know"
@@ -764,6 +805,17 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   Word starts must sit on the voice: after every pause, snap the word to the first speech run. [r20]
 - **cordia "grunge" on stills/B-roll (reel-20):** moving grain, a few dust specks, an occasional faint scratch, lifted
   blacks, slight warm tint and desaturation (`grunge()` in `projects/reel-20/work/compose.py`). He asked for "slight". [r20]
+
+- **Kallaway captions (reel-13):** 2 to 3 word phrases (`caption_phrases` max 3 words / 20 chars, split evenly per
+  sentence and at every cut), one red key word per phrase (the longest word not on the STOP list; add fillers like
+  "like", "until", "going" to STOP when they get picked). Silent end cards set `"captions": false` so the last line
+  does not linger. `projects/reel-13/work/kal/compose.py` + `plan.json`. [r13]
+
+- **Reel covers: design for the profile grid tile, not the 9:16 frame (thumb-bulking-day60, 2026-12-03).** Measured
+  from his phone: the grid tile shows only about x 150-945, y 360-1420 of a 1080x1920 cover (the cover editor shows
+  more, about x 130-950, y 230-1690). v1 and v2 lost the title on the grid. Keep all cover text inside about
+  x 190-890, y 400-1380, leave the top right clear for the play icon, and send a grid-tile crop preview with every
+  cover. Look and code: `projects/thumb-bulking-day60/thumb.html` (reel-22 light-tone type, `render.cjs`).
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
@@ -880,6 +932,21 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   landed under "And the second one is: but I'll know" with the track started at 0:00. Ducked 10 dB under the voice
   while talking, 6 dB in pauses (`projects/reel-18/work/mix2.py`), SFX only on cutaway cuts (no repeated whoosh in a
   row) and a swell hit with its peak on the last line; -16.8 LUFS. [r18]
+
+- **His own music track: line the drop up with a scene cut (reel-13).** He sent a trap track and said "the beat
+  drops at 15 seconds". Skip the intro so the drop lands on the first big change (`MUSIC_SKIP` 1.7 s, drop at edit
+  13.0 s, the cut into the three excuses). The build-up plays 8 dB louder than the bed so it carries the hook; after the
+  drop the bed sits 12 dB under the voice and ducks a further 6 dB while he speaks (50 ms attack, 350 ms release),
+  fading out from 53.9 s under the silent end card. `projects/reel-13/work/sound/mix_sfx.py`. [r13]
+- **Sound tool setup (reel-13, 2026-11-29): Openverse, real-sfx, earshot.** earshot needs the CPU build of PyTorch
+  from download.pytorch.org AND download-r2.pytorch.org (both added to the environment; without them pip falls back to a
+  2.5 GB GPU build) and its Hugging Face models fetched with `HF_HUB_DISABLE_XET=1` (xet transfer error otherwise).
+  System Python lacks soxr, so run mix scripts that use it with `~/.local/earshot/bin/python`. Openverse items hosted
+  on Freesound give 401 on the full download, so earshot made those sounds instead (card, marker stroke, soft whooshes,
+  impact, tick, paper). An earshot critique of the SFX mix scored realness 0.95 and passed loudness and sync. [r13]
+
+- **ffmpeg `alimiter` turns the level up on its own** [r22]: its `level` option (auto level) is on by default and pushes the output to full scale, so `volume=-3.73dB,alimiter=limit=0.83` came out at -8.9 LUFS / +0.2 dBFS instead of the approved -10.3 LUFS / -1.4 dBFS. Always write `alimiter=limit=0.83:level=disabled` and measure the final file's LUFS and peak against the approved preview before sending. `projects/reel-22/work/final/make_reels.py`.
+- **Multi-hook reels: cut finals from one full-quality master by frame number** [r22] (`select=between(n,a,b)+between(n,507,1964)`), audio from each reel's own mix WAV; check every frame against the master and the voice at 0 ms. When checking split parts, take part 2's offset from part 1's video duration (the segmenter moves the cut to the next keyframe), never from part 1's decoded audio length.
 
 ## 8. Workflow and process
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
@@ -1093,6 +1160,51 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Stock clips:** find the action by frame differences (the MacBook lid opens 1.7 to 3.5 s into the clip) and start
   the clip so the action fills the scene. 25 fps stock plays fine through compose's fps filter. [r20]
 
+- **Kallaway reference frames by meaning, not just type (reel-22).** He asked to pick each planning row's reference
+  from all ~20 Kallaway reels "since you might find a reference frame that is relevant to what is being said". The
+  reels themselves are not in git and instagram.com is not on the network allowlist (its video CDN hosts change per
+  request, so only a wildcard he adds in Settings would work). What worked: pair every committed frame
+  (`references/frames/*/NN_sSSS_T.jpg`: reel NN at time T) with what Kallaway says there from
+  `studies/kallawaymarketing/words/NN_*.json`, then match by meaning ("only one of four steps" -> his "those four
+  steps combine" hub, "Step three is surplus" -> "Step three in the framework is called urgency"). Show his words
+  under each frame. Episode look column: render the earlier episode's panel page with `tools/seek_render.mjs`.
+  Builder: `projects/reel-22/work/plan/build_plan_page.py`. Also check the longest SPLIT run in the builder (a 19 s run
+  slipped into the first draft; the rule is about 12 s). [r22]
+- **Phone split seams can hold 5 to 10 ms of digital silence (reel-22).** Each part's audio ran 16 / 4 ms past its
+  picture and the next started that late, but the overflow tail itself ended in zeros (AAC padding), leaving a hole
+  mid-word at a seam ("Every week / your lifts"). Fill the gap with the previous part's overflow, then crossfade any
+  remaining zero run from the sound on both sides: `projects/reel-22/work/join.py`. [r22]
+
+- **Breathing space (reel-22 draft v1).** "The viewer is not getting breathing space ... before the viewer has the
+  time to register what is being shown, the next thing appears." Measured: 44 of 64 visual changes held under 1 s
+  (median 0.75 s), hooks packed 8 changes into 6 s, titles built word by word and swapped mid-scene, scenes opened
+  empty and filled late. Fix he approved: one idea per scene, content already on screen at the cut (data-in about 0.15 s
+  before the scene start), whole title lines, captions up to 4 words, and a script check that every change holds at
+  least 1 s and the last lands 1 s before the scene end (`projects/reel-22/work/check_holds.py`, run it before every
+  stills or draft round of a panel page). [r22]
+
+- **Manga drawings of people: give Codex a real manga illustration as the style reference (reel-22).** He said "AI
+  generated manga characters look trash" and asked for inspiration from real panels, "in fact from Toji himself". Passing
+  his Toji image with `-i toji_ref.jpg` (after the prompt) plus "draw in exactly the hand-drawn style of the attached
+  reference: loose ink lines with tapered weight, flat grey washes, rough edges; NOT glossy, NOT 3D, no shiny anime eyes"
+  gave two Toji-like figures (ripped vs fat, same pose, faces OK) that read as a real artist's work on the first try.
+  Key white to alpha with `projects/reel-22/work/key_white.py`. Prompt: `projects/reel-22/work/plan/codex_bodies.sh`.
+  Also: "no extra text apart from the caption" means drop titles and labels on that scene, only a tick and a cross. [r22]
+
+- **Lyrics in his music clash with his voice: make an instrumental with ElevenLabs (reel-22).** "The music has some
+  lyrics, can you remove that? See if elevenlabs can help." ElevenLabs audio isolation returns only the vocal stem, so
+  send just the song section the edit uses (one request), then mask the vocal out of the song's spectrum (mask =
+  1 - 2.2 |vocal| / |song|, floor 0.02, 3x3 smoothing; `projects/reel-22/work/music/remove_vocals.py`). Measure it with
+  ElevenLabs as the ears: isolate 20 s of the result again (singing went from -17 to -36 dB). Overall energy only drops
+  about 1 dB, so judge by the second isolation, not by loudness or earshot. Song derivatives stay out of git. [r22]
+- **Music for one edit that becomes several reels (three hooks + one body, reel-22).** Put the song's drop on the body's
+  first frame and give each hook the build-up that ends exactly at the drop, cut to its length; fade the music in from
+  silence over each hook so the hook line is clearly heard. `projects/reel-22/work/sound/mix_music.py [all|A|B|C]`. [r22]
+
+- **Rembg on every hook frame is the slow step [reel-23]:** about 1.8 s per frame single-process even at half res
+  (567 frames, ~17 min). Start parallel matte workers at once (`projects/reel-23/work/matte_worker.py`, atomic rename
+  into the cache) instead of after he asks how long. The palette swap of 1200 frames (MediaPipe + numpy) took ~3 min.
+
 ## 9. Delivery and quality
 - **Instagram "AI info" label = C2PA tags from Codex images.** Every Codex / ChatGPT image carries OpenAI Content
   Credentials (C2PA: "made with ChatGPT", trainedAlgorithmicMedia), and After Effects copies them into its renders
@@ -1159,6 +1271,17 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - reel-20 sizes (1080x1920, 28.95 s, grain only on one 3 s shot): crf 18 = 40 MB; two-pass 7.5 Mbps + AAC 256k =
   28.0 MiB, SSIM 0.990 to the crf 18 file (the send version). Before/after showcase from After Effects: lossless 3.1 GB,
   crf 18 = 16 MB. A quiet TEDx voice (-32 dB speech) needed two-pass loudnorm to reach -14 LUFS. [r20]
+
+- reel-13 sizes (1080x1920, 55.93 s, light screentone panel + room footage): crf 18 preset slow = 42.3 MB, sent as
+  two parts split at 29.0 s (20.5 + 21.8 MB); -13.9 LUFS, peak -1.0 dBFS. **`seek_render.mjs` runs out of memory near the
+  end of a long panel with many frame sequences** (canvas `data-seq` clips): render the panel in two halves
+  (0 to 28 s and 28 s to the end) and join them with the concat demuxer. [r13]
+
+- **Numbers [reel-23]:** 58.5 s 1080x1920 (main section upscaled from 720p) = 33.6 MiB at crf 20 preset slower,
+  32.5 MiB at crf 20 veryfast, 35.7 MiB at crf 21 with a keyframe every second. Two parts (25.2 + 8.4 MiB) worked.
+  `-force_key_frames 29` did not make the segment muxer split at 29 s (it split at the next keyframe, 37.3 s); read the
+  real part length with ffprobe and cut the WAV from that. Compare parts with DECODED framemd5: `-c copy` framemd5
+  hashes differ after segmenting even when every frame is identical.
 
 ## 10. Mistakes made (so they never repeat)
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]
@@ -1282,3 +1405,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (rise, slide from either side, letter by letter, big Anton words rising straight up with outlined copies), a slow
   drift while each word holds, Helvetica Neue + Anton, white + amber #E9A440, all on the chest zone clear of the face.
   Reuse `projects/reel-21/work/text_fx.py` + `text_scene.py` as the starting kit for podcast clips in this look.
+
+- **[reel-23] First bubble still had his head too low:** I guessed the face position in his raw frame. Measure the face
+  (eyes, chin, hair top) on a real frame first, then place it.
+- **[reel-23] Red "10 YEARS YOUNGER" came out in a black box in preview 1:** the photo detector took red type for a
+  photo. Before any preview of a recolour, check a full-res frame of every graphic type (red type, cards, photos,
+  bars), not just a few sample frames.

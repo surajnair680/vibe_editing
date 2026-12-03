@@ -63,6 +63,8 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Mattes on hard backgrounds (floral sofa, hands, hair) | `projects/reel-02/work/refine_matte.py`, `projects/reel-03/work/matte/make_c07_alpha.py` |
 | Snap pull-out, slow drifts, feeling-word overlays | reel-04 `projects/reel-04/work/build.py`, `overlays.py` |
 | Meme template caption swap | reel-07 `projects/reel-07/work/` |
+| Reaction facecam bubble, head and hand popping out (corner circle, clip shrunk to top right) | reel-23 `projects/reel-23/work/bubble.py` |
+| Repost a viral reel as a trial reel: new layout, palette swap of the rendered graphics (black/red -> white/red), 1.1x | reel-23 `projects/reel-23/work/recolor.py`, `render.py` |
 | Make a vertical version, upload-safe export | `reel-export` |
 
 ## Sound (every edit)
@@ -78,6 +80,8 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Captions as one line per sentence, each word fading in as spoken (his reel-20 choice) | `reveal` mode + hand-set `caption.lines` in `projects/reel-20/work/compose.py`; word starts snapped to speech runs after pauses |
 | A full mix: music ducked under the voice, Openverse SFX on their frames, ambience bed, -14 LUFS | `projects/reel-20/work/mix.py` + two-pass loudnorm (lessons section 7) |
 | Original chiptune / code-made music | reel-11 `work/music.py` |
+| Remove the lyrics from his song (instrumental under his voice) | ElevenLabs isolation on the used section + spectral mask: `projects/reel-22/work/music/remove_vocals.py`, check with a second isolation |
+| One edit, several hooks = several reels: music drop on the body, each hook gets the build-up | `projects/reel-22/work/sound/mix_music.py` |
 
 ## Seeing and reviewing the edit
 | Need | Tool |

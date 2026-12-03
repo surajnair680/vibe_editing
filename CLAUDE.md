@@ -448,6 +448,9 @@ Learned on reel-13 (2026-11-28/29), a bulking-series episode 0 in the Kallaway l
   style picker he chose it from (accent font Permanent Marker, not cursive).
 - **Sound effects: soft materials but clearly audible** (+17 dB over a first pass he "could barely hear"); illustrations
   must match the look (manga ink on light screentone, not glossy 3D tiles; typographic numbers, not cartoon ones).
+- **When he dislikes an element, put 4 to 6 options in the style picker instead of suggesting one** ("don't suggest,
+  just put them within the artifact"). His own music: skip the intro so the drop lands on a big scene cut; SFX
+  ended at +17 dB over the first pass. Long panels with frame sequences: render in two halves (renderer runs out of memory).
 
 Learned on the timeline editor (2026-11-27):
 - **He wants to see inside the edit, not just the output:** every video gets the timeline page (`timeline-editor`)
@@ -485,6 +488,14 @@ Learned on reel-21 (2026-12-01), a Huberman podcast clip with blur-in text from 
   `projects/reel-21/work/text_fx.py`. Let blur fade to zero, never switch it off at a threshold.
 - **"Vary the movement, not just fade":** measure each entrance type of the reference (rise, slide, punch,
   letters) with `projects/reel-21/reanimate/text/track.py` + `check.py` and give each phrase its own.
+
+Learned on reel-23 (2026-12-02), a trial-reel remake of his viral Hyrox grandma reel:
+- **Head-pop facecam: his arm must run off-screen,** or a hand entering from his camera's edge looks stuck on ("somebody
+  else's palm"). Composite in one pass; gate rembg with MediaPipe. `projects/reel-23/work/bubble.py`.
+- **No project for an old reel? Recolour the render:** un-composite from black, re-composite on white, protect photos
+  and his cut-out. `projects/reel-23/work/recolor.py`.
+- **Give a time estimate when a render starts and start parallel matte workers up front;** he asked "how long?" and
+  "is it done?" three times. Check a full-res frame of every graphic type before a recolour preview.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
