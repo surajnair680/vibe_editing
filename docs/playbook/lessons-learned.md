@@ -543,6 +543,12 @@ Other docs and when to read them: `docs/README.md`.
   check confirmed it. Find an old edit's cut points with a frame-diff jump detector (hook ended at frame 567).
   Code: `projects/reel-23/work/sync.py`.
 
+- **Counting frames: count packets, not decoded frames (reel-24, 2026-12-03).** `ffmpeg -i x.mp4 -map 0:v -f framemd5`
+  with the default vsync drops frames from the count (a 241-frame piece counted 221), which sent a session chasing a
+  missing frame for many rounds. Count with `-c copy -f framemd5` (packets). For exact piece lengths, seek 1 s early
+  and pick by index (`fps=25,trim=start_frame=25:end_frame=25+n,setpts=N/25/TB`), and split a piece that crosses a
+  camera change into two inputs instead of `split` + `concat` in one graph. `projects/reel-24/work/make_cut.py`. [r24]
+
 ## 4. Cut-outs (mattes)
 - **No single model does it all.** Compare on the actual image before committing: [r03]
   - MediaPipe selfie_multiclass: good person region, rough edges, lumpy heads. Class 1 = hair (useful), 0 = background.
@@ -1119,9 +1125,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   times in the first summary, fill the beat sheet's tool column, and add every new tool to the menu the same day. [toolkit]
 
 - **Local Mac sessions (2026-11-27).** No cloud proxy here: ElevenLabs calls get 401 until the user stores a key on
-  the Mac (tools need an `ELEVENLABS_API_KEY` fallback, not yet built). Codex: the account has device code sign-in
+  the Mac. Built on reel-24 (2026-12-03): the key lives in `~/.config/elevenlabs/key` (chmod 600) or
+  `$ELEVENLABS_API_KEY`, read by `tools/eleven_key.py` (`headers()`, `curl_config()` for `curl -K -`); Scribe uses it.
+  Being signed in on the website is not enough: he must create an API key. Save it with a hidden `read -s` script
+  run in a Terminal panel tab (a `!` command in the message box can't take typed input). His first paste went in
+  twice (102 chars, "Invalid API key"): a real key is `sk_` + 48 chars. A key without user_read gets 401 on
+  /v1/user/subscription but works for Scribe and Music, so test with the real call. [r24] Codex: the account has device code sign-in
   off, so use plain `codex login` (browser). Tools installed to `~/.local/bin` (codex, yt-dlp, ffmpeg from
-  imageio-ffmpeg) and `mlx-whisper`. The gh account signed in here (seraphae-frogg) could not push on reel-18; on reel-20 (2026-11-29) `git push` worked. [r18][r20]
+  imageio-ffmpeg; there is no ffprobe, use `ffmpeg -i`) and `mlx-whisper`. The gh account signed in here (seraphae-frogg) could not push on reel-18; on reel-20 (2026-11-29) `git push` worked. [r18][r20]
 
 - **Timing from Whisper on a cut is not enough (reel-20).** Whisper on the cut put "Meh" 0.3 s early and a lone "a"
   before a cut (a one-word caption). Time rows and title words from speech runs measured on the source WAV, mapped
