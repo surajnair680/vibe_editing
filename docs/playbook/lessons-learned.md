@@ -980,6 +980,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   Code: `projects/reel-25/work/make_hook_tts.py`, `splice_hook.py`. Ask before every paid generation. [reel-25]
 
 - **Captions and labels must never sit on his arms or physique (reel-25).** In a split, captions on the divider were fine, but when the bottom clip went full screen they stayed at mid-height and covered his biceps, and a label covered his hands. He caught it at once ("You literally hid my biceps"). When a layout changes, move captions and labels with it: below the hands or above the head. Check every still for text over arms, chest or abs, not just the face. Code: `projects/reel-25/hooks/hook1.py` (CAP_LOW).
+- **In a split screen his half must show his arms, not just his face (reel-25).** A 50/50 split cropped him to face and shoulders; he asked to be "more visible, especially my vascular biceps". Give him about two thirds (graphic on top at 620 px of 1920) and crop from the hair down past the forearms. `MID` in `projects/reel-25/hooks/hook1.py`.
 
 ## 8. Workflow and process
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
