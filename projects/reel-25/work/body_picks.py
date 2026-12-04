@@ -32,4 +32,6 @@ PICKS=[
  ('b30',3.4,2.4,'gym front at night'),
  ('b31',0.5,2.4,'stairs down'),
  ('b32',1.5,2.4,'back on the bike'),
+ ('n1',2.0,2.4,'night car ride, windshield'),
+ ('n2',3.0,2.4,'night car ride, streetlights'),
 ]
