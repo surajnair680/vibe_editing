@@ -51,15 +51,19 @@ def caption(d,t):
     s,txt=cur; f=font(62); words=txt.split(' ')
     red = txt.startswith('life')
     tw=d.textlength(txt,font=f); x=(W-tw)/2; y=MID+(CAP_LOW-MID)*eio((t-T_LEKIN)/0.3)   # off the arms once full screen
-    ba=ease((t-s)/0.15)
-    d.rounded_rectangle((x-26,y-46,x+tw+26,y+46),radius=22,fill=(12,12,12,int(225*ba)))
+    if t>=T_CUT: y=H/2                     # clip 2: captions centred on screen
     # words appear one by one across the group's span (0.12 s apart), slide 24 px from right
     for k,wd in enumerate(words):
         ws=d.textlength(wd+' ',font=f); a=ease((t-s-k*0.12)/0.22)
         if a>0:
             xo=x+(1-a)*24; al=int(255*a)
-            d.text((xo,y),wd,font=f,fill=((235,70,60) if red else (255,255,255))+(al,),anchor='lm',stroke_width=0)
+            d.text((xo,y),wd,font=f,fill=((235,70,60) if red else (255,255,255))+(al,),anchor='lm',stroke_width=5,stroke_fill=(0,0,0,al))
         x+=ws
+def cap_gap(t):
+    cur=[txt for s,txt in CAPS if t>=s]
+    if not cur: return W,W
+    tw=ImageDraw.Draw(Image.new('L',(1,1))).textlength(cur[-1],font=font(62))
+    return int((W-tw)/2-24),int((W+tw)/2+24)
 def frame(t):
     out=np.zeros((H,W,3),np.uint8)
     if t<T_CUT:
@@ -72,7 +76,8 @@ def frame(t):
         out[top:]=full[top:]
         if top>0:
             th=top_half(t); out[:top]=th[MID-top:]   # degree pushed up
-            out[max(top-3,0):top+3]=255                # thin white divider
+            g0,g1=cap_gap(t)                           # thin white divider, gapped around the caption
+            out[max(top-3,0):top+3,:g0]=255; out[max(top-3,0):top+3,g1:]=255
     else:
         u=eio((t-T_CUT)/(DUR-T_CUT)); s=1.19*(1+0.10*u)
         src=grab(C2,t-T_CUT)[150:1770]
@@ -84,7 +89,8 @@ def frame(t):
         yshift=-MID*eio((t-T_LEKIN)/0.6)
         label_box(d,(W-500)/2,12+yshift,'Degree = 4 years',56,(20,20,20),(255,255,255),(t-T_DEG)/0.35)
     if T_BODY<=t<T_CUT:
-        label_box(d,(W-610)/2,40,'Body = 0.33 years',62,(255,255,255),RED,(t-T_BODY)/0.35,rad=40)
+        bw=d.textlength('Body = 0.33 years',font=font(40))+36
+        label_box(d,(W-bw)/2,740,'Body = 0.33 years',40,(255,255,255),RED,(t-T_BODY)/0.35,rad=40)
     caption(d,t)
     return np.array(Image.alpha_composite(im,ov).convert('RGB'))
 if __name__=='__main__':
