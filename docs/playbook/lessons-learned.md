@@ -1450,3 +1450,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **[reel-23] Red "10 YEARS YOUNGER" came out in a black box in preview 1:** the photo detector took red type for a
   photo. Before any preview of a recolour, check a full-res frame of every graphic type (red type, cards, photos,
   bars), not just a few sample frames.
+
+- **reel-25 (2026-12-04): cut-out over a graphic ("he pops in front of the panel").** Footage full screen, graphic
+  over the top, him composited on top. Mistakes that made it "bad in places": rembg run on a thin crop loses his
+  hair against a dark gym (always matte the whole frame, then crop); a wide matting band smears arms (use the
+  closed-form band only around MediaPipe's hair class, keep rembg's sharp edge elsewhere); lone fists, bags and
+  machine bits floated over the panel (pop out only when his head crosses the panel edge, keep the component with
+  his head, drop islands, kill the machine's yellow stripes). Re-estimate foreground colours (pymatting) so no gym
+  halo stays in the hair. Code: `projects/reel-25/work/matte.py`, `frame()` in `projects/reel-25/work/body_scene.py`.
