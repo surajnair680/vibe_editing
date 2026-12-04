@@ -155,17 +155,16 @@ def panel_prog(t):
             d.text((x+bw/2,base+26),f'Week {i+1}' if i<5 else 'then',font=xb(26),fill=mix(GROUND,(90,90,90),ta),anchor='mm')
     return np.array(im)
 # ---------- him in front of the graphic ----------
-from matte import alpha as cut_alpha
+from matte import cutout, head_top as mp_head_top
+_PREV={'t':None,'a':None,'clip':None}
 HEAD_T={'avg':560,'prog':650}      # where his head top lands on screen while a graphic is up
 _OFF={}
-def head_top(a):
-    rows=np.where((a>0.5).sum(1)>12)[0]; return int(rows[0]) if len(rows) else None
 def clip_off(c,k):
     key=(c['clip'],k)
     if key not in _OFF:
         mid=c['at']+0.5*c['len']; src=src_at(mid)
         if c['clip'] in GYM: src=hdr(src)
-        ht=head_top(cut_alpha(src)); _OFF[key]=0 if ht is None else int(np.clip(HEAD_T[k]-ht,0,560))
+        ht=mp_head_top(src); _OFF[key]=0 if ht is None else int(np.clip(HEAD_T[k]-ht,0,560))
     return _OFF[key]
 def frame(t,src):
     c=clip_at(t)
@@ -173,10 +172,14 @@ def frame(t,src):
     u=split_u(t)
     if u>0:
         k=which(t); off=clip_off(c,k)*u; M=np.float32([[1,0,0],[0,1,off]])
-        a=cut_alpha(src)
+        py=int(round(PH*u))
+        a,F=cutout(src,py-off)
+        if _PREV['clip']==c['clip'] and _PREV['t'] is not None and 0<t-_PREV['t']<0.05: a=0.65*a+0.35*_PREV['a']   # no flicker
+        _PREV.update(t=t,a=a,clip=c['clip'])
         sh=cv2.warpAffine(src,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+        fs=cv2.warpAffine(F,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
         al=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LINEAR,borderValue=0)[...,None]
-        py=int(round(PH*u)); pan=(panel_avg(t) if k=='avg' else panel_prog(t))[PH-py:].astype(np.float32)
+        pan=(panel_avg(t) if k=='avg' else panel_prog(t))[PH-py:].astype(np.float32)
         out=sh.copy()
         if py>0:
             out[:py]=pan
@@ -184,7 +187,7 @@ def frame(t,src):
             out*=1-sd[:,None,None]
             shad=cv2.GaussianBlur(cv2.warpAffine(al[...,0],np.float32([[1,0,10],[0,1,14]]),(W,H)),(0,0),10)[...,None]*0.3; shad[py:]=0  # his shadow on the paper
             out*=1-shad
-        out=out*(1-al)+sh*al
+        out=out*(1-al)+fs*al
         out=np.clip(out,0,255).astype(np.uint8)
     else: out=src
     im=Image.fromarray(out).convert('RGBA'); ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
