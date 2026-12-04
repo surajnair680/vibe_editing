@@ -1,6 +1,7 @@
 """reel-25 hook 1: Degree vs Body split. python3 hook1.py stills|render"""
 import sys, subprocess, json, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0,'/home/user/vibe_editing/projects/reel-25/work'); from grade import hdr
 P='/home/user/vibe_editing/projects/reel-25/'
 W,H,FPS=1080,1920,30; DUR=11.4; MID=620   # uneven split: degree top third, him two thirds
 B='/usr/share/fonts/opentype/inter/Inter-Bold.otf'
@@ -19,7 +20,7 @@ def frames(c):
     p=subprocess.run(['ffmpeg','-v','error','-ss',str(c['start']),'-i',c['src'],'-t',str(DUR),'-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
     a=np.frombuffer(p,np.uint8).reshape(-1,1920,1080,3); _cache[c['src']]=a; return a
 def grab(c,t):
-    a=frames(c); return a[min(int(round(t*FPS)),len(a)-1)]
+    a=frames(c); return hdr(a[min(int(round(t*FPS)),len(a)-1)])   # gym grade
 deg=None
 def degree():
     global deg
