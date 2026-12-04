@@ -2,7 +2,7 @@
 import sys, subprocess, json, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 P='/home/user/vibe_editing/projects/reel-25/'
-W,H,FPS=1080,1920,30; DUR=11.4; MID=960
+W,H,FPS=1080,1920,30; DUR=11.4; MID=620   # uneven split: degree top third, him two thirds
 B='/usr/share/fonts/opentype/inter/Inter-Bold.otf'
 RED=(200,40,40)
 C1=dict(src=P+'raw/h1_clip1.mp4',start=0.5)   # grey tee, mirror + tripod
@@ -30,12 +30,12 @@ def degree():
     return deg
 def top_half(t):
     d=degree(); h,w=d.shape[:2]
-    s=(745/1055)*(1+0.04*min(t/T_LEKIN,1.2))     # whole frame (1055 px tall in source) fits the half
+    s=(430/1055)*(1+0.04*min(t/T_LEKIN,1.2))     # whole frame (1055 px tall in source) fits the half
     cx,cy=w*472/941,h*857/1672                    # frame centre
-    M=np.float32([[s,0,W/2-cx*s],[0,s,MID/2+40-cy*s]])
+    M=np.float32([[s,0,W/2-cx*s],[0,s,345-cy*s]])
     return cv2.warpAffine(d,M,(W,MID),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE).astype(np.uint8)
 CAP_LOW=1560
-CROP1=110   # source row shown at the divider while split
+CROP1=130   # source row shown at the divider while split
 def font(s): return ImageFont.truetype(B,s)
 def label_box(d,x,y,text,size,fg,bg,a,rad=10):
     if a<=0: return
@@ -50,7 +50,7 @@ def caption(d,t):
     if not cur: return
     s,txt=cur; f=font(62); words=txt.split(' ')
     red = txt.startswith('life')
-    tw=d.textlength(txt,font=f); x=(W-tw)/2; y=MID+(CAP_LOW-MID)*eio((t-T_LEKIN)/0.6)   # off the arms once full screen
+    tw=d.textlength(txt,font=f); x=(W-tw)/2; y=MID+(CAP_LOW-MID)*eio((t-T_LEKIN)/0.3)   # off the arms once full screen
     ba=ease((t-s)/0.15)
     d.rounded_rectangle((x-26,y-46,x+tw+26,y+46),radius=22,fill=(12,12,12,int(225*ba)))
     # words appear one by one across the group's span (0.12 s apart), slide 24 px from right
@@ -82,7 +82,7 @@ def frame(t):
     im=Image.fromarray(out).convert('RGBA'); ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
     if t<T_LEKIN+0.6:
         yshift=-MID*eio((t-T_LEKIN)/0.6)
-        label_box(d,(W-546)/2,14+yshift,'Degree = 4 years',62,(20,20,20),(255,255,255),(t-T_DEG)/0.35)
+        label_box(d,(W-500)/2,12+yshift,'Degree = 4 years',56,(20,20,20),(255,255,255),(t-T_DEG)/0.35)
     if T_BODY<=t<T_CUT:
         label_box(d,(W-610)/2,40,'Body = 0.33 years',62,(255,255,255),RED,(t-T_BODY)/0.35,rad=40)
     caption(d,t)
