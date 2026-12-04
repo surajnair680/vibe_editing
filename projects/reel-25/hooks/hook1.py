@@ -24,17 +24,16 @@ deg=None
 def degree():
     global deg
     if deg is None:
-        im=cv2.imread(P+'assets/codex/degree.png')[:,:,::-1]
-        h,w=im.shape[:2]; s=max(W/w,MID*1.0/h)*1.02
-        im=cv2.resize(im,(int(w*s),int(h*s)),interpolation=cv2.INTER_AREA)
-        g=im.mean(2,keepdims=True); im=(im*0.2+g*0.8)*0.72+12   # greyed, dimmer
+        im=cv2.imread(P+'assets/codex/degree.png')[:,:,::-1].astype(np.float32)
+        g=im.mean(2,keepdims=True); im=(im*0.2+g*0.8)*0.80+10   # greyed, a bit dimmer
         deg=np.clip(im,0,255).astype(np.float32)
     return deg
 def top_half(t):
-    d=degree(); h,w=d.shape[:2]; s=1+0.05*min(t/T_LEKIN,1.2)
-    cy=h*785/1672   # certificate centre
-    M=np.float32([[s,0,(W-w*s)/2+(w*s-w*s)],[0,s,MID/2-cy*s]])
-    return cv2.warpAffine(d,M,(W,MID),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT).astype(np.uint8)
+    d=degree(); h,w=d.shape[:2]
+    s=(745/1055)*(1+0.04*min(t/T_LEKIN,1.2))     # whole frame (1055 px tall in source) fits the half
+    cx,cy=w*472/941,h*857/1672                    # frame centre
+    M=np.float32([[s,0,W/2-cx*s],[0,s,MID/2+40-cy*s]])
+    return cv2.warpAffine(d,M,(W,MID),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE).astype(np.uint8)
 CROP1=110   # source row shown at the divider while split
 def font(s): return ImageFont.truetype(B,s)
 def label_box(d,x,y,text,size,fg,bg,a,rad=10):
@@ -82,7 +81,7 @@ def frame(t):
     im=Image.fromarray(out).convert('RGBA'); ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
     if t<T_LEKIN+0.6:
         yshift=-MID*eio((t-T_LEKIN)/0.6)
-        label_box(d,40,60+yshift,'Degree = 4 years',62,(20,20,20),(255,255,255),(t-T_DEG)/0.35)
+        label_box(d,(W-546)/2,14+yshift,'Degree = 4 years',62,(20,20,20),(255,255,255),(t-T_DEG)/0.35)
     if T_BODY<=t<T_CUT:
         label_box(d,(W-610)/2,1320,'Body = 0.33 years',62,(255,255,255),RED,(t-T_BODY)/0.35,rad=40)
     caption(d,t)
