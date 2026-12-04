@@ -58,8 +58,7 @@ def cap_now(t):
     i,gr=g; end=GROUPS[i+1][0][0]-0.05 if i+1<len(GROUPS) else gr[-1][1]+0.6
     if t>min(end,gr[-1][1]+1.2): return None
     return gr
-def cap_y(t):
-    s=split_u(t); return CAP_LOW+(MID-CAP_LOW)*s
+def cap_y(t): return CAP_LOW
 def caption(d,t):
     gr=cap_now(t)
     if not gr: return None
@@ -80,88 +79,117 @@ def which(t):
     for a,b,k in WIN:
         if a<=t<=b: return k
 CROP=380   # source row shown at the divider while split
-# ---------- graphic A: amazing -> average ----------
+# ---------- light-tone look (bulking series, reel-13): ground #E2E2E1 + fading screentone, Inter ExtraBold, Marker accent ----------
+PH=760; GROUND=(226,226,225); KRED=(224,16,42); INK=(17,17,17)
+XB='/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'; MK='/home/user/vibe_editing/.claude/skills/edit-like-kallawaymarketing/assets/fonts/PermanentMarker-Regular.ttf'
+def xb(s): return ImageFont.truetype(XB,s)
+def mk(s): return ImageFont.truetype(MK,s)
+def _ground():
+    g=np.zeros((PH,W,3),np.uint8); g[:]=GROUND
+    yy,xx=np.mgrid[0:PH,0:W]; dots=((xx%18-9)**2+(yy%18-9)**2)<=9
+    d=(xx*np.cos(np.radians(70))+yy*np.sin(np.radians(70))); d=d/d.max()
+    m=np.interp(d,[0,0.55,1],[1,0.25,0.6])*0.11
+    g=g.astype(np.float32); g[dots]=g[dots]*(1-m[dots,None])+17*m[dots,None]
+    return g.astype(np.uint8)
+GROUND_IM=_ground()
+def mix(a,b,u): return tuple(int(a[i]+(b[i]-a[i])*u) for i in range(3))
 def figure(d,cx,cy,sc,col,buff):
     hw=(14+12*buff)*sc; d.ellipse((cx-11*sc,cy-58*sc,cx+11*sc,cy-36*sc),fill=col)
     d.polygon([(cx-hw,cy-32*sc),(cx+hw,cy-32*sc),(cx+9*sc,cy+8*sc),(cx-9*sc,cy+8*sc)],fill=col)
     d.rectangle((cx-8*sc,cy+8*sc,cx-2*sc,cy+42*sc),fill=col); d.rectangle((cx+2*sc,cy+8*sc,cx+8*sc,cy+42*sc),fill=col)
     aw=(5+4*buff)*sc
     d.line([(cx-hw,cy-30*sc),(cx-hw-6*sc,cy+4*sc)],fill=col,width=int(aw)); d.line([(cx+hw,cy-30*sc),(cx+hw+6*sc,cy+4*sc)],fill=col,width=int(aw))
-def mix(a,b,u): return tuple(int(a[i]+(b[i]-a[i])*u) for i in range(3))
 def panel_avg(t):
-    im=Image.new('RGB',(W,MID),PAPER); d=ImageDraw.Draw(im)
+    im=Image.fromarray(GROUND_IM.copy()).convert('RGBA'); d=ImageDraw.Draw(im)
     T_SHOW,T_ALL,T_AVG=22.4,27.6,34.6
-    cols,rows=8,3; gx0,gy0,dx,dy=120,300,120,118
-    centre=(3,1); N=cols*rows
+    cols,rows=8,3; gx0,gy0,dx,dy=120,300,120,112; centre=(3,1); N=cols*rows
     for r in range(rows):
         for c in range(cols):
-            i=r*cols+c; a=ease((t-T_SHOW-i*0.025)/0.3)
+            i=r*cols+c; a=ease((t-T_SHOW-i*0.03)/0.5)
             if a<=0: continue
             dist=abs(c-centre[0])+abs(r-centre[1])
-            if (c,r)==centre: bu=1.0
-            else: bu=ease((t-T_ALL-dist*0.22)/0.35)
-            col=mix((150,150,150),RED,bu); g=ease((t-T_AVG)/0.5); col=mix(col,(110,110,110),g)
-            fig=Image.new('RGBA',(W,MID),(0,0,0,0)); fd=ImageDraw.Draw(fig)
-            figure(fd,gx0+c*dx,gy0+r*dy-(1-a)*20,1.15,col+(255,),bu)
+            bu=1.0 if (c,r)==centre else ease((t-T_ALL-dist*0.22)/0.5)
+            col=mix((150,150,150),KRED,bu); g=ease((t-T_AVG)/0.6); col=mix(col,(120,120,120),g)
+            fig=Image.new('RGBA',(W,PH),(0,0,0,0)); fd=ImageDraw.Draw(fig)
+            figure(fd,gx0+c*dx,gy0+r*dy-(1-a)*16,1.1,col+(255,),bu)
             if a<1: fig.putalpha(Image.eval(fig.getchannel('A'),lambda v:int(v*a)))
-            im.paste(fig,(0,0),fig)
-    # title + count line
-    g=ease((t-T_AVG)/0.45); a0=ease((t-T_SHOW)/0.35)
+            im.alpha_composite(fig)
+    g=ease((t-T_AVG)/0.6); a0=ease((t-T_SHOW)/0.5)
     have=1 if t<T_ALL else min(N,1+int(max(0,(t-T_ALL))/0.22*2.2))
-    f1=font(84); f2=font(40)
     if a0>0:
-        ov=Image.new('RGBA',(W,MID),(0,0,0,0)); od=ImageDraw.Draw(ov)
-        od.text((W/2,96-60*g),'AMAZING',font=f1,fill=RED+(int(255*a0*(1-g)),),anchor='mm')
-        od.text((W/2,96+60*(1-g)),'AVERAGE',font=f1,fill=INK+(int(255*g),),anchor='mm')
-        od.text((W/2,170),f'{have} in {N} have it' if have>1 else f'1 in {N} has it',font=f2,fill=(70,70,70,int(255*a0)),anchor='mm')
-        im.paste(ov,(0,0),ov)
-    return np.array(im)
-# ---------- graphic B: progression staircase ----------
+        ov=Image.new('RGBA',(W,PH),(0,0,0,0)); od=ImageDraw.Draw(ov)
+        am=Image.new('L',(W,PH),0); ImageDraw.Draw(am).text((W/2,120-40*g),'Amazing',font=mk(108),fill=255,anchor='mm')
+        lay=Image.new('RGBA',(W,PH),KRED+(0,)); lay.putalpha(am.point(lambda v:int(v*a0*(1-g)))); ov.alpha_composite(lay)
+        if g>0:
+            vm=Image.new('L',(W,PH),0); ImageDraw.Draw(vm).text((W/2,120+40*(1-g)),'AVERAGE',font=xb(100),fill=255,anchor='mm')
+            lay=Image.new('RGBA',(W,PH),INK+(0,)); lay.putalpha(vm.point(lambda v:int(v*g))); ov.alpha_composite(lay)
+        od.text((W/2,212),f'{have} in {N} have it' if have>1 else f'1 in {N} has it',font=xb(40),fill=(80,80,80,int(255*a0)),anchor='mm')
+        im.alpha_composite(ov)
+    return np.array(im.convert('RGB'))
 STEPS=[(54.5,'50 kg','× 6'),(56.7,'50 kg','× 7'),(58.5,'50 kg','× 8'),(64.6,'50 kg','× 9'),(65.3,'50 kg','× 10'),(66.3,'52.5 kg','× 6')]
 def panel_prog(t):
-    im=Image.new('RGB',(W,MID),PAPER); d=ImageDraw.Draw(im)
-    at=ease((t-54.0)/0.4)
-    if at>0: d.text((W/2,70),'One small step a week',font=font(50),fill=mix(PAPER,INK,at),anchor='mm')
-    base=570; bw=162; gap=8; x0=(W-(6*bw+5*gap))/2
+    im=Image.fromarray(GROUND_IM.copy()); d=ImageDraw.Draw(im)
+    at=ease((t-54.0)/0.5)
+    if at>0:
+        f1=xb(64); f2=mk(76); t1='One small '; t2='step'; t3=' a week'
+        w1,w2,w3=d.textlength(t1,font=f1),d.textlength(t2,font=f2),d.textlength(t3,font=f1); x=(W-w1-w2-w3)/2; y=100+(1-at)*14
+        d.text((x,y),t1,font=f1,fill=mix(GROUND,INK,at),anchor='lm'); d.text((x+w1,y+2),t2,font=f2,fill=mix(GROUND,KRED,at),anchor='lm')
+        d.text((x+w1+w2,y),t3,font=f1,fill=mix(GROUND,INK,at),anchor='lm')
+    base=600; bw=150; gap=12; x0=(W-(6*bw+5*gap))/2
     for i,(ts,kg,reps) in enumerate(STEPS):
-        h=150+48*i+(40 if i==5 else 0); x=x0+i*(bw+gap)
-        a=ease((t-ts)/0.35)
-        # ghost step 4 during "can't get the next rep, clean up your form"
+        h=150+50*i+(40 if i==5 else 0); x=x0+i*(bw+gap)
+        a=ease((t-ts)/0.5)
         if i==3 and 60.5<=t<ts:
-            ga=ease((t-60.5)/0.3)
-            for yy in range(int(base-h),int(base),14): d.line([(x,yy),(x,yy+7)],fill=mix(PAPER,(120,120,120),ga),width=3); d.line([(x+bw,yy),(x+bw,yy+7)],fill=mix(PAPER,(120,120,120),ga),width=3)
-            for xx in range(int(x),int(x+bw),14): d.line([(xx,base-h),(xx+7,base-h)],fill=mix(PAPER,(120,120,120),ga),width=3)
-            d.text((x+bw/2,base-h/2),'?',font=font(60),fill=mix(PAPER,(120,120,120),ga),anchor='mm')
-            d.text((x+bw/2+80,base-h-40),'fix your form',font=font(34),fill=mix(PAPER,RED,ga),anchor='mm')
+            ga=ease((t-60.5)/0.4); gc=mix(GROUND,(120,120,120),ga)
+            for yy in range(int(base-h),int(base),14): d.line([(x,yy),(x,yy+7)],fill=gc,width=3); d.line([(x+bw,yy),(x+bw,yy+7)],fill=gc,width=3)
+            for xx in range(int(x),int(x+bw),14): d.line([(xx,base-h),(xx+7,base-h)],fill=gc,width=3)
+            d.text((x+bw/2,base-h+60),'?',font=xb(60),fill=gc,anchor='mm')
+            d.text((x+bw/2,base-h-44),'fix your form',font=mk(40),fill=mix(GROUND,KRED,ga),anchor='mm')
         if a<=0: continue
-        col=RED if i==5 else (52,52,52); hh=h*a
-        d.rounded_rectangle((x,base-hh,x+bw,base),radius=10,fill=mix(PAPER,col,min(1,a*1.4)))
+        col=KRED if i==5 else (30,30,30); hh=h*a
+        d.rounded_rectangle((x,base-hh,x+bw,base),radius=14,fill=mix(GROUND,col,min(1,a*1.4)))
         if a>0.6:
             ta=ease((a-0.6)/0.4); tc=mix(col,(255,255,255),ta)
-            d.text((x+bw/2,base-hh+36),kg,font=font(34),fill=tc,anchor='mm')
-            d.text((x+bw/2,base-hh+88),reps,font=font(56),fill=tc,anchor='mm')
-            d.text((x+bw/2,base+22),f'Week {i+1}' if i<5 else 'then',font=font(26),fill=mix(PAPER,(90,90,90),ta),anchor='mm')
+            d.text((x+bw/2,base-hh+34),kg,font=xb(32),fill=tc,anchor='mm')
+            d.text((x+bw/2,base-hh+86),reps,font=xb(54),fill=tc,anchor='mm')
+            d.text((x+bw/2,base+26),f'Week {i+1}' if i<5 else 'then',font=xb(26),fill=mix(GROUND,(90,90,90),ta),anchor='mm')
     return np.array(im)
-# ---------- frame ----------
+# ---------- him in front of the graphic ----------
+from matte import alpha as cut_alpha
+HEAD_T={'avg':560,'prog':650}      # where his head top lands on screen while a graphic is up
+_OFF={}
+def head_top(a):
+    rows=np.where((a>0.5).sum(1)>12)[0]; return int(rows[0]) if len(rows) else None
+def clip_off(c,k):
+    key=(c['clip'],k)
+    if key not in _OFF:
+        mid=c['at']+0.5*c['len']; src=src_at(mid)
+        if c['clip'] in GYM: src=hdr(src)
+        ht=head_top(cut_alpha(src)); _OFF[key]=0 if ht is None else int(np.clip(HEAD_T[k]-ht,0,560))
+    return _OFF[key]
 def frame(t,src):
     c=clip_at(t)
     if c['clip'] in GYM: src=hdr(src)
     u=split_u(t)
     if u>0:
-        top=int(round(MID*u)); off=(MID-CROP)*u
-        full=cv2.warpAffine(src,np.float32([[1,0,0],[0,1,off]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-        out=full.copy()
-        pan=panel_avg(t) if which(t)=='avg' else panel_prog(t)
-        out[:top]=pan[MID-top:]
+        k=which(t); off=clip_off(c,k)*u; M=np.float32([[1,0,0],[0,1,off]])
+        a=cut_alpha(src)
+        sh=cv2.warpAffine(src,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+        al=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LINEAR,borderValue=0)[...,None]
+        py=int(round(PH*u)); pan=(panel_avg(t) if k=='avg' else panel_prog(t))[PH-py:].astype(np.float32)
+        out=sh.copy()
+        if py>0:
+            out[:py]=pan
+            sd=np.zeros((H,),np.float32); sd[py:py+40]=np.linspace(0.28,0,min(40,H-py))   # soft shadow under the panel
+            out*=1-sd[:,None,None]
+            shad=cv2.GaussianBlur(cv2.warpAffine(al[...,0],np.float32([[1,0,10],[0,1,14]]),(W,H)),(0,0),10)[...,None]*0.3; shad[py:]=0  # his shadow on the paper
+            out*=1-shad
+        out=out*(1-al)+sh*al
+        out=np.clip(out,0,255).astype(np.uint8)
     else: out=src
     im=Image.fromarray(out).convert('RGBA'); ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
-    gap=caption(d,t)
-    if u>0:
-        top=int(round(MID*u)); g0,g1=gap if gap else (W,W)
-        d.rectangle((0,top-3,g0,top+2),fill=(255,255,255,255)); d.rectangle((g1,top-3,W,top+2),fill=(255,255,255,255))
-        im.alpha_composite(ov); im2=im
-    else: im.alpha_composite(ov); im2=im
-    return np.array(im2.convert('RGB'))
+    caption(d,t); im.alpha_composite(ov)
+    return np.array(im.convert('RGB'))
 def src_at(t):
     p=subprocess.run(['ffmpeg','-v','error','-ss',f'{t:.3f}','-i',P+'work/rough/video_v2.mp4','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
     return np.frombuffer(p,np.uint8).reshape(H,W,3)
