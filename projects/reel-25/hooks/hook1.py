@@ -34,6 +34,7 @@ def top_half(t):
     cx,cy=w*472/941,h*857/1672                    # frame centre
     M=np.float32([[s,0,W/2-cx*s],[0,s,MID/2+40-cy*s]])
     return cv2.warpAffine(d,M,(W,MID),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE).astype(np.uint8)
+CAP_LOW=1560
 CROP1=110   # source row shown at the divider while split
 def font(s): return ImageFont.truetype(B,s)
 def label_box(d,x,y,text,size,fg,bg,a,rad=10):
@@ -49,7 +50,7 @@ def caption(d,t):
     if not cur: return
     s,txt=cur; f=font(62); words=txt.split(' ')
     red = txt.startswith('life')
-    tw=d.textlength(txt,font=f); x=(W-tw)/2; y=MID
+    tw=d.textlength(txt,font=f); x=(W-tw)/2; y=MID+(CAP_LOW-MID)*eio((t-T_LEKIN)/0.6)   # off the arms once full screen
     ba=ease((t-s)/0.15)
     d.rounded_rectangle((x-26,y-46,x+tw+26,y+46),radius=22,fill=(12,12,12,int(225*ba)))
     # words appear one by one across the group's span (0.12 s apart), slide 24 px from right
@@ -83,7 +84,7 @@ def frame(t):
         yshift=-MID*eio((t-T_LEKIN)/0.6)
         label_box(d,(W-546)/2,14+yshift,'Degree = 4 years',62,(20,20,20),(255,255,255),(t-T_DEG)/0.35)
     if T_BODY<=t<T_CUT:
-        label_box(d,(W-610)/2,1320,'Body = 0.33 years',62,(255,255,255),RED,(t-T_BODY)/0.35,rad=40)
+        label_box(d,(W-610)/2,40,'Body = 0.33 years',62,(255,255,255),RED,(t-T_BODY)/0.35,rad=40)
     caption(d,t)
     return np.array(Image.alpha_composite(im,ov).convert('RGB'))
 if __name__=='__main__':
