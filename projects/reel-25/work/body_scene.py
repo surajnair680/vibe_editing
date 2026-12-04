@@ -202,9 +202,10 @@ if __name__=='__main__':
         os.makedirs(P+'out/body_stills',exist_ok=True)
         for t in ts: Image.fromarray(frame(t,src_at(t))).save(P+f'out/body_stills/t{t:05.1f}.png')
     else:
-        n0=int(round(T0*FPS)); n1=int(round(END*FPS))
-        dec=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{T0}','-i',P+'work/rough/video_v2.mp4','-frames:v',str(n1-n0),'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
-        enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',P+'work/rough/body_styled.mp4'],stdin=subprocess.PIPE)
+        a0=float(sys.argv[2]) if len(sys.argv)>2 else T0; a1=float(sys.argv[3]) if len(sys.argv)>3 else END
+        n0=int(round(a0*FPS)); n1=int(round(a1*FPS)); outp=P+(f'work/rough/body_part_{n0}.mp4' if len(sys.argv)>2 else 'work/rough/body_styled.mp4')
+        dec=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{n0/FPS:.4f}','-i',P+'work/rough/video_v2.mp4','-frames:v',str(n1-n0),'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+        enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',outp],stdin=subprocess.PIPE)
         for n in range(n0,n1):
             b=dec.stdout.read(W*H*3)
             if len(b)<W*H*3: break
