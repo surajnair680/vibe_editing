@@ -972,6 +972,13 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   a re-render: the first 679 frames copied from v1 (framemd5 identical), audio remixed. Keep a music level fixed
   when the length changes (measure its RMS over the approved length, not the new one), or the whole mix shifts. [r24]
 
+- **His ElevenLabs voice clone is `ieMhoNnQQsDsyJ5Xo8jX`** (he gave the ID; `/v1/voices` and `/v1/models` answer 401
+  here, so the ID has to come from him). Models that work with it: `eleven_multilingual_v2`, `eleven_v3` and
+  `eleven_v4` (v4 exists and is not in older notes; he asked for it). His plan allows `mp3_44100_128` only (192 is
+  Creator tier, answers 403). Hinglish: write Hindi words in Devanagari, English words in English. Each TTS line is
+  spliced in front of his real voice, loudness matched on active speech, so he judges the clone-to-real join.
+  Code: `projects/reel-25/work/make_hook_tts.py`, `splice_hook.py`. Ask before every paid generation. [reel-25]
+
 ## 8. Workflow and process
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
   turned into an `edit-like-<creator>` skill. Run `style-to-skill`: tools in `tools/style_study/` measure what a hand
