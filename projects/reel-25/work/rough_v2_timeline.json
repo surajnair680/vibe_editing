@@ -179,55 +179,48 @@
   "src": 1.58,
   "len": 2.333,
   "at": 67.233,
-  "note": "mirror flex"
- },
- {
-  "clip": "b28",
-  "src": 4.57,
-  "len": 2.267,
-  "at": 69.567,
-  "note": "mirror flex over rack"
+  "note": "pec deck, leans forward to stand"
  },
  {
   "clip": "b29",
-  "src": 39.58,
-  "len": 2.833,
-  "at": 71.833,
-  "note": "mirror flex, side chest"
+  "src": 38.77,
+  "len": 5.067,
+  "at": 69.567,
+  "note": "mirror flex, far from mirror, down light (he wants more of this)"
  },
  {
   "clip": "b30",
   "src": 3.47,
   "len": 2.267,
-  "at": 74.667,
+  "at": 74.633,
   "note": "gym front at night"
  },
  {
   "clip": "b31",
   "src": 0.57,
   "len": 2.267,
-  "at": 76.933,
+  "at": 76.9,
   "note": "stairs down"
  },
  {
   "clip": "b32",
   "src": 1.57,
   "len": 2.267,
-  "at": 79.2,
+  "at": 79.167,
   "note": "back on the bike"
  },
  {
   "clip": "n1",
   "src": 2.07,
   "len": 2.267,
-  "at": 81.467,
+  "at": 81.433,
   "note": "night car ride, windshield"
  },
  {
   "clip": "n2",
-  "src": 3.2,
-  "len": 2.0,
-  "at": 83.733,
+  "src": 3.18,
+  "len": 2.033,
+  "at": 83.7,
   "note": "night car ride, streetlights"
  }
 ]

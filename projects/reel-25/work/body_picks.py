@@ -1,5 +1,5 @@
 """Body B-roll picks, in the order he sent the clips. (clip, start s, length s, note)
-Skipped: b6 (empty gym front), b12 and b13 (other people only)."""
+Skipped: b6 (empty gym front), b12 and b13 (other people only), b28 (he doesn't want it)."""
 PICKS=[
  ('x2',4.4,2.2,'bottle down on desk'),
  ('x4',1.0,2.2,'typing'),
@@ -26,9 +26,8 @@ PICKS=[
  ('b24',9.5,2.4,'takes handles'),
  ('b25',3.0,2.4,'pec deck reps'),
  ('b26',0.5,2.4,'pec deck reps'),
- ('b27',1.5,2.5,'mirror flex'),
- ('b28',4.5,2.4,'mirror flex over rack'),
- ('b29',39.5,3.0,'mirror flex, side chest'),
+ ('b27',1.5,2.5,'pec deck, leans forward to stand'),
+ ('b29',38.6,5.4,'mirror flex, far from mirror, down light (he wants more of this)'),
  ('b30',3.4,2.4,'gym front at night'),
  ('b31',0.5,2.4,'stairs down'),
  ('b32',1.5,2.4,'back on the bike'),
