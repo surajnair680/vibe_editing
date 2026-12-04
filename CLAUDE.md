@@ -505,6 +505,10 @@ Learned on reel-24 (2026-12-03), a Roxie Nafousi podcast clip in a Brazilian ref
 - **ElevenLabs on the Mac:** key in `~/.config/elevenlabs/key` via `tools/eleven_key.py`; save it with a hidden-input
   script in a Terminal panel tab (a `!` command can't take input). Count frames with `-c copy -f framemd5`.
 
+Learned on reel-25 (2026-12-04), bulking day 62 hooks:
+- **Text never covers his physique, not just his face:** when a split goes full screen, move captions and labels off
+  the arms (below the hands or above the head). He caught captions over his biceps in the stills.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.
