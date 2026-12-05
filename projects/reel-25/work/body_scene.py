@@ -171,7 +171,7 @@ TITLE_A,TITLE_B=12.0,15.53
 def _w(name): return next(x for x in WD if x[2].lower().strip('.,')==name)[0]
 TITLE=[[('Bulking',_w('bulking'),'xb'),('till',_w('till'),'xb'),('I',_w('i'),'xb'),('look',_w('look'),'xb'),('like',_w('like'),'xb')],
        [('an',_w('an'),'xb'),('ANIME',_w('anime'),'mk'),('VILLAIN',_w('anime'),'mk')]]
-T_DAY=_w('day')
+T_DAY=_w('day'); T_THIS=_w('this')
 CW,CHh=450,672; CARD_Y=600; CARD_X=[60,570]
 def _card(path,glow=False):
     src=Image.open(path).convert('RGB'); r=CW/CHh; w,h=src.size
@@ -220,12 +220,20 @@ def series_title(im,t):
                 c=Image.new('RGBA',(W_,H_),col+(0,)); c.putalpha(m.point(lambda v:int(v*u))); lay.alpha_composite(c)
                 s_=Image.new('RGBA',(W_,H_),(0,0,0,0)); s_.putalpha(m.point(lambda v:int(v*u*0.85))); sh.alpha_composite(s_)
             x+=wd+sp
-    u=ease((t-T_DAY+0.04)/0.3) if INTRO_PILL else 0   # the "EPISODE 1" pill; off since the top band already shows DAY 62
+    u=ease((t-T_THIS+0.04)/0.35) if INTRO_PILL else 0   # "DAY / 62" card, same style as the hook's BODY card; pops in on "This" (his call)
     if u>0:
-        d=ImageDraw.Draw(lay); f=xb(34); tw=d.textlength('DAY 62',font=f); by=312+(1-u)*14
-        box=Image.new('RGBA',(W_,H_),(0,0,0,0)); bd=ImageDraw.Draw(box)
-        bd.rounded_rectangle(((W_-tw)/2-26,by-26,(W_+tw)/2+26,by+26),radius=26,fill=KRED+(int(255*u),))
-        bd.text((W_/2,by),'DAY 62',font=f,anchor='mm',fill=(255,255,255,int(255*u))); lay.alpha_composite(box)
+        f1,f2=xb(34),xb(64); bd0=ImageDraw.Draw(lay)
+        cw=max(bd0.textlength('DAY',font=f1),bd0.textlength('62',font=f2))+80; ch=150
+        sc=0.82+0.18*u; cx,cy=W_/2,215+(1-u)*16
+        card=Image.new('RGBA',(int(cw)+8,ch+8),(0,0,0,0)); cd=ImageDraw.Draw(card)
+        cd.rounded_rectangle((4,4,4+cw,4+ch),radius=20,fill=KRED+(245,))
+        cd.text((4+cw/2,4+40),'DAY',font=f1,fill=(255,255,255,215),anchor='mm')
+        cd.text((4+cw/2,4+100),'62',font=f2,fill=(255,255,255,255),anchor='mm')
+        card=card.resize((max(1,int(card.width*sc)),max(1,int(card.height*sc))),Image.LANCZOS)
+        card.putalpha(card.getchannel('A').point(lambda v:int(v*u)))
+        sh_=Image.new('RGBA',card.size,(0,0,0,0)); sh_.putalpha(card.getchannel('A').point(lambda v:int(v*0.6)))
+        sh.alpha_composite(sh_,(int(cx-card.width/2),int(cy-card.height/2)))
+        lay.alpha_composite(card,(int(cx-card.width/2),int(cy-card.height/2)))
     sh=sh.filter(ImageFilter.GaussianBlur(10)); sh=ImageChops.offset(sh,0,6)
     im.alpha_composite(sh); im.alpha_composite(lay)
 # ---------- him in front of the graphic ----------
