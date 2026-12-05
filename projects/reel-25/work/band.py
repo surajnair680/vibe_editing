@@ -18,12 +18,39 @@ def _static():
     bg.alpha_composite(Image.merge('RGBA', (Image.new('L', (W, H), 0),) * 3 + (sh,)))
     d = ImageDraw.Draw(bg); cy = BAND / 2 + 30
     d.text((44, cy), 'BULKING SERIES', font=ImageFont.truetype(XB, 46), fill=(17, 17, 17), anchor='lm')
-    f = ImageFont.truetype(XB, 40); tw = d.textlength('DAY 62', font=f); x1 = W - 44
-    d.rounded_rectangle((x1 - tw - 44, cy - 34, x1, cy + 34), radius=34, fill=KRED)
-    d.text((x1 - 22 - tw / 2, cy), 'DAY 62', font=f, fill='white', anchor='mm')
-    return np.array(bg.convert('RGB')), (np.array(m).astype(np.float32) / 255)[..., None]
-BG, MASK = _static()
-def apply(f):
-    out = BG.copy(); c = f[:H - BAND].astype(np.float32)
+    nochip = np.array(bg.convert('RGB'))
+    _chip(bg, 1.0, 0.0)
+    return np.array(bg.convert('RGB')), nochip, (np.array(m).astype(np.float32) / 255)[..., None]
+CY = BAND / 2 + 30
+def _chip(img, s, glow):
+    """red DAY 62 chip, scaled by s about its centre, with a soft red glow (0..1)"""
+    f = ImageFont.truetype(XB, int(round(40 * s))); d = ImageDraw.Draw(img)
+    tw = ImageDraw.Draw(Image.new('L', (8, 8))).textlength('DAY 62', font=ImageFont.truetype(XB, 40))
+    cx = W - 44 - (tw + 44) / 2; hw, hh = (tw + 44) / 2 * s, 34 * s
+    if glow > 0:
+        g = Image.new('L', (W, BAND + 60), 0); ImageDraw.Draw(g).rounded_rectangle((cx - hw - 6, CY - hh - 6, cx + hw + 6, CY + hh + 6), radius=hh + 6, fill=int(200 * glow))
+        g = g.filter(ImageFilter.GaussianBlur(16)); lay = Image.new('RGBA', (W, BAND + 60), KRED + (0,)); lay.putalpha(g)
+        img.alpha_composite(lay, (0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((cx - hw, CY - hh, cx + hw, CY + hh), radius=hh, fill=KRED)
+    d.text((cx, CY), 'DAY 62', font=f, fill='white', anchor='mm')
+BG, NOCHIP, MASK = _static()
+POP = None   # time of the pop in the output's own clock (set by the caller)
+def _pop(t):
+    """scale and glow: up to 1.25 in 0.14 s (ease out), hold 0.2 s, settle back in 0.4 s (smooth, no overshoot)"""
+    x = t - POP
+    if x < 0 or x > 0.74: return 1.0, 0.0
+    if x < 0.14: u = 1 - (1 - x / 0.14) ** 3
+    elif x < 0.34: u = 1.0
+    else: v = (x - 0.34) / 0.4; u = 1 - v * v * (3 - 2 * v)
+    return 1 + 0.25 * u, u
+def apply(f, t=None):
+    out = BG.copy()
+    if POP is not None and t is not None:
+        sc, gl = _pop(t)
+        if gl > 0:
+            im = Image.fromarray(NOCHIP[:BAND + 60].copy()).convert('RGBA'); _chip(im, sc, gl)
+            out[:BAND + 60] = np.array(im.convert('RGB'))
+    c = f[:H - BAND].astype(np.float32)
     out[BAND:] = (c * MASK + out[BAND:].astype(np.float32) * (1 - MASK)).astype(np.uint8)
     return out

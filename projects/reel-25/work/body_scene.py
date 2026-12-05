@@ -5,7 +5,7 @@ python3 body_scene.py stills | render"""
 import sys,os,json,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 P='/home/user/vibe_editing/projects/reel-25/'; sys.path.insert(0,P+'work'); from grade import hdr
-INTRO_PILL=False
+INTRO_PILL=True   # his call (2026-12-05): the DAY 62 pill pops on "day" in the series intro, as in reel-22
 W,H,FPS=1080,1920,30; T0=11.4; END=85.72; MID=620; CAP_LOW=1560
 B='/usr/share/fonts/opentype/inter/Inter-Bold.otf'; RED=(200,40,40); INK=(28,28,28); PAPER=(228,228,226)
 def font(s): return ImageFont.truetype(B,s)
