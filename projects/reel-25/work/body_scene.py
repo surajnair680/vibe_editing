@@ -255,7 +255,7 @@ def frame(t,src):
     series_title(im,t); caption(d,t); im.alpha_composite(ov)
     return np.array(im.convert('RGB'))
 def src_at(t):
-    p=subprocess.run(['ffmpeg','-v','error','-ss',f'{t:.3f}','-i',P+'work/rough/video_v2.mp4','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
+    p=subprocess.run(['ffmpeg','-v','error','-ss',f'{t:.3f}','-i',P+'work/rough/video_v3.mp4','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
     return np.frombuffer(p,np.uint8).reshape(H,W,3)
 if __name__=='__main__':
     if sys.argv[1]=='stills':
@@ -265,7 +265,7 @@ if __name__=='__main__':
     else:
         a0=float(sys.argv[2]) if len(sys.argv)>2 else T0; a1=float(sys.argv[3]) if len(sys.argv)>3 else END
         n0=int(round(a0*FPS)); n1=int(round(a1*FPS)); outp=P+(f'work/rough/body_part_{n0}.mp4' if len(sys.argv)>2 else 'work/rough/body_styled.mp4')
-        dec=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{n0/FPS:.4f}','-i',P+'work/rough/video_v2.mp4','-frames:v',str(n1-n0),'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
+        dec=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{n0/FPS:.4f}','-i',P+'work/rough/video_v3.mp4','-frames:v',str(n1-n0),'-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
         enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',outp],stdin=subprocess.PIPE)
         for n in range(n0,n1):
             b=dec.stdout.read(W*H*3)
