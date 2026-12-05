@@ -58,15 +58,24 @@ def cap_now(t):
     i,gr=g; end=GROUPS[i+1][0][0]-0.05 if i+1<len(GROUPS) else gr[-1][1]+0.6
     if t>min(end,gr[-1][1]+1.2): return None
     return gr
-def cap_y(t): return CAP_LOW
+_CY=None
+def cap_y(gr):
+    global _CY
+    if _CY is None:
+        try: _CY={int(k):v for k,v in json.load(open(P+'work/cap_y.json')).items()}
+        except Exception: _CY={}
+    return _CY.get(GROUPS.index(gr),[CAP_LOW,62])
 def caption(d,t):
     gr=cap_now(t)
     if not gr: return None
-    f=font(62); txt=' '.join(w for _,_,w in gr); tw=d.textlength(txt,font=f); x=(W-tw)/2; y=cap_y(t)
+    y,fs=cap_y(gr)
+    k=which(t); fa=1.0
+    if k and y<PHK[k]+60: u_=split_u(t); y-=PHK[k]-PHK[k]*u_; fa=u_**2   # captions in the panel or on its edge travel and fade with it
+    f=font(fs); txt=' '.join(w for _,_,w in gr); tw=d.textlength(txt,font=f); x=(W-tw)/2
     for s,e,w in gr:
         a=ease((t-s+0.05)/0.22); ws=d.textlength(w+' ',font=f)
         if a>0:
-            al=int(255*a); d.text((x+(1-a)*24,y),w,font=f,fill=(255,255,255,al),anchor='lm',stroke_width=5,stroke_fill=(0,0,0,al))
+            al=int(255*a*fa); d.text((x+(1-a)*24,y),w,font=f,fill=(255,255,255,al),anchor='lm',stroke_width=5,stroke_fill=(0,0,0,al))
         x+=ws
     return (int((W-tw)/2-24),int((W+tw)/2+24))
 # ---------- split windows ----------
