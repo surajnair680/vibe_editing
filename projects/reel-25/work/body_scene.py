@@ -171,33 +171,60 @@ def _w(name): return next(x for x in WD if x[2].lower().strip('.,')==name)[0]
 TITLE=[[('Bulking',_w('bulking'),'xb'),('till',_w('till'),'xb'),('I',_w('i'),'xb'),('look',_w('look'),'xb'),('like',_w('like'),'xb')],
        [('an',_w('an'),'xb'),('ANIME',_w('anime'),'mk'),('VILLAIN',_w('anime'),'mk')]]
 T_DAY=_w('day')
+CW,CHh=450,672; CARD_Y=600; CARD_X=[60,570]
+def _card(path,glow=False):
+    src=Image.open(path).convert('RGB'); r=CW/CHh; w,h=src.size
+    if w/h>r: nw=int(h*r); src=src.crop(((w-nw)//2,0,(w-nw)//2+nw,h))
+    else: nh=int(w/r); src=src.crop((0,0,w,nh))
+    src=src.resize((CW,CHh),Image.LANCZOS); pad=40
+    out=Image.new('RGBA',(CW+2*pad,CHh+2*pad),(0,0,0,0))
+    m=Image.new('L',(CW,CHh),0); ImageDraw.Draw(m).rounded_rectangle((0,0,CW-1,CHh-1),radius=22,fill=255)
+    sh=Image.new('L',out.size,0); sh.paste(m.point(lambda v:int(v*0.45)),(pad,pad+14)); sh=sh.filter(ImageFilter.GaussianBlur(16))
+    out.alpha_composite(Image.merge('RGBA',(Image.new('L',out.size,0),)*3+(sh,)))
+    body=src.convert('RGBA'); body.putalpha(m); out.alpha_composite(body,(pad,pad))
+    ImageDraw.Draw(out).rounded_rectangle((pad,pad,pad+CW-1,pad+CHh-1),radius=22,outline=(255,255,255,255),width=5)
+    return out
+CARDS=[_card(P+'assets/hook_cards/me.jpg'),_card(P+'assets/hook_cards/toji.jpg')]
+def _glow():
+    pad=40; g=Image.new('L',(CW+2*pad,CHh+2*pad),0)
+    ImageDraw.Draw(g).rounded_rectangle((pad-4,pad-4,pad+CW+3,pad+CHh+3),radius=26,outline=255,width=8)
+    g=g.filter(ImageFilter.GaussianBlur(9)); out=Image.new('RGBA',g.size,KRED+(0,)); out.putalpha(g.point(lambda v:min(255,int(v*1.6))))
+    ImageDraw.Draw(out).rounded_rectangle((pad-1,pad-1,pad+CW,pad+CHh),radius=23,outline=KRED+(255,),width=4); return out
+GLOW=_glow(); T_VILLAIN=_w('villain')
+def eout(x): x=min(max(x,0),1); return 1-(1-x)**4
 def series_title(im,t):
     if not (TITLE_A<=t<TITLE_B): return
     W_,H_=im.size
-    # soft dark wash behind the title so white type reads on any B-roll
-    wash=np.zeros((H_,W_),np.float32); yy=np.arange(H_)[:,None]; wash[:]=np.clip(1.25-np.abs(yy-440)/300,0,1).clip(0,1)*0.6
+    wash=np.zeros((H_,W_),np.float32); yy=np.arange(H_)[:,None]; wash[:]=np.clip(1.3-np.abs(yy-760)/620,0,1)*0.55
     a=ease((t-TITLE_A)/0.4); im_np=np.array(im).astype(np.float32); im_np[...,:3]*=1-wash[...,None]*a
     im.paste(Image.fromarray(im_np.astype(np.uint8)))
+    # cards glide up from below the screen (decelerate only), Toji 0.1 s behind; red glow on Toji on "villain"
+    for i,(cx,cd) in enumerate(zip(CARD_X,CARDS)):
+        u=eout((t-TITLE_A-0.05-0.1*i)/0.95); y=CARD_Y+(1-u)*(H_-CARD_Y+60)
+        im.alpha_composite(cd,(cx-40,int(round(y))-40))
+        if i==1 and t>=T_VILLAIN:
+            g=GLOW.copy(); ga=ease((t-T_VILLAIN)/0.4); g.putalpha(g.getchannel('A').point(lambda v:int(v*ga)))
+            im.alpha_composite(g,(cx-40,int(round(y))-40))
     lay=Image.new('RGBA',(W_,H_),(0,0,0,0)); sh=Image.new('RGBA',(W_,H_),(0,0,0,0))
-    fx,fm=xb(74),mk(86); ys=[330,440]
+    fx,fm=xb(76),mk(80); ys=[400,500]
     for li,line in enumerate(TITLE):
-        d=ImageDraw.Draw(lay); ws=[d.textlength(w,font=fx if k=='xb' else fm) for w,_,k in line]; sp=20
+        d=ImageDraw.Draw(lay); ws=[d.textlength(w,font=fx if k=='xb' else fm) for w,_,k in line]; sp=18
         x=(W_-sum(ws)-sp*(len(ws)-1))/2
         for (w,ts,k),wd in zip(line,ws):
             u=ease((t-ts+0.04)/0.35)
             if u>0:
                 f=fx if k=='xb' else fm; col=(255,255,255) if k=='xb' else KRED
-                m=Image.new('L',(W_,H_),0); ImageDraw.Draw(m).text((x,ys[li]+(1-u)*26),w,font=f,anchor='lm',fill=255)
+                m=Image.new('L',(W_,H_),0); ImageDraw.Draw(m).text((x,ys[li]+(1-u)*24),w,font=f,anchor='lm',fill=255)
                 if k=='mk' and u<1: m=m.filter(ImageFilter.GaussianBlur(6*(1-u)))
                 c=Image.new('RGBA',(W_,H_),col+(0,)); c.putalpha(m.point(lambda v:int(v*u))); lay.alpha_composite(c)
                 s_=Image.new('RGBA',(W_,H_),(0,0,0,0)); s_.putalpha(m.point(lambda v:int(v*u*0.85))); sh.alpha_composite(s_)
             x+=wd+sp
-    u=ease((t-T_DAY+0.04)/0.35)
+    u=ease((t-T_DAY+0.04)/0.3)                       # the "EPISODE 1" pill of the series, here "DAY 62"
     if u>0:
-        d=ImageDraw.Draw(lay); f=xb(58); tw=d.textlength('Day 62',font=f); bx0=(W_-tw)/2-26; by=548+(1-u)*26
+        d=ImageDraw.Draw(lay); f=xb(34); tw=d.textlength('DAY 62',font=f); by=312+(1-u)*14
         box=Image.new('RGBA',(W_,H_),(0,0,0,0)); bd=ImageDraw.Draw(box)
-        bd.rounded_rectangle((bx0,by-44,bx0+tw+52,by+44),radius=10,fill=(141,0,3,int(255*u)))
-        bd.text((W_/2,by),'Day 62',font=f,anchor='mm',fill=(255,255,255,int(255*u))); lay.alpha_composite(box)
+        bd.rounded_rectangle(((W_-tw)/2-26,by-26,(W_+tw)/2+26,by+26),radius=26,fill=KRED+(int(255*u),))
+        bd.text((W_/2,by),'DAY 62',font=f,anchor='mm',fill=(255,255,255,int(255*u))); lay.alpha_composite(box)
     sh=sh.filter(ImageFilter.GaussianBlur(10)); sh=ImageChops.offset(sh,0,6)
     im.alpha_composite(sh); im.alpha_composite(lay)
 # ---------- him in front of the graphic ----------
