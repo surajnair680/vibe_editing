@@ -1,4 +1,4 @@
-"""v8 music: GRAILED (his upload) edited to the reel and ducked under the voice.
+"""v8 music: GRAILED instrumental (his upload) edited to the reel and ducked under the voice.
 Drop 1 (track 7.072) lands on the hook's vest cut at 7.8 s; the break gets two extra beats (track 50.410-51.286 repeated)
 so drop 2 (track 52.162) lands on the 'One small step a week' scene at 53.766 s. Voice sits about 18 dB over the music."""
 import numpy as np, soundfile as sf
@@ -6,8 +6,8 @@ from scipy.ndimage import uniform_filter1d
 P = '/home/user/vibe_editing/projects/reel-25/'; SR = 48000
 v, sr = sf.read(P + 'out/reel-25_rough_v2_mix.wav'); assert sr == SR
 if v.ndim > 1: v = v.mean(1)
-m, sr2 = sf.read(P + 'work/audio/grailed.wav'); assert sr2 == SR
-OFF = 0.728; A, B = 50.410, 51.286; N = len(v)
+m, sr2 = sf.read(P + 'work/audio/grailed_inst.wav'); assert sr2 == SR
+OFF = 0.648; A, B = 50.509, 51.385; N = len(v)   # instrumental version: same arrangement, 0.1 s later (drop 1 at 7.152, drop 2 at 52.261); N = len(v)
 S = lambda t: int(round(t * SR))
 def xf(a, b, n=S(0.01)):
     r = np.linspace(0, 1, n)[:, None]; return np.concatenate([a[:-n], a[-n:] * (1 - r) + b[:n] * r, b[n:]])
@@ -21,7 +21,7 @@ ve = 20 * np.log10(np.sqrt((v[:nb * h].reshape(nb, h) ** 2).mean(1)) + 1e-9)
 act = (uniform_filter1d((ve > -42).astype(float), 25) > 0.05)              # talking, with 0.12 s hold either side
 vref = 20 * np.log10(np.sqrt(np.mean(v[:nb * h].reshape(nb, h)[ve > -35] ** 2)))
 mref = 20 * np.log10(np.sqrt(np.mean(m[S(10):S(45)] ** 2)))                 # body of the track (post drop)
-g_talk = vref - 18 - mref; g_gap = g_talk + 7
+g_talk = vref - 12 - mref; g_gap = g_talk + 5   # his note: music clearly audible, voice still on top (about 12 dB)
 tgt = np.where(act, g_talk, g_gap).astype(float)
 g = np.empty_like(tgt); g[0] = tgt[0]
 for i in range(1, len(tgt)):                                                # fast attack (40 ms), slow release (350 ms)
