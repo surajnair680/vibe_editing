@@ -3,7 +3,7 @@
 (620 px), him below, captions on the divider; full screen otherwise with captions low (y 1560).
 python3 body_scene.py stills | render"""
 import sys,os,json,subprocess,numpy as np,cv2
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 P='/home/user/vibe_editing/projects/reel-25/'; sys.path.insert(0,P+'work'); from grade import hdr
 W,H,FPS=1080,1920,30; T0=11.4; END=85.72; MID=620; CAP_LOW=1560
 B='/usr/share/fonts/opentype/inter/Inter-Bold.otf'; RED=(200,40,40); INK=(28,28,28); PAPER=(228,228,226)
@@ -51,6 +51,7 @@ for i in range(len(G2)-1):
     if G2[i][-1][2].replace('.','').isdigit() and G2[i][-1][2][-1]!='.': G2[i+1]=[G2[i][-1]]+G2[i+1]; G2[i]=G2[i][:-1]
 GROUPS=[g for g in G2 if g]
 def cap_now(t):
+    if TITLE_A<=t<TITLE_B: return None
     g=None
     for i,gr in enumerate(GROUPS):
         if t>=gr[0][0]-0.05: g=(i,gr)
@@ -163,6 +164,42 @@ def panel_prog(t):
             d.text((x+bw/2,base-hh+68),reps,font=xb(46),fill=tc,anchor='mm')
             d.text((x+bw/2,base+22),f'Week {i+1}' if i<5 else 'then',font=xb(26),fill=mix(GROUND,(90,90,90),ta),anchor='mm')
     return np.array(im)
+
+# ---------- series title over the B-roll (episode 0 look: word-by-word Inter ExtraBold + Permanent Marker accent) ----------
+TITLE_A,TITLE_B=12.0,15.53
+def _w(name): return next(x for x in WD if x[2].lower().strip('.,')==name)[0]
+TITLE=[[('Bulking',_w('bulking'),'xb'),('till',_w('till'),'xb'),('I',_w('i'),'xb'),('look',_w('look'),'xb'),('like',_w('like'),'xb')],
+       [('an',_w('an'),'xb'),('ANIME',_w('anime'),'mk'),('VILLAIN',_w('anime'),'mk')]]
+T_DAY=_w('day')
+def series_title(im,t):
+    if not (TITLE_A<=t<TITLE_B): return
+    W_,H_=im.size
+    # soft dark wash behind the title so white type reads on any B-roll
+    wash=np.zeros((H_,W_),np.float32); yy=np.arange(H_)[:,None]; wash[:]=np.clip(1.25-np.abs(yy-440)/300,0,1).clip(0,1)*0.6
+    a=ease((t-TITLE_A)/0.4); im_np=np.array(im).astype(np.float32); im_np[...,:3]*=1-wash[...,None]*a
+    im.paste(Image.fromarray(im_np.astype(np.uint8)))
+    lay=Image.new('RGBA',(W_,H_),(0,0,0,0)); sh=Image.new('RGBA',(W_,H_),(0,0,0,0))
+    fx,fm=xb(74),mk(86); ys=[330,440]
+    for li,line in enumerate(TITLE):
+        d=ImageDraw.Draw(lay); ws=[d.textlength(w,font=fx if k=='xb' else fm) for w,_,k in line]; sp=20
+        x=(W_-sum(ws)-sp*(len(ws)-1))/2
+        for (w,ts,k),wd in zip(line,ws):
+            u=ease((t-ts+0.04)/0.35)
+            if u>0:
+                f=fx if k=='xb' else fm; col=(255,255,255) if k=='xb' else KRED
+                m=Image.new('L',(W_,H_),0); ImageDraw.Draw(m).text((x,ys[li]+(1-u)*26),w,font=f,anchor='lm',fill=255)
+                if k=='mk' and u<1: m=m.filter(ImageFilter.GaussianBlur(6*(1-u)))
+                c=Image.new('RGBA',(W_,H_),col+(0,)); c.putalpha(m.point(lambda v:int(v*u))); lay.alpha_composite(c)
+                s_=Image.new('RGBA',(W_,H_),(0,0,0,0)); s_.putalpha(m.point(lambda v:int(v*u*0.85))); sh.alpha_composite(s_)
+            x+=wd+sp
+    u=ease((t-T_DAY+0.04)/0.35)
+    if u>0:
+        d=ImageDraw.Draw(lay); f=xb(58); tw=d.textlength('Day 62',font=f); bx0=(W_-tw)/2-26; by=548+(1-u)*26
+        box=Image.new('RGBA',(W_,H_),(0,0,0,0)); bd=ImageDraw.Draw(box)
+        bd.rounded_rectangle((bx0,by-44,bx0+tw+52,by+44),radius=10,fill=(141,0,3,int(255*u)))
+        bd.text((W_/2,by),'Day 62',font=f,anchor='mm',fill=(255,255,255,int(255*u))); lay.alpha_composite(box)
+    sh=sh.filter(ImageFilter.GaussianBlur(10)); sh=ImageChops.offset(sh,0,6)
+    im.alpha_composite(sh); im.alpha_composite(lay)
 # ---------- him in front of the graphic ----------
 from matte import cutout, head_top as mp_head_top
 _PREV={'t':None,'a':None,'clip':None}
@@ -187,7 +224,7 @@ def frame(t,src):
             out[py:py+3]=255                                   # thin white divider
     else: out=src
     im=Image.fromarray(out).convert('RGBA'); ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
-    caption(d,t); im.alpha_composite(ov)
+    series_title(im,t); caption(d,t); im.alpha_composite(ov)
     return np.array(im.convert('RGB'))
 def src_at(t):
     p=subprocess.run(['ffmpeg','-v','error','-ss',f'{t:.3f}','-i',P+'work/rough/video_v2.mp4','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
