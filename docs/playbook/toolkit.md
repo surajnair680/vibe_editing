@@ -29,6 +29,9 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 |---|---|---|
 | Explaining a why / how / history point | `vox-explainer` | torn paper, halftone, strips on twos; tested kit `example/` |
 | Words on screen timed to speech in a talking-head or podcast clip (he liked it, reel-21) | `projects/reel-21/work/text_fx.py` + `text_scene.py` | blur-in words with varied entrances (rise, slide, letter by letter, big Anton words rising straight up with outline copies), sub-pixel drift, Helvetica Neue + Anton, white + amber; copy into the new project |
+| Podcast clip in a mixed-type look: small Anton caps + big yellow Bodoni italic accent + glowing Anton punch word, a black card with Bodoni caps wiping in, a grid-paper card (reel-24) | `projects/reel-24/work/text_scene.py` (+ its `text_fx.py`) | `Card("black"/"grid")`, `Wipe`; two fonts (Anton + Bodoni 72), white + yellow #FFD41E; copy into the new project |
+| Before/after showcase without After Effects (his grey-paper layout, before small left, after big right, his line at the bottom) | `projects/reel-24/showcase/showcase.py` | about 1 minute for 28 s; copy the paper PNGs from `projects/reel-21/showcase/media/` |
+| A transition accent: light leak flash or grunge paint texture on a cut | `LightLeak`, `PaintBurst` in `projects/reel-24/work/text_scene.py` | use sparingly (his rule): leaks ~2 per video, texture once; swap cards under the white peak |
 | A still photo (archive, his physique pic, Codex still, screenshot) | `photo-parallax` | 2.5D camera move, never a flat zoom; inside Vox cards via `parallax.js` |
 | A story, metaphor or idea told as animation | `lemo-opuscar` | 99 film styles (watercolor, newsreel, chalkboard, pixel RPG...), Codex draws main characters |
 | A dialogue skit, him plus a sidekick explaining | `voxel-reels` | blocky 3D characters, ElevenLabs voices, "Comment KEYWORD" end |

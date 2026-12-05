@@ -435,7 +435,8 @@ Learned on reel-18 (2026-11-27), a podcast clip reel in a Pinterest reference's 
 - **Snap every cut to the frame grid** and verify against frames decoded from the start (unsnapped cuts left the
   video 0.15 s short of the voice; the `fps` filter added a 33 ms lag).
 - **His text taste:** each word slides in from the right with an eased fade, tight line spacing, captions clear of
-  the face, only two fonts per reel, no fast frame transitions, end on a fade to black (no hold, no zoom).
+  the face, only two fonts per reel, no fast frame transitions, no hold or zoom at the end. Fade to black: he
+  wanted it on reel-18/21 but asked for none on reel-24 ("Don't add fade to black at the end"); ask at the stills.
 - **He dictates notes by voice:** read them phonetically ("Houdini" = Bodoni), restate and confirm before building.
 - **Local Mac sessions:** no ElevenLabs proxy (calls 401 until a key is stored), Zscaler needs the Mac's root
   certificates via `SSL_CERT_FILE`, Codex needs `codex-code-mode-host` and `< /dev/null` in scripts. Detail in
@@ -496,6 +497,17 @@ Learned on reel-23 (2026-12-02), a trial-reel remake of his viral Hyrox grandma 
   and his cut-out. `projects/reel-23/work/recolor.py`.
 - **Give a time estimate when a render starts and start parallel matte workers up front;** he asked "how long?" and
   "is it done?" three times. Check a full-res frame of every graphic type before a recolour preview.
+
+Learned on reel-24 (2026-12-03), a Roxie Nafousi podcast clip in a Brazilian reference's look (local Mac):
+- **Effects sparingly:** light leaks about twice per video, a texture burst once, sound effects on a few key moments
+  (not every cut or word). He cut a first pass that had them everywhere. `LightLeak` / `PaintBurst` in
+  `projects/reel-24/work/text_scene.py`. Never a boom on a card change ("too jarring"), never ring shapes in textures.
+- **ElevenLabs on the Mac:** key in `~/.config/elevenlabs/key` via `tools/eleven_key.py`; save it with a hidden-input
+  script in a Terminal panel tab (a `!` command can't take input). Count frames with `-c copy -f framemd5`.
+
+Learned on reel-25 (2026-12-04), bulking day 62 hooks:
+- **Text never covers his physique, not just his face:** when a split goes full screen, move captions and labels off
+  the arms (below the hands or above the head). He caught captions over his biceps in the stills.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
