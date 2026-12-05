@@ -80,7 +80,7 @@ def which(t):
         if a<=t<=b: return k
 CROP=380   # source row shown at the divider while split
 # ---------- light-tone look (bulking series, reel-13): ground #E2E2E1 + fading screentone, Inter ExtraBold, Marker accent ----------
-PH=760; GROUND=(226,226,225); KRED=(224,16,42); INK=(17,17,17)
+PH=760; PHK={'avg':470,'prog':515}; GROUND=(226,226,225); KRED=(224,16,42); INK=(17,17,17)
 XB='/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf'; MK='/home/user/vibe_editing/.claude/skills/edit-like-kallawaymarketing/assets/fonts/PermanentMarker-Regular.ttf'
 def xb(s): return ImageFont.truetype(XB,s)
 def mk(s): return ImageFont.truetype(MK,s)
@@ -102,7 +102,7 @@ def figure(d,cx,cy,sc,col,buff):
 def panel_avg(t):
     im=Image.fromarray(GROUND_IM.copy()).convert('RGBA'); d=ImageDraw.Draw(im)
     T_SHOW,T_ALL,T_AVG=22.4,27.6,34.6
-    cols,rows=8,3; gx0,gy0,dx,dy=120,300,120,112; centre=(3,1); N=cols*rows
+    cols,rows=8,3; gx0,gy0,dx,dy=120,215,120,96; centre=(3,1); N=cols*rows
     for r in range(rows):
         for c in range(cols):
             i=r*cols+c; a=ease((t-T_SHOW-i*0.03)/0.5)
@@ -111,19 +111,19 @@ def panel_avg(t):
             bu=1.0 if (c,r)==centre else ease((t-T_ALL-dist*0.22)/0.5)
             col=mix((150,150,150),KRED,bu); g=ease((t-T_AVG)/0.6); col=mix(col,(120,120,120),g)
             fig=Image.new('RGBA',(W,PH),(0,0,0,0)); fd=ImageDraw.Draw(fig)
-            figure(fd,gx0+c*dx,gy0+r*dy-(1-a)*16,1.1,col+(255,),bu)
+            figure(fd,gx0+c*dx,gy0+r*dy-(1-a)*16,0.95,col+(255,),bu)
             if a<1: fig.putalpha(Image.eval(fig.getchannel('A'),lambda v:int(v*a)))
             im.alpha_composite(fig)
     g=ease((t-T_AVG)/0.6); a0=ease((t-T_SHOW)/0.5)
     have=1 if t<T_ALL else min(N,1+int(max(0,(t-T_ALL))/0.22*2.2))
     if a0>0:
         ov=Image.new('RGBA',(W,PH),(0,0,0,0)); od=ImageDraw.Draw(ov)
-        am=Image.new('L',(W,PH),0); ImageDraw.Draw(am).text((W/2,120-40*g),'Amazing',font=mk(108),fill=255,anchor='mm')
+        am=Image.new('L',(W,PH),0); ImageDraw.Draw(am).text((W/2,66-30*g),'Amazing',font=mk(96),fill=255,anchor='mm')
         lay=Image.new('RGBA',(W,PH),KRED+(0,)); lay.putalpha(am.point(lambda v:int(v*a0*(1-g)))); ov.alpha_composite(lay)
         if g>0:
-            vm=Image.new('L',(W,PH),0); ImageDraw.Draw(vm).text((W/2,120+40*(1-g)),'AVERAGE',font=xb(100),fill=255,anchor='mm')
+            vm=Image.new('L',(W,PH),0); ImageDraw.Draw(vm).text((W/2,66+30*(1-g)),'AVERAGE',font=xb(88),fill=255,anchor='mm')
             lay=Image.new('RGBA',(W,PH),INK+(0,)); lay.putalpha(vm.point(lambda v:int(v*g))); ov.alpha_composite(lay)
-        od.text((W/2,212),f'{have} in {N} have it' if have>1 else f'1 in {N} has it',font=xb(40),fill=(80,80,80,int(255*a0)),anchor='mm')
+        od.text((W/2,136),f'{have} in {N} have it' if have>1 else f'1 in {N} has it',font=xb(36),fill=(80,80,80,int(255*a0)),anchor='mm')
         im.alpha_composite(ov)
     return np.array(im.convert('RGB'))
 STEPS=[(54.5,'50 kg','× 6'),(56.7,'50 kg','× 7'),(58.5,'50 kg','× 8'),(64.6,'50 kg','× 9'),(65.3,'50 kg','× 10'),(66.3,'52.5 kg','× 6')]
@@ -131,13 +131,13 @@ def panel_prog(t):
     im=Image.fromarray(GROUND_IM.copy()); d=ImageDraw.Draw(im)
     at=ease((t-54.0)/0.5)
     if at>0:
-        f1=xb(64); f2=mk(76); t1='One small '; t2='step'; t3=' a week'
-        w1,w2,w3=d.textlength(t1,font=f1),d.textlength(t2,font=f2),d.textlength(t3,font=f1); x=(W-w1-w2-w3)/2; y=100+(1-at)*14
+        f1=xb(56); f2=mk(66); t1='One small '; t2='step'; t3=' a week'
+        w1,w2,w3=d.textlength(t1,font=f1),d.textlength(t2,font=f2),d.textlength(t3,font=f1); x=(W-w1-w2-w3)/2; y=56+(1-at)*10
         d.text((x,y),t1,font=f1,fill=mix(GROUND,INK,at),anchor='lm'); d.text((x+w1,y+2),t2,font=f2,fill=mix(GROUND,KRED,at),anchor='lm')
         d.text((x+w1+w2,y),t3,font=f1,fill=mix(GROUND,INK,at),anchor='lm')
-    base=600; bw=150; gap=12; x0=(W-(6*bw+5*gap))/2
+    base=470; bw=150; gap=12; x0=(W-(6*bw+5*gap))/2
     for i,(ts,kg,reps) in enumerate(STEPS):
-        h=150+50*i+(40 if i==5 else 0); x=x0+i*(bw+gap)
+        h=100+46*i+(30 if i==5 else 0); x=x0+i*(bw+gap)
         a=ease((t-ts)/0.5)
         if i==3 and 60.5<=t<ts:
             ga=ease((t-60.5)/0.4); gc=mix(GROUND,(120,120,120),ga)
@@ -150,9 +150,9 @@ def panel_prog(t):
         d.rounded_rectangle((x,base-hh,x+bw,base),radius=14,fill=mix(GROUND,col,min(1,a*1.4)))
         if a>0.6:
             ta=ease((a-0.6)/0.4); tc=mix(col,(255,255,255),ta)
-            d.text((x+bw/2,base-hh+34),kg,font=xb(32),fill=tc,anchor='mm')
-            d.text((x+bw/2,base-hh+86),reps,font=xb(54),fill=tc,anchor='mm')
-            d.text((x+bw/2,base+26),f'Week {i+1}' if i<5 else 'then',font=xb(26),fill=mix(GROUND,(90,90,90),ta),anchor='mm')
+            d.text((x+bw/2,base-hh+28),kg,font=xb(30),fill=tc,anchor='mm')
+            d.text((x+bw/2,base-hh+68),reps,font=xb(46),fill=tc,anchor='mm')
+            d.text((x+bw/2,base+22),f'Week {i+1}' if i<5 else 'then',font=xb(26),fill=mix(GROUND,(90,90,90),ta),anchor='mm')
     return np.array(im)
 # ---------- him in front of the graphic ----------
 from matte import cutout, head_top as mp_head_top
@@ -171,24 +171,11 @@ def frame(t,src):
     if c['clip'] in GYM: src=hdr(src)
     u=split_u(t)
     if u>0:
-        k=which(t); off=clip_off(c,k)*u; M=np.float32([[1,0,0],[0,1,off]])
-        py=int(round(PH*u))
-        a,F=cutout(src,py-off)
-        if _PREV['clip']==c['clip'] and _PREV['t'] is not None and 0<t-_PREV['t']<0.05: a=0.65*a+0.35*_PREV['a']   # no flicker
-        _PREV.update(t=t,a=a,clip=c['clip'])
-        sh=cv2.warpAffine(src,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
-        fs=cv2.warpAffine(F,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-        al=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LINEAR,borderValue=0)[...,None]
-        pan=(panel_avg(t) if k=='avg' else panel_prog(t))[PH-py:].astype(np.float32)
-        out=sh.copy()
+        k=which(t); ph=PHK[k]; py=int(round(ph*u))
+        out=np.empty_like(src); out[py:]=src[:H-py]
         if py>0:
-            out[:py]=pan
-            sd=np.zeros((H,),np.float32); sd[py:py+40]=np.linspace(0.28,0,min(40,H-py))   # soft shadow under the panel
-            out*=1-sd[:,None,None]
-            shad=cv2.GaussianBlur(cv2.warpAffine(al[...,0],np.float32([[1,0,10],[0,1,14]]),(W,H)),(0,0),10)[...,None]*0.3; shad[py:]=0  # his shadow on the paper
-            out*=1-shad
-        out=out*(1-al)+fs*al
-        out=np.clip(out,0,255).astype(np.uint8)
+            out[:py]=(panel_avg(t) if k=='avg' else panel_prog(t))[ph-py:ph]
+            out[py:py+3]=255                                   # thin white divider
     else: out=src
     im=Image.fromarray(out).convert('RGBA'); ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
     caption(d,t); im.alpha_composite(ov)
