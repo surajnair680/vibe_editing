@@ -1458,3 +1458,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   machine bits floated over the panel (pop out only when his head crosses the panel edge, keep the component with
   his head, drop islands, kill the machine's yellow stripes). Re-estimate foreground colours (pymatting) so no gym
   halo stays in the hair. Code: `projects/reel-25/work/matte.py`, `frame()` in `projects/reel-25/work/body_scene.py`.
+- **reel-25 (2026-12-05): captions "too low" and "never on my biceps and forearms".** One fixed caption height can't
+  work in gym clips where the arms swing through the frame. Place each caption line on its own: sample 5 frames
+  across its time on screen, mask skin with MediaPipe (hair + body skin + face, dilated 31 px, in screen coordinates
+  with any split push), and pick the y nearest 1300 whose box touches no skin (52 px font if 62 doesn't fit). When
+  the arms block everything, put the line in the graphic panel's empty paper or on the divider, travelling and
+  fading with the panel. Code: `projects/reel-25/work/caption_place.py` -> `cap_y.json`, `caption()` in `body_scene.py`.
+
