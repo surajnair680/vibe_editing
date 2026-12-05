@@ -543,6 +543,12 @@ Other docs and when to read them: `docs/README.md`.
   check confirmed it. Find an old edit's cut points with a frame-diff jump detector (hook ended at frame 567).
   Code: `projects/reel-23/work/sync.py`.
 
+- **Counting frames: count packets, not decoded frames (reel-24, 2026-12-03).** `ffmpeg -i x.mp4 -map 0:v -f framemd5`
+  with the default vsync drops frames from the count (a 241-frame piece counted 221), which sent a session chasing a
+  missing frame for many rounds. Count with `-c copy -f framemd5` (packets). For exact piece lengths, seek 1 s early
+  and pick by index (`fps=25,trim=start_frame=25:end_frame=25+n,setpts=N/25/TB`), and split a piece that crosses a
+  camera change into two inputs instead of `split` + `concat` in one graph. `projects/reel-24/work/make_cut.py`. [r24]
+
 ## 4. Cut-outs (mattes)
 - **No single model does it all.** Compare on the actual image before committing: [r03]
   - MediaPipe selfie_multiclass: good person region, rough edges, lumpy heads. Class 1 = hair (useful), 0 = background.
@@ -948,6 +954,34 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **ffmpeg `alimiter` turns the level up on its own** [r22]: its `level` option (auto level) is on by default and pushes the output to full scale, so `volume=-3.73dB,alimiter=limit=0.83` came out at -8.9 LUFS / +0.2 dBFS instead of the approved -10.3 LUFS / -1.4 dBFS. Always write `alimiter=limit=0.83:level=disabled` and measure the final file's LUFS and peak against the approved preview before sending. `projects/reel-22/work/final/make_reels.py`.
 - **Multi-hook reels: cut finals from one full-quality master by frame number** [r22] (`select=between(n,a,b)+between(n,507,1964)`), audio from each reel's own mix WAV; check every frame against the master and the voice at 0 ms. When checking split parts, take part 2's offset from part 1's video duration (the segmenter moves the cut to the next keyframe), never from part 1's decoded audio length.
 
+- **A deep boom on a card change is "too jarring" (reel-24, 2026-12-03).** The black text card first came in on
+  BOOM IMPACT 2 (dark, 1.5 s tail) 10 dB under the voice; he asked for "something a little softer". A soft airy
+  whoosh (Openverse whoosh-01, cc0) 17 dB under the voice replaced it. Keep booms off card swaps. [r24]
+
+- **Effects are spice, not on every cut or word (reel-24, 2026-12-03).** After a pass with a light leak on all 11
+  cuts, a sound effect on 15 words and a paint texture on two punch words, he asked: light leaks "twice in the
+  entire video", the texture "just once somewhere in between", and sound effects not on each word. Final: 2 full
+  light leaks (into the black card, close-up to wide), 1 paint burst (hiding a jump cut before the card), 6 soft
+  sounds (the 2 leaks, the texture, the grid card, the 2 glow punch words). Start every edit this sparse; add only
+  if he asks. Light leak + paint burst code: `LightLeak`, `PaintBurst` in `projects/reel-24/work/text_scene.py`
+  (paint burst: no ring or circle shapes, he disliked the ring; dots and rough patches at 40 to 80 % strength). [r24]
+
+- **No fade to black on reel-24 (2026-12-03).** Earlier reels ended on a fade to black; here he said "Don't add
+  fade to black at the end. Rest is good." The reel now ends on the frame after her last word decays, the music fading
+  out over the last 1.2 s. Ask about the ending at the stills step instead of assuming the fade. Revision done without
+  a re-render: the first 679 frames copied from v1 (framemd5 identical), audio remixed. Keep a music level fixed
+  when the length changes (measure its RMS over the approved length, not the new one), or the whole mix shifts. [r24]
+
+- **His ElevenLabs voice clone is `ieMhoNnQQsDsyJ5Xo8jX`** (he gave the ID; `/v1/voices` and `/v1/models` answer 401
+  here, so the ID has to come from him). Models that work with it: `eleven_multilingual_v2`, `eleven_v3` and
+  `eleven_v4` (v4 exists and is not in older notes; he asked for it). His plan allows `mp3_44100_128` only (192 is
+  Creator tier, answers 403). Hinglish: write Hindi words in Devanagari, English words in English. Each TTS line is
+  spliced in front of his real voice, loudness matched on active speech, so he judges the clone-to-real join.
+  Code: `projects/reel-25/work/make_hook_tts.py`, `splice_hook.py`. Ask before every paid generation. [reel-25]
+
+- **Captions and labels must never sit on his arms or physique (reel-25).** In a split, captions on the divider were fine, but when the bottom clip went full screen they stayed at mid-height and covered his biceps, and a label covered his hands. He caught it at once ("You literally hid my biceps"). When a layout changes, move captions and labels with it: below the hands or above the head. Check every still for text over arms, chest or abs, not just the face. Code: `projects/reel-25/hooks/hook1.py` (CAP_LOW).
+- **In a split screen his half must show his arms, not just his face (reel-25).** A 50/50 split cropped him to face and shoulders; he asked to be "more visible, especially my vascular biceps". Give him about two thirds (graphic on top at 620 px of 1920) and crop from the hair down past the forearms. `MID` in `projects/reel-25/hooks/hook1.py`.
+
 ## 8. Workflow and process
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
   turned into an `edit-like-<creator>` skill. Run `style-to-skill`: tools in `tools/style_study/` measure what a hand
@@ -1119,9 +1153,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   times in the first summary, fill the beat sheet's tool column, and add every new tool to the menu the same day. [toolkit]
 
 - **Local Mac sessions (2026-11-27).** No cloud proxy here: ElevenLabs calls get 401 until the user stores a key on
-  the Mac (tools need an `ELEVENLABS_API_KEY` fallback, not yet built). Codex: the account has device code sign-in
+  the Mac. Built on reel-24 (2026-12-03): the key lives in `~/.config/elevenlabs/key` (chmod 600) or
+  `$ELEVENLABS_API_KEY`, read by `tools/eleven_key.py` (`headers()`, `curl_config()` for `curl -K -`); Scribe uses it.
+  Being signed in on the website is not enough: he must create an API key. Save it with a hidden `read -s` script
+  run in a Terminal panel tab (a `!` command in the message box can't take typed input). His first paste went in
+  twice (102 chars, "Invalid API key"): a real key is `sk_` + 48 chars. A key without user_read gets 401 on
+  /v1/user/subscription but works for Scribe and Music, so test with the real call. [r24] Codex: the account has device code sign-in
   off, so use plain `codex login` (browser). Tools installed to `~/.local/bin` (codex, yt-dlp, ffmpeg from
-  imageio-ffmpeg) and `mlx-whisper`. The gh account signed in here (seraphae-frogg) could not push on reel-18; on reel-20 (2026-11-29) `git push` worked. [r18][r20]
+  imageio-ffmpeg; there is no ffprobe, use `ffmpeg -i`) and `mlx-whisper`. The gh account signed in here (seraphae-frogg) could not push on reel-18; on reel-20 (2026-11-29) `git push` worked. [r18][r20]
 
 - **Timing from Whisper on a cut is not enough (reel-20).** Whisper on the cut put "Meh" 0.3 s early and a lone "a"
   before a cut (a one-word caption). Time rows and title words from speech runs measured on the source WAV, mapped
@@ -1411,3 +1450,22 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **[reel-23] Red "10 YEARS YOUNGER" came out in a black box in preview 1:** the photo detector took red type for a
   photo. Before any preview of a recolour, check a full-res frame of every graphic type (red type, cards, photos,
   bars), not just a few sample frames.
+
+- **reel-25 (2026-12-04): cut-out over a graphic ("he pops in front of the panel").** Footage full screen, graphic
+  over the top, him composited on top. Mistakes that made it "bad in places": rembg run on a thin crop loses his
+  hair against a dark gym (always matte the whole frame, then crop); a wide matting band smears arms (use the
+  closed-form band only around MediaPipe's hair class, keep rembg's sharp edge elsewhere); lone fists, bags and
+  machine bits floated over the panel (pop out only when his head crosses the panel edge, keep the component with
+  his head, drop islands, kill the machine's yellow stripes). Re-estimate foreground colours (pymatting) so no gym
+  halo stays in the hair. Code: `projects/reel-25/work/matte.py`, `frame()` in `projects/reel-25/work/body_scene.py`.
+- **reel-25 (2026-12-05): captions "too low" and "never on my biceps and forearms".** One fixed caption height can't
+  work in gym clips where the arms swing through the frame. Place each caption line on its own: sample 5 frames
+  across its time on screen, mask skin with MediaPipe (hair + body skin + face, dilated 31 px, in screen coordinates
+  with any split push), and pick the y nearest 1300 whose box touches no skin (52 px font if 62 doesn't fit). When
+  the arms block everything, put the line in the graphic panel's empty paper or on the divider, travelling and
+  fading with the panel. Code: `projects/reel-25/work/caption_place.py` -> `cap_y.json`, `caption()` in `body_scene.py`.
+
+
+- **Exercise clips show at least one full rep** (reel-25, 2026-12-05): he called a pec deck clip that cut from squeeze to stretch "abrupt". Pick the window from a 6 fps strip of the raw clip so it runs stretch -> squeeze -> stretch (his fly reps take about 2.1 s). If the slot is shorter than one rep, ask to lengthen it rather than cut mid-rep.
+- **Series band** (reel-25): slim 200 px paper band on top for the whole reel ("BULKING SERIES" left, red "DAY 62" chip right), applied as a last pass (`projects/reel-25/work/band.py`, `apply_band.py`). Place captions in content coordinates (screen = y + 200), so the old screen 1300 becomes content 1100. Drop any in-video day pill so it doesn't repeat.
+- **Music level with his own track** (reel-25, 2026-12-05): with a song he picks, he wants the music clearly audible, not buried. Voice about 13 dB over the music while he talks (not 18), about 5 dB more in the pauses. Instrumental versions of a song keep the same arrangement but can sit about 0.1 s later in the file: find the offset by cross-correlating the bass envelopes and move every edit point by it. Code: `projects/reel-25/work/music_v8.py`.

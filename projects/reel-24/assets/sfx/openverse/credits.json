@@ -1,0 +1,392 @@
+{
+  "whoosh-01": {
+    "openverse_id": "f1dc6045-7965-41de-87f8-4731d2583fd2",
+    "title": "Swosh swoosh whoosh air sound, free, high quality",
+    "creator": "qubodup",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/qubodup/sounds/60026",
+    "attribution": "\"Swosh swoosh whoosh air sound, free, high quality\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/whoosh-01.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/whoosh-01.wav"
+    },
+    "measure": {
+      "length_s": 0.49,
+      "sound_s": 0.48,
+      "peak_dbfs": -7.3,
+      "loudness_db": -22.4,
+      "attack_ms": 70,
+      "peak_at_s": 0.07,
+      "tail_ms": 400,
+      "brightness_hz": 2071,
+      "tone": "mid",
+      "low_end": 0.05,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  },
+  "whoosh-02": {
+    "openverse_id": "b7ae7822-8ec5-4a82-b6f8-d539b51caa61",
+    "title": "Swipe Whoosh",
+    "creator": "qubodup",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/qubodup/sounds/60007",
+    "attribution": "\"Swipe Whoosh\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/whoosh-02.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/whoosh-02.wav"
+    },
+    "measure": {
+      "length_s": 0.448,
+      "sound_s": 0.27,
+      "peak_dbfs": -0.3,
+      "loudness_db": -18.6,
+      "attack_ms": 50,
+      "peak_at_s": 0.05,
+      "tail_ms": 210,
+      "brightness_hz": 1860,
+      "tone": "mid",
+      "low_end": 0.08,
+      "hits": 1,
+      "shape": "hit"
+    }
+  },
+  "whoosh-03": {
+    "openverse_id": "edf585a5-7c4f-48ac-9587-49d492c86de8",
+    "title": "Melee Combat Whoosh",
+    "creator": "EminYILDIRIM",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/EminYILDIRIM/sounds/539172",
+    "attribution": "\"Melee Combat Whoosh\" by EminYILDIRIM is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/whoosh-03.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/whoosh-03.wav"
+    },
+    "measure": {
+      "length_s": 0.8,
+      "sound_s": 0.62,
+      "peak_dbfs": -6.4,
+      "loudness_db": -25.0,
+      "attack_ms": 50,
+      "peak_at_s": 0.06,
+      "tail_ms": 560,
+      "brightness_hz": 1520,
+      "tone": "mid",
+      "low_end": 0.46,
+      "hits": 2,
+      "shape": "hit"
+    }
+  },
+  "whoosh-04": {
+    "openverse_id": "416a411f-c8e5-4279-a985-466c19f21794",
+    "title": "13th Whoosh Swing Sound",
+    "creator": "qubodup",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/qubodup/sounds/60000",
+    "attribution": "\"13th Whoosh Swing Sound\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/whoosh-04.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/whoosh-04.wav"
+    },
+    "measure": {
+      "length_s": 0.522,
+      "sound_s": 0.42,
+      "peak_dbfs": -0.3,
+      "loudness_db": -17.9,
+      "attack_ms": 100,
+      "peak_at_s": 0.11,
+      "tail_ms": 310,
+      "brightness_hz": 2071,
+      "tone": "mid",
+      "low_end": 0.33,
+      "hits": 2,
+      "shape": "swoosh"
+    }
+  },
+  "swish-01": {
+    "openverse_id": "79e34036-4bde-4bd7-81ce-7653582872ce",
+    "title": "Knife Swish 1.wav",
+    "creator": "jawbutch",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/jawbutch/sounds/344403",
+    "attribution": "\"Knife Swish 1.wav\" by jawbutch is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/swish-01.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/swish-01.wav"
+    },
+    "measure": {
+      "length_s": 0.961,
+      "sound_s": 0.07,
+      "peak_dbfs": -15.2,
+      "loudness_db": -25.8,
+      "attack_ms": 30,
+      "peak_at_s": 0.39,
+      "tail_ms": 30,
+      "brightness_hz": 1940,
+      "tone": "mid",
+      "low_end": 0.5,
+      "hits": 1,
+      "shape": "hit"
+    }
+  },
+  "swish-02": {
+    "openverse_id": "2aeffeb3-a80d-43a4-9e49-3360e75b8ab3",
+    "title": "Knife Swish 2.wav",
+    "creator": "jawbutch",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/jawbutch/sounds/344408",
+    "attribution": "\"Knife Swish 2.wav\" by jawbutch is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/swish-02.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/swish-02.wav"
+    },
+    "measure": {
+      "length_s": 0.588,
+      "sound_s": 0.06,
+      "peak_dbfs": -16.9,
+      "loudness_db": -27.8,
+      "attack_ms": 20,
+      "peak_at_s": 0.17,
+      "tail_ms": 30,
+      "brightness_hz": 1022,
+      "tone": "dark",
+      "low_end": 0.69,
+      "hits": 1,
+      "shape": "hit"
+    }
+  },
+  "swish-03": {
+    "openverse_id": "ca936844-d958-44fe-86ff-2f0d9f20019a",
+    "title": "swish Bamboo pole w insect net 12.wav",
+    "creator": "ra_gun",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/ra_gun/sounds/75544",
+    "attribution": "\"swish Bamboo pole w insect net 12.wav\" by ra_gun is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/swish-03.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/swish-03.wav"
+    },
+    "measure": {
+      "length_s": 0.434,
+      "sound_s": 0.39,
+      "peak_dbfs": -3.5,
+      "loudness_db": -21.4,
+      "attack_ms": 140,
+      "peak_at_s": 0.17,
+      "tail_ms": 240,
+      "brightness_hz": 5790,
+      "tone": "bright",
+      "low_end": 0.32,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  },
+  "hit-01": {
+    "openverse_id": "f29163f7-cbc2-45e2-a266-ede2fd6f4ad0",
+    "title": "Shield Bash Impact",
+    "creator": "Hybrid_V",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/Hybrid_V/sounds/319590",
+    "attribution": "\"Shield Bash Impact\" by Hybrid_V is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/hit-01.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/hit-01.wav"
+    },
+    "measure": {
+      "length_s": 0.899,
+      "sound_s": 0.62,
+      "peak_dbfs": 0.8,
+      "loudness_db": -10.9,
+      "attack_ms": 150,
+      "peak_at_s": 0.16,
+      "tail_ms": 460,
+      "brightness_hz": 3883,
+      "tone": "mid",
+      "low_end": 0.22,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  },
+  "hit-02": {
+    "openverse_id": "117fb482-12a0-4cdc-ae0a-30725a77ce5f",
+    "title": "Impact-LeatherBelt-001.wav",
+    "creator": "DWOBoyle",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/DWOBoyle/sounds/144266",
+    "attribution": "\"Impact-LeatherBelt-001.wav\" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/hit-02.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/hit-02.wav"
+    },
+    "measure": {
+      "length_s": 0.461,
+      "sound_s": 0.36,
+      "peak_dbfs": -3.4,
+      "loudness_db": -21.0,
+      "attack_ms": 90,
+      "peak_at_s": 0.1,
+      "tail_ms": 260,
+      "brightness_hz": 3654,
+      "tone": "mid",
+      "low_end": 0.2,
+      "hits": 2,
+      "shape": "swoosh"
+    }
+  },
+  "hit-03": {
+    "openverse_id": "4c99d7d3-4987-46f3-9637-bfd9b4cc66b9",
+    "title": "BOOM IMPACT 2",
+    "creator": "XHALE303",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/XHALE303/sounds/535592",
+    "attribution": "\"BOOM IMPACT 2\" by XHALE303 is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/hit-03.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/hit-03.wav"
+    },
+    "measure": {
+      "length_s": 1.997,
+      "sound_s": 1.78,
+      "peak_dbfs": -1.0,
+      "loudness_db": -16.7,
+      "attack_ms": 290,
+      "peak_at_s": 0.29,
+      "tail_ms": 1480,
+      "brightness_hz": 616,
+      "tone": "dark",
+      "low_end": 0.41,
+      "hits": 2,
+      "shape": "swoosh"
+    }
+  },
+  "thud-01": {
+    "openverse_id": "83d8d8a1-3c30-44b2-817a-2120898c7c51",
+    "title": "thud bassy bump2.aiff",
+    "creator": "kyles",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/kyles/sounds/51816",
+    "attribution": "\"thud bassy bump2.aiff\" by kyles is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/thud-01.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/thud-01.wav"
+    },
+    "measure": {
+      "length_s": 1.335,
+      "sound_s": 0.82,
+      "peak_dbfs": 0.1,
+      "loudness_db": -11.0,
+      "attack_ms": 630,
+      "peak_at_s": 0.64,
+      "tail_ms": 180,
+      "brightness_hz": 1362,
+      "tone": "mid",
+      "low_end": 0.47,
+      "hits": 2,
+      "shape": "swell"
+    }
+  },
+  "thud-02": {
+    "openverse_id": "ac6f066e-ecd9-4b40-a82d-696a7dc4ad65",
+    "title": "Stick Hitting a Dreadlock (Small thud)",
+    "creator": "Rudmer_Rotteveel",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/Rudmer_Rotteveel/sounds/330997",
+    "attribution": "\"Stick Hitting a Dreadlock (Small thud)\" by Rudmer_Rotteveel is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/thud-02.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/thud-02.wav"
+    },
+    "measure": {
+      "length_s": 0.407,
+      "sound_s": 0.14,
+      "peak_dbfs": -0.8,
+      "loudness_db": -22.1,
+      "attack_ms": 40,
+      "peak_at_s": 0.11,
+      "tail_ms": 90,
+      "brightness_hz": 1569,
+      "tone": "mid",
+      "low_end": 0.22,
+      "hits": 1,
+      "shape": "hit"
+    }
+  },
+  "thud-03": {
+    "openverse_id": "b9bc72e9-0f8a-41c3-aa7d-f1b69577966b",
+    "title": "Light Body thud (on clothing)",
+    "creator": "JonasTisell",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/JonasTisell/sounds/496187",
+    "attribution": "\"Light Body thud (on clothing)\" by JonasTisell is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-24/assets/sfx/openverse/orig/thud-03.mp3",
+      "wav": "projects/reel-24/assets/sfx/openverse/thud-03.wav"
+    },
+    "measure": {
+      "length_s": 0.325,
+      "sound_s": 0.21,
+      "peak_dbfs": -7.4,
+      "loudness_db": -27.4,
+      "attack_ms": 60,
+      "peak_at_s": 0.07,
+      "tail_ms": 140,
+      "brightness_hz": 2231,
+      "tone": "mid",
+      "low_end": 0.25,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  }
+}

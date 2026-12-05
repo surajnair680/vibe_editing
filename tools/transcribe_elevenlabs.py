@@ -8,7 +8,8 @@ Drop-in replacement for the skill's vibe/transcribe.py. Writes the same files:
     python3 tools/transcribe_elevenlabs.py raw/take1.mp4 -o work/words.json
     python3 tools/transcribe_elevenlabs.py raw/take1.mp4 --lang en
 
-The xi-api-key header is added by the environment's network secret, so no key is needed here.
+Cloud: the xi-api-key header is added by the environment's network secret. Local Mac: the key is read from
+$ELEVENLABS_API_KEY or ~/.config/elevenlabs/key (tools/eleven_key.py).
 """
 
 import argparse
@@ -18,6 +19,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from eleven_key import curl_config  # noqa: E402
 
 API = "https://api.elevenlabs.io/v1/speech-to-text"
 
@@ -39,13 +43,13 @@ def main():
         audio = Path(tmp) / "audio.mp3"
         subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", a.media,
                         "-vn", "-ac", "1", "-ar", "16000", "-b:a", "64k", str(audio)], check=True)
-        cmd = ["curl", "-sS", "--fail-with-body", "-X", "POST", API,
+        cmd = ["curl", "-K", "-", "-sS", "--fail-with-body", "-X", "POST", API,
                "-F", f"model_id={a.model}", "-F", "timestamps_granularity=word",
                "-F", "tag_audio_events=false", "-F", f"file=@{audio}"]
         if a.lang:
             cmd += ["-F", f"language_code={a.lang}"]
         print("sending audio to ElevenLabs Scribe ...")
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        r = subprocess.run(cmd, input=curl_config(), capture_output=True, text=True)
         if r.returncode != 0:
             sys.exit(f"Scribe request failed: {r.stdout or r.stderr}")
         data = json.loads(r.stdout)
