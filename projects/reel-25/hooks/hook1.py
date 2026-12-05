@@ -35,7 +35,7 @@ def top_half(t):
     cx,cy=w*472/941,h*857/1672                    # frame centre
     M=np.float32([[s,0,W/2-cx*s],[0,s,345-cy*s]])
     return cv2.warpAffine(d,M,(W,MID),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE).astype(np.uint8)
-CAP_LOW=1560
+CAP_TOP=62; CAP_LOW=1480   # content y, under his fists; the top band pushes the frame 200 px down (screen 1620)
 CROP1=130   # source row shown at the divider while split
 def font(s): return ImageFont.truetype(B,s)
 def label_box(d,x,y,text,size,fg,bg,a,rad=10):
@@ -44,6 +44,12 @@ def label_box(d,x,y,text,size,fg,bg,a,rad=10):
     x=x+off; al=int(255*ease(a))
     d.rounded_rectangle((x,y,x+tw+36,y+size*1.55),radius=rad,fill=bg+(al,))
     d.text((x+18,y+size*0.77),text,font=f,fill=fg+(al,),anchor='lm')
+def stack_label(d,cx,cy,top,big,fg,bg):
+    f1,f2=font(34),font(54); w=max(d.textlength(top,font=f1),d.textlength(big,font=f2))+44
+    h=44+66+18
+    d.rounded_rectangle((cx-w/2,cy-h/2,cx+w/2,cy+h/2),radius=18,fill=bg+(235,))
+    d.text((cx,cy-h/2+12+22),top,font=f1,fill=fg+(200,),anchor='mm')
+    d.text((cx,cy-h/2+44+33+4),big,font=f2,fill=fg+(255,),anchor='mm')
 def caption(d,t):
     cur=None
     for i,(s,txt) in enumerate(CAPS):
@@ -51,7 +57,7 @@ def caption(d,t):
     if not cur: return
     s,txt=cur; f=font(62); words=txt.split(' ')
     red = txt.startswith('life')
-    tw=d.textlength(txt,font=f); x=(W-tw)/2; y=MID+(CAP_LOW-MID)*eio((t-T_LEKIN)/0.3)   # off the arms once full screen
+    tw=d.textlength(txt,font=f); x=(W-tw)/2; y=MID if t<T_LEKIN else CAP_TOP   # once full screen: just under the top band, above his hair (his hands drop to the bottom)
     if t>=T_CUT: y=H/2                     # clip 2: captions centred on screen
     # words appear one by one across the group's span (0.12 s apart), slide 24 px from right
     for k,wd in enumerate(words):
@@ -86,12 +92,11 @@ def frame(t):
         M=np.float32([[s,0,W/2-cx*s],[0,s,H/2-cy*s]])
         out=cv2.warpAffine(src,M,(W,H),flags=cv2.INTER_LINEAR)
     im=Image.fromarray(out).convert('RGBA'); ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
-    if t<T_LEKIN+0.6:
+    if t<T_LEKIN+0.6:                     # on screen from frame 1, left of the certificate; rides up with the panel
         yshift=-MID*eio((t-T_LEKIN)/0.6)
-        label_box(d,(W-500)/2,12+yshift,'Degree = 4 years',56,(20,20,20),(255,255,255),(t-T_DEG)/0.35)
-    if T_BODY<=t<T_CUT:
-        bw=d.textlength('Body = 0.33 years',font=font(40))+36
-        label_box(d,(W-bw)/2,740,'Body = 0.33 years',40,(255,255,255),RED,(t-T_BODY)/0.35,rad=40)
+        stack_label(d,181,444+yshift,'DEGREE','4 years',(20,20,20),(255,255,255))
+    if t<T_CUT:                           # on screen from frame 1, left of his head
+        stack_label(d,175,800-(MID-CROP1)*eio((t-T_LEKIN)/0.6),'BODY','0.33 years',(255,255,255),RED)   # follows his head up
     caption(d,t)
     return np.array(Image.alpha_composite(im,ov).convert('RGB'))
 if __name__=='__main__':

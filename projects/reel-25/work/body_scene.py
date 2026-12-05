@@ -5,6 +5,7 @@ python3 body_scene.py stills | render"""
 import sys,os,json,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 P='/home/user/vibe_editing/projects/reel-25/'; sys.path.insert(0,P+'work'); from grade import hdr
+INTRO_PILL=False
 W,H,FPS=1080,1920,30; T0=11.4; END=85.72; MID=620; CAP_LOW=1560
 B='/usr/share/fonts/opentype/inter/Inter-Bold.otf'; RED=(200,40,40); INK=(28,28,28); PAPER=(228,228,226)
 def font(s): return ImageFont.truetype(B,s)
@@ -219,7 +220,7 @@ def series_title(im,t):
                 c=Image.new('RGBA',(W_,H_),col+(0,)); c.putalpha(m.point(lambda v:int(v*u))); lay.alpha_composite(c)
                 s_=Image.new('RGBA',(W_,H_),(0,0,0,0)); s_.putalpha(m.point(lambda v:int(v*u*0.85))); sh.alpha_composite(s_)
             x+=wd+sp
-    u=ease((t-T_DAY+0.04)/0.3)                       # the "EPISODE 1" pill of the series, here "DAY 62"
+    u=ease((t-T_DAY+0.04)/0.3) if INTRO_PILL else 0   # the "EPISODE 1" pill; off since the top band already shows DAY 62
     if u>0:
         d=ImageDraw.Draw(lay); f=xb(34); tw=d.textlength('DAY 62',font=f); by=312+(1-u)*14
         box=Image.new('RGBA',(W_,H_),(0,0,0,0)); bd=ImageDraw.Draw(box)

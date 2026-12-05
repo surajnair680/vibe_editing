@@ -7,7 +7,7 @@ sys.path.insert(0, '/home/user/vibe_editing/projects/reel-25/work')
 import body_scene as b
 from matte import classes
 from PIL import Image, ImageDraw
-PREF = 1300; LO, HI = 60, 1580; STEP = 10; BOX = 48            # caption centre range, half box height
+PREF = 1100; LO, HI = 60, 1390; STEP = 10; BOX = 48   # content coords under the 200 px band: screen = y + 200            # caption centre range, half box height
 f = b.font(62); d = ImageDraw.Draw(Image.new('L', (8, 8)))
 out = {}; prev = PREF
 for i, gr in enumerate(b.GROUPS):
@@ -35,9 +35,9 @@ for i, gr in enumerate(b.GROUPS):
         col = rows[:, x0:x1].sum(1); bx = int(BOX * size / 62)
         for y in sorted(set(range(LO, HI + 1, STEP)) | ({div} if div else set())):
             if y != div and not (y + bx < top - 8 or y - bx > top + 80): continue
-            if top == 0 and y < 280: continue                                         # clear of the top UI on full-screen shots
+            if top == 0 and y < 80: continue                                         # clear of the top UI on full-screen shots
             ov = col[y + bx] - col[y - bx]
-            cost = ov * 50 + (600 if y == div else 900 if y < top else abs(y - PREF) * 3) + max(0, y - 1480) * 10 + (0 if size == 62 else 400) + abs(y - prev)
+            cost = ov * 50 + (600 if y == div else 900 if y < top else abs(y - PREF) * 3) + max(0, y - 1300) * 10 + (0 if size == 62 else 400) + abs(y - prev)
             if best is None or cost < best[0]: best = (cost, y, ov, size)
     out[i] = [best[1], best[3]]; prev = best[1]
     print(i, txt[:30], best[1], best[3], int(best[2]))
