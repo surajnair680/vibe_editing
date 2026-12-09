@@ -8,10 +8,10 @@ W, H, FPS = 1080, 1920, 30
 CARD = f"{ROOT}/raw/salman_cut.mp4"
 # edit list in frames: (clip, first source frame, length). Sync measured from his audio bleeding into the
 # reaction mic (envelope correlation): his video starts at react1 9.34 s (frame 280); react2 frame 0 = his 2.66 s.
-EDIT = [("react1", 0, 30),      # 0.0-1.0 s: camera pull-out (visual hook), settles at frame 28
+EDIT = [("react1", 0, 18),      # 0.0-0.6 s: camera pull-out (visual hook); v2: cut as the camera lands (his note: no delay)
         ("react1", 280, 80),    # 1.0-3.67 s: his video starts playing (turn to press play, 6.5-9.3 s, cut)
         ("react2", 0, 190)]     # 3.67-10.0 s: the stare, until "6 to 8 reps"
-CARD_START = 30                 # edit frame where his video (card frame 0) starts
+CARD_START = 18                 # edit frame where his video (card frame 0) starts
 TOTAL = sum(e[2] for e in EDIT)
 
 

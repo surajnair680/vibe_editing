@@ -13,12 +13,12 @@ import scene
 
 FPS = 30
 BEATS = [  # id, first edit frame, end frame (exclusive), what happens
-    ("B1", 0, 30, "Hook: he pulls the camera out"),
-    ("B2", 30, 110, "Salman starts, card glides in: '12 se 15 reps effective nahi hai'"),
-    ("B3", 110, 225, "'10 se 12 reps thoda bahut farak mil jayega'"),
-    ("B4", 225, 300, "'lekin optimum level is 6 to 8 reps'"),
+    ("B1", 0, 18, "Hook: he pulls the camera out"),
+    ("B2", 18, 98, "Salman starts, card glides in: '12 se 15 reps effective nahi hai'"),
+    ("B3", 98, 213, "'10 se 12 reps thoda bahut farak mil jayega'"),
+    ("B4", 213, 288, "'lekin optimum level is 6 to 8 reps'"),
 ]
-SALMAN_AT = 1.0            # edit time where his video starts
+SALMAN_AT = 0.6            # edit time where his video starts
 SRC_R2 = 12.0              # react2 starts here in the joined source (react1 is 360 frames)
 
 
@@ -94,13 +94,13 @@ def timeline():
             {"id": bid, "label": bid, "start": a / FPS, "end": b / FPS, "anchor": "edit", "detail": d}
             for bid, a, b, d in BEATS]},
         {"id": "graphics", "label": "Graphics", "items": [
-            {"id": "card", "label": "Salman card", "start": SALMAN_AT, "end": 10.0, "anchor": "edit",
+            {"id": "card", "label": "Salman card", "start": SALMAN_AT, "end": 9.6, "anchor": "edit",
              "detail": "his clip 0:00-0:09 in a tilted card top right, behind him, glides in over 0.3 s"},
-            {"id": "hook", "label": "Hook box", "start": 0, "end": 10.0, "anchor": "edit",
+            {"id": "hook", "label": "Hook box", "start": 0, "end": 9.6, "anchor": "edit",
              "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"}]},
         {"id": "audio", "label": "Audio", "items": [
             {"id": "room", "label": "room", "start": 0, "end": SALMAN_AT, "anchor": "edit", "detail": "his clip's own sound"},
-            {"id": "salman", "label": "Salman audio", "start": SALMAN_AT, "end": 10.0, "anchor": "edit",
+            {"id": "salman", "label": "Salman audio", "start": SALMAN_AT, "end": 9.6, "anchor": "edit",
              "detail": "clean audio from his clip, synced"}]}]})
     print("timeline inputs written")
 

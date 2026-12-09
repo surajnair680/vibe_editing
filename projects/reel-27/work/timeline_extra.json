@@ -8,31 +8,31 @@
      "id": "B1",
      "label": "B1",
      "start": 0.0,
-     "end": 1.0,
+     "end": 0.6,
      "anchor": "edit",
      "detail": "Hook: he pulls the camera out"
     },
     {
      "id": "B2",
      "label": "B2",
-     "start": 1.0,
-     "end": 3.6666666666666665,
+     "start": 0.6,
+     "end": 3.2666666666666666,
      "anchor": "edit",
      "detail": "Salman starts, card glides in: '12 se 15 reps effective nahi hai'"
     },
     {
      "id": "B3",
      "label": "B3",
-     "start": 3.6666666666666665,
-     "end": 7.5,
+     "start": 3.2666666666666666,
+     "end": 7.1,
      "anchor": "edit",
      "detail": "'10 se 12 reps thoda bahut farak mil jayega'"
     },
     {
      "id": "B4",
      "label": "B4",
-     "start": 7.5,
-     "end": 10.0,
+     "start": 7.1,
+     "end": 9.6,
      "anchor": "edit",
      "detail": "'lekin optimum level is 6 to 8 reps'"
     }
@@ -45,8 +45,8 @@
     {
      "id": "card",
      "label": "Salman card",
-     "start": 1.0,
-     "end": 10.0,
+     "start": 0.6,
+     "end": 9.6,
      "anchor": "edit",
      "detail": "his clip 0:00-0:09 in a tilted card top right, behind him, glides in over 0.3 s"
     },
@@ -54,7 +54,7 @@
      "id": "hook",
      "label": "Hook box",
      "start": 0,
-     "end": 10.0,
+     "end": 9.6,
      "anchor": "edit",
      "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"
     }
@@ -68,15 +68,15 @@
      "id": "room",
      "label": "room",
      "start": 0,
-     "end": 1.0,
+     "end": 0.6,
      "anchor": "edit",
      "detail": "his clip's own sound"
     },
     {
      "id": "salman",
      "label": "Salman audio",
-     "start": 1.0,
-     "end": 10.0,
+     "start": 0.6,
+     "end": 9.6,
      "anchor": "edit",
      "detail": "clean audio from his clip, synced"
     }
