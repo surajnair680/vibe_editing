@@ -77,22 +77,30 @@ def join(res):
 
 
 def timeline():
+    END = BEATS[-1][2] / FPS
     """Joined source = react1 (0-12 s) + react2 (12-20.37 s); Salman's clean audio sits where it played in the room."""
     W = lambda p, o: json.dump(o, open(f"{ROOT}/work/{p}", "w"), indent=1, ensure_ascii=False)
     segs = []
     for clip, f0, n in scene.EDIT:
         off = 0 if clip == "react1" else SRC_R2
         segs.append({"src_in": off + f0 / FPS, "src_out": off + (f0 + n) / FPS, "text": clip})
+    SRC_C = SRC_R2 + 250 / FPS                  # context clip starts here in the joined source
+    c0, cn = scene.CONTEXT
+    segs.append({"src_in": SRC_C + c0 / FPS, "src_out": SRC_C + (c0 + cn) / FPS, "text": "Bhai, context kaha hai?"})
     W("cut_plan.json", {"fps": FPS, "segments": segs})
-    W("parts.json", {"parts": ["raw/react1.mp4", "raw/react2.mp4"], "offsets": [0, SRC_R2], "length": SRC_R2 + 250 / FPS})
-    sr = 48000; L = int((SRC_R2 + 250 / FPS) * sr); y = np.zeros(L)
+    W("parts.json", {"parts": ["raw/react1.mp4", "raw/react2.mp4", "raw/context.mp4"],
+                     "offsets": [0, SRC_R2, SRC_C], "length": SRC_C + 82 / FPS})
+    sr = 48000; L = int(SRC_C * sr); y = np.zeros(L)
     r1 = wav(f"{ROOT}/raw/react1.mp4"); s0 = int(280 / FPS * sr); y[:s0] = r1[:s0]
     sal = wav(f"{ROOT}/raw/salman_cut.mp4"); y[s0:s0 + len(sal)] = sal[: L - s0]
     r2 = wav(f"{ROOT}/raw/react2.mp4"); e = s0 + len(sal); k = e - int(SRC_R2 * sr); y[e:] = r2[k:k + L - e]
+    ctx = wav(f"{ROOT}/raw/context.mp4"); y = np.concatenate([y, ctx[: int(82 / FPS * sr)]])
     sf.write(f"{ROOT}/work/audio/full_iso.wav", y, sr)
     words = json.load(open(f"{ROOT}/work/transcripts/salman_words.json"))
+    cw = json.load(open(f"{ROOT}/work/transcripts/context/words.json"))
     W("words_full.json", [{"w": w["w"], "s": w["s"] + 280 / FPS, "e": w["e"] + 280 / FPS} for w in words
-                          if w["w"].strip() and w["s"] < 9.0])
+                          if w["w"].strip() and w["s"] < 9.0] +
+      [{"w": w["w"], "s": w["s"] + SRC_C, "e": w["e"] + SRC_C} for w in cw if w["w"].strip()])
     W("timeline_extra.json", {"tracks": [
         {"id": "beats", "label": "Beats", "items": [
             {"id": bid, "label": bid, "start": a / FPS, "end": b / FPS, "anchor": "edit", "detail": d}
@@ -100,12 +108,14 @@ def timeline():
         {"id": "graphics", "label": "Graphics", "items": [
             {"id": "card", "label": "Salman card", "start": SALMAN_AT, "end": 9.6, "anchor": "edit",
              "detail": "his clip 0:00-0:09 in a tilted card top right, behind him, glides in over 0.3 s"},
-            {"id": "hook", "label": "Hook box", "start": 0, "end": 9.6, "anchor": "edit",
+            {"id": "hook", "label": "Hook box", "start": 0, "end": END, "anchor": "edit",
              "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"}]},
         {"id": "audio", "label": "Audio", "items": [
             {"id": "room", "label": "room", "start": 0, "end": SALMAN_AT, "anchor": "edit", "detail": "his clip's own sound"},
             {"id": "salman", "label": "Salman audio", "start": SALMAN_AT, "end": 9.6, "anchor": "edit",
-             "detail": "clean audio from his clip, synced"}]}]})
+             "detail": "clean audio from his clip, synced"},
+            {"id": "ctx", "label": "his voice", "start": 9.6, "end": END, "anchor": "edit",
+             "detail": "'Bhai, context kaha hai?' from his clip"}]}]})
     print("timeline inputs written")
 
 

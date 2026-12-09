@@ -35,6 +35,14 @@
      "end": 9.6,
      "anchor": "edit",
      "detail": "'lekin optimum level is 6 to 8 reps'"
+    },
+    {
+     "id": "B5",
+     "label": "B5",
+     "start": 9.6,
+     "end": 11.366666666666667,
+     "anchor": "edit",
+     "detail": "His reply: 'Bhai, context kaha hai?'"
     }
    ]
   },
@@ -54,7 +62,7 @@
      "id": "hook",
      "label": "Hook box",
      "start": 0,
-     "end": 9.6,
+     "end": 11.366666666666667,
      "anchor": "edit",
      "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"
     }
@@ -79,6 +87,14 @@
      "end": 9.6,
      "anchor": "edit",
      "detail": "clean audio from his clip, synced"
+    },
+    {
+     "id": "ctx",
+     "label": "his voice",
+     "start": 9.6,
+     "end": 11.366666666666667,
+     "anchor": "edit",
+     "detail": "'Bhai, context kaha hai?' from his clip"
     }
    ]
   }
