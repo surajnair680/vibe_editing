@@ -43,6 +43,230 @@
      "end": 11.366666666666667,
      "anchor": "edit",
      "detail": "His reply: 'Bhai, context kaha hai?'"
+    },
+    {
+     "id": "B6",
+     "label": "B6",
+     "start": 11.366666666666667,
+     "end": 14.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 5 from 2.00 s: home, shirtless back (first second of the clip is blurry phone set-up)"
+    },
+    {
+     "id": "B7",
+     "label": "B7",
+     "start": 14.366666666666667,
+     "end": 17.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 6 from 4.50 s: shirt on"
+    },
+    {
+     "id": "B8",
+     "label": "B8",
+     "start": 17.366666666666667,
+     "end": 18.866666666666667,
+     "anchor": "edit",
+     "detail": "clip 7 from 0.00 s: turns to leave (cut before he walks to the phone)"
+    },
+    {
+     "id": "B9",
+     "label": "B9",
+     "start": 18.866666666666667,
+     "end": 21.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 8 from 1.50 s: out the door"
+    },
+    {
+     "id": "B10",
+     "label": "B10",
+     "start": 21.366666666666667,
+     "end": 23.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 9 from 0.20 s: lift selfie with bag"
+    },
+    {
+     "id": "B11",
+     "label": "B11",
+     "start": 23.366666666666667,
+     "end": 26.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 19 from 0.50 s: sits down with the dumbbells (bystander legs cropped)"
+    },
+    {
+     "id": "B12",
+     "label": "B12",
+     "start": 26.366666666666667,
+     "end": 30.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 21 from 2.50 s: kick up, lie back"
+    },
+    {
+     "id": "B13",
+     "label": "B13",
+     "start": 30.366666666666667,
+     "end": 35.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 22 from 3.00 s: side reps"
+    },
+    {
+     "id": "B14",
+     "label": "B14",
+     "start": 35.86666666666667,
+     "end": 40.36666666666667,
+     "anchor": "edit",
+     "detail": "clip 23 from 4.00 s: last reps, sits up"
+    },
+    {
+     "id": "B15",
+     "label": "B15",
+     "start": 40.36666666666667,
+     "end": 42.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 10 from 8.00 s: front angle, getting set"
+    },
+    {
+     "id": "B16",
+     "label": "B16",
+     "start": 42.86666666666667,
+     "end": 46.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 11 from 3.50 s: kick up, pressing"
+    },
+    {
+     "id": "B17",
+     "label": "B17",
+     "start": 46.86666666666667,
+     "end": 50.36666666666667,
+     "anchor": "edit",
+     "detail": "clip 13 from 4.00 s: reps slowing"
+    },
+    {
+     "id": "B18",
+     "label": "B18",
+     "start": 50.36666666666667,
+     "end": 56.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 14 from 0.50 s: hardest last reps"
+    },
+    {
+     "id": "B19",
+     "label": "B19",
+     "start": 56.86666666666667,
+     "end": 59.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 16 from 2.00 s: next set"
+    },
+    {
+     "id": "B20",
+     "label": "B20",
+     "start": 59.86666666666667,
+     "end": 63.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 18 from 2.00 s: last reps, sits up"
+    },
+    {
+     "id": "B21",
+     "label": "B21",
+     "start": 63.86666666666667,
+     "end": 67.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 24 from 2.00 s: forearm close-up"
+    },
+    {
+     "id": "B22",
+     "label": "B22",
+     "start": 67.36666666666666,
+     "end": 72.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 1 from 5.00 s: mirror front flex"
+    },
+    {
+     "id": "B23",
+     "label": "B23",
+     "start": 72.36666666666666,
+     "end": 75.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 3 from 4.00 s: side turn"
+    },
+    {
+     "id": "B24",
+     "label": "B24",
+     "start": 75.36666666666666,
+     "end": 80.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 4 from 4.00 s: back double biceps"
+    },
+    {
+     "id": "B25",
+     "label": "B25",
+     "start": 80.36666666666666,
+     "end": 82.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 2 from 11.50 s: relaxes in the mirror"
+    },
+    {
+     "id": "B26",
+     "label": "B26",
+     "start": 82.36666666666666,
+     "end": 85.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 25 from 1.00 s: gym pan, after the workout"
+    },
+    {
+     "id": "B27",
+     "label": "B27",
+     "start": 85.36666666666666,
+     "end": 90.86666666666666,
+     "anchor": "edit",
+     "detail": "clip 26 from 4.50 s: birthday song (landscape: fitted on a blurred copy)"
+    },
+    {
+     "id": "B28",
+     "label": "B28",
+     "start": 90.86666666666666,
+     "end": 93.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 27 from 0.50 s: cake cutting (landscape)"
+    },
+    {
+     "id": "B29",
+     "label": "B29",
+     "start": 93.36666666666666,
+     "end": 95.86666666666666,
+     "anchor": "edit",
+     "detail": "clip 28 from 1.00 s: walking to the restaurant"
+    },
+    {
+     "id": "B30",
+     "label": "B30",
+     "start": 95.86666666666666,
+     "end": 100.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 29 from 3.50 s: restaurant, family"
+    },
+    {
+     "id": "B31",
+     "label": "B31",
+     "start": 100.36666666666666,
+     "end": 103.76666666666667,
+     "anchor": "edit",
+     "detail": "clip 30 from 2.00 s: table pan"
+    },
+    {
+     "id": "B32",
+     "label": "B32",
+     "start": 103.76666666666667,
+     "end": 106.26666666666667,
+     "anchor": "edit",
+     "detail": "clip 32 from 0.20 s: soup"
+    },
+    {
+     "id": "B33",
+     "label": "B33",
+     "start": 106.26666666666667,
+     "end": 109.53333333333333,
+     "anchor": "edit",
+     "detail": "clip 31 from 0.05 s: beer, last shot"
     }
    ]
   },
@@ -95,6 +319,14 @@
      "end": 11.366666666666667,
      "anchor": "edit",
      "detail": "'Bhai, context kaha hai?' from his clip"
+    },
+    {
+     "id": "voice",
+     "label": "voiceover",
+     "start": 11.366666666666667,
+     "end": 109.53333333333333,
+     "anchor": "edit",
+     "detail": "assets/audio/voice_clean.mp3 (cleaned take 2), unchanged; B-roll runs over it in vlog order"
     }
    ]
   }
