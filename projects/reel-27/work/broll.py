@@ -11,7 +11,6 @@ BROLL = [
     (7, 0.0, 1.5),   # turns to leave (cut before he walks to the phone)
     (8, 1.5, 2.5),   # out the door
     (9, 0.2, 2.0),   # lift selfie with bag
-    (25, 1.0, 3.0),  # gym pan
     (19, 0.5, 3.0),  # sits down with the dumbbells (bystander legs cropped)
     (21, 2.5, 4.0),  # kick up, lie back
     (22, 3.0, 5.5),  # side reps
@@ -27,9 +26,10 @@ BROLL = [
     (3, 4.0, 3.0),   # side turn
     (4, 4.0, 5.0),   # back double biceps
     (2, 11.5, 2.0),  # relaxes in the mirror
-    (28, 1.0, 2.5),  # walkway at night
+    (25, 1.0, 3.0),  # gym pan, after the workout
     (26, 4.5, 5.5),  # birthday song (landscape: fitted on a blurred copy)
     (27, 0.5, 2.5),  # cake cutting (landscape)
+    (28, 1.0, 2.5),  # walking to the restaurant
     (29, 3.5, 4.5),  # restaurant, family
     (30, 2.0, 3.4),  # table pan
     (32, 0.2, 2.5),  # soup
