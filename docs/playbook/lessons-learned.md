@@ -972,6 +972,16 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   a re-render: the first 679 frames copied from v1 (framemd5 identical), audio remixed. Keep a music level fixed
   when the length changes (measure its RMS over the approved length, not the new one), or the whole mix shifts. [r24]
 
+- **His ElevenLabs voice clone is `ieMhoNnQQsDsyJ5Xo8jX`** (he gave the ID; `/v1/voices` and `/v1/models` answer 401
+  here, so the ID has to come from him). Models that work with it: `eleven_multilingual_v2`, `eleven_v3` and
+  `eleven_v4` (v4 exists and is not in older notes; he asked for it). His plan allows `mp3_44100_128` only (192 is
+  Creator tier, answers 403). Hinglish: write Hindi words in Devanagari, English words in English. Each TTS line is
+  spliced in front of his real voice, loudness matched on active speech, so he judges the clone-to-real join.
+  Code: `projects/reel-25/work/make_hook_tts.py`, `splice_hook.py`. Ask before every paid generation. [reel-25]
+
+- **Captions and labels must never sit on his arms or physique (reel-25).** In a split, captions on the divider were fine, but when the bottom clip went full screen they stayed at mid-height and covered his biceps, and a label covered his hands. He caught it at once ("You literally hid my biceps"). When a layout changes, move captions and labels with it: below the hands or above the head. Check every still for text over arms, chest or abs, not just the face. Code: `projects/reel-25/hooks/hook1.py` (CAP_LOW).
+- **In a split screen his half must show his arms, not just his face (reel-25).** A 50/50 split cropped him to face and shoulders; he asked to be "more visible, especially my vascular biceps". Give him about two thirds (graphic on top at 620 px of 1920) and crop from the hair down past the forearms. `MID` in `projects/reel-25/hooks/hook1.py`.
+
 ## 8. Workflow and process
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
   turned into an `edit-like-<creator>` skill. Run `style-to-skill`: tools in `tools/style_study/` measure what a hand
@@ -1440,3 +1450,22 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **[reel-23] Red "10 YEARS YOUNGER" came out in a black box in preview 1:** the photo detector took red type for a
   photo. Before any preview of a recolour, check a full-res frame of every graphic type (red type, cards, photos,
   bars), not just a few sample frames.
+
+- **reel-25 (2026-12-04): cut-out over a graphic ("he pops in front of the panel").** Footage full screen, graphic
+  over the top, him composited on top. Mistakes that made it "bad in places": rembg run on a thin crop loses his
+  hair against a dark gym (always matte the whole frame, then crop); a wide matting band smears arms (use the
+  closed-form band only around MediaPipe's hair class, keep rembg's sharp edge elsewhere); lone fists, bags and
+  machine bits floated over the panel (pop out only when his head crosses the panel edge, keep the component with
+  his head, drop islands, kill the machine's yellow stripes). Re-estimate foreground colours (pymatting) so no gym
+  halo stays in the hair. Code: `projects/reel-25/work/matte.py`, `frame()` in `projects/reel-25/work/body_scene.py`.
+- **reel-25 (2026-12-05): captions "too low" and "never on my biceps and forearms".** One fixed caption height can't
+  work in gym clips where the arms swing through the frame. Place each caption line on its own: sample 5 frames
+  across its time on screen, mask skin with MediaPipe (hair + body skin + face, dilated 31 px, in screen coordinates
+  with any split push), and pick the y nearest 1300 whose box touches no skin (52 px font if 62 doesn't fit). When
+  the arms block everything, put the line in the graphic panel's empty paper or on the divider, travelling and
+  fading with the panel. Code: `projects/reel-25/work/caption_place.py` -> `cap_y.json`, `caption()` in `body_scene.py`.
+
+
+- **Exercise clips show at least one full rep** (reel-25, 2026-12-05): he called a pec deck clip that cut from squeeze to stretch "abrupt". Pick the window from a 6 fps strip of the raw clip so it runs stretch -> squeeze -> stretch (his fly reps take about 2.1 s). If the slot is shorter than one rep, ask to lengthen it rather than cut mid-rep.
+- **Series band** (reel-25): slim 200 px paper band on top for the whole reel ("BULKING SERIES" left, red "DAY 62" chip right), applied as a last pass (`projects/reel-25/work/band.py`, `apply_band.py`). Place captions in content coordinates (screen = y + 200), so the old screen 1300 becomes content 1100. Drop any in-video day pill so it doesn't repeat.
+- **Music level with his own track** (reel-25, 2026-12-05): with a song he picks, he wants the music clearly audible, not buried. Voice about 13 dB over the music while he talks (not 18), about 5 dB more in the pauses. Instrumental versions of a song keep the same arrangement but can sit about 0.1 s later in the file: find the offset by cross-correlating the bass envelopes and move every edit point by it. Code: `projects/reel-25/work/music_v8.py`.
