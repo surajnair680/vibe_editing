@@ -26,7 +26,7 @@ def source(fe):
 # him: scaled 1.1 and pushed left so the card has room on the right (bottom edge stays on the frame bottom)
 BG_SCALE, BG_X = 1.10, -150
 # card corners TL, TR, BR, BL: right edge a bit taller = turned slightly toward camera on the right
-QUAD = np.float32([[560, 380], [1040, 345], [1040, 1250], [560, 1225]])
+QUAD = np.float32([[420, 255], [1050, 225], [1050, 1355], [420, 1320]])   # v2: bigger card (was 480 px wide), high enough that his hair clears the "12-15 REPS" label
 HOOK = [("12-15 reps are ", "USELESS? "), ]
 
 
@@ -63,7 +63,7 @@ def _hook_layer():
     wa, wb = d.textlength(a, font=f), d.textlength(b, font=fb)
     ew = 76
     tw = wa + wb + 14 + ew
-    x0 = (W - tw) / 2; y0 = 175
+    x0 = (W - tw) / 2; y0 = 120
     pad_x, pad_y = 34, 26
     d.rounded_rectangle([x0 - pad_x, y0 - pad_y, x0 + tw + pad_x, y0 + 80 + pad_y], 26, fill=(255, 255, 255, 255))
     d.text((x0, y0), a, font=f, fill=(12, 12, 12, 255))
