@@ -11,6 +11,8 @@ CARD = f"{ROOT}/raw/salman_cut.mp4"
 EDIT = [("react1", 0, 18),      # 0.0-0.6 s: camera pull-out (visual hook); v2: cut as the camera lands (his note: no delay)
         ("react1", 280, 80),    # 1.0-3.67 s: his video starts playing (turn to press play, 6.5-9.3 s, cut)
         ("react2", 0, 190)]     # 3.67-10.0 s: the stare, until "6 to 8 reps"
+CONTEXT = (15, 53)              # "Bhai, context kaha hai?": raw/context.mp4 frames 15-67 (0.50-2.27 s; mic already up,
+                                #  voice decayed before he lowers it)
 CARD_START = 18                 # edit frame where his video (card frame 0) starts
 TOTAL = sum(e[2] for e in EDIT)
 
@@ -91,6 +93,14 @@ def _ease(x):
 def frame(t):
     global _HOOK
     fe = round(t * FPS)
+    react_end = sum(e[2] for e in EDIT)
+    if fe >= react_end:                     # context clip: him full screen, no card
+        if _HOOK is None: _HOOK = _hook_layer()
+        f = CONTEXT[0] + min(fe - react_end, CONTEXT[1] - 1)
+        out = _read(f"{ROOT}/raw/context.mp4", f / FPS).astype(np.float32)
+        hr, ha = _HOOK
+        out = out * (1 - ha[..., None]) + hr * 255 * ha[..., None]
+        return np.clip(out, 0, 255).astype(np.uint8)
     clip, f = source(fe)
     me = _read(f"{ROOT}/raw/{clip}.mp4", f / FPS)
     alpha = cv2.imread(f"{ROOT}/work/matte/{clip}/{f:05d}.png", 0).astype(np.float32) / 255

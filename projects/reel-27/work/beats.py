@@ -17,6 +17,7 @@ BEATS = [  # id, first edit frame, end frame (exclusive), what happens
     ("B2", 18, 98, "Salman starts, card glides in: '12 se 15 reps effective nahi hai'"),
     ("B3", 98, 213, "'10 se 12 reps thoda bahut farak mil jayega'"),
     ("B4", 213, 288, "'lekin optimum level is 6 to 8 reps'"),
+    ("B5", 288, 341, "His reply: 'Bhai, context kaha hai?'"),
 ]
 SALMAN_AT = 0.6            # edit time where his video starts
 SRC_R2 = 12.0              # react2 starts here in the joined source (react1 is 360 frames)
@@ -58,7 +59,10 @@ def mix(sr=48000):
     f = int(0.04 * sr); room[-f:] *= np.linspace(1, 0, f)
     y[: len(room)] += room
     sal = wav(f"{ROOT}/raw/salman_cut.mp4")
-    i = int(SALMAN_AT * sr); n = min(len(sal), len(y) - i); y[i:i + n] += sal[:n]
+    i = int(SALMAN_AT * sr); n = min(len(sal), int(288 / FPS * sr) - i); y[i:i + n] += sal[:n]
+    c = wav(f"{ROOT}/raw/context.mp4")[int(15 / FPS * sr): int(68 / FPS * sr)].copy()
+    g = int(0.01 * sr); c[:g] *= np.linspace(0, 1, g); c[-g:] *= np.linspace(1, 0, g)
+    i = int(288 / FPS * sr); y[i:i + len(c)] = c[: len(y) - i]
     out = f"{ROOT}/work/audio/reaction_mix.wav"; sf.write(out, y, sr); return out
 
 
