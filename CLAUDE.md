@@ -509,6 +509,10 @@ Learned on reel-25 (2026-12-04), bulking day 62 hooks:
 - **Text never covers his physique, not just his face:** when a split goes full screen, move captions and labels off
   the arms (below the hands or above the head). He caught captions over his biceps in the stills.
 
+Learned on reel-27 (2026-12-09), a rep range reaction reel:
+- **Reaction hooks: the other clip starts the moment his camera lands** (0.6 s, not 1.0): "Attention is money."
+  Render each beat to its own file so a note re-renders one beat only (`projects/reel-27/work/beats.py`).
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.

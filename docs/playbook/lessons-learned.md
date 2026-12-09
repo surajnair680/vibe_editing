@@ -432,6 +432,15 @@ Other docs and when to read them: `docs/README.md`.
   mid-task and says "if you don't understand, ask me questions": restate his layout idea in one line, then show one
   still instead of a long question list. "Make the low res preview" counts as his go for that preview.
 
+- **Reaction hooks: the reacted clip starts the moment his camera lands [reel-27].** "I dont want a delay. This is
+  short form content. Attention is money." A 1.0 s pull-out before the other creator's clip started was too long; cut
+  as the camera lands (0.6 s) and let the card arrive on the cut. His phone pull-out is the visual hook; the turn to
+  press play gets cut.
+- **Beat-by-beat renders for review [reel-27].** He wants a note on one beat to re-render only that beat ("the goal is
+  to be time efficient"). Render each beat to its own file (`projects/reel-27/work/beats.py`), join by stream copy,
+  keep mattes cached. Shortening an earlier beat needs no re-render of later beats when each beat's content is defined
+  in source frames and the overlay clock (card time) is relative to its own start.
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
@@ -548,6 +557,12 @@ Other docs and when to read them: `docs/README.md`.
   missing frame for many rounds. Count with `-c copy -f framemd5` (packets). For exact piece lengths, seek 1 s early
   and pick by index (`fps=25,trim=start_frame=25:end_frame=25+n,setpts=N/25/TB`), and split a piece that crosses a
   camera change into two inputs instead of `split` + `concat` in one graph. `projects/reel-24/work/make_cut.py`. [r24]
+
+- **Syncing a reaction to the clip he watched [reel-27]:** his phone mic picks up the other video faintly. Correlate
+  the 300-3000 Hz log envelope of each reaction clip against the clip's audio over lags in 10 ms steps (r 0.66-0.79);
+  confirm with matching word times from a forced-Hindi Scribe pass on the bleed. His split clips turned out to be one
+  continuous recording (react1 ends at 2.66 s of the clip, react2 starts there). Code: `timeline()` and notes in
+  `projects/reel-27/RENDER.md`.
 
 ## 4. Cut-outs (mattes)
 - **No single model does it all.** Compare on the actual image before committing: [r03]
