@@ -94,6 +94,9 @@ def frame(t):
     global _HOOK
     fe = round(t * FPS)
     react_end = sum(e[2] for e in EDIT)
+    if fe >= react_end + CONTEXT[1]:        # voiceover part: his day as a vlog (work/broll.py), no hook box
+        import sys; sys.path.insert(0, f"{ROOT}/work"); import broll
+        return broll.frame(fe)
     if fe >= react_end:                     # context clip: him full screen, no card
         if _HOOK is None: _HOOK = _hook_layer()
         f = CONTEXT[0] + min(fe - react_end, CONTEXT[1] - 1)
