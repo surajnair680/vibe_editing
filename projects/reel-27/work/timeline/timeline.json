@@ -1,6 +1,6 @@
 {
 "project": "reel-27 Day 66 reaction",
-"version": "reaction-v3",
+"version": "reaction-v4",
 "fps": 30,
 "size": [
 1080,
@@ -284,10 +284,10 @@
 {
 "id": "card",
 "label": "Salman card",
-"start": 0.6,
+"start": 0,
 "end": 9.6,
 "anchor": "edit",
-"detail": "his clip 0:00-0:09 in a tilted card top right, behind him, glides in over 0.3 s"
+"detail": "his clip 0:00-0:09 in a tilted card top right, behind him, paused on his first frame until 0.6 s, then plays"
 },
 {
 "id": "hook",

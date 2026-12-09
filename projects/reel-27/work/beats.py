@@ -106,8 +106,8 @@ def timeline():
             {"id": bid, "label": bid, "start": a / FPS, "end": b / FPS, "anchor": "edit", "detail": d}
             for bid, a, b, d in BEATS]},
         {"id": "graphics", "label": "Graphics", "items": [
-            {"id": "card", "label": "Salman card", "start": SALMAN_AT, "end": 9.6, "anchor": "edit",
-             "detail": "his clip 0:00-0:09 in a tilted card top right, behind him, glides in over 0.3 s"},
+            {"id": "card", "label": "Salman card", "start": 0, "end": 9.6, "anchor": "edit",
+             "detail": "his clip 0:00-0:09 in a tilted card top right, behind him, paused on his first frame until 0.6 s, then plays"},
             {"id": "hook", "label": "Hook box", "start": 0, "end": END, "anchor": "edit",
              "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"}]},
         {"id": "audio", "label": "Audio", "items": [

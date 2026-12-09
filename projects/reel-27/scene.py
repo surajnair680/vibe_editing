@@ -107,16 +107,12 @@ def frame(t):
     bg = _bg_transform(me).astype(np.float32)
     al = _bg_transform(cv2.merge([alpha] * 3))[..., 0]
     out = bg.copy()
-    k = (fe - CARD_START) / 9.0          # card glides in over 0.3 s as his video starts
-    if k > 0:
-        card = _read(CARD, (fe - CARD_START) / FPS)
-        crgb, ca, sh = _card_layers(card)
-        e = _ease(k); dx = int((1 - e) * 140)
-        crgb, ca, sh = [_shift(z, dx) for z in (crgb, ca, sh)]
-        ca = ca * e; sh = sh * e
-        out = out * (1 - sh[..., None])
-        out = out * (1 - ca[..., None]) + crgb.astype(np.float32) * ca[..., None]
-        out = out * (1 - al[..., None]) + bg * al[..., None]      # him in front of the card
+    # v4 (his note): card is there from frame 0, paused on his first frame, and plays from CARD_START
+    card = _read(CARD, max(0, fe - CARD_START) / FPS)
+    crgb, ca, sh = _card_layers(card)
+    out = out * (1 - sh[..., None])
+    out = out * (1 - ca[..., None]) + crgb.astype(np.float32) * ca[..., None]
+    out = out * (1 - al[..., None]) + bg * al[..., None]          # him in front of the card
     if _HOOK is None: _HOOK = _hook_layer()
     hr, ha = _HOOK
     out = out * (1 - ha[..., None]) + hr * 255 * ha[..., None]
