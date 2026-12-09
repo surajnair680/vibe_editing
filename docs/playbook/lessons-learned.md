@@ -440,6 +440,12 @@ Other docs and when to read them: `docs/README.md`.
   to be time efficient"). Render each beat to its own file (`projects/reel-27/work/beats.py`), join by stream copy,
   keep mattes cached. Shortening an earlier beat needs no re-render of later beats when each beat's content is defined
   in source frames and the overlay clock (card time) is relative to its own start.
+  B-roll beats: one beat per clip, the file named by its content (`V<clip>_<inframe>_<frames>[_crop]`), so a
+  reorder or a length change elsewhere reuses every file and `render` with no names only builds what is missing
+  (28 beats at 540 in 80 s on 4 workers). Voice runs separately in the mix, so B-roll notes never touch audio.
+- **Vlog-order B-roll [reel-27].** Over a voiceover answer he wanted the B-roll as his day in order (home, gym,
+  flexing, then the gym pan, cake, walk, dinner), not matched to each line: "For that we can use motion graphics".
+  Ask which he wants before mapping clips to lines.
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
