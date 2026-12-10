@@ -466,6 +466,14 @@ Other docs and when to read them: `docs/README.md`.
   them), each line slides in on its spoken word, the old point fades out over 0.3 s as the next slides in. A full list
   down the left half covered his face in selfie B-roll and pushed the captions and card aside; he asked for the
   compact top-left version everywhere. Captions stay centred. `projects/reel-27/work/listicle.py`.
+- **Meme and clip cards over B-roll [reel-27]:** his taste: no white border, no rounded corners (square picture + soft
+  shadow only). Memes over a shot of him go SMALL in the top right ("first quadrant") so he and his physique stay
+  visible; memes over neutral B-roll can be big and centred with the caption under them. A training clip that
+  illustrates a line plays as a card over the vlog B-roll, not full screen ("so the viewer still feels the mini vlog").
+  `projects/reel-27/work/memes.py` (images, GIFs and a video card).
+- **HDR look on muscle shots only [reel-27]:** CLAHE on L blended 65 %, unsharp mask (sigma 2.2, 1.7/-0.7) and +8 %
+  saturation makes muscle lines and veins pop on phone footage; he wanted it on the physique clips, the curl and the
+  shirt-on clip, nowhere else. `hdr()` in `projects/reel-27/work/broll.py`.
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
