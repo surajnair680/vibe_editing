@@ -509,6 +509,13 @@ Learned on reel-25 (2026-12-04), bulking day 62 hooks:
 - **Text never covers his physique, not just his face:** when a split goes full screen, move captions and labels off
   the arms (below the hands or above the head). He caught captions over his biceps in the stills.
 
+Learned on reel-25 wrap-up (2026-12-10), bulking day 62:
+- **The hook starts on his first word** (cut to 1 frame before the voice onset; "breathing space is risky"), and hook
+  contrast labels are on screen from frame 1 so the contrast reads before he says it.
+- **Read an ambiguous note against what's on screen:** "Day 62 pop" was the intro card, not the band chip. Ask or show one still.
+- **His song: drops on the biggest cuts, cuts on the beat, music clearly audible** (voice about 13 dB over it).
+  `projects/reel-25/work/music_v8.py`, `retime_beats.py`. Exercise clips show one full rep.
+
 Learned on reel-27 (2026-12-09), a rep range reaction reel:
 - **Reaction hooks: the other clip starts the moment his camera lands** (0.6 s, not 1.0): "Attention is money."
   Render each beat to its own file so a note re-renders one beat only (`projects/reel-27/work/beats.py`).

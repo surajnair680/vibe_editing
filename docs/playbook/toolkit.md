@@ -57,6 +57,8 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Literal B-roll for a line ("someone using an iPhone", "status quo") | his stock clips (compose `broll` segment) or a Codex photo with a slow push; slight cordia grunge `grunge()` in `projects/reel-20/work/compose.py` | he replaced drawn diagrams with these (reel-20) |
 | A page-made style edit on the Mac without Node | `projects/reel-20/work/render_panel.py` (headless Chrome per frame, timeout + retry) + compose copy reading PNG frames (`panel_dir`), low-res draft = every 3rd frame + scene-edge frames | |
 | Titles from a page into After Effects exactly | `projects/reel-20/mg/panel/measure.html` (measures every text node: box, baseline, font, timing) + `projects/reel-20/ae/make_manifest.py` | load web fonts first, install them for AE |
+- **Graphic panel that pushes his footage down (split push), captions placed off his skin per line:** `projects/reel-25/work/body_scene.py` (`frame()`), `projects/reel-25/work/caption_place.py` (MediaPipe skin mask -> `cap_y.json`). [reel-25]
+- **Series band on the whole reel** (slim 200 px paper band, series name left, red day chip right, applied as a last pass): `projects/reel-25/work/band.py`, `apply_band.py`. Series intro card ("DAY / 62"): `series_title()` in `body_scene.py`. [reel-25]
 
 ## Effects on his real footage
 | The moment | Tool |
@@ -85,6 +87,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Original chiptune / code-made music | reel-11 `work/music.py` |
 | Remove the lyrics from his song (instrumental under his voice) | ElevenLabs isolation on the used section + spectral mask: `projects/reel-22/work/music/remove_vocals.py`, check with a second isolation |
 | One edit, several hooks = several reels: music drop on the body, each hook gets the build-up | `projects/reel-22/work/sound/mix_music.py` |
+- **Fit his own song to the edit:** drops on the biggest cuts, break stretched by whole beats, cuts snapped to the beat grid, ducking keyed from the voice: `projects/reel-25/work/music_v8.py`, `projects/reel-25/work/retime_beats.py`. [reel-25]
 
 ## Seeing and reviewing the edit
 | Need | Tool |
