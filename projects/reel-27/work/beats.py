@@ -246,6 +246,6 @@ def timeline():
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1]; res = arg("--res", 540)
+    cmd = sys.argv[1]; res = arg("--res", 540)          # pass the size as --res 1080 (a bare 1080 is ignored)
     ids = [x for x in sys.argv[2:] if x.startswith("B")]
     {"render": lambda: render(ids, res), "join": lambda: join(res), "timeline": timeline}[cmd]()

@@ -50,3 +50,10 @@ talks, 3 dB dip at 1.5-4 kHz, fade over the last second. Mixed in `beats.mix()` 
 `work/band.py`: reel-25's paper band (BULKING SERIES / DAY 67) applied as the last pass in `beats.join` (ffmpeg filter:
 crop the bottom 200 px, pad 200 px on top, overlay band + shadow; the join now re-encodes). Square video corners (his
 note). Captions sit in content coordinates: screen y = content y + 200 (reaction 1450, flexing 1250).
+
+## Final (2026-12-10)
+`python3 work/beats.py render B1 B2 B3 B4 B5 --res 1080`, `render --res 1080`, `join --res 1080` (master crf 16,
+186 MiB, ~30 min in all). Delivery: crf 26 preset slow, keyframe every second, AAC 256k from the mix WAV =
+out/reel-27-final.mp4 (49.75 MiB), split at 56 s into part1 (25.4 MiB) and part2 (24.4 MiB), video only split with
+-c copy, audio muxed per part from work/audio/reaction_mix.wav. Checked: decoded framemd5 of the joined parts equals
+the full file (3286 frames), audio lag 0 ms in both parts, no black frames.
