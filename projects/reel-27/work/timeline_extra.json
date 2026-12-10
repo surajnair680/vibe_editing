@@ -1,0 +1,1412 @@
+{
+ "tracks": [
+  {
+   "id": "beats",
+   "label": "Beats",
+   "items": [
+    {
+     "id": "B1",
+     "label": "B1",
+     "start": 0.0,
+     "end": 0.6,
+     "anchor": "edit",
+     "detail": "Hook: he pulls the camera out"
+    },
+    {
+     "id": "B2",
+     "label": "B2",
+     "start": 0.6,
+     "end": 3.2666666666666666,
+     "anchor": "edit",
+     "detail": "Salman starts, card glides in: '12 se 15 reps effective nahi hai'"
+    },
+    {
+     "id": "B3",
+     "label": "B3",
+     "start": 3.2666666666666666,
+     "end": 7.1,
+     "anchor": "edit",
+     "detail": "'10 se 12 reps thoda bahut farak mil jayega'"
+    },
+    {
+     "id": "B4",
+     "label": "B4",
+     "start": 7.1,
+     "end": 9.6,
+     "anchor": "edit",
+     "detail": "'lekin optimum level is 6 to 8 reps'"
+    },
+    {
+     "id": "B5",
+     "label": "B5",
+     "start": 9.6,
+     "end": 11.366666666666667,
+     "anchor": "edit",
+     "detail": "His reply: 'Bhai, context kaha hai?'"
+    },
+    {
+     "id": "B6",
+     "label": "B6",
+     "start": 11.366666666666667,
+     "end": 14.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 5 from 2.00 s: home, shirtless back (first second of the clip is blurry phone set-up)"
+    },
+    {
+     "id": "B7",
+     "label": "B7",
+     "start": 14.366666666666667,
+     "end": 17.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 6 from 4.50 s: shirt on"
+    },
+    {
+     "id": "B8",
+     "label": "B8",
+     "start": 17.366666666666667,
+     "end": 18.866666666666667,
+     "anchor": "edit",
+     "detail": "clip 7 from 0.00 s: turns to leave (cut before he walks to the phone)"
+    },
+    {
+     "id": "B9",
+     "label": "B9",
+     "start": 18.866666666666667,
+     "end": 21.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 8 from 1.50 s: out the door"
+    },
+    {
+     "id": "B10",
+     "label": "B10",
+     "start": 21.366666666666667,
+     "end": 23.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 9 from 0.20 s: lift selfie with bag"
+    },
+    {
+     "id": "B11",
+     "label": "B11",
+     "start": 23.366666666666667,
+     "end": 26.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 19 from 0.50 s: sits down with the dumbbells (bystander legs cropped)"
+    },
+    {
+     "id": "B12",
+     "label": "B12",
+     "start": 26.366666666666667,
+     "end": 30.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 21 from 2.50 s: kick up, lie back"
+    },
+    {
+     "id": "B13",
+     "label": "B13",
+     "start": 30.366666666666667,
+     "end": 35.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 22 from 3.00 s: side reps"
+    },
+    {
+     "id": "B14",
+     "label": "B14",
+     "start": 35.86666666666667,
+     "end": 40.36666666666667,
+     "anchor": "edit",
+     "detail": "clip 23 from 4.00 s: last reps, sits up"
+    },
+    {
+     "id": "B15",
+     "label": "B15",
+     "start": 40.36666666666667,
+     "end": 42.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 10 from 8.00 s: front angle, getting set"
+    },
+    {
+     "id": "B16",
+     "label": "B16",
+     "start": 42.86666666666667,
+     "end": 46.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 11 from 3.50 s: kick up, pressing"
+    },
+    {
+     "id": "B17",
+     "label": "B17",
+     "start": 46.86666666666667,
+     "end": 50.36666666666667,
+     "anchor": "edit",
+     "detail": "clip 13 from 4.00 s: reps slowing"
+    },
+    {
+     "id": "B18",
+     "label": "B18",
+     "start": 50.36666666666667,
+     "end": 56.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 14 from 0.50 s: hardest last reps"
+    },
+    {
+     "id": "B19",
+     "label": "B19",
+     "start": 56.86666666666667,
+     "end": 59.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 16 from 2.00 s: next set"
+    },
+    {
+     "id": "B20",
+     "label": "B20",
+     "start": 59.86666666666667,
+     "end": 63.86666666666667,
+     "anchor": "edit",
+     "detail": "clip 18 from 2.00 s: last reps, sits up"
+    },
+    {
+     "id": "B21",
+     "label": "B21",
+     "start": 63.86666666666667,
+     "end": 67.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 24 from 2.00 s: forearm close-up"
+    },
+    {
+     "id": "B22",
+     "label": "B22",
+     "start": 67.36666666666666,
+     "end": 72.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 1 from 5.00 s: mirror front flex"
+    },
+    {
+     "id": "B23",
+     "label": "B23",
+     "start": 72.36666666666666,
+     "end": 75.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 3 from 4.00 s: side turn"
+    },
+    {
+     "id": "B24",
+     "label": "B24",
+     "start": 75.36666666666666,
+     "end": 80.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 4 from 4.00 s: back double biceps"
+    },
+    {
+     "id": "B25",
+     "label": "B25",
+     "start": 80.36666666666666,
+     "end": 82.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 2 from 11.50 s: relaxes in the mirror"
+    },
+    {
+     "id": "B26",
+     "label": "B26",
+     "start": 82.36666666666666,
+     "end": 85.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 25 from 1.00 s: gym pan, after the workout"
+    },
+    {
+     "id": "B27",
+     "label": "B27",
+     "start": 85.36666666666666,
+     "end": 90.86666666666666,
+     "anchor": "edit",
+     "detail": "clip 26 from 4.50 s: birthday song (landscape: fitted on a blurred copy)"
+    },
+    {
+     "id": "B28",
+     "label": "B28",
+     "start": 90.86666666666666,
+     "end": 93.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 27 from 0.50 s: cake cutting (landscape)"
+    },
+    {
+     "id": "B29",
+     "label": "B29",
+     "start": 93.36666666666666,
+     "end": 95.86666666666666,
+     "anchor": "edit",
+     "detail": "clip 28 from 1.00 s: walking to the restaurant"
+    },
+    {
+     "id": "B30",
+     "label": "B30",
+     "start": 95.86666666666666,
+     "end": 100.36666666666666,
+     "anchor": "edit",
+     "detail": "clip 29 from 0.00 s: restaurant: menu, room pan, brother sits (ends before grandma yawns at 5.9 s)"
+    },
+    {
+     "id": "B31",
+     "label": "B31",
+     "start": 100.36666666666666,
+     "end": 103.76666666666667,
+     "anchor": "edit",
+     "detail": "clip 30 from 2.00 s: table pan"
+    },
+    {
+     "id": "B32",
+     "label": "B32",
+     "start": 103.76666666666667,
+     "end": 106.26666666666667,
+     "anchor": "edit",
+     "detail": "clip 32 from 0.20 s: soup"
+    },
+    {
+     "id": "B33",
+     "label": "B33",
+     "start": 106.26666666666667,
+     "end": 109.53333333333333,
+     "anchor": "edit",
+     "detail": "clip 31 from 0.05 s: beer, last shot"
+    }
+   ]
+  },
+  {
+   "id": "graphics",
+   "label": "Graphics",
+   "items": [
+    {
+     "id": "card",
+     "label": "Salman card",
+     "start": 0,
+     "end": 9.6,
+     "anchor": "edit",
+     "detail": "his clip 0:00-0:09 in a tilted card top right, behind him, paused on his first frame until 0.6 s, then plays"
+    },
+    {
+     "id": "hook",
+     "label": "Hook box",
+     "start": 0,
+     "end": 11.366666666666667,
+     "anchor": "edit",
+     "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"
+    },
+    {
+     "id": "lr_card",
+     "label": "Lateral raise card",
+     "start": 41.07,
+     "end": 52.3,
+     "anchor": "edit",
+     "detail": "his GIF (now moving) in a white card in the centre, over the B-roll (work/overlay.py); rises in on 'lateral', fades before 'Second is training experience'"
+    }
+   ]
+  },
+  {
+   "id": "captions",
+   "label": "Captions",
+   "items": [
+    {
+     "id": "cap0",
+     "label": "12 se 15 reps",
+     "start": 0.84,
+     "end": 1.96,
+     "anchor": "edit",
+     "detail": "red: 15; y 1580"
+    },
+    {
+     "id": "cap1",
+     "label": "aapki body ke liye",
+     "start": 1.96,
+     "end": 2.7,
+     "anchor": "edit",
+     "detail": "red: body; y 1580"
+    },
+    {
+     "id": "cap2",
+     "label": "effective nahi hai.",
+     "start": 2.7,
+     "end": 4.34,
+     "anchor": "edit",
+     "detail": "red: effective; y 1580"
+    },
+    {
+     "id": "cap3",
+     "label": "10 se 12 reps",
+     "start": 4.34,
+     "end": 5.68,
+     "anchor": "edit",
+     "detail": "red: 12; y 1580"
+    },
+    {
+     "id": "cap4",
+     "label": "thoda bahut aapko",
+     "start": 5.68,
+     "end": 6.32,
+     "anchor": "edit",
+     "detail": "red: -; y 1580"
+    },
+    {
+     "id": "cap5",
+     "label": "farak mil jayega,",
+     "start": 6.32,
+     "end": 7.4,
+     "anchor": "edit",
+     "detail": "red: farak; y 1580"
+    },
+    {
+     "id": "cap6",
+     "label": "lekin optimum level",
+     "start": 7.4,
+     "end": 8.4,
+     "anchor": "edit",
+     "detail": "red: optimum; y 1580"
+    },
+    {
+     "id": "cap7",
+     "label": "is 6 to 8 reps.",
+     "start": 8.4,
+     "end": 9.66,
+     "anchor": "edit",
+     "detail": "red: 8; y 1580"
+    },
+    {
+     "id": "cap8",
+     "label": "Bhai,",
+     "start": 9.66,
+     "end": 9.94,
+     "anchor": "edit",
+     "detail": "red: -; y 330"
+    },
+    {
+     "id": "cap9",
+     "label": "context kaha hai?",
+     "start": 9.94,
+     "end": 11.587,
+     "anchor": "edit",
+     "detail": "red: context; y 330"
+    },
+    {
+     "id": "cap10",
+     "label": "Tum kitna reps",
+     "start": 11.587,
+     "end": 12.387,
+     "anchor": "edit",
+     "detail": "red: reps; y 960"
+    },
+    {
+     "id": "cap11",
+     "label": "karte ho,",
+     "start": 12.387,
+     "end": 12.907,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap12",
+     "label": "wo matter nahi karta hai",
+     "start": 12.907,
+     "end": 14.047,
+     "anchor": "edit",
+     "detail": "red: matter; y 960"
+    },
+    {
+     "id": "cap13",
+     "label": "when you are trying",
+     "start": 14.047,
+     "end": 14.607,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap14",
+     "label": "to build muscle.",
+     "start": 14.607,
+     "end": 15.667,
+     "anchor": "edit",
+     "detail": "red: muscle.; y 960"
+    },
+    {
+     "id": "cap15",
+     "label": "But if I had to choose",
+     "start": 15.667,
+     "end": 16.847,
+     "anchor": "edit",
+     "detail": "red: choose; y 960"
+    },
+    {
+     "id": "cap16",
+     "label": "a rep range,",
+     "start": 16.847,
+     "end": 17.447,
+     "anchor": "edit",
+     "detail": "red: range,; y 960"
+    },
+    {
+     "id": "cap17",
+     "label": "it depends on",
+     "start": 17.447,
+     "end": 18.067,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap18",
+     "label": "three things:",
+     "start": 18.067,
+     "end": 19.027,
+     "anchor": "edit",
+     "detail": "red: three; y 960"
+    },
+    {
+     "id": "cap19",
+     "label": "exercise selection,",
+     "start": 19.027,
+     "end": 19.927,
+     "anchor": "edit",
+     "detail": "red: selection,; y 960"
+    },
+    {
+     "id": "cap20",
+     "label": "training experience",
+     "start": 19.927,
+     "end": 20.827,
+     "anchor": "edit",
+     "detail": "red: experience; y 960"
+    },
+    {
+     "id": "cap21",
+     "label": "and personal preference.",
+     "start": 20.827,
+     "end": 22.327,
+     "anchor": "edit",
+     "detail": "red: preference.; y 960"
+    },
+    {
+     "id": "cap22",
+     "label": "Exercise selection",
+     "start": 22.327,
+     "end": 23.107,
+     "anchor": "edit",
+     "detail": "red: selection; y 960"
+    },
+    {
+     "id": "cap23",
+     "label": "yaani ki",
+     "start": 23.107,
+     "end": 23.467,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap24",
+     "label": "tum kaun sa exercise",
+     "start": 23.467,
+     "end": 24.407,
+     "anchor": "edit",
+     "detail": "red: exercise; y 960"
+    },
+    {
+     "id": "cap25",
+     "label": "kar rahe ho.",
+     "start": 24.407,
+     "end": 24.987,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap26",
+     "label": "For example,",
+     "start": 24.987,
+     "end": 25.687,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap27",
+     "label": "bench press jaise",
+     "start": 25.687,
+     "end": 26.387,
+     "anchor": "edit",
+     "detail": "red: bench; y 960"
+    },
+    {
+     "id": "cap28",
+     "label": "compound exercise mein",
+     "start": 26.387,
+     "end": 27.867,
+     "anchor": "edit",
+     "detail": "red: compound; y 960"
+    },
+    {
+     "id": "cap29",
+     "label": "main thoda heavy",
+     "start": 27.867,
+     "end": 28.527,
+     "anchor": "edit",
+     "detail": "red: heavy; y 960"
+    },
+    {
+     "id": "cap30",
+     "label": "uthata hoon",
+     "start": 28.527,
+     "end": 29.307,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap31",
+     "label": "aur main",
+     "start": 29.307,
+     "end": 29.647,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap32",
+     "label": "low to medium reps",
+     "start": 29.647,
+     "end": 30.507,
+     "anchor": "edit",
+     "detail": "red: medium; y 960"
+    },
+    {
+     "id": "cap33",
+     "label": "prefer karta hoon.",
+     "start": 30.507,
+     "end": 31.667,
+     "anchor": "edit",
+     "detail": "red: prefer; y 960"
+    },
+    {
+     "id": "cap34",
+     "label": "Main higher reps",
+     "start": 31.667,
+     "end": 32.367,
+     "anchor": "edit",
+     "detail": "red: higher; y 960"
+    },
+    {
+     "id": "cap35",
+     "label": "nahi karta,",
+     "start": 32.367,
+     "end": 32.867,
+     "anchor": "edit",
+     "detail": "red: nahi; y 960"
+    },
+    {
+     "id": "cap36",
+     "label": "because",
+     "start": 32.867,
+     "end": 33.207,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap37",
+     "label": "compound exercise mein",
+     "start": 33.207,
+     "end": 34.107,
+     "anchor": "edit",
+     "detail": "red: compound; y 960"
+    },
+    {
+     "id": "cap38",
+     "label": "jab tum",
+     "start": 34.107,
+     "end": 34.507,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap39",
+     "label": "bahut high reps",
+     "start": 34.507,
+     "end": 35.227,
+     "anchor": "edit",
+     "detail": "red: high; y 960"
+    },
+    {
+     "id": "cap40",
+     "label": "karte ho,",
+     "start": 35.227,
+     "end": 35.967,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap41",
+     "label": "it turns into",
+     "start": 35.967,
+     "end": 36.647,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap42",
+     "label": "a cardio exercise",
+     "start": 36.647,
+     "end": 37.707,
+     "anchor": "edit",
+     "detail": "red: cardio; y 960"
+    },
+    {
+     "id": "cap43",
+     "label": "and not",
+     "start": 37.707,
+     "end": 38.027,
+     "anchor": "edit",
+     "detail": "red: not; y 960"
+    },
+    {
+     "id": "cap44",
+     "label": "a muscle building exercise.",
+     "start": 38.027,
+     "end": 39.667,
+     "anchor": "edit",
+     "detail": "red: muscle; y 960"
+    },
+    {
+     "id": "cap45",
+     "label": "Lekin kuch exercises",
+     "start": 39.667,
+     "end": 40.787,
+     "anchor": "edit",
+     "detail": "red: exercises; y 960"
+    },
+    {
+     "id": "cap46",
+     "label": "jaise",
+     "start": 40.787,
+     "end": 41.067,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap47",
+     "label": "lateral raises,",
+     "start": 41.067,
+     "end": 42.167,
+     "anchor": "edit",
+     "detail": "red: lateral; y 1382"
+    },
+    {
+     "id": "cap48",
+     "label": "usmein main",
+     "start": 42.167,
+     "end": 42.567,
+     "anchor": "edit",
+     "detail": "red: -; y 1382"
+    },
+    {
+     "id": "cap49",
+     "label": "medium to high reps",
+     "start": 42.567,
+     "end": 43.507,
+     "anchor": "edit",
+     "detail": "red: high; y 1382"
+    },
+    {
+     "id": "cap50",
+     "label": "prefer karta hoon.",
+     "start": 43.507,
+     "end": 44.727,
+     "anchor": "edit",
+     "detail": "red: prefer; y 1382"
+    },
+    {
+     "id": "cap51",
+     "label": "Uska reason",
+     "start": 44.727,
+     "end": 45.387,
+     "anchor": "edit",
+     "detail": "red: reason; y 1382"
+    },
+    {
+     "id": "cap52",
+     "label": "ye hai ki",
+     "start": 45.387,
+     "end": 45.927,
+     "anchor": "edit",
+     "detail": "red: -; y 1382"
+    },
+    {
+     "id": "cap53",
+     "label": "is exercise mein",
+     "start": 45.927,
+     "end": 46.867,
+     "anchor": "edit",
+     "detail": "red: -; y 1382"
+    },
+    {
+     "id": "cap54",
+     "label": "agar main",
+     "start": 46.867,
+     "end": 47.327,
+     "anchor": "edit",
+     "detail": "red: -; y 1382"
+    },
+    {
+     "id": "cap55",
+     "label": "bahut heavy jaaun",
+     "start": 47.327,
+     "end": 48.487,
+     "anchor": "edit",
+     "detail": "red: heavy; y 1382"
+    },
+    {
+     "id": "cap56",
+     "label": "aur low reps karun,",
+     "start": 48.487,
+     "end": 49.627,
+     "anchor": "edit",
+     "detail": "red: low; y 1382"
+    },
+    {
+     "id": "cap57",
+     "label": "to form breakdown",
+     "start": 49.627,
+     "end": 50.407,
+     "anchor": "edit",
+     "detail": "red: breakdown; y 1382"
+    },
+    {
+     "id": "cap58",
+     "label": "hone ka chances",
+     "start": 50.407,
+     "end": 51.147,
+     "anchor": "edit",
+     "detail": "red: chances; y 1382"
+    },
+    {
+     "id": "cap59",
+     "label": "badh jaata hai.",
+     "start": 51.147,
+     "end": 52.367,
+     "anchor": "edit",
+     "detail": "red: -; y 1382"
+    },
+    {
+     "id": "cap60",
+     "label": "Second is",
+     "start": 52.367,
+     "end": 52.867,
+     "anchor": "edit",
+     "detail": "red: Second; y 960"
+    },
+    {
+     "id": "cap61",
+     "label": "training experience.",
+     "start": 52.867,
+     "end": 54.167,
+     "anchor": "edit",
+     "detail": "red: experience.; y 960"
+    },
+    {
+     "id": "cap62",
+     "label": "Maan lo",
+     "start": 54.167,
+     "end": 54.487,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap63",
+     "label": "tum ek beginner ho.",
+     "start": 54.487,
+     "end": 55.727,
+     "anchor": "edit",
+     "detail": "red: beginner; y 960"
+    },
+    {
+     "id": "cap64",
+     "label": "Ek beginner ko",
+     "start": 55.727,
+     "end": 56.507,
+     "anchor": "edit",
+     "detail": "red: beginner; y 960"
+    },
+    {
+     "id": "cap65",
+     "label": "main kabhi",
+     "start": 56.507,
+     "end": 57.007,
+     "anchor": "edit",
+     "detail": "red: kabhi; y 960"
+    },
+    {
+     "id": "cap66",
+     "label": "low to medium reps",
+     "start": 57.007,
+     "end": 58.007,
+     "anchor": "edit",
+     "detail": "red: medium; y 960"
+    },
+    {
+     "id": "cap67",
+     "label": "nahi karne bolunga,",
+     "start": 58.007,
+     "end": 58.887,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap68",
+     "label": "kyunki",
+     "start": 58.887,
+     "end": 59.447,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap69",
+     "label": "utna reps karne ke liye",
+     "start": 59.447,
+     "end": 60.447,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap70",
+     "label": "tumhe heavy",
+     "start": 60.447,
+     "end": 60.907,
+     "anchor": "edit",
+     "detail": "red: heavy; y 960"
+    },
+    {
+     "id": "cap71",
+     "label": "uthana padega,",
+     "start": 60.907,
+     "end": 61.947,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap72",
+     "label": "and a beginner's",
+     "start": 61.947,
+     "end": 62.627,
+     "anchor": "edit",
+     "detail": "red: beginner's; y 960"
+    },
+    {
+     "id": "cap73",
+     "label": "form and technique",
+     "start": 62.627,
+     "end": 63.427,
+     "anchor": "edit",
+     "detail": "red: technique; y 960"
+    },
+    {
+     "id": "cap74",
+     "label": "is still not",
+     "start": 63.427,
+     "end": 64.007,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap75",
+     "label": "dialed in.",
+     "start": 64.007,
+     "end": 64.927,
+     "anchor": "edit",
+     "detail": "red: dialed; y 960"
+    },
+    {
+     "id": "cap76",
+     "label": "Lifting heavy weights",
+     "start": 64.927,
+     "end": 65.867,
+     "anchor": "edit",
+     "detail": "red: heavy; y 960"
+    },
+    {
+     "id": "cap77",
+     "label": "and low reps",
+     "start": 65.867,
+     "end": 66.527,
+     "anchor": "edit",
+     "detail": "red: low; y 960"
+    },
+    {
+     "id": "cap78",
+     "label": "is simply",
+     "start": 66.527,
+     "end": 67.087,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap79",
+     "label": "too risky",
+     "start": 67.087,
+     "end": 67.667,
+     "anchor": "edit",
+     "detail": "red: risky; y 960"
+    },
+    {
+     "id": "cap80",
+     "label": "for such a person.",
+     "start": 67.667,
+     "end": 68.947,
+     "anchor": "edit",
+     "detail": "red: -; y 300"
+    },
+    {
+     "id": "cap81",
+     "label": "But if you are not",
+     "start": 68.947,
+     "end": 69.727,
+     "anchor": "edit",
+     "detail": "red: not; y 300"
+    },
+    {
+     "id": "cap82",
+     "label": "a beginner,",
+     "start": 69.727,
+     "end": 70.207,
+     "anchor": "edit",
+     "detail": "red: beginner,; y 300"
+    },
+    {
+     "id": "cap83",
+     "label": "you can do",
+     "start": 70.207,
+     "end": 70.747,
+     "anchor": "edit",
+     "detail": "red: -; y 300"
+    },
+    {
+     "id": "cap84",
+     "label": "low reps,",
+     "start": 70.747,
+     "end": 71.247,
+     "anchor": "edit",
+     "detail": "red: low; y 300"
+    },
+    {
+     "id": "cap85",
+     "label": "medium reps,",
+     "start": 71.247,
+     "end": 71.867,
+     "anchor": "edit",
+     "detail": "red: medium; y 300"
+    },
+    {
+     "id": "cap86",
+     "label": "high reps,",
+     "start": 71.867,
+     "end": 72.367,
+     "anchor": "edit",
+     "detail": "red: high; y 300"
+    },
+    {
+     "id": "cap87",
+     "label": "it doesn't matter.",
+     "start": 72.367,
+     "end": 73.667,
+     "anchor": "edit",
+     "detail": "red: matter.; y 300"
+    },
+    {
+     "id": "cap88",
+     "label": "Third is",
+     "start": 73.667,
+     "end": 74.147,
+     "anchor": "edit",
+     "detail": "red: Third; y 300"
+    },
+    {
+     "id": "cap89",
+     "label": "personal preference.",
+     "start": 74.147,
+     "end": 75.447,
+     "anchor": "edit",
+     "detail": "red: preference.; y 300"
+    },
+    {
+     "id": "cap90",
+     "label": "I simply do",
+     "start": 75.447,
+     "end": 76.087,
+     "anchor": "edit",
+     "detail": "red: -; y 300"
+    },
+    {
+     "id": "cap91",
+     "label": "low to medium reps.",
+     "start": 76.087,
+     "end": 77.227,
+     "anchor": "edit",
+     "detail": "red: medium; y 300"
+    },
+    {
+     "id": "cap92",
+     "label": "I never do",
+     "start": 77.227,
+     "end": 77.707,
+     "anchor": "edit",
+     "detail": "red: never; y 300"
+    },
+    {
+     "id": "cap93",
+     "label": "high reps",
+     "start": 77.707,
+     "end": 78.187,
+     "anchor": "edit",
+     "detail": "red: high; y 300"
+    },
+    {
+     "id": "cap94",
+     "label": "because",
+     "start": 78.187,
+     "end": 78.487,
+     "anchor": "edit",
+     "detail": "red: -; y 300"
+    },
+    {
+     "id": "cap95",
+     "label": "it is so boring.",
+     "start": 78.487,
+     "end": 79.907,
+     "anchor": "edit",
+     "detail": "red: boring.; y 300"
+    },
+    {
+     "id": "cap96",
+     "label": "I like to keep",
+     "start": 79.907,
+     "end": 80.567,
+     "anchor": "edit",
+     "detail": "red: -; y 300"
+    },
+    {
+     "id": "cap97",
+     "label": "my sessions",
+     "start": 80.567,
+     "end": 81.267,
+     "anchor": "edit",
+     "detail": "red: -; y 300"
+    },
+    {
+     "id": "cap98",
+     "label": "short and intense,",
+     "start": 81.267,
+     "end": 82.127,
+     "anchor": "edit",
+     "detail": "red: intense,; y 300"
+    },
+    {
+     "id": "cap99",
+     "label": "kyunki mereko",
+     "start": 82.127,
+     "end": 82.667,
+     "anchor": "edit",
+     "detail": "red: -; y 300"
+    },
+    {
+     "id": "cap100",
+     "label": "workout karke",
+     "start": 82.667,
+     "end": 83.327,
+     "anchor": "edit",
+     "detail": "red: workout; y 960"
+    },
+    {
+     "id": "cap101",
+     "label": "phataak se",
+     "start": 83.327,
+     "end": 83.827,
+     "anchor": "edit",
+     "detail": "red: phataak; y 960"
+    },
+    {
+     "id": "cap102",
+     "label": "Panvel nikalna hai.",
+     "start": 83.827,
+     "end": 84.967,
+     "anchor": "edit",
+     "detail": "red: Panvel; y 960"
+    },
+    {
+     "id": "cap103",
+     "label": "Lekin",
+     "start": 84.967,
+     "end": 85.507,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap104",
+     "label": "in sab cheezon ka",
+     "start": 85.507,
+     "end": 86.547,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap105",
+     "label": "dhyan dene ka",
+     "start": 86.547,
+     "end": 87.167,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap106",
+     "label": "koi fayda hi nahi hai",
+     "start": 87.167,
+     "end": 88.347,
+     "anchor": "edit",
+     "detail": "red: fayda; y 960"
+    },
+    {
+     "id": "cap107",
+     "label": "agar tum",
+     "start": 88.347,
+     "end": 89.127,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap108",
+     "label": "is baat ka",
+     "start": 89.127,
+     "end": 89.707,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap109",
+     "label": "dhyan nahi de rahe ho,",
+     "start": 89.707,
+     "end": 91.287,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap110",
+     "label": "that is",
+     "start": 91.287,
+     "end": 92.147,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap111",
+     "label": "effort.",
+     "start": 92.147,
+     "end": 93.227,
+     "anchor": "edit",
+     "detail": "red: effort.; y 960"
+    },
+    {
+     "id": "cap112",
+     "label": "Rep range",
+     "start": 93.227,
+     "end": 93.627,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap113",
+     "label": "is irrelevant",
+     "start": 93.627,
+     "end": 94.407,
+     "anchor": "edit",
+     "detail": "red: irrelevant; y 960"
+    },
+    {
+     "id": "cap114",
+     "label": "if you are not",
+     "start": 94.407,
+     "end": 94.867,
+     "anchor": "edit",
+     "detail": "red: not; y 960"
+    },
+    {
+     "id": "cap115",
+     "label": "taking the set",
+     "start": 94.867,
+     "end": 95.687,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap116",
+     "label": "at least",
+     "start": 95.687,
+     "end": 96.187,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap117",
+     "label": "close to failure.",
+     "start": 96.187,
+     "end": 97.467,
+     "anchor": "edit",
+     "detail": "red: failure.; y 960"
+    },
+    {
+     "id": "cap118",
+     "label": "The last rep",
+     "start": 97.467,
+     "end": 98.107,
+     "anchor": "edit",
+     "detail": "red: last; y 960"
+    },
+    {
+     "id": "cap119",
+     "label": "should look like",
+     "start": 98.107,
+     "end": 98.687,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap120",
+     "label": "a struggling rep,",
+     "start": 98.687,
+     "end": 99.667,
+     "anchor": "edit",
+     "detail": "red: struggling; y 960"
+    },
+    {
+     "id": "cap121",
+     "label": "irrespective of",
+     "start": 99.667,
+     "end": 100.427,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap122",
+     "label": "rep range.",
+     "start": 100.427,
+     "end": 101.427,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap123",
+     "label": "As long as",
+     "start": 101.427,
+     "end": 101.967,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap124",
+     "label": "you are training",
+     "start": 101.967,
+     "end": 102.447,
+     "anchor": "edit",
+     "detail": "red: training; y 960"
+    },
+    {
+     "id": "cap125",
+     "label": "with high effort",
+     "start": 102.447,
+     "end": 103.347,
+     "anchor": "edit",
+     "detail": "red: effort; y 960"
+    },
+    {
+     "id": "cap126",
+     "label": "while maintaining",
+     "start": 103.347,
+     "end": 104.067,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap127",
+     "label": "form and technique,",
+     "start": 104.067,
+     "end": 105.247,
+     "anchor": "edit",
+     "detail": "red: technique,; y 960"
+    },
+    {
+     "id": "cap128",
+     "label": "you are doing good",
+     "start": 105.247,
+     "end": 106.267,
+     "anchor": "edit",
+     "detail": "red: good; y 960"
+    },
+    {
+     "id": "cap129",
+     "label": "and rep range",
+     "start": 106.267,
+     "end": 106.867,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap130",
+     "label": "does not matter much.",
+     "start": 106.867,
+     "end": 108.287,
+     "anchor": "edit",
+     "detail": "red: matter; y 960"
+    },
+    {
+     "id": "cap131",
+     "label": "Milte hain",
+     "start": 108.287,
+     "end": 108.767,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    },
+    {
+     "id": "cap132",
+     "label": "agli baar.",
+     "start": 108.767,
+     "end": 109.867,
+     "anchor": "edit",
+     "detail": "red: -; y 960"
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "label": "Audio",
+   "items": [
+    {
+     "id": "room",
+     "label": "room",
+     "start": 0,
+     "end": 0.6,
+     "anchor": "edit",
+     "detail": "his clip's own sound"
+    },
+    {
+     "id": "salman",
+     "label": "Salman audio",
+     "start": 0.6,
+     "end": 9.6,
+     "anchor": "edit",
+     "detail": "clean audio from his clip, synced"
+    },
+    {
+     "id": "ctx",
+     "label": "his voice",
+     "start": 9.6,
+     "end": 11.366666666666667,
+     "anchor": "edit",
+     "detail": "'Bhai, context kaha hai?' from his clip"
+    },
+    {
+     "id": "voice",
+     "label": "voiceover",
+     "start": 11.366666666666667,
+     "end": 109.53333333333333,
+     "anchor": "edit",
+     "detail": "assets/audio/voice_clean.mp3 (cleaned take 2), unchanged; B-roll runs over it in vlog order"
+    }
+   ]
+  }
+ ]
+}
