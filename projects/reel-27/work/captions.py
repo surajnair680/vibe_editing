@@ -83,7 +83,7 @@ def y_at(fe):
     if fe < CTX_AT * FPS: return 1580
     if fe < VOICE_AT * FPS: return 330
     import memes
-    if memes.at(fe) is not None: return round(memes.bottom(memes.at(fe))) + 80      # under the meme card
+    if memes.centred(fe): return round(memes.bottom(memes.at(fe))) + 80      # under the meme card
     if listicle.active(fe) and listicle.compact(fe): return 1450   # flexing: below his hands, on the dumbbell rack
     if overlay.F_IN <= fe < overlay.F_OUT: return overlay.Y + overlay.SZ + overlay.LAB + 80
     for c, sin, f0, n in broll.plan():
