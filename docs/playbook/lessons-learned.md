@@ -475,8 +475,8 @@ Other docs and when to read them: `docs/README.md`.
   saturation makes muscle lines and veins pop on phone footage; he wanted it on the physique clips, the curl and the
   shirt-on clip, nowhere else. Start it on the first shot of a run of muscle shots: starting one cut late made the
   filter "too obvious". `hdr()` in `projects/reel-27/work/broll.py`.
-- **Music under a reaction part [reel-27]:** about 21 dB under the voices while Salman's clip and his reaction play
-  (13 dB under was "a bit too loud" there: the viewer should focus on the clip), then the drop on the first B-roll cut
+- **Music under a reaction part [reel-27]:** about 29 dB under the voices while Salman's clip and his reaction play
+  (13 dB under was "a bit too loud", 21 dB was "still loud": the viewer should focus on the clip; barely there), then the drop on the first B-roll cut
   and about 13 dB under his voiceover (stem RMS while talking). `projects/reel-27/work/music.py`.
 - **[r25] The hook starts on his first word, zero lead-in.** "Slight breathing space is risky since its the hook." Measure the voice envelope in 10 ms steps and start the reel 1 frame before the first word's onset (reel-25: onset 0.86 s, cut 25 frames). Music can already be running under it. Check this before the first stills, not at the end.
 - **[r25] Contrast labels in a hook show from frame 1, not when he says them.** "I want this to appear from the start, not just when I'm saying it, so that the viewer can see the contrast from the start." He marked the exact spots on a screenshot (left of the certificate, left of his head). A label moves with what it belongs to (the degree card rides up with its panel, the body card follows his head when his clip goes full screen). `stack_label()` in `projects/reel-25/hooks/hook1.py`.
