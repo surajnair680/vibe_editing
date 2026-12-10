@@ -1,6 +1,6 @@
 {
 "project": "reel-27",
-"version": "vo-v1",
+"version": "vo-v2",
 "fps": 30,
 "size": [
 1080,
@@ -237,7 +237,7 @@
 "src_in": 107.56666666666666,
 "src_out": 112.06666666666666,
 "speed": 1.0,
-"text": "B30: clip 29, restaurant, family"
+"text": "B30: clip 29, restaurant: menu, room pan, brother sits (ends before grandma yawns at 5.9 s)"
 },
 {
 "id": "c30",
@@ -2375,7 +2375,7 @@
 "start": 95.86666666666666,
 "end": 100.36666666666666,
 "anchor": "edit",
-"detail": "clip 29 from 3.50 s: restaurant, family"
+"detail": "clip 29 from 0.00 s: restaurant: menu, room pan, brother sits (ends before grandma yawns at 5.9 s)"
 },
 {
 "id": "B31",

@@ -30,7 +30,7 @@ BROLL = [
     (26, 4.5, 5.5),  # birthday song (landscape: fitted on a blurred copy)
     (27, 0.5, 2.5),  # cake cutting (landscape)
     (28, 1.0, 2.5),  # walking to the restaurant
-    (29, 3.5, 4.5),  # restaurant, family
+    (29, 0.0, 4.5),  # restaurant: menu, room pan, brother sits (ends before grandma yawns at 5.9 s)
     (30, 2.0, 3.4),  # table pan
     (32, 0.2, 2.5),  # soup
     (31, 0.05, 3.3), # beer, last shot
