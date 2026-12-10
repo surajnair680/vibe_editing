@@ -35,3 +35,8 @@
 https://claude.ai/artifact/4CcuhZYr83sbxxgWiVEYo6 (private). `python3 work/beats.py timeline`,
 `python3 ../../tools/timeline/export_timeline.py . --version <ver> --title reel-27`, `python3 ../../tools/timeline/build_page.py .`,
 add the claude:search meta, publish work/timeline/index.html. Media urls in work/timeline/media.json.
+
+## Meme cards and the struggling rep (his notes on list-v1)
+- `work/memes.py`: his four images (assets/memes/) as rounded cards, no white border (v2), centred, caption under them.
+- Struggling rep: raw/extra/struggle_rep.mp4 (his upload VID_20261102_185423_1.mp4, not in git), linked as
+  raw/new/part33.mp4; clip 33 in work/broll.py from 0.8 s for 3.96 s (97.47-101.43), zoom 1.22 to drop the file's black bars.

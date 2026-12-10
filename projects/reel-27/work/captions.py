@@ -88,6 +88,7 @@ def y_at(fe):
     if overlay.F_IN <= fe < overlay.F_OUT: return overlay.Y + overlay.SZ + overlay.LAB + 80
     for c, sin, f0, n in broll.plan():
         if c in (1, 3, 4, 2) and f0 <= fe < f0 + n: return 300
+        if c == 33 and f0 <= fe < f0 + n: return 1560                 # struggling rep: below his arms, on the machine base
     return Y
 
 

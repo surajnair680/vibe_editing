@@ -5,8 +5,8 @@ import os, cv2, numpy as np
 from PIL import Image, ImageSequence, ImageDraw, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS, W, H = 30, 1080, 1920
-VER = "1"
-IN_DUR, OUT_DUR, RISE, PAD, RAD = 0.40, 0.25, 60, 14, 36
+VER = "2"
+IN_DUR, OUT_DUR, RISE, PAD, RAD = 0.40, 0.25, 60, 0, 30     # v2: no white border (his note)
 # (file, in, out, picture width, why)
 CARDS = [
     ("spongebob_scream.gif", 36.65, 39.67, 660, "'a cardio exercise and not a muscle building exercise'"),
@@ -29,7 +29,7 @@ def card(k):
         pics = []
         for x in fr:
             base = Image.new("RGB", (cw, ch), (255, 255, 255))
-            pm = Image.new("L", (w, h), 0); ImageDraw.Draw(pm).rounded_rectangle((0, 0, w - 1, h - 1), RAD - PAD, fill=255)
+            pm = Image.new("L", (w, h), 0); ImageDraw.Draw(pm).rounded_rectangle((0, 0, w - 1, h - 1), max(1, RAD - PAD), fill=255)
             base.paste(x.resize((w, h), Image.LANCZOS), (PAD, PAD), pm)
             pics.append(cv2.cvtColor(np.array(base), cv2.COLOR_RGB2BGR).astype(np.float32))
         m = Image.new("L", (cw, ch), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, cw - 1, ch - 1), RAD, fill=255)
