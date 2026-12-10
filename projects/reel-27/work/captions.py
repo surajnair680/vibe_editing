@@ -10,7 +10,7 @@ sys.path.insert(0, f"{ROOT}/../../.claude/skills/edit-like-kallawaymarketing/kit
 import compose
 FPS = 30
 Y = 960                       # centre line
-VER = "5"
+VER = "6"
 SALMAN_AT, CTX_AT, CTX_SRC0, VOICE_AT = 0.6, 288 / FPS, 15 / FPS, 341 / FPS
 SALMAN = ("12 se 15 reps aapki body ke liye effective nahi hai. 10 se 12 reps thoda bahut aapko farak mil "
           "jayega, lekin optimum level is 6 to 8 reps.").split()
@@ -80,11 +80,11 @@ def y_at(fe):
     reaction (his face and beard) -> on his chest below the beard; context clip (face + handheld mic) -> above his head;
     lateral raise card -> under the card; mirror flexing (clips 1, 3, 4, 2) -> above his head."""
     import overlay, broll, listicle
-    if fe < CTX_AT * FPS: return 1580
+    if fe < CTX_AT * FPS: return 1450                                 # band (work/band.py) shifts everything 200 px down: screen 1650, under the beard
     if fe < VOICE_AT * FPS: return 330
     import memes
     if memes.centred(fe): return round(memes.bottom(memes.at(fe))) + 80      # under the meme card
-    if listicle.active(fe) and listicle.compact(fe): return 1450   # flexing: below his hands, on the dumbbell rack
+    if listicle.active(fe) and listicle.compact(fe): return 1250   # flexing: below his hands, on the dumbbell rack (screen 1450 under the band)
     if overlay.F_IN <= fe < overlay.F_OUT: return overlay.Y + overlay.SZ + overlay.LAB + 80
     for c, sin, f0, n in broll.plan():
         if c in (1, 3, 4, 2) and f0 <= fe < f0 + n: return 300
