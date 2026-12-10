@@ -23,6 +23,14 @@
 - Behind him: `python3 work/fg_matte.py 1232 1568` (4 workers: start 1232..1235, step 4; ~8 min) writes
   work/matte/fg/<edit frame>.png (not committed). Person cut-out x depth nearness (Depth Anything V2) + near objects.
 
+## Captions (cap-v1)
+- `work/captions.py`: Kallaway kit typography (compose.Captions: Inter Bold 56, white, dark pill), red key word
+  #FF4655. Phrase breaks and the red word (*marked*) are hand-set in `work/transcripts/voice_clean/phrases.txt`
+  (first line = Salman, then the context line, then his voiceover). Words: Roman transcript aligned to Scribe
+  (`words_roman.json`). Position: centre, except reaction (y 1580), context (330), under the card, flexing (300).
+- Every beat's file key carries `captions.sig()`, so editing phrases.txt re-renders only the beats it touches.
+  Reaction beats B1-B5 are id-named: render them by name after a caption change there.
+
 ## Timeline page
 https://claude.ai/artifact/4CcuhZYr83sbxxgWiVEYo6 (private). `python3 work/beats.py timeline`,
 `python3 ../../tools/timeline/export_timeline.py . --version <ver> --title reel-27`, `python3 ../../tools/timeline/build_page.py .`,

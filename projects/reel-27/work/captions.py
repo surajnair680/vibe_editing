@@ -1,5 +1,5 @@
 """reel-27 captions in the edit-like-kallawaymarketing typography (kit/compose.py Captions): Inter Bold 56, tight
-tracking, white, 2-3 word phrases (his reel-13 pick), key word in Kallaway red #E0102A, on the kit's soft dark pill
+tracking, white, 2-3 word phrases (his reel-13 pick), key word in a brighter red #FF4655 (Kallaway's #E0102A was too dark on the pill over footage), on the kit's soft dark pill
 for B-roll. Centred on screen (his ask, 2026-12-10). Each phrase appears on its first spoken word and holds.
 Words in edit time: Salman (card plays from 0.6 s), "Bhai, context kaha hai?" (from 9.6 s), his voiceover (Roman
 script from the approved transcript, aligned to Scribe's word times: work/transcripts/voice_clean/words_roman.json)."""
@@ -10,7 +10,7 @@ sys.path.insert(0, f"{ROOT}/../../.claude/skills/edit-like-kallawaymarketing/kit
 import compose
 FPS = 30
 Y = 960                       # centre line
-VER = "1"
+VER = "2"
 SALMAN_AT, CTX_AT, CTX_SRC0, VOICE_AT = 0.6, 288 / FPS, 15 / FPS, 341 / FPS
 SALMAN = ("12 se 15 reps aapki body ke liye effective nahi hai. 10 se 12 reps thoda bahut aapko farak mil "
           "jayega, lekin optimum level is 6 to 8 reps.").split()
@@ -18,7 +18,7 @@ CONTEXT = "Bhai, context kaha hai?".split()
 
 
 def words():
-    out = []
+    out = []      # Salman too, even though his clip has burned-in captions (his call, 2026-12-10)
     s = [w for w in json.load(open(f"{ROOT}/work/transcripts/salman_words.json")) if w["w"].strip() and w["s"] < 9.2]
     assert len(s) == len(SALMAN), (len(s), len(SALMAN))
     out += [{"w": r, "s": w["s"] + SALMAN_AT, "e": w["e"] + SALMAN_AT} for r, w in zip(SALMAN, s)]
@@ -32,11 +32,42 @@ def words():
 _caps = None
 
 
+class Caps(compose.Captions):
+    """compose's Captions, but the red key word is the one marked *like this* in phrases.txt (none if unmarked):
+    the automatic pick chose Hindi fillers ("jaise", "nikalna" over "Panvel")."""
+    keys = {}
+
+    def image(self, text, dark_text):
+        if text not in self.cache:
+            key = self.keys.get(text)
+            saved, self.accent = self.accent, (self.accent if key else None)
+            stop = compose.STOP
+            compose.STOP = set(w.strip(".,!?;:\"").lower() for w in text.split(" ")) - {key.strip(".,!?;:\"").lower()} if key else stop
+            try:
+                im = super().image(text, dark_text)    # (compose stores it under a reused variable, so keep our own)
+            finally:
+                compose.STOP, self.accent = stop, saved
+            self.cache[text] = im
+        return self.cache[text]
+
+
 def caps():
     global _caps
     if _caps is None:
-        _caps = compose.Captions(words(), serif=[], hold=0.6, accent=(224, 16, 42))
-        _caps.chunk(max_words=3, max_chars=20, gap=0.25, cuts=[CTX_AT, VOICE_AT])
+        _caps = Caps(words(), serif=[], hold=0.6, accent=(255, 70, 85))
+        # hand-set phrase breaks (by meaning) from work/transcripts/voice_clean/phrases.txt, mapped onto the
+        # word times in order; each phrase shows from its first word's start
+        txt = open(f"{ROOT}/work/transcripts/voice_clean/phrases.txt").read().replace("\n", " | ")
+        ph = [p.replace("*", "").split() for p in txt.split("|") if p.strip()]
+        marks = [next((w.strip("*") for w in p.split() if w.startswith("*")), None) for p in txt.split("|") if p.strip()]
+        ws = _caps.words; assert sum(map(len, ph)) == len(ws), (sum(map(len, ph)), len(ws))
+        out, i = [], 0
+        for p in ph:
+            seg = ws[i:i + len(p)]; i += len(p)
+            assert [w["w"] for w in seg] == p, (p, [w["w"] for w in seg])
+            out.append({"w": " ".join(p), "s": seg[0]["s"], "e": seg[-1]["e"]})
+        _caps.words = out
+        _caps.keys = {o["w"]: k for o, k in zip(out, marks)}
     return _caps
 
 
@@ -69,3 +100,16 @@ def apply(img, fe, y=None):
     compose.paste(out, np.asarray(pill).astype(np.float32) / 255, compose.W / 2, y)
     compose.paste(out, ci, compose.W / 2, y)
     return np.clip(out[..., ::-1], 0, 255).astype(np.uint8)
+
+
+def sig(f0, f1):
+    """fingerprint of everything caption-related inside edit frames [f0, f1): phrases, times, positions, look.
+    Part of each beat's file key, so a caption change re-renders only the beats it touches."""
+    import hashlib
+    c = caps(); items = []
+    for i, w in enumerate(c.words):
+        nxt = c.words[i + 1]["s"] if i + 1 < len(c.words) else 1e9
+        if w["s"] * FPS < f1 and min(nxt, w["e"] + c.hold + 1) * FPS > f0:
+            items.append((w["w"], c.keys.get(w["w"]), round(w["s"], 3), round(w["e"], 3), y_at(max(f0, round(w["s"] * FPS)))))
+    items.append(VER)
+    return hashlib.md5(repr(items).encode()).hexdigest()[:6]
