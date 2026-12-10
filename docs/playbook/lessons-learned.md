@@ -446,6 +446,14 @@ Other docs and when to read them: `docs/README.md`.
 - **Vlog-order B-roll [reel-27].** Over a voiceover answer he wanted the B-roll as his day in order (home, gym,
   flexing, then the gym pan, cake, walk, dinner), not matched to each line: "For that we can use motion graphics".
   Ask which he wants before mapping clips to lines.
+- **Card "behind me and my bench" in a busy gym [reel-27].** A person cut-out alone also puts the people standing
+  behind him in front; depth alone gives ghosted heads. What worked: rembg person matte x a depth-nearness gate
+  (Depth Anything V2 from `tools/parallax.py`, him ~0.33-0.5, people behind ~0.2-0.27), plus near objects
+  (dumbbells, bench) from depth snapped with a guided filter, and his thin forearms grown back from the near core.
+  `projects/reel-27/work/fg_matte.py`, card in `work/overlay.py`. Keep the card's edge away from where his raised
+  arm crosses a background person (depth confuses the two there).
+- **Exercise GIFs from fitness sites are often two poses with a fade, not motion:** check frame durations before
+  promising smooth motion; rebuild at 30 fps from the two key poses with an eased fade.
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
