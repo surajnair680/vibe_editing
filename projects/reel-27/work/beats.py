@@ -13,7 +13,7 @@ sys.path.insert(0, ROOT)
 import scene
 os.chdir(ROOT)
 sys.path.insert(0, f"{ROOT}/work")
-import broll
+import broll, overlay
 
 FPS = 30
 BEATS = [  # id, first edit frame, end frame (exclusive), what happens
@@ -33,6 +33,8 @@ def vo_beats():
     for k, (c, sin, f0, n) in enumerate(broll.plan()):
         z, cx = broll.CROP.get(c, (1.0, 0.5))
         key = f"V{c}_{round(sin * FPS)}_{n}" + (f"_z{z}x{cx}" if (z, cx) != (1.0, 0.5) else "")
+        if f0 < overlay.F_OUT and f0 + n > overlay.F_IN:      # the lateral raise card: depends on edit time too
+            key += f"_lr{overlay.VER}at{f0}"
         out.append((f"B{VO_FIRST + k}", key, f0, f0 + n, c, sin))
     return out
 
@@ -57,7 +59,11 @@ def render_vo(job):
     out = f"{ROOT}/out/beats/{key}_{res}.mp4"; tmp = out[:-4] + ".part.mp4"; h = res * 16 // 9
     R = broll.Reader(); p = _enc(tmp, res); i0 = round(sin * FPS)
     for k in range(b - a):
-        im = broll.fit(R.get(c, i0 + k), c)
+        im = broll.fit(R.get(c, i0 + k), c); fe = a + k
+        if overlay.F_IN <= fe < overlay.F_OUT:
+            m = cv2.imread(f"{ROOT}/work/matte/fg/{fe:05d}.png", 0)
+            assert m is not None, f"missing fg matte {fe}: python3 work/fg_matte.py {fe} {fe}"
+            im = overlay.apply(im, fe, m.astype(np.float32) / 255)
         if res != 1080: im = cv2.resize(im, (res, h), interpolation=cv2.INTER_AREA)
         p.stdin.write(np.ascontiguousarray(im).tobytes())
     p.stdin.close(); p.wait(); os.replace(tmp, out)
@@ -187,7 +193,9 @@ def timeline():
             {"id": "card", "label": "Salman card", "start": 0, "end": 9.6, "anchor": "edit",
              "detail": "his clip 0:00-0:09 in a tilted card top right, behind him, paused on his first frame until 0.6 s, then plays"},
             {"id": "hook", "label": "Hook box", "start": 0, "end": 341 / FPS, "anchor": "edit",
-             "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"}]},
+             "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"},
+            {"id": "lr_card", "label": "Lateral raise card", "start": overlay.T_IN, "end": overlay.T_OUT, "anchor": "edit",
+             "detail": "his GIF in a white card top left, behind him and his bench (work/overlay.py, fg matte work/fg_matte.py); slides in on 'lateral', fades before 'Second is training experience'"}]},
         {"id": "audio", "label": "Audio", "items": [
             {"id": "room", "label": "room", "start": 0, "end": SALMAN_AT, "anchor": "edit", "detail": "his clip's own sound"},
             {"id": "salman", "label": "Salman audio", "start": SALMAN_AT, "end": 9.6, "anchor": "edit",

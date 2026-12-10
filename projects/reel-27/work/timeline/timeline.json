@@ -1,6 +1,6 @@
 {
 "project": "reel-27",
-"version": "vo-v2",
+"version": "vo-v3",
 "fps": 30,
 "size": [
 1080,
@@ -2422,6 +2422,14 @@
 "end": 11.366666666666667,
 "anchor": "edit",
 "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"
+},
+{
+"id": "lr_card",
+"label": "Lateral raise card",
+"start": 41.07,
+"end": 52.3,
+"anchor": "edit",
+"detail": "his GIF in a white card top left, behind him and his bench (work/overlay.py, fg matte work/fg_matte.py); slides in on 'lateral', fades before 'Second is training experience'"
 }
 ]
 },

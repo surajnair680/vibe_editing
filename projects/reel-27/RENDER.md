@@ -17,6 +17,12 @@
   out/edit_<res>.mp4.
 - Words track: `work/roman.py` romanises Scribe's Devanagari words roughly (timeline only, not captions).
 
+## Lateral raise card (41.07-52.3 s, beats B15-B18)
+- `work/overlay.py`: his GIF (assets/overlay/lateral_raise.gif, logo painted out) in a white card top left, slides in
+  on "lateral", fades before "Second". Bump `VER` after a look change: B15-B18 file keys include it.
+- Behind him: `python3 work/fg_matte.py 1232 1568` (4 workers: start 1232..1235, step 4; ~8 min) writes
+  work/matte/fg/<edit frame>.png (not committed). Person cut-out x depth nearness (Depth Anything V2) + near objects.
+
 ## Timeline page
 https://claude.ai/artifact/4CcuhZYr83sbxxgWiVEYo6 (private). `python3 work/beats.py timeline`,
 `python3 ../../tools/timeline/export_timeline.py . --version <ver> --title reel-27`, `python3 ../../tools/timeline/build_page.py .`,
