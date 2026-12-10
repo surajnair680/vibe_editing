@@ -10,7 +10,7 @@ sys.path.insert(0, f"{ROOT}/../../.claude/skills/edit-like-kallawaymarketing/kit
 import compose
 FPS = 30
 Y = 960                       # centre line
-VER = "3"
+VER = "4"
 SALMAN_AT, CTX_AT, CTX_SRC0, VOICE_AT = 0.6, 288 / FPS, 15 / FPS, 341 / FPS
 SALMAN = ("12 se 15 reps aapki body ke liye effective nahi hai. 10 se 12 reps thoda bahut aapko farak mil "
           "jayega, lekin optimum level is 6 to 8 reps.").split()
@@ -83,7 +83,6 @@ def y_at(fe):
     if fe < CTX_AT * FPS: return 1580
     if fe < VOICE_AT * FPS: return 330
     if listicle.active(fe) and listicle.compact(fe): return 1450   # flexing: below his hands, on the dumbbell rack
-    if listicle.active(fe): return listicle.bottom() + 90          # under the running list (it covers the left half)
     if overlay.F_IN <= fe < overlay.F_OUT: return overlay.Y + overlay.SZ + overlay.LAB + 80
     for c, sin, f0, n in broll.plan():
         if c in (1, 3, 4, 2) and f0 <= fe < f0 + n: return 300

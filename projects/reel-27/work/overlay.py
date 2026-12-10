@@ -7,16 +7,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 30
 T_IN, T_OUT = 41.07, 52.30           # card fully gone by T_OUT
 IN_DUR, OUT_DUR, SLIDE = 0.45, 0.30, 140
-SZ, LAB = 360, 56                     # v3: smaller, on the right, beside the running list (work/listicle.py)
-X, Y = 1080 - SZ - 46, 470
-VER = "3"                            # bump when the look changes (forces those beats to re-render)
+SZ, LAB = 600, 84                     # animation size, label strip height (centred on screen, v2)
+X, Y = (1080 - SZ) // 2, (1920 - SZ - LAB) // 2
+VER = "2"                            # bump when the look changes (forces those beats to re-render)
 F_IN, F_OUT = round(T_IN * FPS), round(T_OUT * FPS)
 
 
 def gif_frames():
     """The GIF is two poses (arms down, arms up), each held 1 s, with a 0.5 s fade between (frame durations
     1000,100x5,1000,100x5 ms). Rebuilt at 30 fps from the two clean key poses: hold 30, fade 15, hold 30, fade 15."""
-    d = f"{ROOT}/work/overlay/gif30_{SZ}"
+    d = f"{ROOT}/work/overlay/gif30"
     if not os.path.exists(f"{d}/89.png"):
         os.makedirs(d, exist_ok=True)
         # copy each frame while iterating: the iterator reuses one Image object (keeping references gave the
@@ -44,13 +44,13 @@ def _card(i):
     """BGR card image and its alpha (with soft shadow) as full-frame layers, gif frame i"""
     if "frames" not in _cache:
         _cache["frames"] = gif_frames()
-        font = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", 36)
+        font = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf", 54)
         h = SZ + LAB
         base = Image.new("RGB", (SZ, h), (255, 255, 255)); dd = ImageDraw.Draw(base); t = "LATERAL RAISES"
-        dd.text(((SZ - dd.textlength(t, font=font)) / 2, 16), t, font=font, fill=(18, 18, 18))
-        m = Image.new("L", (SZ, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, SZ - 1, h - 1), 34, fill=255)
+        dd.text(((SZ - dd.textlength(t, font=font)) / 2, 26), t, font=font, fill=(18, 18, 18))
+        m = Image.new("L", (SZ, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, SZ - 1, h - 1), 44, fill=255)
         sh = Image.new("L", (SZ + 120, h + 120), 0)
-        ImageDraw.Draw(sh).rounded_rectangle((66, 74, 66 + SZ, 74 + h), 34, fill=120)
+        ImageDraw.Draw(sh).rounded_rectangle((66, 74, 66 + SZ, 74 + h), 44, fill=120)
         _cache.update(base=cv2.cvtColor(np.array(base), cv2.COLOR_RGB2BGR), mask=np.array(m, np.float32) / 255,
                       shadow=np.array(sh.filter(ImageFilter.GaussianBlur(18)), np.float32) / 255)
     c = _cache["base"].copy(); fr = _cache["frames"][i % len(_cache["frames"])]
