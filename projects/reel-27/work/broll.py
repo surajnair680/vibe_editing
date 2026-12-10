@@ -30,13 +30,26 @@ BROLL = [
     (26, 4.5, 5.5),  # birthday song (landscape: fitted on a blurred copy)
     (27, 0.5, 2.5),  # cake cutting (landscape)
     (28, 1.0, 2.5),  # walking to the restaurant
-    (29, 0.0, 1.6),  # restaurant: menu (cut short for the struggling rep; ends before grandma yawns at 5.9 s)
-    (33, 0.8, 3.96), # his note: the struggling rep (preacher curl grind, raw/extra/struggle_rep.mp4) on
-                     # "The last rep should look like a struggling rep, irrespective of rep range" (97.47-101.43 s)
-    (30, 2.0, 2.34), # table pan
+    (29, 0.0, 4.5),  # restaurant: menu, room pan, brother sits (ends before grandma yawns at 5.9 s)
+    (30, 2.0, 3.4),  # table pan (the struggling rep plays over 97.47-101.43 as a card: work/memes.py)
     (32, 0.2, 2.5),  # soup
     (31, 0.05, 3.3), # beer, last shot
 ]
+# HDR look (his note, 2026-12-10): only the physique clips and the shirt-on clip; the struggling rep card gets it too
+HDR = (6, 1, 3, 4, 2)
+
+
+def hdr(img):
+    """local contrast + detail so the muscles look sharp: CLAHE on L blended in, unsharp mask, a touch of saturation"""
+    lab = cv2.cvtColor(img, cv2.COLOR_BGR2LAB); L = lab[..., 0]
+    cl = cv2.createCLAHE(clipLimit=2.2, tileGridSize=(8, 8)).apply(L)
+    lab[..., 0] = cv2.addWeighted(L, 0.35, cl, 0.65, 0)
+    out = cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
+    blur = cv2.GaussianBlur(out, (0, 0), 2.2); out = cv2.addWeighted(out, 1.7, blur, -0.7, 0)
+    hsv = cv2.cvtColor(out, cv2.COLOR_BGR2HSV).astype(np.float32); hsv[..., 1] = np.clip(hsv[..., 1] * 1.08, 0, 255)
+    return cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR)
+
+
 CROP = {19: (1.15, 0.62), 20: (1.15, 0.62),   # zoom, horizontal centre (0..1): pushes the left-edge legs out
         33: (1.22, 0.45)}                          # struggling rep: the file has black bars (rows 0-160, 1759-1919)
 

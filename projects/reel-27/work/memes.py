@@ -5,7 +5,7 @@ import os, cv2, numpy as np
 from PIL import Image, ImageSequence, ImageDraw, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS, W, H = 30, 1080, 1920
-VER = "3"
+VER = "4"
 IN_DUR, OUT_DUR, RISE, PAD, RAD = 0.40, 0.25, 60, 0, 0      # v3: no white border, square corners (his notes)
 # (file, in, out, picture width, place, why); place "tr" = small, top right (first quadrant, clear of him), "c" = centred
 CARDS = [
@@ -13,7 +13,9 @@ CARDS = [
     ("fish_bored.jpg",       78.49, 80.57, 330, "tr", "'high reps because it is so boring' (over his back flex)"),
     ("panvel_meme.jpg",      83.33, 84.97, 400, "c",  "'phataak se Panvel nikalna hai' (in a hurry)"),
     ("sisyphus.jpg",         91.29, 93.63, 620, "c",  "'that is effort'"),
+    ("VIDEO",                97.47, 101.43, 540, "c", "'The last rep should look like a struggling rep' (his preacher curl, HDR)"),
 ]
+VIDEO, V_IN, V_ROWS = "raw/extra/struggle_rep.mp4", 0.8, (161, 1759)   # the file has black bars outside these rows
 # out times sit on the next caption phrase start, so the caption never jumps mid-phrase
 FR = [(round(a * FPS), round(b * FPS)) for _, a, b, _, _, _ in CARDS]
 _c = {}
@@ -22,9 +24,19 @@ _c = {}
 def card(k):
     """(frames [BGR], ms per frame, alpha, shadow) for card k, card size = picture + white border"""
     if k not in _c:
-        f, a, b, w, _, _ = CARDS[k]; im = Image.open(f"{ROOT}/assets/memes/{f}")
-        fr = [x.convert("RGB") for x in ImageSequence.Iterator(im)]          # copy each frame (iterator reuses one)
-        dur = im.info.get("duration", 100) or 100
+        f, a, b, w, _, _ = CARDS[k]
+        if f == "VIDEO":                                                     # his clip, frame for frame at 30 fps
+            import broll
+            cap = cv2.VideoCapture(f"{ROOT}/{VIDEO}"); cap.set(cv2.CAP_PROP_POS_FRAMES, round(V_IN * FPS)); fr = []
+            for _ in range(round((b - a) * FPS) + 1):
+                ok, x = cap.read()
+                if not ok: break
+                x = broll.hdr(x[V_ROWS[0]:V_ROWS[1]]); fr.append(Image.fromarray(cv2.cvtColor(x, cv2.COLOR_BGR2RGB)))
+            dur = 1000 / FPS
+        else:
+            im = Image.open(f"{ROOT}/assets/memes/{f}")
+            fr = [x.convert("RGB") for x in ImageSequence.Iterator(im)]      # copy each frame (iterator reuses one)
+            dur = im.info.get("duration", 100) or 100
         h = round(w * fr[0].height / fr[0].width); cw, ch = w + 2 * PAD, h + 2 * PAD
         pics = []
         for x in fr:
@@ -68,7 +80,7 @@ def apply(img, fe):
     if k is None: return img
     t = fe / FPS; _, a, b, _, _, _ = CARDS[k]
     p = 1 - (1 - min(1, (t - a) / IN_DUR)) ** 3; q = min(1, max(0, (b - t) / OUT_DUR)); op = p * q
-    pics, dur, m, sh = card(k); pic = pics[int((t - a) * 1000 / dur) % len(pics)]
+    pics, dur, m, sh = card(k); pic = pics[min(fe - FR[k][0], len(pics) - 1)] if CARDS[k][0] == "VIDEO" else pics[int((t - a) * 1000 / dur) % len(pics)]
     x, y = pos(k); y += RISE * (1 - p)
     M = np.float32([[1, 0, x], [0, 1, y]]); Ms = np.float32([[1, 0, x - 66], [0, 1, y - 74]])   # sub-pixel rise
     shf = cv2.warpAffine(sh, Ms, (W, H)); cw = cv2.warpAffine(pic * m[..., None], M, (W, H)); mw = cv2.warpAffine(m, M, (W, H))

@@ -33,6 +33,7 @@ def vo_beats():
     for k, (c, sin, f0, n) in enumerate(broll.plan()):
         z, cx = broll.CROP.get(c, (1.0, 0.5))
         key = f"V{c}_{round(sin * FPS)}_{n}" + (f"_z{z}x{cx}" if (z, cx) != (1.0, 0.5) else "")
+        if c in broll.HDR: key += "_hdr1"                    # HDR look (bump to re-render those clips)
         if f0 < overlay.F_OUT and f0 + n > overlay.F_IN:      # the lateral raise card: depends on edit time too
             key += f"_lr{overlay.VER}at{f0}"
         if any(f0 < b and f0 + n > a for a, b in memes.FR):   # meme cards (his notes on list-v1)
@@ -65,6 +66,7 @@ def render_vo(job):
     R = broll.Reader(); p = _enc(tmp, res); i0 = round(sin * FPS)
     for k in range(b - a):
         im = broll.fit(R.get(c, i0 + k), c); fe = a + k
+        if c in broll.HDR: im = broll.hdr(im)          # HDR look on the physique and shirt-on clips
         if overlay.F_IN <= fe < overlay.F_OUT:
             im = overlay.apply(im, fe)                     # centred card over the B-roll (no cut-out since v2)
         im = memes.apply(np.ascontiguousarray(im), fe)
