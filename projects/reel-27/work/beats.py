@@ -13,7 +13,7 @@ sys.path.insert(0, ROOT)
 import scene
 os.chdir(ROOT)
 sys.path.insert(0, f"{ROOT}/work")
-import broll, overlay, captions
+import broll, overlay, captions, listicle
 
 FPS = 30
 BEATS = [  # id, first edit frame, end frame (exclusive), what happens
@@ -36,6 +36,8 @@ def vo_beats():
         if f0 < overlay.F_OUT and f0 + n > overlay.F_IN:      # the lateral raise card: depends on edit time too
             key += f"_lr{overlay.VER}at{f0}"
         key += f"_c{captions.sig(f0, f0 + n)}"
+        if f0 < listicle.F_OUT and f0 + n > listicle.F_IN:   # the running list: its look and timing, plus where the beat sits
+            key += f"_l{listicle.VER}at{f0}"
         out.append((f"B{VO_FIRST + k}", key, f0, f0 + n, c, sin))
     return out
 
@@ -63,7 +65,8 @@ def render_vo(job):
         im = broll.fit(R.get(c, i0 + k), c); fe = a + k
         if overlay.F_IN <= fe < overlay.F_OUT:
             im = overlay.apply(im, fe)                     # centred card over the B-roll (no cut-out since v2)
-        im = captions.apply(np.ascontiguousarray(im), fe)
+        im = listicle.apply(np.ascontiguousarray(im), fe)
+        im = captions.apply(im, fe)
         if res != 1080: im = cv2.resize(im, (res, h), interpolation=cv2.INTER_AREA)
         p.stdin.write(np.ascontiguousarray(im).tobytes())
     p.stdin.close(); p.wait(); os.replace(tmp, out)
