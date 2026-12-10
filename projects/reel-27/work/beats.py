@@ -199,6 +199,12 @@ def timeline():
              "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"},
             {"id": "lr_card", "label": "Lateral raise card", "start": overlay.T_IN, "end": overlay.T_OUT, "anchor": "edit",
              "detail": "his GIF (now moving) in a white card in the centre, over the B-roll (work/overlay.py); rises in on 'lateral', fades before 'Second is training experience'"}]},
+        {"id": "list", "label": "List", "items": [
+            {"id": f"list{i}", "label": l[1], "start": l[2],
+             "end": min([at for at, k in listicle.SECTION_AT if k > l[3]] + [listicle.T_END]),
+             "anchor": "edit", "detail": ("point" if l[0] == "h" else "sub-point") +
+                       " in the top left list (work/listicle.py); only the current point and its subs show"}
+            for i, l in enumerate(listicle.LINES)]},
         {"id": "captions", "label": "Captions", "items": [
             {"id": f"cap{i}", "label": p["w"], "start": round(p["s"], 3),
              "end": round(captions.phrases()[i + 1]["s"] if i + 1 < len(captions.phrases()) else p["e"] + 0.6, 3),

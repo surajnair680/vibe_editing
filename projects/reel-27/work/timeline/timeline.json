@@ -1,6 +1,6 @@
 {
 "project": "reel-27",
-"version": "cap-v1",
+"version": "list-v1",
 "fps": 30,
 "size": [
 1080,
@@ -2434,6 +2434,84 @@
 ]
 },
 {
+"id": "list",
+"label": "List",
+"items": [
+{
+"id": "list0",
+"label": "1. Exercise selection",
+"start": 19.03,
+"end": 52.37,
+"anchor": "edit",
+"detail": "point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list1",
+"label": "2. Training experience",
+"start": 19.93,
+"end": 73.67,
+"anchor": "edit",
+"detail": "point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list2",
+"label": "3. Personal preference",
+"start": 20.83,
+"end": 84.97,
+"anchor": "edit",
+"detail": "point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list3",
+"label": "Bench press: low-medium reps",
+"start": 25.69,
+"end": 52.37,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list4",
+"label": "Lateral raises: medium-high reps",
+"start": 41.07,
+"end": 52.37,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list5",
+"label": "Beginner: no low reps",
+"start": 54.65,
+"end": 73.67,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list6",
+"label": "Not a beginner: any reps",
+"start": 68.95,
+"end": 73.67,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list7",
+"label": "Me: low-medium reps",
+"start": 75.45,
+"end": 84.97,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list8",
+"label": "Short, intense sessions",
+"start": 79.91,
+"end": 84.97,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
+}
+]
+},
+{
 "id": "captions",
 "label": "Captions",
 "items": [
@@ -3083,7 +3161,7 @@
 "start": 67.667,
 "end": 68.947,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1450"
 },
 {
 "id": "cap81",
@@ -3091,7 +3169,7 @@
 "start": 68.947,
 "end": 69.727,
 "anchor": "edit",
-"detail": "red: not; y 300"
+"detail": "red: not; y 1450"
 },
 {
 "id": "cap82",
@@ -3099,7 +3177,7 @@
 "start": 69.727,
 "end": 70.207,
 "anchor": "edit",
-"detail": "red: beginner,; y 300"
+"detail": "red: beginner,; y 1450"
 },
 {
 "id": "cap83",
@@ -3107,7 +3185,7 @@
 "start": 70.207,
 "end": 70.747,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1450"
 },
 {
 "id": "cap84",
@@ -3115,7 +3193,7 @@
 "start": 70.747,
 "end": 71.247,
 "anchor": "edit",
-"detail": "red: low; y 300"
+"detail": "red: low; y 1450"
 },
 {
 "id": "cap85",
@@ -3123,7 +3201,7 @@
 "start": 71.247,
 "end": 71.867,
 "anchor": "edit",
-"detail": "red: medium; y 300"
+"detail": "red: medium; y 1450"
 },
 {
 "id": "cap86",
@@ -3131,7 +3209,7 @@
 "start": 71.867,
 "end": 72.367,
 "anchor": "edit",
-"detail": "red: high; y 300"
+"detail": "red: high; y 1450"
 },
 {
 "id": "cap87",
@@ -3139,7 +3217,7 @@
 "start": 72.367,
 "end": 73.667,
 "anchor": "edit",
-"detail": "red: matter.; y 300"
+"detail": "red: matter.; y 1450"
 },
 {
 "id": "cap88",
@@ -3147,7 +3225,7 @@
 "start": 73.667,
 "end": 74.147,
 "anchor": "edit",
-"detail": "red: Third; y 300"
+"detail": "red: Third; y 1450"
 },
 {
 "id": "cap89",
@@ -3155,7 +3233,7 @@
 "start": 74.147,
 "end": 75.447,
 "anchor": "edit",
-"detail": "red: preference.; y 300"
+"detail": "red: preference.; y 1450"
 },
 {
 "id": "cap90",
@@ -3163,7 +3241,7 @@
 "start": 75.447,
 "end": 76.087,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1450"
 },
 {
 "id": "cap91",
@@ -3171,7 +3249,7 @@
 "start": 76.087,
 "end": 77.227,
 "anchor": "edit",
-"detail": "red: medium; y 300"
+"detail": "red: medium; y 1450"
 },
 {
 "id": "cap92",
@@ -3179,7 +3257,7 @@
 "start": 77.227,
 "end": 77.707,
 "anchor": "edit",
-"detail": "red: never; y 300"
+"detail": "red: never; y 1450"
 },
 {
 "id": "cap93",
@@ -3187,7 +3265,7 @@
 "start": 77.707,
 "end": 78.187,
 "anchor": "edit",
-"detail": "red: high; y 300"
+"detail": "red: high; y 1450"
 },
 {
 "id": "cap94",
@@ -3195,7 +3273,7 @@
 "start": 78.187,
 "end": 78.487,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1450"
 },
 {
 "id": "cap95",
@@ -3203,7 +3281,7 @@
 "start": 78.487,
 "end": 79.907,
 "anchor": "edit",
-"detail": "red: boring.; y 300"
+"detail": "red: boring.; y 1450"
 },
 {
 "id": "cap96",
@@ -3211,7 +3289,7 @@
 "start": 79.907,
 "end": 80.567,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1450"
 },
 {
 "id": "cap97",
@@ -3219,7 +3297,7 @@
 "start": 80.567,
 "end": 81.267,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1450"
 },
 {
 "id": "cap98",
@@ -3227,7 +3305,7 @@
 "start": 81.267,
 "end": 82.127,
 "anchor": "edit",
-"detail": "red: intense,; y 300"
+"detail": "red: intense,; y 1450"
 },
 {
 "id": "cap99",
@@ -3235,7 +3313,7 @@
 "start": 82.127,
 "end": 82.667,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1450"
 },
 {
 "id": "cap100",
