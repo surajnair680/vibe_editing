@@ -320,7 +320,7 @@
      "start": 83.33,
      "end": 84.97,
      "anchor": "edit",
-     "detail": "'phataak se Panvel nikalna hai' (in a hurry); centred, caption under it (work/memes.py)"
+     "detail": "'phataak se Panvel nikalna hai' (in a hurry); centred, caption under it; cuts straight in and out (work/memes.py)"
     },
     {
      "id": "meme3",
@@ -328,7 +328,7 @@
      "start": 91.29,
      "end": 93.63,
      "anchor": "edit",
-     "detail": "'that is effort'; centred, caption under it (work/memes.py)"
+     "detail": "'that is effort'; centred, caption under it; cuts straight in and out (work/memes.py)"
     },
     {
      "id": "meme4",
@@ -336,7 +336,15 @@
      "start": 97.47,
      "end": 101.43,
      "anchor": "edit",
-     "detail": "'The last rep should look like a struggling rep' (his preacher curl, HDR); centred, caption under it (work/memes.py)"
+     "detail": "'The last rep should look like a struggling rep' (his preacher curl, HDR); centred, caption under it; cuts straight in and out (work/memes.py)"
+    },
+    {
+     "id": "hdr5",
+     "label": "HDR look",
+     "start": 11.366666666666667,
+     "end": 14.366666666666667,
+     "anchor": "edit",
+     "detail": "clip 5: local contrast + sharpening so the muscles look sharp (broll.hdr)"
     },
     {
      "id": "hdr6",
