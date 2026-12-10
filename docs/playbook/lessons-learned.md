@@ -460,6 +460,12 @@ Other docs and when to read them: `docs/README.md`.
   per phrase (`projects/reel-27/work/transcripts/voice_clean/phrases.txt`, `work/captions.py`). On footage the kit
   red #E0102A on the dark pill is too dark; #FF4655 reads. He wanted captions centred, and on Salman's clip too
   even though it has burned-in captions; the centre moves only off his face, the card and his physique.
+- **Running list for a "3 things" explanation [reel-27]:** he asked for a list with nested sub-points "so that the viewer
+  is not lost". What he approved: transparent (white text + strong soft shadow, no box), in the TOP LEFT corner under the
+  Reels top bar (y 190), showing only the current point and its sub-points (all three points stack while he names
+  them), each line slides in on its spoken word, the old point fades out over 0.3 s as the next slides in. A full list
+  down the left half covered his face in selfie B-roll and pushed the captions and card aside; he asked for the
+  compact top-left version everywhere. Captions stay centred. `projects/reel-27/work/listicle.py`.
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
