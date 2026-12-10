@@ -454,6 +454,12 @@ Other docs and when to read them: `docs/README.md`.
   promising smooth motion; rebuild at 30 fps from the two key poses with an eased fade. Copy each frame while
   iterating (`[f.convert("RGB") for f in ImageSequence.Iterator(g)]`): keeping the iterator's frames gives the same
   image every time, and his first version of the card never moved ("its just a static image").
+- **Hinglish captions in the Kallaway kit [reel-27]:** use his approved Roman transcript aligned to Scribe's word
+  times (skeleton match after rough romanising: 339/339 words), never the auto romanisation. compose.py's automatic
+  red key word picks Hindi fillers ("jaise", "nikalna" over "Panvel"): hand-set phrase breaks and mark the red word
+  per phrase (`projects/reel-27/work/transcripts/voice_clean/phrases.txt`, `work/captions.py`). On footage the kit
+  red #E0102A on the dark pill is too dark; #FF4655 reads. He wanted captions centred, and on Salman's clip too
+  even though it has burned-in captions; the centre moves only off his face, the card and his physique.
 
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
