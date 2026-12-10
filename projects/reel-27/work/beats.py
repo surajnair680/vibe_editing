@@ -61,9 +61,7 @@ def render_vo(job):
     for k in range(b - a):
         im = broll.fit(R.get(c, i0 + k), c); fe = a + k
         if overlay.F_IN <= fe < overlay.F_OUT:
-            m = cv2.imread(f"{ROOT}/work/matte/fg/{fe:05d}.png", 0)
-            assert m is not None, f"missing fg matte {fe}: python3 work/fg_matte.py {fe} {fe}"
-            im = overlay.apply(im, fe, m.astype(np.float32) / 255)
+            im = overlay.apply(im, fe)                     # centred card over the B-roll (no cut-out since v2)
         if res != 1080: im = cv2.resize(im, (res, h), interpolation=cv2.INTER_AREA)
         p.stdin.write(np.ascontiguousarray(im).tobytes())
     p.stdin.close(); p.wait(); os.replace(tmp, out)
