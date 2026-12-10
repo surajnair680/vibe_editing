@@ -1,0 +1,71 @@
+"""reel-27 captions in the edit-like-kallawaymarketing typography (kit/compose.py Captions): Inter Bold 56, tight
+tracking, white, 2-3 word phrases (his reel-13 pick), key word in Kallaway red #E0102A, on the kit's soft dark pill
+for B-roll. Centred on screen (his ask, 2026-12-10). Each phrase appears on its first spoken word and holds.
+Words in edit time: Salman (card plays from 0.6 s), "Bhai, context kaha hai?" (from 9.6 s), his voiceover (Roman
+script from the approved transcript, aligned to Scribe's word times: work/transcripts/voice_clean/words_roman.json)."""
+import os, sys, json, numpy as np
+from PIL import Image, ImageDraw
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, f"{ROOT}/../../.claude/skills/edit-like-kallawaymarketing/kit")
+import compose
+FPS = 30
+Y = 960                       # centre line
+VER = "1"
+SALMAN_AT, CTX_AT, CTX_SRC0, VOICE_AT = 0.6, 288 / FPS, 15 / FPS, 341 / FPS
+SALMAN = ("12 se 15 reps aapki body ke liye effective nahi hai. 10 se 12 reps thoda bahut aapko farak mil "
+          "jayega, lekin optimum level is 6 to 8 reps.").split()
+CONTEXT = "Bhai, context kaha hai?".split()
+
+
+def words():
+    out = []
+    s = [w for w in json.load(open(f"{ROOT}/work/transcripts/salman_words.json")) if w["w"].strip() and w["s"] < 9.2]
+    assert len(s) == len(SALMAN), (len(s), len(SALMAN))
+    out += [{"w": r, "s": w["s"] + SALMAN_AT, "e": w["e"] + SALMAN_AT} for r, w in zip(SALMAN, s)]
+    c = [w for w in json.load(open(f"{ROOT}/work/transcripts/context/words.json")) if w["w"].strip()]
+    out += [{"w": r, "s": w["s"] - CTX_SRC0 + CTX_AT, "e": w["e"] - CTX_SRC0 + CTX_AT} for r, w in zip(CONTEXT, c)]
+    v = json.load(open(f"{ROOT}/work/transcripts/voice_clean/words_roman.json"))
+    out += [{"w": w["w"], "s": w["s"] + VOICE_AT, "e": w["e"] + VOICE_AT} for w in v]
+    return out
+
+
+_caps = None
+
+
+def caps():
+    global _caps
+    if _caps is None:
+        _caps = compose.Captions(words(), serif=[], hold=0.6, accent=(224, 16, 42))
+        _caps.chunk(max_words=3, max_chars=20, gap=0.25, cuts=[CTX_AT, VOICE_AT])
+    return _caps
+
+
+def phrases():
+    return caps().words
+
+
+def y_at(fe):
+    """Centre by default. Where the centre would cover his face, the card or his physique, the caption moves:
+    reaction (his face and beard) -> on his chest below the beard; context clip (face + handheld mic) -> above his head;
+    lateral raise card -> under the card; mirror flexing (clips 1, 3, 4, 2) -> above his head."""
+    import overlay, broll
+    if fe < CTX_AT * FPS: return 1580
+    if fe < VOICE_AT * FPS: return 330
+    if overlay.F_IN <= fe < overlay.F_OUT: return overlay.Y + overlay.SZ + overlay.LAB + 80
+    for c, sin, f0, n in broll.plan():
+        if c in (1, 3, 4, 2) and f0 <= fe < f0 + n: return 300
+    return Y
+
+
+def apply(img, fe, y=None):
+    """draw the caption for edit frame fe on a BGR frame"""
+    y = y or y_at(fe)
+    c = caps(); text = c.word_at(fe / FPS)
+    if not text: return img
+    ci = c.image(text, False); h_, w_ = ci.shape[:2]
+    pill = Image.new("RGBA", (w_ + 36, h_ + 8), (0, 0, 0, 0))
+    ImageDraw.Draw(pill).rounded_rectangle((0, 0, w_ + 35, h_ + 7), (h_ + 8) // 2, fill=(0, 0, 0, 125))
+    out = img[..., ::-1].astype(np.float32)                    # compose draws in RGB
+    compose.paste(out, np.asarray(pill).astype(np.float32) / 255, compose.W / 2, y)
+    compose.paste(out, ci, compose.W / 2, y)
+    return np.clip(out[..., ::-1], 0, 255).astype(np.uint8)

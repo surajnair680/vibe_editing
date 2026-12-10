@@ -193,7 +193,7 @@ def timeline():
             {"id": "hook", "label": "Hook box", "start": 0, "end": 341 / FPS, "anchor": "edit",
              "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"},
             {"id": "lr_card", "label": "Lateral raise card", "start": overlay.T_IN, "end": overlay.T_OUT, "anchor": "edit",
-             "detail": "his GIF in a white card top left, behind him and his bench (work/overlay.py, fg matte work/fg_matte.py); slides in on 'lateral', fades before 'Second is training experience'"}]},
+             "detail": "his GIF (now moving) in a white card in the centre, over the B-roll (work/overlay.py); rises in on 'lateral', fades before 'Second is training experience'"}]},
         {"id": "audio", "label": "Audio", "items": [
             {"id": "room", "label": "room", "start": 0, "end": SALMAN_AT, "anchor": "edit", "detail": "his clip's own sound"},
             {"id": "salman", "label": "Salman audio", "start": SALMAN_AT, "end": 9.6, "anchor": "edit",

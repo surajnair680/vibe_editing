@@ -1,6 +1,6 @@
 {
 "project": "reel-27",
-"version": "vo-v3",
+"version": "vo-v4",
 "fps": 30,
 "size": [
 1080,
@@ -2429,7 +2429,7 @@
 "start": 41.07,
 "end": 52.3,
 "anchor": "edit",
-"detail": "his GIF in a white card top left, behind him and his bench (work/overlay.py, fg matte work/fg_matte.py); slides in on 'lateral', fades before 'Second is training experience'"
+"detail": "his GIF (now moving) in a white card in the centre, over the B-roll (work/overlay.py); rises in on 'lateral', fades before 'Second is training experience'"
 }
 ]
 },
