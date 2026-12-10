@@ -45,3 +45,8 @@ add the claude:search meta, publish work/timeline/index.html. Media urls in work
 `work/music.py`: his track assets/music/the_box_instrumental.mp3 (committed). Drop (17.06 s in the track) on the first
 B-roll cut at 11.37 s, intro lifted 8 dB under the reaction, ducked from the dialogue to about 19 dB under while he
 talks, 3 dB dip at 1.5-4 kHz, fade over the last second. Mixed in `beats.mix()` (stereo now); `beats.py join`.
+
+## Series band
+`work/band.py`: reel-25's paper band (BULKING SERIES / DAY 67) applied as the last pass in `beats.join` (ffmpeg filter:
+crop the bottom 200 px, pad 200 px on top, overlay band + shadow; the join now re-encodes). Square video corners (his
+note). Captions sit in content coordinates: screen y = content y + 200 (reaction 1450, flexing 1250).

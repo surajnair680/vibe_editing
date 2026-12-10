@@ -138,8 +138,12 @@ def join(res):
     assert not miss, f"render these first: {miss}"
     open(lst, "w").write("".join(f"file '{n}'\n" for n in names))
     out = f"{ROOT}/out/edit_{res}.mp4"
+    import band                                                     # series band, last pass (work/band.py)
+    b, sh = band.make()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", mix(),
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-i", b, "-i", sh, "-filter_complex", band.ffmpeg_filter(res),
+                    "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-crf", "16" if res == 1080 else "20",
+                    "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", out], check=True)
     print(out, round(os.path.getsize(out) / 2**20, 2), "MiB")
 
@@ -202,6 +206,8 @@ def timeline():
             [{"id": bid, "label": bid, "start": a / FPS, "end": b / FPS, "anchor": "edit",
               "detail": f"clip {c} from {sin:.2f} s: {notes.get(c, '')}"} for bid, key, a, b, c, sin in VO]},
         {"id": "graphics", "label": "Graphics", "items": [
+            {"id": "band", "label": "Series band: BULKING SERIES / DAY 67", "start": 0, "end": VO[-1][3] / FPS, "anchor": "edit",
+             "detail": "reel-25 paper band on top (200 px), video pushed down with square corners (work/band.py)"},
             {"id": "card", "label": "Salman card", "start": 0, "end": 9.6, "anchor": "edit",
              "detail": "his clip 0:00-0:09 in a tilted card top right, behind him, paused on his first frame until 0.6 s, then plays"},
             {"id": "hook", "label": "Hook box", "start": 0, "end": 341 / FPS, "anchor": "edit",

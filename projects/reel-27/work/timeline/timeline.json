@@ -1,6 +1,6 @@
 {
 "project": "reel-27",
-"version": "music-v3",
+"version": "band-v1",
 "fps": 30,
 "size": [
 1080,
@@ -2408,6 +2408,14 @@
 "label": "Graphics",
 "items": [
 {
+"id": "band",
+"label": "Series band: BULKING SERIES / DAY 67",
+"start": 0,
+"end": 109.53333333333333,
+"anchor": "edit",
+"detail": "reel-25 paper band on top (200 px), video pushed down with square corners (work/band.py)"
+},
+{
 "id": "card",
 "label": "Salman card",
 "start": 0,
@@ -2609,7 +2617,7 @@
 "start": 0.84,
 "end": 1.96,
 "anchor": "edit",
-"detail": "red: 15; y 1580"
+"detail": "red: 15; y 1450"
 },
 {
 "id": "cap1",
@@ -2617,7 +2625,7 @@
 "start": 1.96,
 "end": 2.7,
 "anchor": "edit",
-"detail": "red: body; y 1580"
+"detail": "red: body; y 1450"
 },
 {
 "id": "cap2",
@@ -2625,7 +2633,7 @@
 "start": 2.7,
 "end": 4.34,
 "anchor": "edit",
-"detail": "red: effective; y 1580"
+"detail": "red: effective; y 1450"
 },
 {
 "id": "cap3",
@@ -2633,7 +2641,7 @@
 "start": 4.34,
 "end": 5.68,
 "anchor": "edit",
-"detail": "red: 12; y 1580"
+"detail": "red: 12; y 1450"
 },
 {
 "id": "cap4",
@@ -2641,7 +2649,7 @@
 "start": 5.68,
 "end": 6.32,
 "anchor": "edit",
-"detail": "red: -; y 1580"
+"detail": "red: -; y 1450"
 },
 {
 "id": "cap5",
@@ -2649,7 +2657,7 @@
 "start": 6.32,
 "end": 7.4,
 "anchor": "edit",
-"detail": "red: farak; y 1580"
+"detail": "red: farak; y 1450"
 },
 {
 "id": "cap6",
@@ -2657,7 +2665,7 @@
 "start": 7.4,
 "end": 8.4,
 "anchor": "edit",
-"detail": "red: optimum; y 1580"
+"detail": "red: optimum; y 1450"
 },
 {
 "id": "cap7",
@@ -2665,7 +2673,7 @@
 "start": 8.4,
 "end": 9.66,
 "anchor": "edit",
-"detail": "red: 8; y 1580"
+"detail": "red: 8; y 1450"
 },
 {
 "id": "cap8",
@@ -3249,7 +3257,7 @@
 "start": 67.667,
 "end": 68.947,
 "anchor": "edit",
-"detail": "red: -; y 1450"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap81",
@@ -3257,7 +3265,7 @@
 "start": 68.947,
 "end": 69.727,
 "anchor": "edit",
-"detail": "red: not; y 1450"
+"detail": "red: not; y 1250"
 },
 {
 "id": "cap82",
@@ -3265,7 +3273,7 @@
 "start": 69.727,
 "end": 70.207,
 "anchor": "edit",
-"detail": "red: beginner,; y 1450"
+"detail": "red: beginner,; y 1250"
 },
 {
 "id": "cap83",
@@ -3273,7 +3281,7 @@
 "start": 70.207,
 "end": 70.747,
 "anchor": "edit",
-"detail": "red: -; y 1450"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap84",
@@ -3281,7 +3289,7 @@
 "start": 70.747,
 "end": 71.247,
 "anchor": "edit",
-"detail": "red: low; y 1450"
+"detail": "red: low; y 1250"
 },
 {
 "id": "cap85",
@@ -3289,7 +3297,7 @@
 "start": 71.247,
 "end": 71.867,
 "anchor": "edit",
-"detail": "red: medium; y 1450"
+"detail": "red: medium; y 1250"
 },
 {
 "id": "cap86",
@@ -3297,7 +3305,7 @@
 "start": 71.867,
 "end": 72.367,
 "anchor": "edit",
-"detail": "red: high; y 1450"
+"detail": "red: high; y 1250"
 },
 {
 "id": "cap87",
@@ -3305,7 +3313,7 @@
 "start": 72.367,
 "end": 73.667,
 "anchor": "edit",
-"detail": "red: matter.; y 1450"
+"detail": "red: matter.; y 1250"
 },
 {
 "id": "cap88",
@@ -3313,7 +3321,7 @@
 "start": 73.667,
 "end": 74.147,
 "anchor": "edit",
-"detail": "red: Third; y 1450"
+"detail": "red: Third; y 1250"
 },
 {
 "id": "cap89",
@@ -3321,7 +3329,7 @@
 "start": 74.147,
 "end": 75.447,
 "anchor": "edit",
-"detail": "red: preference.; y 1450"
+"detail": "red: preference.; y 1250"
 },
 {
 "id": "cap90",
@@ -3329,7 +3337,7 @@
 "start": 75.447,
 "end": 76.087,
 "anchor": "edit",
-"detail": "red: -; y 1450"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap91",
@@ -3337,7 +3345,7 @@
 "start": 76.087,
 "end": 77.227,
 "anchor": "edit",
-"detail": "red: medium; y 1450"
+"detail": "red: medium; y 1250"
 },
 {
 "id": "cap92",
@@ -3345,7 +3353,7 @@
 "start": 77.227,
 "end": 77.707,
 "anchor": "edit",
-"detail": "red: never; y 1450"
+"detail": "red: never; y 1250"
 },
 {
 "id": "cap93",
@@ -3353,7 +3361,7 @@
 "start": 77.707,
 "end": 78.187,
 "anchor": "edit",
-"detail": "red: high; y 1450"
+"detail": "red: high; y 1250"
 },
 {
 "id": "cap94",
@@ -3361,7 +3369,7 @@
 "start": 78.187,
 "end": 78.487,
 "anchor": "edit",
-"detail": "red: -; y 1450"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap95",
@@ -3369,7 +3377,7 @@
 "start": 78.487,
 "end": 79.907,
 "anchor": "edit",
-"detail": "red: boring.; y 1450"
+"detail": "red: boring.; y 1250"
 },
 {
 "id": "cap96",
@@ -3377,7 +3385,7 @@
 "start": 79.907,
 "end": 80.567,
 "anchor": "edit",
-"detail": "red: -; y 1450"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap97",
@@ -3385,7 +3393,7 @@
 "start": 80.567,
 "end": 81.267,
 "anchor": "edit",
-"detail": "red: -; y 1450"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap98",
@@ -3393,7 +3401,7 @@
 "start": 81.267,
 "end": 82.127,
 "anchor": "edit",
-"detail": "red: intense,; y 1450"
+"detail": "red: intense,; y 1250"
 },
 {
 "id": "cap99",
@@ -3401,7 +3409,7 @@
 "start": 82.127,
 "end": 82.667,
 "anchor": "edit",
-"detail": "red: -; y 1450"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap100",
