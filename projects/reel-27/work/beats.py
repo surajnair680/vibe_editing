@@ -13,7 +13,7 @@ sys.path.insert(0, ROOT)
 import scene
 os.chdir(ROOT)
 sys.path.insert(0, f"{ROOT}/work")
-import broll, overlay, captions, listicle
+import broll, overlay, captions, listicle, memes
 
 FPS = 30
 BEATS = [  # id, first edit frame, end frame (exclusive), what happens
@@ -35,6 +35,8 @@ def vo_beats():
         key = f"V{c}_{round(sin * FPS)}_{n}" + (f"_z{z}x{cx}" if (z, cx) != (1.0, 0.5) else "")
         if f0 < overlay.F_OUT and f0 + n > overlay.F_IN:      # the lateral raise card: depends on edit time too
             key += f"_lr{overlay.VER}at{f0}"
+        if any(f0 < b and f0 + n > a for a, b in memes.FR):   # meme cards (his notes on list-v1)
+            key += f"_m{memes.VER}at{f0}"
         key += f"_c{captions.sig(f0, f0 + n)}"
         if f0 < listicle.F_OUT and f0 + n > listicle.F_IN:   # the running list: its look and timing, plus where the beat sits
             key += f"_l{listicle.VER}at{f0}"
@@ -65,6 +67,7 @@ def render_vo(job):
         im = broll.fit(R.get(c, i0 + k), c); fe = a + k
         if overlay.F_IN <= fe < overlay.F_OUT:
             im = overlay.apply(im, fe)                     # centred card over the B-roll (no cut-out since v2)
+        im = memes.apply(np.ascontiguousarray(im), fe)
         im = listicle.apply(np.ascontiguousarray(im), fe)
         im = captions.apply(im, fe)
         if res != 1080: im = cv2.resize(im, (res, h), interpolation=cv2.INTER_AREA)
