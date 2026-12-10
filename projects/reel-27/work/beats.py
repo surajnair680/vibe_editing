@@ -124,7 +124,11 @@ def mix(sr=48000):
     v = wav(f"{ROOT}/assets/audio/voice_clean.mp3")
     i = int(broll.VOICE_AT * sr); v = v[: len(y) - i].copy(); f = int(0.03 * sr); v[-f:] *= np.linspace(1, 0, f)
     y[i:i + len(v)] += v
-    out = f"{ROOT}/work/audio/reaction_mix.wav"; sf.write(out, y, sr); return out
+    import music                                                    # his track, ducked under every voice
+    st = np.repeat(y[:, None], 2, 1) + music.bed(y, sr)
+    print("dialogue peak", round(np.abs(y).max(), 3), "mix peak", round(np.abs(st).max(), 3))
+    st = np.where(np.abs(st) > 0.95, np.sign(st) * (0.95 + 0.05 * np.tanh((np.abs(st) - 0.95) / 0.05)), st)   # soft ceiling, voice level untouched
+    out = f"{ROOT}/work/audio/reaction_mix.wav"; sf.write(out, st, sr); return out
 
 
 def join(res):
@@ -229,7 +233,9 @@ def timeline():
             {"id": "ctx", "label": "his voice", "start": 9.6, "end": END, "anchor": "edit",
              "detail": "'Bhai, context kaha hai?' from his clip"},
             {"id": "voice", "label": "voiceover", "start": broll.VOICE_AT, "end": VO[-1][3] / FPS, "anchor": "edit",
-             "detail": "assets/audio/voice_clean.mp3 (cleaned take 2), unchanged; B-roll runs over it in vlog order"}]}]})
+             "detail": "assets/audio/voice_clean.mp3 (cleaned take 2), unchanged; B-roll runs over it in vlog order"},
+            {"id": "music", "label": "The Box (instrumental)", "start": 0, "end": VO[-1][3] / FPS, "anchor": "edit",
+             "detail": "intro under the reaction, 808 drop on the first B-roll cut (11.37 s), ~19 dB under the voice, fades out in the last second (work/music.py)"}]}]})
     print("timeline inputs written")
 
 

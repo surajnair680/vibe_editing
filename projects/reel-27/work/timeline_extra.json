@@ -1571,6 +1571,14 @@
      "end": 109.53333333333333,
      "anchor": "edit",
      "detail": "assets/audio/voice_clean.mp3 (cleaned take 2), unchanged; B-roll runs over it in vlog order"
+    },
+    {
+     "id": "music",
+     "label": "The Box (instrumental)",
+     "start": 0,
+     "end": 109.53333333333333,
+     "anchor": "edit",
+     "detail": "intro under the reaction, 808 drop on the first B-roll cut (11.37 s), ~19 dB under the voice, fades out in the last second (work/music.py)"
     }
    ]
   }

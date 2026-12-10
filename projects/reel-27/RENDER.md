@@ -40,3 +40,8 @@ add the claude:search meta, publish work/timeline/index.html. Media urls in work
 - `work/memes.py`: his four images (assets/memes/) as rounded cards, no white border (v2), centred, caption under them.
 - Struggling rep: raw/extra/struggle_rep.mp4 (his upload VID_20261102_185423_1.mp4, not in git), linked as
   raw/new/part33.mp4; clip 33 in work/broll.py from 0.8 s for 3.96 s (97.47-101.43), zoom 1.22 to drop the file's black bars.
+
+## Music
+`work/music.py`: his track assets/music/the_box_instrumental.mp3 (committed). Drop (17.06 s in the track) on the first
+B-roll cut at 11.37 s, intro lifted 8 dB under the reaction, ducked from the dialogue to about 19 dB under while he
+talks, 3 dB dip at 1.5-4 kHz, fade over the last second. Mixed in `beats.mix()` (stereo now); `beats.py join`.
