@@ -235,7 +235,7 @@ def timeline():
             {"id": "voice", "label": "voiceover", "start": broll.VOICE_AT, "end": VO[-1][3] / FPS, "anchor": "edit",
              "detail": "assets/audio/voice_clean.mp3 (cleaned take 2), unchanged; B-roll runs over it in vlog order"},
             {"id": "music", "label": "The Box (instrumental)", "start": 0, "end": VO[-1][3] / FPS, "anchor": "edit",
-             "detail": "intro under the reaction (about 21 dB under the voices), 808 drop on the first B-roll cut (11.37 s), about 13 dB under the voice, fades out in the last second (work/music.py)"}]}]})
+             "detail": "intro under the reaction (about 29 dB under the voices), 808 drop on the first B-roll cut (11.37 s), about 13 dB under the voice, fades out in the last second (work/music.py)"}]}]})
     print("timeline inputs written")
 
 

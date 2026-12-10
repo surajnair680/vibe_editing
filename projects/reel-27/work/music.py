@@ -9,7 +9,7 @@ from scipy.signal import butter, sosfilt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DROP_SRC, DROP_AT = 17.06, 341 / 30            # drop in the track -> edit time of the first B-roll cut
 UNDER_TALK, UNDER_GAP = -16.0, -9.0            # measured (RMS of the stems while he talks): music about 13 dB under the voice, his reel-25 level
-INTRO_LIFT = 3.0                               # intro lift under the reaction (dB); was 8, he found it too loud there
+INTRO_LIFT = -5.0                              # under the reaction (dB): 8 then 3 were "still loud"; now about 29 dB under the voices
 VER = "1"
 
 

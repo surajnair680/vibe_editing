@@ -1,6 +1,6 @@
 {
 "project": "reel-27",
-"version": "music-v2",
+"version": "music-v3",
 "fps": 30,
 "size": [
 1080,
@@ -3711,7 +3711,7 @@
 "start": 0,
 "end": 109.53333333333333,
 "anchor": "edit",
-"detail": "intro under the reaction (about 21 dB under the voices), 808 drop on the first B-roll cut (11.37 s), about 13 dB under the voice, fades out in the last second (work/music.py)"
+"detail": "intro under the reaction (about 29 dB under the voices), 808 drop on the first B-roll cut (11.37 s), about 13 dB under the voice, fades out in the last second (work/music.py)"
 }
 ]
 }
