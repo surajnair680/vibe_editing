@@ -203,7 +203,14 @@ def timeline():
             {"id": "hook", "label": "Hook box", "start": 0, "end": 341 / FPS, "anchor": "edit",
              "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"},
             {"id": "lr_card", "label": "Lateral raise card", "start": overlay.T_IN, "end": overlay.T_OUT, "anchor": "edit",
-             "detail": "his GIF (now moving) in a white card in the centre, over the B-roll (work/overlay.py); rises in on 'lateral', fades before 'Second is training experience'"}]},
+             "detail": "his GIF (now moving) in a white card in the centre, over the B-roll (work/overlay.py); rises in on 'lateral', fades before 'Second is training experience'"}] +
+            [{"id": f"meme{k}", "label": ("Struggling rep card" if f == "VIDEO" else f.split(".")[0].replace("_", " ")),
+              "start": a, "end": b, "anchor": "edit",
+              "detail": f"{why}; {'small, top right' if pl == 'tr' else 'centred, caption under it'} (work/memes.py)"}
+             for k, (f, a, b, w, pl, why) in enumerate(memes.CARDS)] +
+            [{"id": f"hdr{c}", "label": "HDR look", "start": f0 / FPS, "end": (f0 + n) / FPS, "anchor": "edit",
+              "detail": f"clip {c}: local contrast + sharpening so the muscles look sharp (broll.hdr)"}
+             for c, sin, f0, n in broll.plan() if c in broll.HDR]},
         {"id": "list", "label": "List", "items": [
             {"id": f"list{i}", "label": l[1], "start": l[2],
              "end": min([at for at, k in listicle.SECTION_AT if k > l[3]] + [listicle.T_END]),

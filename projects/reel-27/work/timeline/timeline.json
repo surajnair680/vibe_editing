@@ -1,6 +1,6 @@
 {
 "project": "reel-27",
-"version": "list-v1",
+"version": "memes-v1",
 "fps": 30,
 "size": [
 1080,
@@ -244,7 +244,7 @@
 "src_in": 112.06666666666666,
 "src_out": 115.46666666666667,
 "speed": 1.0,
-"text": "B31: clip 30, table pan"
+"text": "B31: clip 30, table pan (the struggling rep plays over 97.47-101.43 as a card: work/memes.py)"
 },
 {
 "id": "c31",
@@ -2383,7 +2383,7 @@
 "start": 100.36666666666666,
 "end": 103.76666666666667,
 "anchor": "edit",
-"detail": "clip 30 from 2.00 s: table pan"
+"detail": "clip 30 from 2.00 s: table pan (the struggling rep plays over 97.47-101.43 as a card: work/memes.py)"
 },
 {
 "id": "B32",
@@ -2430,6 +2430,86 @@
 "end": 52.3,
 "anchor": "edit",
 "detail": "his GIF (now moving) in a white card in the centre, over the B-roll (work/overlay.py); rises in on 'lateral', fades before 'Second is training experience'"
+},
+{
+"id": "meme0",
+"label": "spongebob scream",
+"start": 36.65,
+"end": 39.67,
+"anchor": "edit",
+"detail": "'a cardio exercise and not a muscle building exercise'; small, top right (work/memes.py)"
+},
+{
+"id": "meme1",
+"label": "fish bored",
+"start": 78.49,
+"end": 80.57,
+"anchor": "edit",
+"detail": "'high reps because it is so boring' (over his back flex); small, top right (work/memes.py)"
+},
+{
+"id": "meme2",
+"label": "panvel meme",
+"start": 83.33,
+"end": 84.97,
+"anchor": "edit",
+"detail": "'phataak se Panvel nikalna hai' (in a hurry); centred, caption under it (work/memes.py)"
+},
+{
+"id": "meme3",
+"label": "sisyphus",
+"start": 91.29,
+"end": 93.63,
+"anchor": "edit",
+"detail": "'that is effort'; centred, caption under it (work/memes.py)"
+},
+{
+"id": "meme4",
+"label": "Struggling rep card",
+"start": 97.47,
+"end": 101.43,
+"anchor": "edit",
+"detail": "'The last rep should look like a struggling rep' (his preacher curl, HDR); centred, caption under it (work/memes.py)"
+},
+{
+"id": "hdr6",
+"label": "HDR look",
+"start": 14.366666666666667,
+"end": 17.366666666666667,
+"anchor": "edit",
+"detail": "clip 6: local contrast + sharpening so the muscles look sharp (broll.hdr)"
+},
+{
+"id": "hdr1",
+"label": "HDR look",
+"start": 67.36666666666666,
+"end": 72.36666666666666,
+"anchor": "edit",
+"detail": "clip 1: local contrast + sharpening so the muscles look sharp (broll.hdr)"
+},
+{
+"id": "hdr3",
+"label": "HDR look",
+"start": 72.36666666666666,
+"end": 75.36666666666666,
+"anchor": "edit",
+"detail": "clip 3: local contrast + sharpening so the muscles look sharp (broll.hdr)"
+},
+{
+"id": "hdr4",
+"label": "HDR look",
+"start": 75.36666666666666,
+"end": 80.36666666666666,
+"anchor": "edit",
+"detail": "clip 4: local contrast + sharpening so the muscles look sharp (broll.hdr)"
+},
+{
+"id": "hdr2",
+"label": "HDR look",
+"start": 80.36666666666666,
+"end": 82.36666666666666,
+"anchor": "edit",
+"detail": "clip 2: local contrast + sharpening so the muscles look sharp (broll.hdr)"
 }
 ]
 },
@@ -3329,7 +3409,7 @@
 "start": 83.327,
 "end": 83.827,
 "anchor": "edit",
-"detail": "red: phataak; y 960"
+"detail": "red: phataak; y 1304"
 },
 {
 "id": "cap102",
@@ -3337,7 +3417,7 @@
 "start": 83.827,
 "end": 84.967,
 "anchor": "edit",
-"detail": "red: Panvel; y 960"
+"detail": "red: Panvel; y 1304"
 },
 {
 "id": "cap103",
@@ -3401,7 +3481,7 @@
 "start": 91.287,
 "end": 92.147,
 "anchor": "edit",
-"detail": "red: -; y 960"
+"detail": "red: -; y 1274"
 },
 {
 "id": "cap111",
@@ -3409,7 +3489,7 @@
 "start": 92.147,
 "end": 93.227,
 "anchor": "edit",
-"detail": "red: effort.; y 960"
+"detail": "red: effort.; y 1274"
 },
 {
 "id": "cap112",
@@ -3417,7 +3497,7 @@
 "start": 93.227,
 "end": 93.627,
 "anchor": "edit",
-"detail": "red: -; y 960"
+"detail": "red: -; y 1274"
 },
 {
 "id": "cap113",
@@ -3465,7 +3545,7 @@
 "start": 97.467,
 "end": 98.107,
 "anchor": "edit",
-"detail": "red: last; y 960"
+"detail": "red: last; y 1350"
 },
 {
 "id": "cap119",
@@ -3473,7 +3553,7 @@
 "start": 98.107,
 "end": 98.687,
 "anchor": "edit",
-"detail": "red: -; y 960"
+"detail": "red: -; y 1350"
 },
 {
 "id": "cap120",
@@ -3481,7 +3561,7 @@
 "start": 98.687,
 "end": 99.667,
 "anchor": "edit",
-"detail": "red: struggling; y 960"
+"detail": "red: struggling; y 1350"
 },
 {
 "id": "cap121",
@@ -3489,7 +3569,7 @@
 "start": 99.667,
 "end": 100.427,
 "anchor": "edit",
-"detail": "red: -; y 960"
+"detail": "red: -; y 1350"
 },
 {
 "id": "cap122",
@@ -3497,7 +3577,7 @@
 "start": 100.427,
 "end": 101.427,
 "anchor": "edit",
-"detail": "red: -; y 960"
+"detail": "red: -; y 1350"
 },
 {
 "id": "cap123",
