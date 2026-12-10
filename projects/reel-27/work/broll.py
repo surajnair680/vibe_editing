@@ -36,7 +36,7 @@ BROLL = [
     (31, 0.05, 3.3), # beer, last shot
 ]
 # HDR look (his note, 2026-12-10): only the physique clips and the shirt-on clip; the struggling rep card gets it too
-HDR = (6, 1, 3, 4, 2)
+HDR = (5, 6, 1, 3, 4, 2)          # 5 too: his back appears first, HDR starting at the next cut was too obvious
 
 
 def hdr(img):
