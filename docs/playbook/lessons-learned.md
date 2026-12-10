@@ -432,6 +432,50 @@ Other docs and when to read them: `docs/README.md`.
   mid-task and says "if you don't understand, ask me questions": restate his layout idea in one line, then show one
   still instead of a long question list. "Make the low res preview" counts as his go for that preview.
 
+- **Reaction hooks: the reacted clip starts the moment his camera lands [reel-27].** "I dont want a delay. This is
+  short form content. Attention is money." A 1.0 s pull-out before the other creator's clip started was too long; cut
+  as the camera lands (0.6 s) and let the card arrive on the cut. His phone pull-out is the visual hook; the turn to
+  press play gets cut.
+- **Beat-by-beat renders for review [reel-27].** He wants a note on one beat to re-render only that beat ("the goal is
+  to be time efficient"). Render each beat to its own file (`projects/reel-27/work/beats.py`), join by stream copy,
+  keep mattes cached. Shortening an earlier beat needs no re-render of later beats when each beat's content is defined
+  in source frames and the overlay clock (card time) is relative to its own start.
+  B-roll beats: one beat per clip, the file named by its content (`V<clip>_<inframe>_<frames>[_crop]`), so a
+  reorder or a length change elsewhere reuses every file and `render` with no names only builds what is missing
+  (28 beats at 540 in 80 s on 4 workers). Voice runs separately in the mix, so B-roll notes never touch audio.
+- **Vlog-order B-roll [reel-27].** Over a voiceover answer he wanted the B-roll as his day in order (home, gym,
+  flexing, then the gym pan, cake, walk, dinner), not matched to each line: "For that we can use motion graphics".
+  Ask which he wants before mapping clips to lines.
+- **Card "behind me and my bench" in a busy gym [reel-27]: he rejected it** ("image behind me thing is not working")
+  and asked for a plain centred overlay that may cover the B-roll. A small top-left card mostly hidden by his body
+  reads as broken, not as depth. Offer behind-the-subject only where the subject overlaps a small part of the card.
+  The matte code still works if needed: `projects/reel-27/work/fg_matte.py` (person matte x depth nearness).
+- **Exercise GIFs from fitness sites are often two poses with a fade, not motion:** check frame durations before
+  promising smooth motion; rebuild at 30 fps from the two key poses with an eased fade. Copy each frame while
+  iterating (`[f.convert("RGB") for f in ImageSequence.Iterator(g)]`): keeping the iterator's frames gives the same
+  image every time, and his first version of the card never moved ("its just a static image").
+- **Hinglish captions in the Kallaway kit [reel-27]:** use his approved Roman transcript aligned to Scribe's word
+  times (skeleton match after rough romanising: 339/339 words), never the auto romanisation. compose.py's automatic
+  red key word picks Hindi fillers ("jaise", "nikalna" over "Panvel"): hand-set phrase breaks and mark the red word
+  per phrase (`projects/reel-27/work/transcripts/voice_clean/phrases.txt`, `work/captions.py`). On footage the kit
+  red #E0102A on the dark pill is too dark; #FF4655 reads. He wanted captions centred, and on Salman's clip too
+  even though it has burned-in captions; the centre moves only off his face, the card and his physique.
+- **Running list for a "3 things" explanation [reel-27]:** he asked for a list with nested sub-points "so that the viewer
+  is not lost". What he approved: transparent (white text + strong soft shadow, no box), in the TOP LEFT corner under the
+  Reels top bar (y 190), showing only the current point and its sub-points (all three points stack while he names
+  them), each line slides in on its spoken word, the old point fades out over 0.3 s as the next slides in. A full list
+  down the left half covered his face in selfie B-roll and pushed the captions and card aside; he asked for the
+  compact top-left version everywhere. Captions stay centred. `projects/reel-27/work/listicle.py`.
+- **Meme and clip cards over B-roll [reel-27]:** his taste: no white border, no rounded corners (square picture + soft
+  shadow only). Memes over a shot of him go SMALL in the top right ("first quadrant") so he and his physique stay
+  visible; memes over neutral B-roll can be big and centred with the caption under them. A training clip that
+  illustrates a line plays as a card over the vlog B-roll, not full screen ("so the viewer still feels the mini vlog").
+  `projects/reel-27/work/memes.py` (images, GIFs and a video card) He also wants them to cut straight in and out on their word (no rise, no fade).
+- **HDR look on muscle shots only [reel-27]:** CLAHE on L blended 65 %, unsharp mask (sigma 2.2, 1.7/-0.7) and +8 %
+  saturation makes muscle lines and veins pop on phone footage; he wanted it on the physique clips, the curl and the
+  shirt-on clip, nowhere else. Start it on the first shot of a run of muscle shots: starting one cut late made the
+  filter "too obvious". `hdr()` in `projects/reel-27/work/broll.py`.
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
@@ -548,6 +592,12 @@ Other docs and when to read them: `docs/README.md`.
   missing frame for many rounds. Count with `-c copy -f framemd5` (packets). For exact piece lengths, seek 1 s early
   and pick by index (`fps=25,trim=start_frame=25:end_frame=25+n,setpts=N/25/TB`), and split a piece that crosses a
   camera change into two inputs instead of `split` + `concat` in one graph. `projects/reel-24/work/make_cut.py`. [r24]
+
+- **Syncing a reaction to the clip he watched [reel-27]:** his phone mic picks up the other video faintly. Correlate
+  the 300-3000 Hz log envelope of each reaction clip against the clip's audio over lags in 10 ms steps (r 0.66-0.79);
+  confirm with matching word times from a forced-Hindi Scribe pass on the bleed. His split clips turned out to be one
+  continuous recording (react1 ends at 2.66 s of the clip, react2 starts there). Code: `timeline()` and notes in
+  `projects/reel-27/RENDER.md`.
 
 ## 4. Cut-outs (mattes)
 - **No single model does it all.** Compare on the actual image before committing: [r03]
