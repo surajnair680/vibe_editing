@@ -32,9 +32,16 @@ def person_alpha(rgb,i):
     p=cv2.dilate(p,np.ones((5,5),np.uint8)); p=cv2.GaussianBlur(p,(0,0),1.5)
     if mode=='video' and prev is not None and i not in (150,225): p=np.maximum(p,0.5*prev)*0+0.65*p+0.35*prev
     prev=p; return p
+def u2(i):
+    m=cv2.imread(f'u2m/{i:04d}.png',cv2.IMREAD_GRAYSCALE)
+    full=np.zeros((H,W),np.float32)
+    if m is None: return full
+    m=m.astype(np.float32)/255; m=np.clip((m-0.25)/0.5,0,1)
+    m=cv2.dilate(m,np.ones((3,3),np.uint8)); m=cv2.GaussianBlur(m,(0,0),1.0)
+    full[120:820,0:700]=m; return full
 def comp(rgb,i):
     f=rgb.astype(np.float32)
-    front=np.maximum(person_alpha(rgb,i),handle_mask_i(i))[PY:PY+ph,PX:PX+pw,None]
+    front=np.maximum(np.maximum(person_alpha(rgb,i),u2(i)),handle_mask_i(i))[PY:PY+ph,PX:PX+pw,None]
     roi=f[PY:PY+ph,PX:PX+pw]
     f[PY:PY+ph,PX:PX+pw]=poster*(1-front)+roi*front
     f=tc*ta+f*(1-ta)
