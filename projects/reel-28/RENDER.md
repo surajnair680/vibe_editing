@@ -17,3 +17,7 @@ Rebuild (inside work/build, with the scratch files cut1080.mp4 / music.wav made 
 1. cut1080.mp4: the three pieces at 1080x1920 (see comp step in session; build.py makes the drafts).
 2. python3 comp.py video comp_v3.mp4  (about 6 min)
 3. mux music: ffmpeg -i comp_v3.mp4 -ss 30.055 -t 40 -i music.wav ... afade out at 39 s for 1 s.
+
+## Final (v4, 2026-12-16)
+comp.py video -> comp_v4.mp4, then music.wav from 30.055 s for 40 s with a 1 s fade out at 39 s, two-pass x264
+5500k (preset slow, bt709) + AAC 256k -> day73-final.mp4 (27.5 MiB, 1200 frames, audio offset 0 ms, no black frames).
