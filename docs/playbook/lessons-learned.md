@@ -666,6 +666,18 @@ Other docs and when to read them: `docs/README.md`.
   rembg at half resolution plus 2 parallel workers (`work/matte_worker.py`) took the hook from ~17 to ~7 min.
 
 ## 5. Effects that worked (copy the code from the project, never import across projects)
+
+- **Poster "behind" him and the machine (reel-28, 2026-12-16):** a graphic placed on the wall behind him needs
+  two front mattes. (1) Him: MediaPipe selfie_multiclass alone dropped his forearm at the bottom of every rep
+  (thin, moving, low model resolution); he caught it on the timeline ("my left forearm is not looking proper").
+  Union it with rembg u2net_human_seg run on a crop around the graphic (700x700, about 0.3 s a frame, 3 workers in
+  parallel): that keeps the whole arm and hand. isnet-general-use broke the arm up. (2) Machine parts in front: a
+  belt-squat handle is part of the lever and MOVES (rest pose, then about 115 px right and 65 px up once loaded),
+  so trace each pose as a thick spline and track the lift and rack frames by template matching. Phone shake was
+  only about 4 px. Move the graphic so a machine part clearly crosses it, or the overlap reads as a clipped corner.
+  Code: `projects/reel-28/work/build/` (comp.py, handle2.py, track.py).
+- **Gym clip to music (reel-28):** find the BPM and drop, cut on bar lines, and put the drop on the frame the first
+  rep starts going down; an intro line in the song ("Domain expansion") lands on the setup. `work/build/build.py`.
 All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Deterministic (seeded) so re-renders match.
 - Light-snap silhouette from one photo: normal for a beat, flash to blown-out white with rays, body to black, one
   flicker, cool to blue. `back_layers`, `sil_frame`, `b_snap`. [r03]
