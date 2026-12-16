@@ -520,6 +520,13 @@ Learned on reel-27 (2026-12-09), a rep range reaction reel:
 - **Reaction hooks: the other clip starts the moment his camera lands** (0.6 s, not 1.0): "Attention is money."
   Render each beat to its own file so a note re-renders one beat only (`projects/reel-27/work/beats.py`).
 
+Learned on reel-28 (2026-12-16), Day 73 belt squat with a Berserk poster behind him:
+- **A graphic "behind" him needs a union of mattes:** MediaPipe alone dropped his forearm on every rep; max it with
+  rembg u2net_human_seg per frame, and trace moving machine parts (the handle) as tracked splines. Check stills
+  across every rep, since his timeline note times are rough. `projects/reel-28/work/build/comp.py`.
+- **The After Effects project is an offer, not a default** ("I don't want AE project" for a gym clip): ask once.
+  Small one-off jobs (captions, an IG render) skip the reel-name claim until the repo is needed.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.
