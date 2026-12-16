@@ -676,6 +676,9 @@ Other docs and when to read them: `docs/README.md`.
   so trace each pose as a thick spline and track the lift and rack frames by template matching. Phone shake was
   only about 4 px. Move the graphic so a machine part clearly crosses it, or the overlap reads as a clipped corner.
   Code: `projects/reel-28/work/build/` (comp.py, handle2.py, track.py).
+  MediaPipe alone drops a fast-moving forearm at the bottom of each rep (he caught it on the timeline); take the
+  max of MediaPipe and rembg u2net_human_seg per frame (`u2run.py`, 3 workers) and check stills every 0.3 s
+  around each rep, since his note times were only roughly right.
 - **Gym clip to music (reel-28):** find the BPM and drop, cut on bar lines, and put the drop on the frame the first
   rep starts going down; an intro line in the song ("Domain expansion") lands on the setup. `work/build/build.py`.
 All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Deterministic (seeded) so re-renders match.
