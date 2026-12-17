@@ -1,6 +1,6 @@
 """reel-29 captions: Roman Hinglish, chunks of at most 4 words split evenly per sentence, each word slides in from the
 right with an eased fade as it is spoken (his taste), white Inter Bold with a soft shadow, a few key words in yellow.
-Placed per scene by layout(t): upper chest in the plain parts, inside the circle under the beard in the scenes, in the gap above his head in the whisper meme.
+All captions centred on screen (his note); dark text where the centre is white.
 Drawn at sub-pixel positions (warpAffine on premultiplied RGBA).
 """
 import json, re
@@ -13,17 +13,12 @@ def font(size):
     if size not in FONTS: FONTS[size] = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", size)
     return FONTS[size]
 def layout(t):
-    """(line centre y, font size, max line width). His note: centre of the screen, moved away only where it would
-    cover something important (his face, the recipe text, his physique, the post's highlighted text, the meme)."""
-    import reactions as R
-    if S.MEME_T0 <= t < S.MEME_T1: return 1108, 72, 960          # gap between the meme card (ends 1060) and his hair
-    if R.CONF[0] <= t < R.CONF[1]: return 1640, 66, 600          # face meme box covers 1150..1584
-    if S.REC_T0 <= t < S.REC_T1 or S.TF_T0 <= t < S.TF_T1:
-        return 1548, 66, 600                                     # recipe text / physique photos: in the circle under his beard
-    if t < S.POST_END or t >= S.END_T0:
-        if 11.0 <= t < 15.1: return 1548, 66, 600                # camera on the post's caption text: keep it clear
-        return 960, 78, 940                                      # over the post photo / sandwich: screen centre
-    return 1215, 80, 960                                         # plain talking head: centre is his face, so just under the beard
+    """(line centre y, font size, max line width). His final note: all captions in the centre of the screen."""
+    return 960, 78, 940
+
+def dark_bg(t):
+    """the centre is white there (recipe card text, the post's caption paragraph): use dark text"""
+    return S.REC_T0 <= t < S.REC_T1 or 11.0 <= t < 15.1
 WHITE, KEY = (255, 255, 255), (255, 211, 77)
 INK, INK_KEY = (24, 24, 24), (214, 92, 28)      # dark text on the light grey page (whisper meme gap)
 SPACE = 16
@@ -88,12 +83,18 @@ def sprite(w, size, dark=False):
     col = (INK_KEY if key else INK) if dark else (KEY if key else WHITE)
     pw, ph = int(word_w(w, size)) + 40, size + 50
     a = Image.new("L", (pw, ph), 0); ImageDraw.Draw(a).text((20, 14), t, font=font(size), fill=255)
-    sh = a.filter(ImageFilter.GaussianBlur(7)); sh = np.array(sh, np.float32) / 255 * (0.0 if dark else 0.7)
-    sh = np.roll(sh, 4, axis=0)
     al = np.array(a, np.float32) / 255
-    A = al + sh * (1 - al)
     rgb = np.zeros((ph, pw, 3), np.float32); rgb[:] = col[::-1]
-    pre = np.dstack([rgb * al[..., None], A])            # shadow is black: contributes alpha only
+    if dark:                                             # white halo so it lifts off the text behind it
+        halo = np.array(a.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(5)), np.float32) / 255
+        halo = halo * 0                                  # the pill does the job now
+        A = al + halo * (1 - al)
+        pre = np.dstack([rgb * al[..., None] + 255 * (halo * (1 - al))[..., None], A])
+    else:
+        sh = np.array(a.filter(ImageFilter.GaussianBlur(7)), np.float32) / 255 * 0.8
+        sh = np.roll(sh, 4, axis=0)
+        A = al + sh * (1 - al)
+        pre = np.dstack([rgb * al[..., None], A])        # shadow is black: contributes alpha only
     _spr[(w, size, dark)] = pre; return pre
 
 WORDS = load_words(); CHUNKS = chunks(WORDS)
@@ -109,10 +110,20 @@ def draw(im, t):
     if k is None: return im
     c = CHUNKS[k]; size = layout(c[0]["s"])[1]; cy = layout(t)[0]; lw = line_w(c, size)   # y follows the frame at scene cuts
     out = im.astype(np.float32); x = S.W / 2 - lw / 2
+    if dark_bg(t):                                       # over text: a white pill behind the whole line
+        u0 = ease((t - (c[0]["s"] - 0.03)) / 0.18)
+        px, ph2 = 30, int(size * 0.78)
+        x0, x1, y0, y1 = int(x - px), int(x + lw + px), int(cy - ph2), int(cy + ph2)
+        pill = np.zeros((S.H, S.W), np.float32)
+        cv2.rectangle(pill, (x0 + ph2, y0), (x1 - ph2, y1), 1, -1)
+        cv2.circle(pill, (x0 + ph2, cy), ph2, 1, -1, cv2.LINE_AA); cv2.circle(pill, (x1 - ph2, cy), ph2, 1, -1, cv2.LINE_AA)
+        sh = cv2.GaussianBlur(np.roll(pill, 8, axis=0), (0, 0), 14) * 0.25 * u0
+        out *= 1 - sh[..., None]
+        out = out * (1 - pill[..., None] * u0) + 255 * pill[..., None] * u0
     for wd in c:
         u = ease((t - (wd["s"] - 0.03)) / 0.18)
         if u > 0:
-            spr = sprite(wd["w"], size, S.MEME_T0 <= t < S.MEME_T1); ph, pw = spr.shape[:2]
+            spr = sprite(wd["w"], size, dark_bg(t)); ph, pw = spr.shape[:2]
             dx = x - 20 + 26 * (1 - u); dy = cy - size * 0.62 - 14
             M = np.float32([[1, 0, dx], [0, 1, dy]])
             layer = cv2.warpAffine(spr, M, (S.W, S.H), flags=cv2.INTER_LINEAR)
