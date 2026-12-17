@@ -68,6 +68,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Mattes on hard backgrounds (floral sofa, hands, hair) | `projects/reel-02/work/refine_matte.py`, `projects/reel-03/work/matte/make_c07_alpha.py` |
 | Snap pull-out, slow drifts, feeling-word overlays | reel-04 `projects/reel-04/work/build.py`, `overlays.py` |
 | Meme template caption swap | reel-07 `projects/reel-07/work/` |
+| Graphic on the wall BEHIND him and a gym machine (poster, panel), limbs and moving handle kept in front | reel-28 `projects/reel-28/work/build/comp.py` (MediaPipe + u2net union, `u2run.py`), `handle2.py`, `track.py` |
 | Reaction facecam bubble, head and hand popping out (corner circle, clip shrunk to top right) | reel-23 `projects/reel-23/work/bubble.py` |
 | Repost a viral reel as a trial reel: new layout, palette swap of the rendered graphics (black/red -> white/red), 1.1x | reel-23 `projects/reel-23/work/recolor.py`, `render.py` |
 | Make a vertical version, upload-safe export | `reel-export` |

@@ -1,0 +1,24 @@
+{
+ "fps": 30,
+ "length": 40.0,
+ "segments": [
+  {
+   "src_in": 9.3667,
+   "src_out": 14.3667,
+   "text": "Weights, then he walks in and hooks the belt",
+   "edit_in": 0
+  },
+  {
+   "src_in": 26.3,
+   "src_out": 28.8,
+   "text": "Stands up with the weight",
+   "edit_in": 5.0
+  },
+  {
+   "src_in": 39.6667,
+   "src_out": 72.1667,
+   "text": "Set, 5 reps, rack, walk out",
+   "edit_in": 7.5
+  }
+ ]
+}

@@ -1,0 +1,270 @@
+{
+"project": "reel-28",
+"version": "v4",
+"fps": 30,
+"size": [
+1080,
+1920
+],
+"sources": {
+"length": 74.59,
+"parts": [
+{
+"label": "Part 1",
+"file": "day73.mp4",
+"start": 0.0,
+"end": 74.59
+}
+]
+},
+"segments": [
+{
+"id": "c01",
+"src_in": 9.3667,
+"src_out": 14.3667,
+"speed": 1.0,
+"text": "Weights, then he walks in and hooks the belt"
+},
+{
+"id": "c02",
+"src_in": 26.3,
+"src_out": 28.8,
+"speed": 1.0,
+"text": "Stands up with the weight"
+},
+{
+"id": "c03",
+"src_in": 39.6667,
+"src_out": 72.1667,
+"speed": 1.0,
+"text": "Set, 5 reps, rack, walk out"
+}
+],
+"words": [],
+"peaks": {
+"rate": 100,
+"data": "AAAAAAAAS2tzfmtsdHGDd5CXiY6Tpq2ioKCzpK2+priywLWsn7W+tZ+VpKKZoaSmuJyusZyutpiVpamotKimuZ2go6KWlqGesK22vtDUwaK2urKmppPArqCvopOwx8K/ua6Qo6O3nqCqrJ2Hp6i0nqKyxKyYpKWnuKy4vsXH0syyqsfDvaqpybSwpZ+kwLi3wK2uoJyWo6ilqaursMa+tq+iycq6obOysrmquLG2q6enwL6rrbuvp7inuLq+pa7EppyhqKqyo7m7vr+7uMyvsMCovMO8q7itr7a7q66qo5Waoru1nb2ynZOWobW2wr+Xw7DAyL3BxMPGwMHOx6a+rbm7ydDBuLiukqS7saS3sLK5x6qdppu2uZ+4rau6sMiooKSarqSttKqkvrmpoqSin6epo6WWmZWpspCro7WsrqirrKKetsbR08fAoqayjaGwrLert6a20NzT1tDHwrenpKOlsqWvlaW/wLq8wMmytqalnJmmtKewnb7Dm5y3urO5ucizq7Ohs621saSfrZ+RlIu3rLbAvL64s7a1rqqZq7u3s7G7sL3Bwbm3urm9rZ6toa+ksKyko5yrsLKus7e1rrCsqr3SvLemorXLyMqsrrvDxLnPu8Kmo7Ozs8i9oZmlraaWnZ6trbKsqZucrbS8sJyssbu8w8qkrKits6u7xqiar7iwqLnEybKmqLiZjrWtr6WQiqSxmKOdma2lmIKak4yxmaeol5ihlp2ZlJOerJ6riam1q5ygmKmcp6KTl6mwvMS4mLOyrKqcpr6wmKCwmqzDvL6/tJucmLGmoKS2nZyVpaqlorCxo5imn6Cgj6itoqajnLCrpa2YqqioqJ6dnZ+fmqChmqSmnp6joqujpp+wq6esq6+rt7KtqLG6ur+yrbi6xLavq7KsrKqXo6ippaqYq6KeoaOolZqxq62pqKSnpKWZoJ6epKGjpZ2gmZiPl5iUjpWOjZaWmoaXloyQm46OhIuUlpiYgY2OjpSKhpKUlZaVnZuQlpaWjI6FiZWKj4+Rnp2QjoiHiJOHkZGUl5Sgfp+Yl6SZlpqgmpeWipuUlZaLj5uahpKPnImPmIqOjYeNm4WOk6OPm5SWoKCnlZuZiJSfmpGVl5GVl5aPoZuPlJuOj5mejpKWiYyMjJuUfYaPl4iFg4yNg5KDhIeUkIaHhoGUgnqMiHiFgn6OmIaCk3OBiI5zcnxvkIV4iol+gYJygn+HjHVzgYV2e4R6enpyhHKAh3yPeX9+g4eFjomMgoyJjIB7hHqIjpKBjoeHiHmDfX+Qhnl9dHGFj5F4eoCMhICHhHt7hoCEhYSAhIqJh3eIgnCCh5uLl6Cin6mip6mkp6mlrKutoKKnpp+eo6aio56joJyinpOZpKScn6SfkJuVoqCbm5ygoKKgoKWppaairrCsooyUoZecnaWgm6aippamq6ygmZ2loZiapKKfl6WdqK6koJ2Nj5yVnZujoY6WmpygmZSYnZuglJqRpJqfraWnpZ2impWrmqOgpamhpqWYo5uclquhoa2WlZedpaarnKOfqaCZrp+kp5eSnKCEiISQkpSfmZmLkpCamoGGlZCGi4GLmpSShYyOjYWSiZWLko91j5ibk46UkouBj42EfYh4jZGVgo+Mg4WHgIeOf4F6goaJgouHhZOdkpSQkoSDhomGiIqUf4aKmJmYmqCajJCFfXeGdYdvdn55gnh7g3iCiHx5kXuEhH5xdYmCf4R8iniBgYN8in6EiYWOh3qFgXN7jYiAjnt6goCGen2OlI6RgX52hnWLfnqIfY2Cd4WPdJKOgISKfpWCjoGSe5KFiIySiop9doGIe4WJhnaJgIF9cXSBf4lyd2uNfHuCgYiGfIp5eHuDiIyLcIKAeoeKlZqSkpaMhoiTmYyKlISMioiIlJeakpGRjpGPjpKRjqCUkZWHhY2JkImLmJCLh4N3gI+Tl5OLlY2Nk5SUjJeJi5KXkI2Qi3+Oi5WKjI6Aenx+gpN3ipOKkYiOg4GMh3l/hICOho54en+EiY2Ti4qJkXOCkImRj4mRi4WRfnV2jH5+gIOLj4iMjoeLkYiNm4Gaj46Dh4eGjImDmpONfIaFjJCAhYGBhYmEi5CSlZOSkXuUlYuTlZidjoODlJqWlJSLioSUjYeJkYSSg5OBiHyQnZ2cmJuGf4iWlJeXlJKOkouNhYuOio6Ukpaci4OKh5ODhYSOgY+MjYeVl5GahoWIhYeZkYmLfomLhYWAh45+h5KIf5N8goSTkZ2glI2EkpmTjYSJg5CKgXSHho2QeIR7jYeHhYd/iHOEkJaGmoWPkH6Bg35+cX+TfoZzgnCJfIKMd3+Geo97d46DeXWBf5F/gYN/i3+JgIWHiY2AgXaKfYh6gXuIiJB1joKPi42Zg4aKe355fYiCdo1/iZaNjpOfoY6QkYyTnoyHiJqZnJaenZ6YmKaytqajkbCpmpuHjZyxooqWl5OPmYqIjoyWh4yFgo6Rg4+Vi4uEko2DfouDhoiVf4KWjIt8koaJeHuBd4CJiICGioeMlJqGjJyNk5STkIWPmIuMjZGFiYOAg4KOgYuHhIKKeoJ2foCPiXqDg42PeI6GeJCGiIaHi4qBioKCd5SJhHaJh3+BiY2Ch4KFgH55iI2OcXuKipGXkYuYh5WWkpGhjJijmp+Um6iSiIGDi4mFm4+MmIp7fIV/gX2JjoSFiYeGfpGHdo2NhYp9iIaVnomRmImPloWTg4qVkY6QpK2TkJmao7C1wL+wqICNpKirnYSJioqap4eGfpmWgZyNen+anZmUknSEeIiLioWKgouIjJKFg4eFd4Z5gXOJkpOCmJuZp6egp6icoqWxvrSelqmvtbK2uLKkoKemnpueoJ2Vm6SenZmPg5qdmJSQkoCCmJqPgIt9fJWIkISMjImHkZSUlpammJeMopScoqSrpaWorr+zsa6ruKirsaeqqaq2opuOo5qcnKyjmJSOhYmUkJ2Zmo6SeY2QgJB/gYSMlYFzd4d+jY2DgouTlY2PjY2Vlo+MeH+Bi32HmomYkpuNjX98mIJ7eYRyc397iYGDk4eEkpCYkpOPkXZ/f4+GhHqMgnmNkY+Ti4eCgYqKipGKdoWIjX6Oh5R8j4SMiZKOeX1+go5/hpScf5KfipSOoJiPjo15iJSSo5yZnaSheZGKjZSWl5ShmJaZmJedm5irqKGck52YoJ1/jqKbpJ6elI6SjJCRhoeIj46Tm42coaKOoaKIoaeejZaXm5GNkpmHkJGVjZiIkZ2clICMkpOFk5GanZCZnZKVnZeNlKGal5Wenp+dlJKgkJGVoZ2Xkailo5ueqJmUppqUnqKdlZyUlaKSmJ6dnp+SmqikpqGrl5uYnJaMmJycpZ6km5yRl5KflZahjpSRlpGWkZKYoJeLiZWJkol+h4V5i3WAj39+kn6NeoCJj5KIhIWJhn2Be3h0fIN9kIqXk5OShX+WjoCBi4h+gniFf4yAiouJcoeMfXeKiYWFf4GMg3x1kXt6gYl/j4SHgo2OjoKIhIV8hIKOe4mDg3yCdHuAe4OGgXt/i4CPjYKJjIt+eoGOmYaGjISEiIqLjZeSnpGdl5KShYqJmJapmJabh5OurKirr6ejpLGvtrO1u7i1vLiwuLq5tLKqubWxtbjCu8C3ub69tLaur6qzs6qwpKmjoqahn6Kjm6Semp6bnJuRk5icoZOYkoSUjo6Njo6LmouToJ6Wl4yQlZGPmpCYkqOcnZmZnaCinZmXiJWZnJWclo6XmIqckpqWkZaloZqipp6fn5igoJucmKWNlqCsobCxjZiaoqWpnouclZONnpiNjY2XlpaKj4WVl4+RnJWbioqWkJSOl56Mh4OBi4mPkZmZnqGFgpKQgpGMk4OLh4uThJGReIiFiZGMgn6CfJGQk4Jvho9+k4eLkImXiYqQipaKkY6TnoOIjoV9d32UlZZ+hI6dl36Jg4mEkoqMh36QkIx1gIyIfYqTg4iJk4WMhYqFh4uQfX9+g4aUlYqMi456hI2HjpOQjY2el4Kdi5CQm5CPiZmRjZiJkoaUmIaNj42QkJh/jI2Iipuai56PkIaPkoyMlJ6QhpWUlaKYj5iaoZ+omZick4+GjYqNkpmRoZqZopyUkJmXlJOcmJKHkpGMhIKLi4eXjoKVkpeLiI2Xi4yIh32KhYSIgouMkIeJkYiUo5KUm42doo+km5epkYKTiIyhlJSKkpKTjIZ/l5KElpWMipqSe4eGj4eKk4aTkpeMl6OajZCKl5aRkI6fkI2BkXqPh4ePm5mdiY2Ll5aQkJOVjpWSkouWk5aKkpKPlIyWj6ChoJSdlpOMnpePnZubmZKVlYqSi56YmqCakJ+mn56boaKagYyRmZWXm5eUkJCZm4eVlJajnZmPiZOSj5OJh4uYiYGDiZCImZmTm4+Sj5aHlIaOlpGUmpuUoJigmpGTlpuWk6OfkJ2dkZqTjoyGj6WYko2MiZWQo5V7jpGkk5+XnpKUlouQjJmRh4OXh4V9lJOKjY6OiJmgk5OLkaGWmpKUiZWUkYmamJmPj5een3uTnKGMiqKhkpaXjoegin6PioqHjo+ae4KOhpKHjZeVj4aXh5WZgY9/joqGg5WJjIpygoyFjYCIgoF/gH+CgJiYcaCUmJCQkoqWnZSUi3+LlKWilqefoZWnoJWFfJ6rpZeYlaiOiICbjoWJjYuZjoKXjpueqKOpopeOj5mhmJ+WipyPlpeRjpaIjXiMf4mBlYuEnY+Kjo2UhIZ2hHmKhZiHioV8jH+dhY+NhpeIoI+Rl5mGm6Copp6foaqgppSZgJmbnKmNhoB/ioiDmX+HhYKJeXV4doCEjYGIl46MlZJ+dH5ylYifkJKEeJ+Di42VoaSYiJZ8kJ6YhJKLlaGln46BeIt8kodleXCDiXh7dImHfICBhYuQloaIdnaOkop9cXZ4gYKDkY1ydoSOko+Ni5WekY+BjZKJl5iEipN/j4WQjIuLd5mFf3xwg4CbjpWCjIKIeIB6lKJ/gYGUhJGXn4qEeIiJg3qekI2Zp5p8e3CGjYZxhZGIdn6HhZagiZGEi4GOhYWBiX6Gh5iVg5SPe4uSkId9fouEoZ+WjoKBeYaTj42RmKKSeJqDhoiOg5SBfIiFipCUnaGmlIV4epWLhpmcoJ+bqpaPl6OgoqKej5KUl6GOkZuIn5GclJKLl5Ccm5mElYyekYedoJ2WopaXhpyeiZSKopKYkJmlkqCdlZuQm5meppqdnKielqmropiQlJmEnaCpnqqblKCcl5ygoJ+bkY6SgpOIj4qLkJCRn5GMepGQjpaWjYeVg4uhmouJk5WHj4aamZWGfZSLlI+Xq5uVoKWYmJuPmoKOi4iEoIqTiIiSlpaSinx8h5uQopOFfZWll56lo6CamLGNmJKIiZ+Li5ypmZCMkI2hqJKHi5SPjJygn52dlZSqpZqWmZuak5KMkpeOoYqZno2KiImTfoyDgniHgpB/h41/ipaRj3+Bjo6BhIiIgpeIhI6XkI6Ok5aGjZKTfJGWkoWOfpuflJGIm46PooqFi5qHhZaOkYh+h4yGlIWMn5qHmZqXnqedoZWajYyWhZChpaGilpaQoJ99i3+GlJCQhY2NhYmKiJaUc5KMooqKooyQgI6Wm5GlnpKHgZCFl4yUk5aWl46NjJWTgImUkZaXjJeNi5KPkZyWi4CYnJeRjn+WmpuOhYR/gIqPkJWZmY6AkJSso5KLkIqVh5Z7hoeDiZGJiZaLhn5/gop6i4p8iIp+ioKJnKWmnKGUkYuahpGGhImOnKGSgJONjYmIg4KIjYB4laizq6uvta+jsLOsp6KfpL69s6+jo62jnZqjpZuVmZqek6iom5GKkpCOiIeTlpaPgpCOiIqOf4eEjYqNkp6ko6ymqamrq6mopqqssKyuq4ujmp+XmJiZn6GUkZmisKqon6Ont6+esLCcpaGfl5mimp2TmpKUl5mPmYyEjJycj5SPk4ylkqOel5qOhpSZipmPlJSFkJiJiX+Tln52goeFkIKUiZiPlpR9d5WMkYyMhoSGjpCOjoqWl4iFkYiLj4CHlIaRkYyblYN+jZiLgJmZnZSkopqejZWan5aelJeXjpKUjJGep7rY2MGjkKW2oLq7wa6tzsnCvLq/tLm0vri7087QyLTDx8XNsrLIw7G6raiwwry0zs/Q6+3Fv5SvsrK3vrWwuLe3qJ2/v8OZsK2rucLIvLm0y8Gt18Wlq7jDzsq0zsW1sqzDy9Hix5KWnL/AuMu+u67H1Kq6zseioqTLtbXOvsC3p7/As6/Dm8fQr767zNHO2snW18bj7dKwrKa7wLOrwMi9oaqvtaC6wbSvtbSyr7Kpt8q2vLGfpa6vp62no6q+vaq3xLm4yeDivMe70d7F4NrD0b3NuMPT0rrHwM3Xw9Pd2dfIx97FtsK0z8S0s6e1oaTDu73Ly9vp48DDqp22ra6iqKqRtLazpcq/rZy0s527u5ahtK2Vo5rJx6Wkq6vGubHJvr/LpcTFzd3CvsG33djLyr3Lx8DTwsvjw8vKvtW40NK62tXA0LnBway5usu6sL2cv8bEvLixvOXow8O0obe7x8SeuLvDxNTJwMLDu8fHzq2ruLOss6Kdnp6eq7eUpaSfrqigo7KZpKq61srGxMDIyr3Ix8jQxMrDyMzCxrzIwcXAy8W90K3CxLS8r7a/v6uot6q0sMO8w8jCytTFtbmwrLiirqujqqGxpqajr7SlnZiZmbG3pbi2sK6Ks8G4pqu6n7GvtLatvbSNq7LHw5uUmp6nrrOkmK+bxbmqwbWcmp23roS5wrO3uKS1say3oLnBuKKqqcKrwry0v6XJ2dafoJmRrresuLO5prOYto2tucSlu8OpobqxsrKwmqmXgqe0qJuop5eovbSpwKyusc3gvsS8s9Ozt83Hx7CqvKXCzMiqx8DHzMPaytbRwcnQvMS3vNPGq76uvafHybjOx7C8o67Gs7q6pLansq2dsp+ampKZrpSupaifrbSdt6musqOltKCyp6XFubXCp7izrLmtva+otaG6rq20sayls66nuau5vam+qbrDpsS2sregvaimsK2upbm/nMGQrrawtai3pKO5kaW9o6ObkXuUoIukrbCip6Gkrqy6uK+tsbCruLChl62Uk5eLpaiWmaWLjJasn6iwyciorae0vKuzt7alrK2mqLzAn7Kxu8i3wcXByLW8yLG0vKi4vreopaK0scW2tMW+vtHUqaGSqKOxqK2cp6auo7yrtbCtk6ShnKy1rrK9o7OisMK3o6i1srC8q7y0tLqZucC2yrSao5G5v6a5oKWawMOgyMWmnK6uwaKbuq22q52ywaaznq6+sKuym7Gsq8CjuqvC3d63s52XpbmyrLCqp6Kpra2Ss7ygqLq4naO5sLXBqrauqKqis66qsKWqpKinoJ6vr7TOycGZo8fNrcHAtrSjwKawv7iov73CuLzMzsDNs7vCt8W0qr++pK2gqbesv7C3xbfH28yzqpifqa+zsKmal7mptqCvvq+hu6WbrLiirMKYs62lv6+XrrK1t7C8vLG5u6y/q7zHr7y3wcrFucjCybO3uK7BvrHDpbnGqcC9r8K2pr2ptrKcsKy6nayvjZGuobGulKrT4bWynJCts763t7OYv727prSotZutubCgpqiorrelspmNoKq6kaWHoqSmp4OsqJius823prS4wcuwwr27tq61p7K1vpqsssC9r87Bx7+jwbOxtqm6xbinqZuikbW/q7+4tc7axLKio6iqr7Wal5SrvJ2flri1pp6nmaizvJe4s6m5nLvDrqituLTCu7u+pL2wrMDByMGhnJuiua25r6GescaptMK1q7Ouu7KVvsSttJ+xvLCvrarBv5+pr622qsO2tsexy9vUtLGUsJytsLOqsIa4preToba6k7vGpKeps6W2rauvpaOtrrOgr6Spvbu0oa21r7DD0K6uscDHvb/As7iou7iMt7qgub+uxbe6zMDOv6bEwq/AorS/spu1rbOywLmkysO409q4sq2xo664sJ6ZpcO0uaqzpqmNqbCipqasmre7na6WvL+fqbGmv72nuam7vam2v7DJvbKwr8fLtr61x7y0vJ+9z8Onu6m3prXRuMbAncCrv8KwtrnBsay7oaiyup23trPQ4c2ztZCmuqrBr5utnb+6wa68qqmasL6fqrKyoLezraWokpqbo5Oeq5amnI2kpYyYsMXMsL+pv8Gzvby8vaq8qZG+vbW6s7y/vsPFwsa+usysua2jubWvp7GxtpPEtLLAssfZ0qilo5Kltba7qa+ZuKuvori7r6WtnqGuvayitaGzp7THuLClv6qbuL7HtaG0pLnAvMSYpJOUvLWwuqCsm7vOvcXGsKy1usuwu8m6xrOuurO7vaSryr2tsaXHt73Euc2/t9Teu7Ovo6G1rae3ua6nqK+zoLK+r6G5wKutuKeyuKKpnKOpoK6gsLSXt7mun6qkrq640b2/o5zFxLS9v7S0qcOqrsO6pLS3xL2yxc6+z7m/wLK8r6jBxKqnp52ktMGut8azxtjKqKiZprStvrCenZm/prOns7CckqWmnLGqpby5mbWmpsG0mLmwvcitv8iyv7CyzLq6zK2zssTIucS7vc6xt7eevsSrxrK/wqzCyLfGrLXEo8HDtby5w7G7tKaywLa7vqi41t+xuauSs66+t7OwnrqxyriyorKdrLqtl6+0oLu6r7GbmaStqo3J1NLQ0MbIzMvPysvGx8zKxMnOwL+/w8jHxb/Kxr/Bwr7CxcXDw8a9psS6qr22urasorOvvK24vqjGwMLU28KpoZSjrKaxrpuLlrCnq7a2tpywpImquLOvsa2rrZ3Fs7OjrMGyt7O8sa67r660us65laCiqr2ew7Kdq5TGtLfFwLKhn8CunrW9u7ybpcGorLmnucWirMKrvLbGuMDFsNDf0LOrmpa5sKy1qbKXrqWxjqO4vKa5v6KsramluLWhrK+ooquWnayRprKcm7Cvo6ivyseov6irzLW6uby7sbe1mbTIq7O1sMmwvc6/yMK5xcCxwae8wbGnu7u3rLm7qMq4qrulvbagua60nK2unZyjjY+TjqaskqitqKSxuaW7mbPAnbm8nLqqqsKxsMGpvbGbrZO6q52xuKevtbG8s7u3sbq8p8anqL+dyMCiwrO5u6a8uqO7qqm3rq6gvqiwqqetuLmtip2RpauenpWVoI+ZqKWMnI6TmKKtnbq5qKPCrqayp5+rn6esnZeWrp2ssKumrqGYrKm0rqmxo6irsLCtmZmxr7OxsaKqu6mwya/BxrfHu67Ftrq3o7CxoKy3paintLG1wbKepYyet5Ckop6kk56PqpyYh5qbrqWQlqWepbSltbSBtrSnvqmmtqy2wLi3wLG4r52jipipsrGTt62So66hs7CWpbmfpau2sq+5nK6tnrKjqrG7nLqxpLmwqLe3w7zBurDGwKrAqanDorKwpJqlqKWer7CbpKSfq6eutra1vsvCxcK6v7evsrSxq7+wrbu8sK2zraertK6rrLCzubGwyru+vK+uqabBqbvFsrzJscvAw8uzwsGrwbqmsaOqt6C5tLq+sMPJqbSxm7Odl62epKemrqOonqCPmqiSmqSjqKewu6C5vKi9pbHItp+9oby/ocTDsMeusq6nuq+wqb+1uLS6yLW8rqnHrcTFlry7s8+qvMOqxKqsuKOwrZKvt7OWsbKdw6iftL6ulqGxmq6ZpbGloaGIlZqZnZmfqJ6ck6HArqi4xqqppq2ekKalpo6gqpmuoaGUo6WrkLCtr6aprqmntKSqs6Wvpp+Np7SWsr6nxLa90q3Fw7C6vbC7pqG2rqiwvLm2qLyxwcGis5WQuKWqsLCwt7KlqKuUnJ2Snp+YpLSdmKO+rLams7mutL2npKGbt7qwwb+utKmkqqCdrqSsqrmjrrirnrW6r7S5tLS8srC1tbS2sJ2so6q4qK+0l7G7Lw=="
+},
+"tracks": [
+{
+"id": "music",
+"label": "Music",
+"items": [
+{
+"id": "m1",
+"label": "Sukuna x Devious (Cash Carti guitar remix)",
+"start": 0,
+"end": 40,
+"anchor": "edit",
+"detail": "Song from 30.05 s, 96 BPM, bar every 2.5 s, 1 s fade out at the end. Your original gym sound is muted."
+},
+{
+"id": "m2",
+"label": "\"Domain expansion\"",
+"start": 3.2650000000000006,
+"end": 4.825000000000003,
+"anchor": "edit",
+"detail": "Line in the song, while you bend to hook the belt"
+},
+{
+"id": "m3",
+"label": "\"Malevolent Shrine\"",
+"start": 7.424999999999997,
+"end": 8.865000000000002,
+"anchor": "edit",
+"detail": "Line in the song, as you set at the handles"
+},
+{
+"id": "m4",
+"label": "DROP",
+"start": 10.0,
+"end": 10.6,
+"anchor": "edit",
+"detail": "Drop lands on the frame your first rep starts going down"
+}
+]
+},
+{
+"id": "beats",
+"label": "Beat grid",
+"items": [
+{
+"id": "b0",
+"label": "bar 1",
+"start": 0.0,
+"end": 0.08,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b1",
+"label": "bar 2",
+"start": 2.5,
+"end": 2.58,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b2",
+"label": "bar 3",
+"start": 5.0,
+"end": 5.08,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b3",
+"label": "bar 4",
+"start": 7.5,
+"end": 7.58,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b4",
+"label": "bar 5",
+"start": 10.0,
+"end": 10.08,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b5",
+"label": "bar 6",
+"start": 12.5,
+"end": 12.58,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b6",
+"label": "bar 7",
+"start": 15.0,
+"end": 15.08,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b7",
+"label": "bar 8",
+"start": 17.5,
+"end": 17.58,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b8",
+"label": "bar 9",
+"start": 20.0,
+"end": 20.08,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b9",
+"label": "bar 10",
+"start": 22.5,
+"end": 22.58,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b10",
+"label": "bar 11",
+"start": 25.0,
+"end": 25.08,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b11",
+"label": "bar 12",
+"start": 27.5,
+"end": 27.58,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b12",
+"label": "bar 13",
+"start": 30.0,
+"end": 30.08,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b13",
+"label": "bar 14",
+"start": 32.5,
+"end": 32.58,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b14",
+"label": "bar 15",
+"start": 35.0,
+"end": 35.08,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+},
+{
+"id": "b15",
+"label": "bar 16",
+"start": 37.5,
+"end": 37.58,
+"anchor": "edit",
+"detail": "Bar line (every cut sits on one)"
+}
+]
+},
+{
+"id": "gfx",
+"label": "Graphics",
+"items": [
+{
+"id": "g1",
+"label": "Berserk poster (behind you + handle)",
+"start": 0,
+"end": 40,
+"anchor": "edit",
+"detail": "424x471 at x 80, y 194 (60 px lower than Day 63). You and the machine handle pass in front of it."
+},
+{
+"id": "g2",
+"label": "Day 73 of Bulk / Belt squat / 270kg x 5 / (Day 63: 260kg x 5)",
+"start": 0,
+"end": 40,
+"anchor": "edit",
+"detail": "White Saira Extra Condensed with red outline, centred at y 818. Bracket line at 90% size."
+}
+]
+},
+{
+"id": "fx",
+"label": "Effects",
+"items": [
+{
+"id": "f1",
+"label": "Handle rises (lift)",
+"start": 5.5,
+"end": 5.97,
+"anchor": "edit",
+"detail": "Handle mask tracked through the lift"
+},
+{
+"id": "f2",
+"label": "Handle drops (rack)",
+"start": 32.0,
+"end": 33.5,
+"anchor": "edit",
+"detail": "Handle mask tracked through the rack and settle"
+}
+]
+}
+],
+"media": {
+"preview": null,
+"proxy": null
+}
+}

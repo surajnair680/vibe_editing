@@ -1,0 +1,220 @@
+{
+ "tracks": [
+  {
+   "id": "music",
+   "label": "Music",
+   "items": [
+    {
+     "id": "m1",
+     "label": "Sukuna x Devious (Cash Carti guitar remix)",
+     "start": 0,
+     "end": 40,
+     "anchor": "edit",
+     "detail": "Song from 30.05 s, 96 BPM, bar every 2.5 s, 1 s fade out at the end. Your original gym sound is muted."
+    },
+    {
+     "id": "m2",
+     "label": "\"Domain expansion\"",
+     "start": 3.2650000000000006,
+     "end": 4.825000000000003,
+     "anchor": "edit",
+     "detail": "Line in the song, while you bend to hook the belt"
+    },
+    {
+     "id": "m3",
+     "label": "\"Malevolent Shrine\"",
+     "start": 7.424999999999997,
+     "end": 8.865000000000002,
+     "anchor": "edit",
+     "detail": "Line in the song, as you set at the handles"
+    },
+    {
+     "id": "m4",
+     "label": "DROP",
+     "start": 10.0,
+     "end": 10.6,
+     "anchor": "edit",
+     "detail": "Drop lands on the frame your first rep starts going down"
+    }
+   ]
+  },
+  {
+   "id": "beats",
+   "label": "Beat grid",
+   "items": [
+    {
+     "id": "b0",
+     "label": "bar 1",
+     "start": 0.0,
+     "end": 0.08,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b1",
+     "label": "bar 2",
+     "start": 2.5,
+     "end": 2.58,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b2",
+     "label": "bar 3",
+     "start": 5.0,
+     "end": 5.08,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b3",
+     "label": "bar 4",
+     "start": 7.5,
+     "end": 7.58,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b4",
+     "label": "bar 5",
+     "start": 10.0,
+     "end": 10.08,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b5",
+     "label": "bar 6",
+     "start": 12.5,
+     "end": 12.58,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b6",
+     "label": "bar 7",
+     "start": 15.0,
+     "end": 15.08,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b7",
+     "label": "bar 8",
+     "start": 17.5,
+     "end": 17.58,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b8",
+     "label": "bar 9",
+     "start": 20.0,
+     "end": 20.08,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b9",
+     "label": "bar 10",
+     "start": 22.5,
+     "end": 22.58,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b10",
+     "label": "bar 11",
+     "start": 25.0,
+     "end": 25.08,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b11",
+     "label": "bar 12",
+     "start": 27.5,
+     "end": 27.58,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b12",
+     "label": "bar 13",
+     "start": 30.0,
+     "end": 30.08,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b13",
+     "label": "bar 14",
+     "start": 32.5,
+     "end": 32.58,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b14",
+     "label": "bar 15",
+     "start": 35.0,
+     "end": 35.08,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    },
+    {
+     "id": "b15",
+     "label": "bar 16",
+     "start": 37.5,
+     "end": 37.58,
+     "anchor": "edit",
+     "detail": "Bar line (every cut sits on one)"
+    }
+   ]
+  },
+  {
+   "id": "gfx",
+   "label": "Graphics",
+   "items": [
+    {
+     "id": "g1",
+     "label": "Berserk poster (behind you + handle)",
+     "start": 0,
+     "end": 40,
+     "anchor": "edit",
+     "detail": "424x471 at x 80, y 194 (60 px lower than Day 63). You and the machine handle pass in front of it."
+    },
+    {
+     "id": "g2",
+     "label": "Day 73 of Bulk / Belt squat / 270kg x 5 / (Day 63: 260kg x 5)",
+     "start": 0,
+     "end": 40,
+     "anchor": "edit",
+     "detail": "White Saira Extra Condensed with red outline, centred at y 818. Bracket line at 90% size."
+    }
+   ]
+  },
+  {
+   "id": "fx",
+   "label": "Effects",
+   "items": [
+    {
+     "id": "f1",
+     "label": "Handle rises (lift)",
+     "start": 5.5,
+     "end": 5.97,
+     "anchor": "edit",
+     "detail": "Handle mask tracked through the lift"
+    },
+    {
+     "id": "f2",
+     "label": "Handle drops (rack)",
+     "start": 32.0,
+     "end": 33.5,
+     "anchor": "edit",
+     "detail": "Handle mask tracked through the rack and settle"
+    }
+   ]
+  }
+ ]
+}

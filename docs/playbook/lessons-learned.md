@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -490,6 +490,14 @@ Other docs and when to read them: `docs/README.md`.
 - **[r25] Kallaway graphics without hiding his footage: push, don't overlay.** He tried an overlay with him cut out on top, then chose a split where the graphic panel slides in from the top and pushes the footage down ("kind of like split screen"), with no wasted padding in the panel (panel 470 to 515 px of 1920). `frame()` in `projects/reel-25/work/body_scene.py`.
 - **[r25] He doesn't want Scrapeatlas used** ("dont use scrapeatlas"). For Pinterest or other references, ask him for links or uploads instead.
 
+- **He declined the After Effects project for a short gym clip (reel-28):** "I don't want AE project". The
+  AE handover rule is an offer, not a default: ask in one line at the end and build only on a yes. [r28]
+- **Quick one-off jobs (transcribe a clip, add captions, render for IG) don't need the project ceremony first:** he
+  interrupted the reel-name claim during a caption job. Do the job in the scratchpad, and claim a `reel-NN` folder
+  only once something needs the repo (a timeline page, a multi-step edit). [r28]
+- **Book-font captions he picked (Day 63, reel-28 session):** yellow #FFD23F, EB Garamond 600 at 66 px with a soft
+  shadow, centred low in the frame (top about 1290 px). Showing three font samples first got a one-letter answer. [r28]
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
@@ -666,6 +674,30 @@ Other docs and when to read them: `docs/README.md`.
   rembg at half resolution plus 2 parallel workers (`work/matte_worker.py`) took the hook from ~17 to ~7 min.
 
 ## 5. Effects that worked (copy the code from the project, never import across projects)
+
+- **Poster "behind" him and the machine (reel-28, 2026-12-16):** a graphic placed on the wall behind him needs
+  two front mattes. (1) Him: MediaPipe selfie_multiclass alone dropped his forearm at the bottom of every rep
+  (thin, moving, low model resolution); he caught it on the timeline ("my left forearm is not looking proper").
+  Union it with rembg u2net_human_seg run on a crop around the graphic (700x700, about 0.3 s a frame, 3 workers in
+  parallel): that keeps the whole arm and hand. isnet-general-use broke the arm up. (2) Machine parts in front: a
+  belt-squat handle is part of the lever and MOVES (rest pose, then about 115 px right and 65 px up once loaded),
+  so trace each pose as a thick spline and track the lift and rack frames by template matching. Phone shake was
+  only about 4 px. Move the graphic so a machine part clearly crosses it, or the overlap reads as a clipped corner.
+  Code: `projects/reel-28/work/build/` (comp.py, handle2.py, track.py).
+  The union is `max(MediaPipe, u2net crop mask, handle mask)` in `comp.py`; u2net runs once per frame in
+  `u2run.py` (1200 frames, 3 workers). Check stills every 0.3 s across each whole rep, not only at his note
+  times: they were "not very accurate" and the problem was on every rep. [r28]
+- **Gym clip to music (reel-28):** find the BPM and drop, cut on bar lines, and put the drop on the frame the first
+  rep starts going down; an intro line in the song ("Domain expansion") lands on the setup. `work/build/build.py`.
+  No librosa here: numpy/scipy onset envelope gave 96 BPM, grid phase 0.055 s and the drop at 40.055 s; running
+  Scribe on the song's intro found the spoken lines and their times. Start the song 10 s before the drop so the
+  drop lands at edit 10.00 s, then verify the drop offset in the draft (0 ms). [r28]
+- **Gym progress reel structure he asked for (reel-28):** about 1.5 s of just the loaded machine, then he walks in,
+  does every rep, walks away. Shorten the long wait before the first rep by cutting it out, not by speeding it up.
+  Progress panel: the reference image as a panel with "Day N of Bulk / exercise / weight x reps" and last time's
+  number in parentheses underneath ("(Day 63: 260kg x 5)"). Keep that bracket line at about 90 % of the main size:
+  smaller read as "too small". Text: Saira Extra Condensed 500, white with a 7 px red stroke (#E0161B,
+  paint-order stroke fill), `work/build/ov_final.mjs`. [r28]
 All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Deterministic (seeded) so re-renders match.
 - Light-snap silhouette from one photo: normal for a beat, flash to blown-out white with rays, body to black, one
   flicker, cool to blue. `back_layers`, `sil_frame`, `b_snap`. [r03]
@@ -1389,6 +1421,13 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **[r25] Sizes for an 85 s 1080x1920 reel with grain:** crf 18 = 142 MB (5 parts), crf 22 = 84 MB (3 parts), crf 26 = 49 MB (2 parts). He asked "26 would still look good?"; I explained that Instagram re-encodes to about crf 26 anyway and showed a full-size crop at all three; he chose crf 26 in 2 parts. Split at 43 s, audio muxed per part from the mix WAV, checked with decoded framemd5 (a `-c copy` framemd5 differs after concat because of the bitstream format, so compare decoded frames).
 - **[r25] A late note that falls inside one delivered part: re-render and resend only that part.** Render the changed body range, splice it, run the band pass for that part only, then compare decoded frames with the old part so only the noted range changed (reel-25: only 0:11.3 to 0:14.7 differed).
 
+- **IG render of a phone clip (Day 63, 1154 frames, ~38 s):** crf 17 came out 62 MB, over the 30 MiB send limit.
+  Two-pass about 5.8 Mbps from the source with the original audio copied landed at 27.8 MB, no visible loss.
+  reel-28 (40 s, 1080x1920, music): two-pass 5500k, preset slow, bt709 + AAC 256k = 27.5 MiB. [r28]
+- **Fonts in this container:** github raw and fonts.gstatic downloads failed; `npm pack @fontsource/<font>` gives
+  the woff2 files. Node scripts load Playwright with `createRequire` from `$(npm root -g)`, and pages that use
+  local fonts must be written to an html file and opened with `goto` (setContent with file:// URLs loads nothing). [r28]
+
 ## 10. Mistakes made (so they never repeat)
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]
 - Straight-line kill of background people cut through his hips. [r03]
@@ -1538,4 +1577,6 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Music level with his own track** (reel-25, 2026-12-05): with a song he picks, he wants the music clearly audible, not buried. Voice about 13 dB over the music while he talks (not 18), about 5 dB more in the pauses. Instrumental versions of a song keep the same arrangement but can sit about 0.1 s later in the file: find the offset by cross-correlating the bass envelopes and move every edit point by it. Code: `projects/reel-25/work/music_v8.py`.
 - **[r25] Read his note against what's on screen before building.** "Day 62 to pop" meant the element in the series intro, not the band's chip; I started animating the band and he stopped me ("what I meant was the thing that comes on screen"). When a note could mean two elements, name both in one line and ask, or show a still of the one you picked first.
 - **[r25] Scripted find-and-replace edits can swallow code.** A replace on one line turned `STEP = 10; BOX = 48` into a comment, and another dropped `N = len(v)`. After any scripted edit, run the script or grep the changed lines before rendering.
-
+- **A lessons push to the default branch carried an unfinished video folder (reel-28):** the lessons commit was
+  pushed from the session branch, so the in-progress `projects/reel-28/` went to the default branch too. Always
+  cherry-pick only the shared-file commit onto `origin/<default>` in a temporary branch or worktree. [r28]
