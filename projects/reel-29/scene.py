@@ -16,10 +16,10 @@ SEGS = PLAN["segments"]
 BG = np.array([233, 230, 226], np.float32)          # BGR soft light grey (Reddit-ish page)
 CARD = (40, 110, 1040, 1300)                          # x0, y0, x1, y1 of the post viewport
 CARD_R = 34
-CX, CY, R, RING = 300, 1610, 320, 12                  # circle runs off the left edge
+CX, CY, R, RING = 540, 1590, 300, 12                  # bottom centre
 SC = 0.60                                             # his 1080x1920 frame scale
 SRC_FACE = (560, 860)                                 # face centre in his 1080x1920 frame
-HEAD_AT = (CX + 30, CY - 215)                         # where the face centre lands on screen
+HEAD_AT = (CX + 10, CY - 205)                         # where the face centre lands on screen
 
 POST = cv2.imread(f"{P}/refs/reddit_post.jpg")        # 1068 x 2576
 PH, PW = POST.shape[:2]
@@ -79,7 +79,9 @@ yy, xx = np.mgrid[0:H, 0:W]
 d = np.sqrt((xx + .5 - CX) ** 2 + (yy + .5 - CY) ** 2)
 circ = np.clip(R - d + .5, 0, 1)
 ring = np.clip(R + RING - d + .5, 0, 1)
-free = cv2.GaussianBlur((yy < CY).astype(np.float32), (0, 0), 3)
+# only the head breaks out: free above the centre line and within a column around the head
+# (wider let his shoulder poke out of the circle and end in a hard line at his frame's edge)
+free = cv2.GaussianBlur(((yy < CY) & (np.abs(xx - HEAD_AT[0]) < 215)).astype(np.float32), (0, 0), 6)
 cmask = np.zeros((H, W), np.float32)
 x0, y0, x1, y1 = CARD
 cv2.rectangle(cmask, (x0 + CARD_R, y0), (x1 - CARD_R, y1), 1, -1)
