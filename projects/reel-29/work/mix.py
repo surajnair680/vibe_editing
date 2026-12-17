@@ -4,6 +4,7 @@ voice while he talks, 4 dB up in gaps (smooth). 1.2 s fade at the end. Output wo
 import numpy as np, soundfile as sf, scipy.signal as ss, subprocess, json
 P = "/home/user/vibe_editing/projects/reel-29"
 SR = 48000; OFF = 0.61; GAP_UP = 4.0
+VOICE_BOOST = 4.0   # his note after the final: 'increase my voice volume' (music unchanged)
 UNDER = 7.0     # his note: soundtrack was 'very feeble' at 13 dB under the voice; now 7
 L = json.load(open(f"{P}/work/cut_plan.json"))["length"]
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(OFF), "-i", f"{P}/work/audio/music_full.wav", "-t", f"{L:.4f}",
@@ -26,13 +27,23 @@ g = ss.filtfilt(*ss.butter(2, 4 / (SR / 2)), g)                       # ~0.1 s g
 gain = 10 ** (g / 20)
 fade = np.ones(n); fn = int(SR * 1.2); fade[-fn:] = np.linspace(1, 0, fn) ** 2
 mix = v + m * (gain * fade)[:, None]
-# master to about -14 LUFS (measured with ffmpeg), true peak under -1 dBFS
+# master gain fixed from the approved mix (voice unboosted), so the music stays exactly where it was
 sf.write(f"{P}/work/audio/mix_pre.wav", mix, SR)
 out = subprocess.run(["ffmpeg", "-hide_banner", "-i", f"{P}/work/audio/mix_pre.wav", "-af", "ebur128", "-f", "null", "-"],
                      capture_output=True, text=True).stderr
 I = float(out.split("Integrated loudness:")[1].split("I:")[1].split("LUFS")[0])
-mix *= 10 ** ((-14 - I) / 20)
-pk = np.abs(mix).max()
-if pk > 0.89: mix *= 0.89 / pk
-sf.write(f"{P}/work/audio/mix.wav", mix, SR)
-print(f"voice {v_rms:.1f} dB, music gain {base:.1f} dB, integrated before {I:.1f} LUFS, peak {20*np.log10(np.abs(mix).max()):.1f} dBFS")
+k = 10 ** ((-14 - I) / 20)
+mix0 = mix * k; pk = np.abs(mix0).max(); k *= min(1, 0.89 / pk)
+# louder voice without bigger peaks: compress the voice stem alone, then match its average to +VOICE_BOOST dB
+sf.write(f"{P}/work/audio/voice_in.wav", v.astype(np.float32), SR, subtype="FLOAT")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{P}/work/audio/voice_in.wav", "-af",
+                "acompressor=threshold=0.08:ratio=3:attack=4:release=90:knee=4:makeup=1", "-c:a", "pcm_f32le",
+                f"{P}/work/audio/voice_comp.wav"], check=True)
+vc, _ = sf.read(f"{P}/work/audio/voice_comp.wav"); vc = vc[:n] if vc.ndim == 2 else np.stack([vc, vc], 1)[:n]
+rms = lambda x: np.sqrt(np.mean(x.mean(1)[active] ** 2))
+vc *= rms(v) / rms(vc) * 10 ** (VOICE_BOOST / 20)
+mix = (vc + m * (gain * fade)[:, None]) * k
+sf.write(f"{P}/work/audio/mix_boost.wav", mix.astype(np.float32), SR, subtype="FLOAT")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{P}/work/audio/mix_boost.wav", "-af",
+                "alimiter=limit=0.89:attack=3:release=60:level=disabled:latency=1", "-c:a", "pcm_s16le", f"{P}/work/audio/mix.wav"], check=True)
+print(f"voice +{VOICE_BOOST} dB, music gain {base:.1f} dB, master k {20*np.log10(k):.1f} dB, pre-limit peak {20*np.log10(np.abs(mix).max()):.1f} dBFS")
