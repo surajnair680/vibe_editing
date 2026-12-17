@@ -141,6 +141,35 @@ def matte(img, k):
     os.makedirs(os.path.dirname(p), exist_ok=True); cv2.imwrite(p, a)
     return a
 
+def matte2(img, k):
+    """v2 matte (his note: head pop not looking proper; dark hair on the dark brick wall gave blobby rembg edges).
+    max(rembg, MediaPipe person confidence) -> guided filter on the frame (snaps the edge to real curls)
+    -> keep the biggest piece, kill wall specks outside it. Cached in work/matte2/."""
+    p = f"{P}/work/matte2/{k:05d}.png"
+    if os.path.exists(p): return cv2.imread(p, 0)
+    import mediapipe as mp
+    global _seg
+    person(img)                                                   # makes sure _seg exists
+    rb = matte(img, k).astype(np.float32) / 255
+    rgb = np.ascontiguousarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+    cm = _seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)).confidence_masks
+    pm = cv2.resize(1 - cm[0].numpy_view(), (W, H), interpolation=cv2.INTER_LINEAR)
+    comb = np.maximum(rb, np.clip((pm - 0.35) / 0.4, 0, 1)).astype(np.float32)
+    gf = np.clip(cv2.ximgproc.guidedFilter(img, comb, 8, 8e-4), 0, 1)
+    lim = cv2.dilate((comb > 0.5).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+    gf *= cv2.GaussianBlur(lim.astype(np.float32), (0, 0), 2.0)   # never grow more than ~6 px past the models (wall specks)
+    n, lab, st, _ = cv2.connectedComponentsWithStats((gf > 0.5).astype(np.uint8))
+    if n > 1:
+        keep = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
+        keep = cv2.morphologyEx(keep, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+        gf *= cv2.GaussianBlur(cv2.dilate(keep, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.5)
+    # brick specks stuck to the hair edge: an opening removes bits under ~9 px, then a 1 px soften
+    gf = cv2.morphologyEx(gf.astype(np.float32), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    gf = cv2.GaussianBlur(gf, (0, 0), 1.0)
+    a = (np.clip(gf, 0, 1) * 255).astype(np.uint8)
+    os.makedirs(os.path.dirname(p), exist_ok=True); cv2.imwrite(p, a)
+    return a
+
 def edit_to_src(t):
     for g in SEGS:
         L = (g["src_out"] - g["src_in"]) / g["speed"]
@@ -156,10 +185,10 @@ def person_on(out, t):
     """his circle with the head breaking out, composited once over `out`"""
     k = int(round(edit_to_src(t) * FPS))
     me = src_frame(k).astype(np.float32)
-    a = matte(me.astype(np.uint8), k).astype(np.float32) / 255
+    a = matte2(me.astype(np.uint8), k).astype(np.float32) / 255
     M = np.float32([[SC, 0, HEAD_AT[0] - SRC_FACE[0] * SC], [0, SC, HEAD_AT[1] - SRC_FACE[1] * SC]])
     me_s = cv2.warpAffine(me, M, (W, H), flags=cv2.INTER_AREA)
-    a_s = cv2.warpAffine(cv2.GaussianBlur(a, (3, 3), 0), M, (W, H))
+    a_s = cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_AREA)
     out *= 1 - rshadow[..., None]
     out = out * (1 - ring[..., None]) + 255 * ring[..., None]
     al = circ + (1 - circ) * a_s * free
