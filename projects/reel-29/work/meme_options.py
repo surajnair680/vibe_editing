@@ -71,7 +71,7 @@ def opt4(t=45.0):                                                           # st
     reg *= 1 - sh[..., None]; reg[:] = reg * (1 - a[..., None]) + c * a[..., None]
     return np.clip(out, 0, 255).astype(np.uint8)
 
-if __name__ == "__main__":
+if __name__ == "__main__" and not os.environ.get("OPT2B"):
     ims = []
     for i, fn in enumerate([opt1, opt2, opt3, opt4], 1):
         im = fn(); cv2.imwrite(f"{P}/out/stills/meme_opt{i}.png", im)
@@ -81,3 +81,71 @@ if __name__ == "__main__":
     sh = Image.new("RGB", (4 * 442, 768), "white")
     for i, im in enumerate(ims): sh.paste(im, (i * 442, 0))
     sh.save(f"{P}/out/stills/meme_options.jpg", quality=90)
+
+# ---------- option 2, final look: speech bubble on the sunglasses guy, arrows to "You" (girl) and "Me" (old man) ----------
+BOLD = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+CW2, CH2, CY2, CX2, CYp, S2 = 1000, 620, 440, 305, 170, 1.83
+def scr(px, py): return ((px - CX2) * S2 + (S.W - CW2) / 2, (py - CYp) * S2 + CY2)   # photo px -> screen px
+
+def bez(p0, p1, p2, n=40):
+    t = np.linspace(0, 1, n)[:, None]
+    return (1 - t) ** 2 * np.array(p0) + 2 * (1 - t) * t * np.array(p1) + t ** 2 * np.array(p2)
+
+def draw_arrow(d, p0, p1, p2, w=9):
+    pts = [tuple(p) for p in bez(p0, p1, p2)]
+    d.line(pts, fill=(20, 20, 20, 255), width=w + 8, joint="curve")
+    d.line(pts, fill=(255, 255, 255, 255), width=w, joint="curve")
+    tip = np.array(pts[-1]); v = tip - np.array(pts[-5]); v /= np.linalg.norm(v); n = np.array([-v[1], v[0]])
+    head = [tuple(tip + v * 6), tuple(tip - v * 34 + n * 22), tuple(tip - v * 34 - n * 22)]
+    d.polygon(head, fill=(255, 255, 255, 255), outline=(20, 20, 20, 255), width=4)
+
+def label(d, text, cx, cy, size=50):
+    f = ImageFont.truetype(BOLD, size); w = f.getlength(text) + 52; h = size * 1.55
+    d.rounded_rectangle((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), h / 2, fill=(255, 255, 255, 255), outline=(20, 20, 20, 255), width=4)
+    d.text((cx, cy), text, font=f, fill=(20, 20, 20, 255), anchor="mm")
+
+def bubble(d, cx, cy, tail_to, lines, size=46):
+    """one filled shape (rounded box + curved tail) with a 5 px ink outline, so the tail has no seam"""
+    f = ImageFont.truetype(BOLD, size)
+    w = max(f.getlength(l) for l in lines) + 90; h = len(lines) * size * 1.25 + 60
+    m = Image.new("L", (S.W, S.H), 0); md = ImageDraw.Draw(m)
+    md.rounded_rectangle((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), h / 2.2, fill=255)
+    b0, b1 = (cx - w * 0.02, cy + h / 2 - 20), (cx + w * 0.18, cy + h / 2 - 20)
+    side = [tuple(p) for p in bez(b0, (cx + w * 0.02, cy + h / 2 + 40), tail_to, 20)]
+    side2 = [tuple(p) for p in bez(tail_to, (cx + w * 0.12, cy + h / 2 + 30), b1, 20)]
+    md.polygon(side + side2, fill=255)
+    fill = np.array(m) > 127
+    ring = cv2.dilate(fill.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))) > 0
+    layer = np.zeros((S.H, S.W, 4), np.uint8)
+    layer[ring] = (20, 20, 20, 255); layer[fill] = (255, 255, 255, 255)
+    im = d._image; im.alpha_composite(Image.fromarray(layer))
+    for i, l in enumerate(lines):
+        d.text((cx, cy + (i - (len(lines) - 1) / 2) * size * 1.25), l, font=f, fill=(20, 20, 20, 255), anchor="mm")
+
+def overlay(t, show=(1, 1, 1)):
+    """screen coordinates (card at x 40..1040, y 440..1060; photo scale 1.83)"""
+    im = Image.new("RGBA", (S.W, S.H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if show[1]:   # "You" -> the girl (label in the empty seats on the left, arrow to her face)
+        label(d, "You", 150, 905)
+        draw_arrow(d, (150, 858), (180, 680), (345, 640))
+    if show[2]:   # "Me" -> the old man, bottom right
+        label(d, "Me", 870, 540)
+        draw_arrow(d, (925, 585), (1015, 600), (970, 700))
+    if show[0]:   # the sunglasses guy says it; bubble above his head, tail down to his hair
+        bubble(d, 650, 290, (655, 462), ["Eat boring food", "to get shredded"])
+    a = np.array(im).astype(np.float32)
+    return a[..., 2::-1], a[..., 3:] / 255
+
+def opt2b(t=46.9):
+    out = np.empty((S.H, S.W, 3), np.float32); out[:] = S.BG
+    m = S.rrect(CW2, CH2, 34); x0 = (S.W - CW2) // 2
+    sh = np.zeros((S.H, S.W), np.float32); sh[CY2:CY2 + CH2, x0:x0 + CW2] = m
+    out *= 1 - (S.down(cv2.GaussianBlur(sh, (0, 0), 22), 14) * 0.28)[..., None]
+    v = view(CX2, CYp, S2, CW2, CH2)
+    out[CY2:CY2 + CH2, x0:x0 + CW2] = out[CY2:CY2 + CH2, x0:x0 + CW2] * (1 - m[..., None]) + v * m[..., None]
+    rgb, al = overlay(t)
+    out = out * (1 - al) + rgb * al
+    return S.person_on(out, t)
+
+if __name__ == "__main__" and os.environ.get("OPT2B"):
+    cv2.imwrite(f"{P}/out/stills/meme_opt2b.png", opt2b())
