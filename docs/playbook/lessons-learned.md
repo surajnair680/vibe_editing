@@ -677,6 +677,12 @@ Other docs and when to read them: `docs/README.md`.
   frame's edge lands inside the canvas, so limit the breakout to a column around the head
   (`free = (y < CY) & |x - head_x| < 215`), or a shoulder pokes out of the circle and ends in a hard line.
   Post card camera + marker highlights timed to his words: `projects/reel-29/scene.py`.
+- **Head pop over a dark brick wall: rembg alone looks pasted on [reel-29].** He said "my head popping out of the
+  circle is not looking proper": half-res u2net gave blobby hair with flat tops and notches, and lost the back of his
+  head when he tilted it (dark hair on dark brick). Fix: max(rembg, MediaPipe person confidence), guided filter on the
+  frame (`cv2.ximgproc.guidedFilter(img, comb, 8, 8e-4)`, keeps the real curls), never grow more than ~6 px past
+  `comb > 0.5`, biggest piece only, 9 px opening for brick specks. `matte2()` in `projects/reel-29/scene.py`.
+  Check head crops at full size across 6 to 8 moments before sending stills.
 
 ## 5. Effects that worked (copy the code from the project, never import across projects)
 
