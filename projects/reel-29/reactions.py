@@ -33,3 +33,23 @@ def overlay(im, t):
         k = int(np.searchsorted(_cum, (t - COOK[0]) % _cum[-1], side="right")) % len(COOK_FR)
         fr = COOK_FR[k]; x, y = COOK_XY; h, w = fr.shape[:2]; im[y:y + h, x:x + w] = fr
     return im
+
+# ---- confident guy meme straight over his face on "I think my transformation is quite good" (Before/Now scene) ----
+CONF = (40.96, 42.51)                     # 'I' .. the whisper meme cut
+CONF_SRC0 = 1.9                           # clip time at CONF[0]: hands on head, grin
+CONF_W, CONF_H = 340, 434                 # clip is 502x640, same shape; covers his whole head incl. hair
+_conf_cap, _conf_cache = None, {}
+def conf_frame(t):
+    global _conf_cap
+    if _conf_cap is None: _conf_cap = cv2.VideoCapture(f"{S.P}/assets/memes/confident_guy.mp4")
+    fps = _conf_cap.get(cv2.CAP_PROP_FPS)
+    k = int((CONF_SRC0 + t - CONF[0]) * fps)
+    if k not in _conf_cache:
+        _conf_cap.set(cv2.CAP_PROP_POS_FRAMES, k); ok, fr = _conf_cap.read()
+        _conf_cache[k] = cv2.resize(fr, (CONF_W, CONF_H), interpolation=cv2.INTER_AREA)
+    return _conf_cache[k]
+def conf_overlay(im, t):
+    """centred on where his face sits in the head pop (S.HEAD_AT)"""
+    im = im.copy(); fr = conf_frame(t)
+    x, y = S.HEAD_AT[0] - CONF_W // 2, 1150
+    im[y:y + CONF_H, x:x + CONF_W] = fr; return im

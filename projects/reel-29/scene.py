@@ -263,7 +263,11 @@ def compose(t):
         import meme; return meme.compose_meme(t)
     if REC_T0 <= t < REC_T1:
         import recipes; return recipes.compose_recipe(t)
-    return compose_tf(t) if TF_T0 <= t < TF_T1 else compose_post(t)
+    if TF_T0 <= t < TF_T1:
+        im = compose_tf(t)
+        import reactions as R
+        return R.conf_overlay(im, t) if R.CONF[0] <= t < R.CONF[1] else im
+    return compose_post(t)
 
 def is_scene(t): return t < POST_END or t >= REC_T0
 
