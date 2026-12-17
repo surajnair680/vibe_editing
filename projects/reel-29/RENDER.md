@@ -1,5 +1,5 @@
 # reel-29 render notes
-Timeline page: https://claude.ai/artifact/3jNMNpDcczAgYCYBUEz9Fc (version v5-draft (recipe cards, no credit lines) post scene, before/now photos 36.03-42.51, whisper meme 42.51-47.31 (meme.py), sandwich ending; matte2)
+Timeline page: https://claude.ai/artifact/3jNMNpDcczAgYCYBUEz9Fc (version v6-draft (facepalm + cooking GIF raw overlays 25.62-28.83 in reactions.py, confident guy over face 40.96-42.51) post scene, before/now photos 36.03-42.51, whisper meme 42.51-47.31 (meme.py), sandwich ending; matte2)
 
 Raw: raw/take1.mp4 (720x1280 after rotation, 30 fps, 120.6 s). Not in git; ask the user to upload it again if gone.
 1. Voice: assets/voice/take1_isolated.mp3 (ElevenLabs audio isolation, paid, committed). Decode:

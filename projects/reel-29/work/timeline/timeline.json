@@ -1,6 +1,6 @@
 {
 "project": "reel-29 soya reply",
-"version": "v5-draft",
+"version": "v6-draft",
 "fps": 30,
 "size": [
 1080,
@@ -1466,6 +1466,22 @@
 "detail": "circle pop bottom centre"
 },
 {
+"id": "x1",
+"label": "Anime facepalm (raw overlay)",
+"start": 25.62,
+"end": 27.05,
+"anchor": "edit",
+"detail": "taste kuch khaas nahi hai, top right"
+},
+{
+"id": "x2",
+"label": "Cooking GIF (raw overlay)",
+"start": 27.05,
+"end": 28.83,
+"anchor": "edit",
+"detail": "some cooking skills, top right"
+},
+{
 "id": "r1",
 "label": "Recipe 1/4 Cheesy soya",
 "start": 28.83,
@@ -1512,6 +1528,14 @@
 "end": 42.51,
 "anchor": "edit",
 "detail": "circle pop bottom centre"
+},
+{
+"id": "x3",
+"label": "Confident guy over his face",
+"start": 40.96,
+"end": 42.51,
+"anchor": "edit",
+"detail": "transformation is quite good"
 },
 {
 "id": "g8",
