@@ -682,6 +682,7 @@ Other docs and when to read them: `docs/README.md`.
   head when he tilted it (dark hair on dark brick). Fix: max(rembg, MediaPipe person confidence), guided filter on the
   frame (`cv2.ximgproc.guidedFilter(img, comb, 8, 8e-4)`, keeps the real curls), never grow more than ~6 px past
   `comb > 0.5`, biggest piece only, 9 px opening for brick specks. `matte2()` in `projects/reel-29/scene.py`.
+- **Reaction memes and GIFs go on the plain video, raw [reel-29].** For a quick reaction asset (anime facepalm, a cooking GIF) he said: no cut-out, no circle, no rounded corners, "use them as it is", for "a natural raw feeling and not an overly edited feeling". Lay the asset straight on the normal talking-head frame in empty space clear of the face (top right there), hard cut in and out, GIFs at their own frame rate, looped. Crop off other sites' watermarks. `projects/reel-29/reactions.py`.
   Check head crops at full size across 6 to 8 moments before sending stills.
 
 ## 5. Effects that worked (copy the code from the project, never import across projects)
