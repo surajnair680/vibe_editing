@@ -33,7 +33,7 @@ if a.cmd == "frames":
             if R.active(t): im = R.overlay(im, t)
         im = C.draw(im, t)
         im = cv2.resize(im, (w, a.h), interpolation=cv2.INTER_AREA)
-        cv2.imwrite(p + ".tmp.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 92]); os.replace(p + ".tmp.jpg", p)
+        cv2.imwrite(p + ".tmp.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 98 if a.h >= 1920 else 92]); os.replace(p + ".tmp.jpg", p)
 elif a.cmd == "encode":
     out = f"{P}/{a.out}"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(S.FPS), "-i", f"{D}/%05d.jpg",
