@@ -59,6 +59,10 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Titles from a page into After Effects exactly | `projects/reel-20/mg/panel/measure.html` (measures every text node: box, baseline, font, timing) + `projects/reel-20/ae/make_manifest.py` | load web fonts first, install them for AE |
 - **Graphic panel that pushes his footage down (split push), captions placed off his skin per line:** `projects/reel-25/work/body_scene.py` (`frame()`), `projects/reel-25/work/caption_place.py` (MediaPipe skin mask -> `cap_y.json`). [reel-25]
 - **Series band on the whole reel** (slim 200 px paper band, series name left, red day chip right, applied as a last pass): `projects/reel-25/work/band.py`, `apply_band.py`. Series intro card ("DAY / 62"): `series_title()` in `body_scene.py`. [reel-25]
+- **Raw reaction meme or GIF** (laid straight on the plain talking head, top right, hard cut, GIF at its own fps, watermark cropped; or a meme clip as a plain box over his face): `projects/reel-29/reactions.py`
+- **Recipe / screenshot cards** (Codex photoreal dish photo, title, macro chips, ingredients and method, slide on each "this"): `projects/reel-29/recipes.py`
+- **Meme still with a speech bubble and "You" / "Me" arrows** drawn in: `projects/reel-29/meme.py`
+- **Social post on screen with the circle head pop at bottom centre**, camera zooms and marker highlights on his words: `projects/reel-29/scene.py`
 
 ## Effects on his real footage
 | The moment | Tool |
@@ -89,6 +93,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Remove the lyrics from his song (instrumental under his voice) | ElevenLabs isolation on the used section + spectral mask: `projects/reel-22/work/music/remove_vocals.py`, check with a second isolation |
 | One edit, several hooks = several reels: music drop on the body, each hook gets the build-up | `projects/reel-22/work/sound/mix_music.py` |
 - **Fit his own song to the edit:** drops on the biggest cuts, break stretched by whole beats, cuts snapped to the beat grid, ducking keyed from the voice: `projects/reel-25/work/music_v8.py`, `projects/reel-25/work/retime_beats.py`. [reel-25]
+- **His own song, drop on the biggest cut** (start offset = drop time minus cut time, music from 0:00, ducked from the voice, voice-up by compressing the voice stem): `projects/reel-29/work/mix.py`
 
 ## Seeing and reviewing the edit
 | Need | Tool |
