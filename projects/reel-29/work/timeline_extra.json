@@ -141,6 +141,36 @@
      "detail": "circle pop bottom centre"
     }
    ]
+  },
+  {
+   "id": "music",
+   "label": "Music",
+   "items": [
+    {
+     "id": "m1",
+     "label": "Bouncy trap: intro (from 0.61 s)",
+     "start": 0.0,
+     "end": 18.85,
+     "anchor": "edit",
+     "detail": "ducked 13 dB under voice"
+    },
+    {
+     "id": "m2",
+     "label": "Drop on 'But reality'",
+     "start": 18.85,
+     "end": 38.6,
+     "anchor": "edit",
+     "detail": "808 drop lands on the cut"
+    },
+    {
+     "id": "m3",
+     "label": "Breakdown + 1.2 s fade",
+     "start": 38.6,
+     "end": 48.9,
+     "anchor": "edit",
+     "detail": ""
+    }
+   ]
   }
  ]
 }

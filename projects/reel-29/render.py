@@ -37,7 +37,7 @@ if a.cmd == "frames":
 elif a.cmd == "encode":
     out = f"{P}/{a.out}"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(S.FPS), "-i", f"{D}/%05d.jpg",
-                    "-i", f"{P}/work/audio/cut_voice.wav", "-map", "0:v", "-map", "1:a",
+                    "-i", f"{P}/work/audio/mix.wav" if os.path.exists(f"{P}/work/audio/mix.wav") else f"{P}/work/audio/cut_voice.wav", "-map", "0:v", "-map", "1:a",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", str(a.crf), "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out], check=True)
     print(out, round(os.path.getsize(out) / 2**20, 2), "MiB", N, "frames")
