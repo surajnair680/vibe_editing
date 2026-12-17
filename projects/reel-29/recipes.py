@@ -97,7 +97,7 @@ def make_card(i):
         for line in wrap(d, t, f, CW - xr - 40 - 30):
             d.text((xr + 30, yr), line, font=f, fill=INK); yr += lh
         yr += 6
-    d.text((40, CH - 46), r["credit"], font=F("Regular", 22), fill=GREY)
+    # no credit line on the card (his note, v5)
     os.makedirs(os.path.dirname(p), exist_ok=True); im.save(p)
     return im
 

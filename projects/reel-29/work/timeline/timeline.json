@@ -1,6 +1,6 @@
 {
 "project": "reel-29 soya reply",
-"version": "v4-draft",
+"version": "v5-draft",
 "fps": 30,
 "size": [
 1080,
@@ -1464,6 +1464,38 @@
 "end": 18.85,
 "anchor": "edit",
 "detail": "circle pop bottom centre"
+},
+{
+"id": "r1",
+"label": "Recipe 1/4 Cheesy soya",
+"start": 28.83,
+"end": 31.1,
+"anchor": "edit",
+"detail": "recipe card, Codex dish photo, circle pop"
+},
+{
+"id": "r2",
+"label": "Recipe 2/4 Lemon garlic soya",
+"start": 31.1,
+"end": 32.36,
+"anchor": "edit",
+"detail": "recipe card, Codex dish photo, circle pop"
+},
+{
+"id": "r3",
+"label": "Recipe 3/4 Soya chukauni",
+"start": 32.36,
+"end": 33.51,
+"anchor": "edit",
+"detail": "recipe card, Codex dish photo, circle pop"
+},
+{
+"id": "r4",
+"label": "Recipe 4/4 Soya tikki",
+"start": 33.51,
+"end": 36.03,
+"anchor": "edit",
+"detail": "recipe card, Codex dish photo, circle pop"
 },
 {
 "id": "g6",
