@@ -1,6 +1,6 @@
 """reel-29 captions: Roman Hinglish, chunks of at most 4 words split evenly per sentence, each word slides in from the
 right with an eased fade as it is spoken (his taste), white Inter Bold with a soft shadow, a few key words in yellow.
-Centred at y CAP_Y on every frame (over his chest in the plain parts, over the circle in the post / recipe scenes).
+Placed per scene by layout(t): upper chest in the plain parts, inside the circle under the beard in the scenes, in the gap above his head in the whisper meme.
 Drawn at sub-pixel positions (warpAffine on premultiplied RGBA).
 """
 import json, re
@@ -8,12 +8,21 @@ import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import scene as S
 
-CAP_Y = 1640                    # line centre; circle spans 1290..1890, face meme box ends 1584
-SIZE = 56
-FONT = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", SIZE)
+FONTS = {}
+def font(size):
+    if size not in FONTS: FONTS[size] = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", size)
+    return FONTS[size]
+def layout(t):
+    """(line centre y, font size, max line width) by what is on screen (his note: higher, bigger, placed per frame)"""
+    if S.MEME_T0 <= t < S.MEME_T1: return 1108, 72, 960          # gap between the meme card (ends 1060) and his hair (~1165)
+    if S.is_scene(t) or S.TF_T0 <= t < S.TF_T1:
+        import reactions as R
+        if R.CONF[0] <= t < R.CONF[1]: return 1640, 66, 600      # face meme box covers 1150..1584
+        return 1548, 66, 600                                     # in the circle, just under his beard
+    return 1310, 80, 960                                         # plain talking head: upper chest under the beard
 WHITE, KEY = (255, 255, 255), (255, 211, 77)
+INK, INK_KEY = (24, 24, 24), (214, 92, 28)      # dark text on the light grey page (whisper meme gap)
 SPACE = 16
-MAXW = 580                      # fits inside the circle at CAP_Y
 
 TR = {"पे": "pe", "मैंने": "maine", "एक": "ek", "देखा": "dekha", "यहाँ": "yahan", "इसने": "isne", "के": "ke",
       "अंदर": "andar", "डाला": "daala", "है": "hai", "और": "aur", "वो": "woh", "ऐसे": "aise", "ही": "hi", "खा": "kha",
@@ -40,10 +49,10 @@ def chunks(words):
         if re.search(r"[.,!?]$", x["w"]): sents.append(cur); cur = []
     if cur: sents.append(cur)
     out = []
-    for s in sents: out += split(s)
+    for s in sents: out += split(s, *layout(s[0]["s"])[1:])
     return out
 
-def split(s):
+def split(s, size, maxw):
     """fewest lines (each <= 4 words, <= MAXW), then the most even widths"""
     from functools import lru_cache
     n = len(s)
@@ -52,8 +61,8 @@ def split(s):
         if i == n: return (0, 0, ())
         r = None
         for j in range(i + 1, min(n, i + 4) + 1):
-            w = line_w(s[i:j])
-            if w > MAXW and j > i + 1: break
+            w = line_w(s[i:j], size)
+            if w > maxw and j > i + 1: break
             l, m, cuts = best(j)
             cand = (l + 1, max(m, w), (j,) + cuts)
             if r is None or cand[:2] < r[:2]: r = cand
@@ -64,23 +73,24 @@ def split(s):
 
 _d = ImageDraw.Draw(Image.new("L", (1, 1)))
 def clean(w): return re.sub(r"[.,!?]+$", "", w)          # captions drop end punctuation
-def word_w(w): return _d.textlength(clean(w), font=FONT)
-def line_w(p): return sum(word_w(x["w"]) for x in p) + SPACE * (len(p) - 1)
+def word_w(w, size): return _d.textlength(clean(w), font=font(size))
+def line_w(p, size): return sum(word_w(x["w"], size) for x in p) + SPACE * (len(p) - 1)
 
 _spr = {}
-def sprite(w):
+def sprite(w, size, dark=False):
     """premultiplied BGRA float sprite with a soft shadow, padded"""
-    if w in _spr: return _spr[w]
-    t = clean(w); col = KEY if clean(w).lower() in KEYS else WHITE
-    pw, ph = int(word_w(w)) + 40, SIZE + 50
-    a = Image.new("L", (pw, ph), 0); ImageDraw.Draw(a).text((20, 14), t, font=FONT, fill=255)
-    sh = a.filter(ImageFilter.GaussianBlur(7)); sh = np.array(sh, np.float32) / 255 * 0.55
+    if (w, size, dark) in _spr: return _spr[(w, size, dark)]
+    t = clean(w); key = clean(w).lower() in KEYS
+    col = (INK_KEY if key else INK) if dark else (KEY if key else WHITE)
+    pw, ph = int(word_w(w, size)) + 40, size + 50
+    a = Image.new("L", (pw, ph), 0); ImageDraw.Draw(a).text((20, 14), t, font=font(size), fill=255)
+    sh = a.filter(ImageFilter.GaussianBlur(7)); sh = np.array(sh, np.float32) / 255 * (0.0 if dark else 0.7)
     sh = np.roll(sh, 4, axis=0)
     al = np.array(a, np.float32) / 255
     A = al + sh * (1 - al)
     rgb = np.zeros((ph, pw, 3), np.float32); rgb[:] = col[::-1]
     pre = np.dstack([rgb * al[..., None], A])            # shadow is black: contributes alpha only
-    _spr[w] = pre; return pre
+    _spr[(w, size, dark)] = pre; return pre
 
 WORDS = load_words(); CHUNKS = chunks(WORDS)
 SPANS = []
@@ -93,18 +103,18 @@ def ease(u): u = min(max(u, 0), 1); return 1 - (1 - u) ** 3
 def draw(im, t):
     k = next((i for i, (a, b) in enumerate(SPANS) if a <= t < b), None)
     if k is None: return im
-    c = CHUNKS[k]; lw = line_w(c)
+    c = CHUNKS[k]; size = layout(c[0]["s"])[1]; cy = layout(t)[0]; lw = line_w(c, size)   # y follows the frame at scene cuts
     out = im.astype(np.float32); x = S.W / 2 - lw / 2
     for wd in c:
         u = ease((t - (wd["s"] - 0.03)) / 0.18)
         if u > 0:
-            spr = sprite(wd["w"]); ph, pw = spr.shape[:2]
-            dx = x - 20 + 26 * (1 - u); dy = CAP_Y - SIZE * 0.62 - 14
+            spr = sprite(wd["w"], size, S.MEME_T0 <= t < S.MEME_T1); ph, pw = spr.shape[:2]
+            dx = x - 20 + 26 * (1 - u); dy = cy - size * 0.62 - 14
             M = np.float32([[1, 0, dx], [0, 1, dy]])
             layer = cv2.warpAffine(spr, M, (S.W, S.H), flags=cv2.INTER_LINEAR)
             a = layer[..., 3:4] * u
             out = out * (1 - a) + layer[..., :3] * u
-        x += word_w(wd["w"]) + SPACE
+        x += word_w(wd["w"], size) + SPACE
     return np.clip(out, 0, 255).astype(np.uint8)
 
 if __name__ == "__main__":
