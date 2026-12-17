@@ -13,13 +13,17 @@ def font(size):
     if size not in FONTS: FONTS[size] = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", size)
     return FONTS[size]
 def layout(t):
-    """(line centre y, font size, max line width) by what is on screen (his note: higher, bigger, placed per frame)"""
-    if S.MEME_T0 <= t < S.MEME_T1: return 1108, 72, 960          # gap between the meme card (ends 1060) and his hair (~1165)
-    if S.is_scene(t) or S.TF_T0 <= t < S.TF_T1:
-        import reactions as R
-        if R.CONF[0] <= t < R.CONF[1]: return 1640, 66, 600      # face meme box covers 1150..1584
-        return 1548, 66, 600                                     # in the circle, just under his beard
-    return 1310, 80, 960                                         # plain talking head: upper chest under the beard
+    """(line centre y, font size, max line width). His note: centre of the screen, moved away only where it would
+    cover something important (his face, the recipe text, his physique, the post's highlighted text, the meme)."""
+    import reactions as R
+    if S.MEME_T0 <= t < S.MEME_T1: return 1108, 72, 960          # gap between the meme card (ends 1060) and his hair
+    if R.CONF[0] <= t < R.CONF[1]: return 1640, 66, 600          # face meme box covers 1150..1584
+    if S.REC_T0 <= t < S.REC_T1 or S.TF_T0 <= t < S.TF_T1:
+        return 1548, 66, 600                                     # recipe text / physique photos: in the circle under his beard
+    if t < S.POST_END or t >= S.END_T0:
+        if 11.0 <= t < 15.1: return 1548, 66, 600                # camera on the post's caption text: keep it clear
+        return 960, 78, 940                                      # over the post photo / sandwich: screen centre
+    return 1215, 80, 960                                         # plain talking head: centre is his face, so just under the beard
 WHITE, KEY = (255, 255, 255), (255, 211, 77)
 INK, INK_KEY = (24, 24, 24), (214, 92, 28)      # dark text on the light grey page (whisper meme gap)
 SPACE = 16
