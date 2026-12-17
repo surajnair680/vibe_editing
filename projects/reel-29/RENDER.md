@@ -1,5 +1,5 @@
 # reel-29 render notes
-Timeline page: https://claude.ai/artifact/3jNMNpDcczAgYCYBUEz9Fc (version rough-v2: insufferable line cut, whole video 1.25x via rubberband)
+Timeline page: https://claude.ai/artifact/3jNMNpDcczAgYCYBUEz9Fc (version v3-draft: Reddit post scene 0-18.85 s and 47.31 s-end, circle pop bottom centre)
 
 Raw: raw/take1.mp4 (720x1280 after rotation, 30 fps, 120.6 s). Not in git; ask the user to upload it again if gone.
 1. Voice: assets/voice/take1_isolated.mp3 (ElevenLabs audio isolation, paid, committed). Decode:
@@ -8,3 +8,6 @@ Raw: raw/take1.mp4 (720x1280 after rotation, 30 fps, 120.6 s). Not in git; ask t
 3. Cut plan: python3 work/plan_cut.py  (kept takes by word index, in/out from the voice envelope) -> work/cut_plan.json
 4. Rough cut: python3 work/make_cut.py --height 960 --out out/rough_v2.mp4  (48.9 s at 1.25x; v1 was 63.0 s at 1x)
 5. Timeline: tools/timeline/export_timeline.py / make_proxy.py / build_page.py (then add <!DOCTYPE html> + claude:search meta)
+6. Post scene + draft: scene.py (stills: `python3 scene.py stills <t...>`), render.py
+   (`render.py frames a b --h 960` in 4 parallel ranges, then `render.py encode --out out/v3_draft.mp4`; ~10 min on 4 cores,
+   mattes cached in work/matte/).
