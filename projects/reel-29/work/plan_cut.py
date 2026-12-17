@@ -14,7 +14,8 @@ idx = [i for i, w in enumerate(W) if w["w"].strip()]
 KEEP = [
     (0, 50, "Reddit post + his reason"),
     (51, 51, "So,"),
-    (52, 72, "some of you vegetarian guys ... this guy"),
+    (52, 56, "some of you vegetarian guys,"),
+    (61, 72, "I feel bad for you ... this guy"),   # v2: cut "you guys are insufferable" (his timeline note)
     (73, 86, "But reality ... boring bland meals"),
     (94, 117, "Soya is amazing ... cooking skills"),
     (140, 156, "recipes + screenshot kar lo"),
@@ -23,6 +24,7 @@ KEEP = [
     (260, 264, "And yes, don't eat this"),
 ]
 FPS = 30
+SPEED = 1.25            # v2: whole video at 1.25x (his note)
 x, sr = sf.read(f"{P}/work/audio/full_iso.wav")
 if x.ndim > 1: x = x.mean(1)
 h = sr // 100
@@ -57,11 +59,11 @@ for a, b, label in KEEP:
     o1 = decay(e, (e + next_s) / 2) + 0.10         # let the tail ring out
     i0 = max(i0, prev_e + 0.05, segs[-1]["src_out"] if segs else 0); o1 = min(o1, next_s - 0.05)
     text = " ".join(W[i]["w"] for i in range(a, b + 1) if W[i]["w"].strip())
-    segs.append({"src_in": snap(i0), "src_out": snap(o1), "text": text, "label": label})
+    segs.append({"src_in": snap(i0), "src_out": snap(o1), "speed": SPEED, "text": text, "label": label})
 
 t = 0
 for g in segs:
-    g["edit_in"] = round(t, 4); t += g["src_out"] - g["src_in"]
+    g["edit_in"] = round(t, 4); t += (g["src_out"] - g["src_in"]) / g["speed"]
 plan = {"fps": FPS, "length": round(t, 4), "segments": segs}
 json.dump(plan, open(f"{P}/work/cut_plan.json", "w"), indent=1, ensure_ascii=False)
 json.dump([{"w": w["w"], "s": w["s"], "e": w["e"]} for w in W], open(f"{P}/work/words_full.json", "w"), ensure_ascii=False)

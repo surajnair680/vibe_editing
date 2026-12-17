@@ -24,7 +24,12 @@ for g in plan["segments"]:
     pieces.append(y)
 mix = np.concatenate(pieces)
 os.makedirs(f"{P}/work/audio", exist_ok=True)
-sf.write(f"{P}/work/audio/cut_voice.wav", mix, sr)
+sf.write(f"{P}/work/audio/cut_voice_1x.wav", mix, sr)
+speed = plan["segments"][0].get("speed", 1.0)
+# time-stretch the joined voice once (rubberband keeps the pitch and the consonants clean)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{P}/work/audio/cut_voice_1x.wav", "-af",
+                f"rubberband=tempo={speed}:pitch=1:transients=crisp:detector=compound:formant=preserved",
+                f"{P}/work/audio/cut_voice.wav"], check=True)
 
 ins, fl = [], []
 for k, g in enumerate(plan["segments"]):
@@ -32,10 +37,10 @@ for k, g in enumerate(plan["segments"]):
     ins += ["-ss", f"{g['src_in']:.4f}", "-t", f"{nfr / fps + 0.2:.4f}", "-i", f"{P}/raw/take1.mp4"]
     fl.append(f"[{k}:v]fps={fps},trim=end_frame={nfr},setpts=PTS-STARTPTS,scale=-2:{a.height},setsar=1[v{k}]")
 n = len(plan["segments"])
-fl.append("".join(f"[v{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0[v]")
+fl.append("".join(f"[v{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0,setpts=PTS/{speed},fps={fps}[v]")
 out = f"{P}/{a.out}"; os.makedirs(os.path.dirname(out), exist_ok=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-i", f"{P}/work/audio/cut_voice.wav",
                 "-filter_complex", ";".join(fl), "-map", "[v]", "-map", f"{n}:a",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", str(a.crf), "-pix_fmt", "yuv420p",
-                "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", out], check=True)
+                "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out], check=True)
 print(out, round(os.path.getsize(out) / 2**20, 2), "MiB")

@@ -1,10 +1,10 @@
 # reel-29 render notes
-Timeline page: https://claude.ai/artifact/3jNMNpDcczAgYCYBUEz9Fc (version rough-v1)
+Timeline page: https://claude.ai/artifact/3jNMNpDcczAgYCYBUEz9Fc (version rough-v2: insufferable line cut, whole video 1.25x via rubberband)
 
 Raw: raw/take1.mp4 (720x1280 after rotation, 30 fps, 120.6 s). Not in git; ask the user to upload it again if gone.
 1. Voice: assets/voice/take1_isolated.mp3 (ElevenLabs audio isolation, paid, committed). Decode:
    ffmpeg -i assets/voice/take1_isolated.mp3 -ac 1 -ar 48000 work/audio/full_iso.wav  (in sync with the source, 2 ms)
 2. Transcript: work/words.json (Scribe). Clean transcript approved 2026-12-17.
 3. Cut plan: python3 work/plan_cut.py  (kept takes by word index, in/out from the voice envelope) -> work/cut_plan.json
-4. Rough cut: python3 work/make_cut.py --height 960 --out out/rough_v1.mp4  (63.0 s)
+4. Rough cut: python3 work/make_cut.py --height 960 --out out/rough_v2.mp4  (48.9 s at 1.25x; v1 was 63.0 s at 1x)
 5. Timeline: tools/timeline/export_timeline.py / make_proxy.py / build_page.py (then add <!DOCTYPE html> + claude:search meta)

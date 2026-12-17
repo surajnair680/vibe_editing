@@ -1,6 +1,6 @@
 {
 "project": "reel-29 soya reply",
-"version": "rough-v1",
+"version": "rough-v2",
 "fps": 30,
 "size": [
 1080,
@@ -22,63 +22,70 @@
 "id": "c01",
 "src_in": 3.4,
 "src_out": 22.2667,
-"speed": 1.0,
+"speed": 1.25,
 "text": "r/fitnessindia पे मैंने एक post देखा that says, \"Only vegetarian gym bros can understand the pain.\" And यहाँ पे इसने bread के अंदर boiled soya chunks डाला है और वो ऐसे ही खा रहा है। Because he says, \"Being a vegetarian, you don't have many options to meet your protein goals.\""
 },
 {
 "id": "c02",
 "src_in": 23.1333,
 "src_out": 23.8,
-"speed": 1.0,
+"speed": 1.25,
 "text": "So,"
 },
 {
 "id": "c03",
 "src_in": 24.6333,
-"src_out": 30.5333,
-"speed": 1.0,
-"text": "some of you vegetarian guys, you guys are insufferable. I feel bad for you and I feel bad for this guy."
+"src_out": 26.3333,
+"speed": 1.25,
+"text": "some of you vegetarian guys,"
 },
 {
 "id": "c04",
-"src_in": 30.9667,
-"src_out": 35.5667,
-"speed": 1.0,
-"text": "But reality ये है कि you don't have to eat such boring bland meals."
+"src_in": 28.2,
+"src_out": 30.5333,
+"speed": 1.25,
+"text": "I feel bad for you and I feel bad for this guy."
 },
 {
 "id": "c05",
-"src_in": 39.9667,
-"src_out": 47.8333,
-"speed": 1.0,
-"text": "Soya is an amazing source of protein, but issue है कि taste कुछ खास नहीं है। But all you need is some cooking skills."
+"src_in": 30.9667,
+"src_out": 35.5667,
+"speed": 1.25,
+"text": "But reality ये है कि you don't have to eat such boring bland meals."
 },
 {
 "id": "c06",
-"src_in": 65.7333,
-"src_out": 74.7333,
-"speed": 1.0,
-"text": "You can follow this tasty recipe, this, this, or even this. Screenshot कर लो, try कर लो।"
+"src_in": 39.9667,
+"src_out": 47.8333,
+"speed": 1.25,
+"text": "Soya is an amazing source of protein, but issue है कि taste कुछ खास नहीं है। But all you need is some cooking skills."
 },
 {
 "id": "c07",
-"src_in": 75.6333,
-"src_out": 83.7333,
-"speed": 1.0,
-"text": "मैं खुद बहुत साल soya chunks खाकर ही मेरा protein intake fulfill किया है। And as you can see, I think my transformation is quite good."
+"src_in": 65.7333,
+"src_out": 74.7333,
+"speed": 1.25,
+"text": "You can follow this tasty recipe, this, this, or even this. Screenshot कर लो, try कर लो।"
 },
 {
 "id": "c08",
-"src_in": 103.0667,
-"src_out": 109.0667,
-"speed": 1.0,
-"text": "अगर कोई तुम्हें बोलता है कि तुम्हें एक अच्छा physique बनाने के लिए एक boring bland lifestyle follow करना पड़ेगा, don't listen to them."
+"src_in": 75.6333,
+"src_out": 83.7333,
+"speed": 1.25,
+"text": "मैं खुद बहुत साल soya chunks खाकर ही मेरा protein intake fulfill किया है। And as you can see, I think my transformation is quite good."
 },
 {
 "id": "c09",
+"src_in": 103.0667,
+"src_out": 109.0667,
+"speed": 1.25,
+"text": "अगर कोई तुम्हें बोलता है कि तुम्हें एक अच्छा physique बनाने के लिए एक boring bland lifestyle follow करना पड़ेगा, don't listen to them."
+},
+{
+"id": "c10",
 "src_in": 109.8,
 "src_out": 111.8,
-"speed": 1.0,
+"speed": 1.25,
 "text": "And yes, don't eat this."
 }
 ],
