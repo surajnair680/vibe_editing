@@ -13,7 +13,10 @@ def font(size):
     if size not in FONTS: FONTS[size] = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", size)
     return FONTS[size]
 def layout(t):
-    """(line centre y, font size, max line width). His final note: all captions in the centre of the screen."""
+    """(line centre y, font size, max line width). His notes: all captions in the centre of the screen, but moved down
+    where they land on his beard (plain talking head) and a little down on the Before/Now photos."""
+    if S.TF_T0 <= t < S.TF_T1: return 1050, 78, 940             # low on the photos, below the abs
+    if not S.is_scene(t): return 1225, 78, 940                    # plain talking head: just below the beard
     return 960, 78, 940
 
 def dark_bg(t):
