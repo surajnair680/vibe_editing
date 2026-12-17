@@ -684,6 +684,7 @@ Other docs and when to read them: `docs/README.md`.
   `comb > 0.5`, biggest piece only, 9 px opening for brick specks. `matte2()` in `projects/reel-29/scene.py`.
   Check head crops at full size across 6 to 8 moments before sending stills.
 - **Reaction memes and GIFs go on the plain video, raw [reel-29].** For a quick reaction asset (anime facepalm, a cooking GIF) he said: no cut-out, no circle, no rounded corners, "use them as it is", for "a natural raw feeling and not an overly edited feeling". Lay the asset straight on the normal talking-head frame in empty space clear of the face (top right there), hard cut in and out, GIFs at their own frame rate, looped. Crop off other sites' watermarks. `projects/reel-29/reactions.py`.
+- **Captions go in the centre of the screen by default [reel-29].** Low captions (y 1640, then 1548) got "too much in the bottom" twice: "center of the screen should be good enough", moved away only where they would cover something important (his face: just under the beard; recipe text, physique photos, post text being read, a meme: the nearest clear spot), and big (66 to 80 px Inter Bold). On a light page use dark text. `layout(t)` in `projects/reel-29/captions.py`.
 
 ## 5. Effects that worked (copy the code from the project, never import across projects)
 
