@@ -7,6 +7,7 @@ import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scene as S
 import reactions as R
+import captions as C
 
 ap = argparse.ArgumentParser()
 ap.add_argument("cmd"); ap.add_argument("a", nargs="?", type=int); ap.add_argument("b", nargs="?", type=int)
@@ -30,6 +31,7 @@ if a.cmd == "frames":
         else:
             im = S.src_frame(int(round(S.edit_to_src(t) * S.FPS)))
             if R.active(t): im = R.overlay(im, t)
+        im = C.draw(im, t)
         im = cv2.resize(im, (w, a.h), interpolation=cv2.INTER_AREA)
         cv2.imwrite(p + ".tmp.jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 92]); os.replace(p + ".tmp.jpg", p)
 elif a.cmd == "encode":
