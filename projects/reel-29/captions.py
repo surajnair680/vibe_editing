@@ -19,6 +19,7 @@ def layout(t):
         import reactions as R
         if R.CONF[0] <= t < R.CONF[1]: return 1650, 66, 600      # below the face meme box (ends 1584)
         return 1548, 66, 600                                     # just under his beard
+    if S.REC_T0 <= t < S.REC_T1: return 1118, 60, 940            # on the recipe card's bottom border, above his head: recipe stays screenshot-clear
     if not S.is_scene(t): return 1225, 78, 940                    # plain talking head: just below the beard
     return 960, 78, 940
 

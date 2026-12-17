@@ -1,6 +1,6 @@
 {
 "project": "reel-29 soya reply",
-"version": "v8-draft",
+"version": "v9-draft",
 "fps": 30,
 "size": [
 1080,
@@ -1573,7 +1573,7 @@
 "start": 0.0,
 "end": 18.85,
 "anchor": "edit",
-"detail": "ducked 13 dB under voice"
+"detail": "ducked 7 dB under voice"
 },
 {
 "id": "m2",

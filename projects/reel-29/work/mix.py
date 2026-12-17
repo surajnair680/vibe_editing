@@ -3,7 +3,8 @@ lands on the cut out of the Reddit post (edit 18.85, "But reality..."). Ducked u
 voice while he talks, 4 dB up in gaps (smooth). 1.2 s fade at the end. Output work/audio/mix.wav (48 kHz stereo)."""
 import numpy as np, soundfile as sf, scipy.signal as ss, subprocess, json
 P = "/home/user/vibe_editing/projects/reel-29"
-SR = 48000; OFF = 0.61; UNDER = 13.0; GAP_UP = 4.0
+SR = 48000; OFF = 0.61; GAP_UP = 4.0
+UNDER = 7.0     # his note: soundtrack was 'very feeble' at 13 dB under the voice; now 7
 L = json.load(open(f"{P}/work/cut_plan.json"))["length"]
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(OFF), "-i", f"{P}/work/audio/music_full.wav", "-t", f"{L:.4f}",
                 "-ar", str(SR), "-ac", "2", f"{P}/work/audio/music_cut.wav"], check=True)   # WAV seek is sample exact

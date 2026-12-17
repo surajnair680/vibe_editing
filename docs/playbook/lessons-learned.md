@@ -685,6 +685,7 @@ Other docs and when to read them: `docs/README.md`.
   Check head crops at full size across 6 to 8 moments before sending stills.
 - **Reaction memes and GIFs go on the plain video, raw [reel-29].** For a quick reaction asset (anime facepalm, a cooking GIF) he said: no cut-out, no circle, no rounded corners, "use them as it is", for "a natural raw feeling and not an overly edited feeling". Lay the asset straight on the normal talking-head frame in empty space clear of the face (top right there), hard cut in and out, GIFs at their own frame rate, looped. Crop off other sites' watermarks. `projects/reel-29/reactions.py`.
 - **Captions in the centre of the screen [reel-29].** Low captions (y 1640, then 1548) got "too much in the bottom" twice; a per-scene layout that dodged elements was overruled with "keep all the captions in the center". Default: y 960, big (78 px Inter Bold), white with a soft shadow; over text (recipe cards, a post paragraph) dark text on a white pill. Ask only if the centre would hide his face. `projects/reel-29/captions.py`.
+- **Screenshot content stays clear, and his music is louder than 13 dB under [reel-29].** Over recipe cards he wanted captions on the card's bottom border, "so that the viewer can at least screenshot the recipe". His trap track at 13 dB under the voice was "very feeble"; 7 dB under was the fix (reel-25 was 13 dB on a different song: measure, and lean louder for hard beats). `projects/reel-29/work/mix.py`.
 
 ## 5. Effects that worked (copy the code from the project, never import across projects)
 
