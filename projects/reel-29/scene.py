@@ -150,15 +150,12 @@ def edit_to_src(t):
 END_T0 = SEGS[-1]["edit_in"]
 POST_END = SEGS[4]["edit_in"]          # 18.85: start of "But reality..."
 
-def compose(t):
+TF_T0, TF_T1 = SEGS[7]["edit_in"], SEGS[8]["edit_in"]     # 36.03 .. 42.51 "main khud bahut saal soya chunks ... transformation"
+
+def person_on(out, t):
+    """his circle with the head breaking out, composited once over `out`"""
     k = int(round(edit_to_src(t) * FPS))
     me = src_frame(k).astype(np.float32)
-    keys, tt = (END_KEYS, t - END_T0) if t >= END_T0 else (KEYS, t)
-    out = np.empty((H, W, 3), np.float32); out[:] = BG
-    out *= 1 - cshadow[..., None]
-    view = card_view(tt, keys)
-    cm = cmask[y0:y1, x0:x1, None]
-    out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - cm) + view * cm
     a = matte(me.astype(np.uint8), k).astype(np.float32) / 255
     M = np.float32([[SC, 0, HEAD_AT[0] - SRC_FACE[0] * SC], [0, SC, HEAD_AT[1] - SRC_FACE[1] * SC]])
     me_s = cv2.warpAffine(me, M, (W, H), flags=cv2.INTER_AREA)
@@ -168,6 +165,69 @@ def compose(t):
     al = circ + (1 - circ) * a_s * free
     out = out * (1 - al[..., None]) + me_s * al[..., None]
     return np.clip(out, 0, 255).astype(np.uint8)
+
+def compose_post(t):
+    keys, tt = (END_KEYS, t - END_T0) if t >= END_T0 else (KEYS, t)
+    out = np.empty((H, W, 3), np.float32); out[:] = BG
+    out *= 1 - cshadow[..., None]
+    view = card_view(tt, keys)
+    cm = cmask[y0:y1, x0:x1, None]
+    out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - cm) + view * cm
+    return person_on(out, t)
+
+# ---------- transformation: before / now side by side, both clear of his head ----------
+TW, TH, TGAP, TTOP = 480, 940, 40, 170               # two 480 x 940 cards, bottom at 1110 (his head starts ~1170)
+TX = [(W - 2 * TW - TGAP) // 2, (W + TGAP) // 2]
+def photo_card(path, cx_frac):
+    im = cv2.imread(path); h, w = im.shape[:2]
+    cw = int(h * TW / TH)                            # crop to the card's shape, keep the full height (face + abs)
+    x = int(np.clip(cx_frac * w - cw / 2, 0, w - cw)) if cw < w else 0
+    return im[:, x:x + cw] if cw < w else im
+PHOTOS = [photo_card(f"{P}/assets/photos/before.jpg", 0.50), photo_card(f"{P}/assets/photos/after.jpg", 0.60)]
+PIN = [TF_T0 - 0.35, TF_T0 + 3.30]                   # before nearly in at the cut (no empty first frame), now with "And as you can see"
+LABELS = ["Before", "Now"]
+_lbl = {}
+def label_img(text):
+    if text in _lbl: return _lbl[text]
+    from PIL import Image, ImageDraw, ImageFont
+    f = ImageFont.truetype(f"{P}/../../.claude/skills/vox-explainer/example/fonts/Inter-600.ttf", 38)
+    bw = int(f.getlength(text)) + 44
+    im = Image.new("RGBA", (bw, 62), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, bw - 1, 61), 31, fill=(255, 255, 255, 255))
+    d.text((22, 9), text, font=f, fill=(20, 20, 20, 255))
+    a = np.array(im).astype(np.float32); _lbl[text] = (a[..., 2::-1], a[..., 3] / 255); return _lbl[text]
+
+def rrect(w, h, r):
+    m = np.zeros((h, w), np.float32)
+    cv2.rectangle(m, (r, 0), (w - r, h), 1, -1); cv2.rectangle(m, (0, r), (w, h - r), 1, -1)
+    for c in [(r, r), (w - r - 1, r), (r, h - r - 1), (w - r - 1, h - r - 1)]: cv2.circle(m, c, r, 1, -1, cv2.LINE_AA)
+    return m
+TMASK = rrect(TW, TH, 30)
+
+def compose_tf(t):
+    out = np.empty((H, W, 3), np.float32); out[:] = BG
+    for i in range(2):
+        u = ease((t - PIN[i]) / 0.55)                 # glide up 60 px + fade in
+        if u <= 0: continue
+        z = 1.0 + 0.035 * ease((t - PIN[i]) / 6.0)    # slow push inside the card
+        ph = PHOTOS[i]; s = max(TW / ph.shape[1], TH / ph.shape[0]) * z
+        M = np.float32([[s, 0, TW / 2 - ph.shape[1] * s / 2], [0, s, TH / 2 - ph.shape[0] * s / 2]])
+        card = cv2.warpAffine(ph, M, (TW, TH), flags=cv2.INTER_AREA).astype(np.float32)
+        x, y = TX[i], int(TTOP + 60 * (1 - u))
+        sh = np.zeros((H, W), np.float32); sh[y:y + TH, x:x + TW] = TMASK
+        out *= 1 - (down(cv2.GaussianBlur(sh, (0, 0), 20), 12) * 0.30 * u)[..., None]
+        m = TMASK[..., None] * u
+        out[y:y + TH, x:x + TW] = out[y:y + TH, x:x + TW] * (1 - m) + card * m
+        li, la = label_img(LABELS[i]); lh, lw = la.shape                 # pill above the card, never on his body
+        lx, ly = x + (TW - lw) // 2, y - lh - 18
+        la = la[..., None] * u
+        out[ly:ly + lh, lx:lx + lw] = out[ly:ly + lh, lx:lx + lw] * (1 - la) + li * la
+    return person_on(out, t)
+
+def compose(t):
+    return compose_tf(t) if TF_T0 <= t < TF_T1 else compose_post(t)
+
+def is_scene(t): return t < POST_END or t >= END_T0 or TF_T0 <= t < TF_T1
 
 if __name__ == "__main__":
     os.makedirs(f"{P}/out/stills", exist_ok=True)

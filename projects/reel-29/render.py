@@ -16,7 +16,7 @@ P = S.P
 N = int(round(S.PLAN["length"] * S.FPS))
 D = f"{P}/work/frames/{a.h}"
 
-def is_post(t): return t < S.POST_END or t >= S.END_T0
+def is_post(t): return S.is_scene(t)
 
 if a.cmd == "frames":
     os.makedirs(D, exist_ok=True)
