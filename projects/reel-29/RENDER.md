@@ -17,4 +17,5 @@ Raw: raw/take1.mp4 (720x1280 after rotation, 30 fps, 120.6 s). Not in git; ask t
 1. `python3 work/mix.py` (music mix -> work/audio/mix.wav)
 2. `python3 render.py frames 0 1467 --h 1920` (split into 4 parallel ranges, about 15 min)
 3. `python3 render.py encode --h 1920 --crf 14 --out out/reel-29-master.mp4`
-4. Delivery: `ffmpeg -i out/reel-29-master.mp4 -c:v libx264 -preset slow -crf 26 -g 30 -keyint_min 30 -sc_threshold 0 -pix_fmt yuv420p` + audio fresh from work/audio/mix.wav (AAC 256k) -> out/reel-29-final.mp4 (14.6 MiB).
+4. Delivery: `ffmpeg -i out/reel-29-master.mp4 -c:v libx264 -preset slow -crf 26 -g 30 -keyint_min 30 -sc_threshold 0 -pix_fmt yuv420p` + audio fresh from work/audio/mix.wav (AAC 256k) -> out/reel-29-final-noband.mp4.
+5. Series band (option A, his pick: Bulking Series / DAY 74, video pushed down 200 px): `python3 work/apply_band.py out/reel-29-master.mp4 out/reel-29-final.mp4` (CRF 26 slow, audio from mix.wav, 14.3 MiB, about 1.5 min).
