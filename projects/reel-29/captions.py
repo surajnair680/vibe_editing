@@ -15,7 +15,10 @@ def font(size):
 def layout(t):
     """(line centre y, font size, max line width). His notes: all captions in the centre of the screen, but moved down
     where they land on his beard (plain talking head) and a little down on the Before/Now photos."""
-    if S.TF_T0 <= t < S.TF_T1: return 1050, 78, 940             # low on the photos, below the abs
+    if S.TF_T0 <= t < S.TF_T1:                                    # never on the physique photos (end at 1110): in his circle
+        import reactions as R
+        if R.CONF[0] <= t < R.CONF[1]: return 1650, 66, 600      # below the face meme box (ends 1584)
+        return 1548, 66, 600                                     # just under his beard
     if not S.is_scene(t): return 1225, 78, 940                    # plain talking head: just below the beard
     return 960, 78, 940
 
