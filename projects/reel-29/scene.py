@@ -255,14 +255,17 @@ def compose_tf(t):
         out[ly:ly + lh, lx:lx + lw] = out[ly:ly + lh, lx:lx + lw] * (1 - la) + li * la
     return person_on(out, t)
 
+REC_T0, REC_T1 = SEGS[6]["edit_in"], SEGS[7]["edit_in"]     # 28.83 .. 36.03, built in recipes.py
 MEME_T0, MEME_T1 = SEGS[8]["edit_in"], SEGS[9]["edit_in"]   # 42.51 .. 47.31, built in meme.py
 
 def compose(t):
     if MEME_T0 <= t < MEME_T1:
         import meme; return meme.compose_meme(t)
+    if REC_T0 <= t < REC_T1:
+        import recipes; return recipes.compose_recipe(t)
     return compose_tf(t) if TF_T0 <= t < TF_T1 else compose_post(t)
 
-def is_scene(t): return t < POST_END or t >= MEME_T0 or TF_T0 <= t < TF_T1
+def is_scene(t): return t < POST_END or t >= REC_T0
 
 if __name__ == "__main__":
     os.makedirs(f"{P}/out/stills", exist_ok=True)
