@@ -672,6 +672,11 @@ Other docs and when to read them: `docs/README.md`.
   **A hand that enters from the edge of his camera frame looks like "somebody else's palm stuck on my head"** when the
   arm ends inside the canvas: place his frame so that edge lands off-screen. Code: `projects/reel-23/work/bubble.py`.
   rembg at half resolution plus 2 parallel workers (`work/matte_worker.py`) took the hook from ~17 to ~7 min.
+- **Screenshot on screen + circle pop: bottom centre beats the corner [reel-29]:** with a Reddit post in a card on top,
+  he asked for the circle in the bottom centre (a bottom-left circle left a dead grey area on the right). Centred, his
+  frame's edge lands inside the canvas, so limit the breakout to a column around the head
+  (`free = (y < CY) & |x - head_x| < 215`), or a shoulder pokes out of the circle and ends in a hard line.
+  Post card camera + marker highlights timed to his words: `projects/reel-29/scene.py`.
 
 ## 5. Effects that worked (copy the code from the project, never import across projects)
 
