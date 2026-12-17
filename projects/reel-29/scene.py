@@ -81,7 +81,7 @@ circ = np.clip(R - d + .5, 0, 1)
 ring = np.clip(R + RING - d + .5, 0, 1)
 # only the head breaks out: free above the centre line and within a column around the head
 # (wider let his shoulder poke out of the circle and end in a hard line at his frame's edge)
-free = cv2.GaussianBlur(((yy < CY) & (np.abs(xx - HEAD_AT[0]) < 215)).astype(np.float32), (0, 0), 6)
+free = cv2.GaussianBlur(((yy < CY) & (np.abs(xx - HEAD_AT[0]) < 290)).astype(np.float32), (0, 0), 8)   # 215 cut his hair when he leaned (reel-29 v4); his frame edge is at x 214
 cmask = np.zeros((H, W), np.float32)
 x0, y0, x1, y1 = CARD
 cv2.rectangle(cmask, (x0 + CARD_R, y0), (x1 - CARD_R, y1), 1, -1)
@@ -165,6 +165,8 @@ def matte2(img, k):
         gf *= cv2.GaussianBlur(cv2.dilate(keep, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.5)
     # brick specks stuck to the hair edge: an opening removes bits under ~9 px, then a 1 px soften
     gf = cv2.morphologyEx(gf.astype(np.float32), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    n, lab, st, _ = cv2.connectedComponentsWithStats((gf > 0.08).astype(np.uint8))   # loose wall/lamp dots
+    if n > 1: gf *= (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA]))
     gf = cv2.GaussianBlur(gf, (0, 0), 1.0)
     a = (np.clip(gf, 0, 1) * 255).astype(np.uint8)
     os.makedirs(os.path.dirname(p), exist_ok=True); cv2.imwrite(p, a)
@@ -253,10 +255,14 @@ def compose_tf(t):
         out[ly:ly + lh, lx:lx + lw] = out[ly:ly + lh, lx:lx + lw] * (1 - la) + li * la
     return person_on(out, t)
 
+MEME_T0, MEME_T1 = SEGS[8]["edit_in"], SEGS[9]["edit_in"]   # 42.51 .. 47.31, built in meme.py
+
 def compose(t):
+    if MEME_T0 <= t < MEME_T1:
+        import meme; return meme.compose_meme(t)
     return compose_tf(t) if TF_T0 <= t < TF_T1 else compose_post(t)
 
-def is_scene(t): return t < POST_END or t >= END_T0 or TF_T0 <= t < TF_T1
+def is_scene(t): return t < POST_END or t >= MEME_T0 or TF_T0 <= t < TF_T1
 
 if __name__ == "__main__":
     os.makedirs(f"{P}/out/stills", exist_ok=True)
