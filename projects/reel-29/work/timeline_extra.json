@@ -1,0 +1,58 @@
+{
+ "tracks": [
+  {
+   "id": "graphics",
+   "label": "Graphics",
+   "items": [
+    {
+     "id": "g1",
+     "label": "Post: top + r/Fitness_India zoom",
+     "start": 0.0,
+     "end": 2.6,
+     "anchor": "edit",
+     "detail": "Reddit post card, circle pop bottom centre"
+    },
+    {
+     "id": "g2",
+     "label": "Post: title highlight",
+     "start": 2.6,
+     "end": 6.1,
+     "anchor": "edit",
+     "detail": "Reddit post card, circle pop bottom centre"
+    },
+    {
+     "id": "g3",
+     "label": "Post: photo, push into soya chunks",
+     "start": 6.1,
+     "end": 11.0,
+     "anchor": "edit",
+     "detail": "Reddit post card, circle pop bottom centre"
+    },
+    {
+     "id": "g4",
+     "label": "Post: caption highlight",
+     "start": 11.0,
+     "end": 15.1,
+     "anchor": "edit",
+     "detail": "Reddit post card, circle pop bottom centre"
+    },
+    {
+     "id": "g5",
+     "label": "Post: back to top, username on 'this guy'",
+     "start": 15.1,
+     "end": 18.85,
+     "anchor": "edit",
+     "detail": "Reddit post card, circle pop bottom centre"
+    },
+    {
+     "id": "g6",
+     "label": "Post: sandwich (don't eat this)",
+     "start": 47.31,
+     "end": 48.9,
+     "anchor": "edit",
+     "detail": "Reddit post card, circle pop bottom centre"
+    }
+   ]
+  }
+ ]
+}
