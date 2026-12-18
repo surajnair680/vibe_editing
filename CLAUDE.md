@@ -527,6 +527,16 @@ Learned on reel-28 (2026-12-16), Day 73 belt squat with a Berserk poster behind 
 - **The After Effects project is an offer, not a default** ("I don't want AE project" for a gym clip): ask once.
   Small one-off jobs (captions, an IG render) skip the reel-name claim until the repo is needed.
 
+Learned on reel-29 (2026-12-17), Day 74 soya reply to a Reddit post:
+- **Captions in the centre of the screen,** big (66 to 80 px); move them only off his face, his physique and content
+  meant to be screenshotted (recipes: on the card's bottom border). Low captions cost three rounds.
+- **Reaction memes and GIFs go on raw:** no cut-out, circle or rounded corners, plain cut in and out, watermark
+  cropped (`projects/reel-29/reactions.py`). One still per option before building a meme idea.
+- **Music on a hard beat: clearly audible** (7 dB under, then he wanted the voice +4 dB, so about 11 dB); land the
+  song's drop on the biggest cut by offsetting its start (`projects/reel-29/work/mix.py`).
+- **Bulking series day reels get the top band (reel-25 style, pushed down):** ask about it at the brief.
+- **Build render caches before parallel workers start** (a half-written card PNG cost 54 frames).
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.

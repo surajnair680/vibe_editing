@@ -1,0 +1,176 @@
+{
+ "tracks": [
+  {
+   "id": "graphics",
+   "label": "Graphics",
+   "items": [
+    {
+     "id": "g1",
+     "label": "Post: top + r/Fitness_India zoom",
+     "start": 0.0,
+     "end": 2.6,
+     "anchor": "edit",
+     "detail": "circle pop bottom centre"
+    },
+    {
+     "id": "g2",
+     "label": "Post: title highlight",
+     "start": 2.6,
+     "end": 6.1,
+     "anchor": "edit",
+     "detail": "circle pop bottom centre"
+    },
+    {
+     "id": "g3",
+     "label": "Post: photo, push into soya chunks",
+     "start": 6.1,
+     "end": 11.0,
+     "anchor": "edit",
+     "detail": "circle pop bottom centre"
+    },
+    {
+     "id": "g4",
+     "label": "Post: caption highlight",
+     "start": 11.0,
+     "end": 15.1,
+     "anchor": "edit",
+     "detail": "circle pop bottom centre"
+    },
+    {
+     "id": "g5",
+     "label": "Post: back to top, username on 'this guy'",
+     "start": 15.1,
+     "end": 18.85,
+     "anchor": "edit",
+     "detail": "circle pop bottom centre"
+    },
+    {
+     "id": "x1",
+     "label": "Anime facepalm (raw overlay)",
+     "start": 25.62,
+     "end": 27.05,
+     "anchor": "edit",
+     "detail": "taste kuch khaas nahi hai, top right"
+    },
+    {
+     "id": "x2",
+     "label": "Cooking GIF (raw overlay)",
+     "start": 27.05,
+     "end": 28.83,
+     "anchor": "edit",
+     "detail": "some cooking skills, top right"
+    },
+    {
+     "id": "r1",
+     "label": "Recipe 1/4 Cheesy soya",
+     "start": 28.83,
+     "end": 31.1,
+     "anchor": "edit",
+     "detail": "recipe card, Codex dish photo, circle pop"
+    },
+    {
+     "id": "r2",
+     "label": "Recipe 2/4 Lemon garlic soya",
+     "start": 31.1,
+     "end": 32.36,
+     "anchor": "edit",
+     "detail": "recipe card, Codex dish photo, circle pop"
+    },
+    {
+     "id": "r3",
+     "label": "Recipe 3/4 Soya chukauni",
+     "start": 32.36,
+     "end": 33.51,
+     "anchor": "edit",
+     "detail": "recipe card, Codex dish photo, circle pop"
+    },
+    {
+     "id": "r4",
+     "label": "Recipe 4/4 Soya tikki",
+     "start": 33.51,
+     "end": 36.03,
+     "anchor": "edit",
+     "detail": "recipe card, Codex dish photo, circle pop"
+    },
+    {
+     "id": "g6",
+     "label": "Transformation: Before photo",
+     "start": 36.03,
+     "end": 39.33,
+     "anchor": "edit",
+     "detail": "circle pop bottom centre"
+    },
+    {
+     "id": "g7",
+     "label": "Transformation: Now photo joins",
+     "start": 39.33,
+     "end": 42.51,
+     "anchor": "edit",
+     "detail": "circle pop bottom centre"
+    },
+    {
+     "id": "x3",
+     "label": "Confident guy over his face",
+     "start": 40.96,
+     "end": 42.51,
+     "anchor": "edit",
+     "detail": "transformation is quite good"
+    },
+    {
+     "id": "g8",
+     "label": "Meme: speech bubble + 'You' arrow",
+     "start": 42.51,
+     "end": 46.59,
+     "anchor": "edit",
+     "detail": "circle pop bottom centre"
+    },
+    {
+     "id": "g9",
+     "label": "Meme: 'Me' arrow (don't listen)",
+     "start": 46.59,
+     "end": 47.31,
+     "anchor": "edit",
+     "detail": "circle pop bottom centre"
+    },
+    {
+     "id": "g10",
+     "label": "Post: sandwich (don't eat this)",
+     "start": 47.31,
+     "end": 48.9,
+     "anchor": "edit",
+     "detail": "circle pop bottom centre"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Music",
+   "items": [
+    {
+     "id": "m1",
+     "label": "Bouncy trap: intro (from 0.61 s)",
+     "start": 0.0,
+     "end": 18.85,
+     "anchor": "edit",
+     "detail": "ducked 7 dB under voice"
+    },
+    {
+     "id": "m2",
+     "label": "Drop on 'But reality'",
+     "start": 18.85,
+     "end": 38.6,
+     "anchor": "edit",
+     "detail": "808 drop lands on the cut"
+    },
+    {
+     "id": "m3",
+     "label": "Breakdown + 1.2 s fade",
+     "start": 38.6,
+     "end": 48.9,
+     "anchor": "edit",
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}
