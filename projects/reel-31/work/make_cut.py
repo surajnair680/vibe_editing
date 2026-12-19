@@ -8,13 +8,11 @@ from pathlib import Path
 FPS = 30
 # (clip, source in, source out, note)
 CUTS = [
-    ("flex", 9.0, 12.0, "forearm raised, fist clenched, veins out"),
-    ("flex", 12.8, 16.0, "closer clench, brachioradialis peak"),
-    ("flex", 32.3, 35.0, "face in frame, looks at forearm"),
-    ("flex", 40.0, 42.5, "long forearm, full length"),
-    ("train", 20.0, 23.0, "grabs the dumbbell and sits down"),
-    ("train", 24.0, 27.0, "first wrist curl reps"),
-    ("train", 55.5, 61.0, "last grinding reps, drops the dumbbell"),
+    ("flex", 5.3, 10.5, "walks towards the camera into the flex, fist clenched"),
+    ("flex", 13.0, 15.0, "closest clench, forearm at its most muscular"),
+    ("train", 24.0, 27.0, "wrist curl reps"),
+    ("train", 44.0, 46.0, "mid-set rep"),
+    ("train", 55.5, 58.6, "last grinding reps"),
 ]
 
 
@@ -24,7 +22,7 @@ def snap(t):
 
 def main():
     preview = "--preview" in sys.argv
-    out = Path("out/reel-31-rough-preview.mp4" if preview else "out/reel-31-rough.mp4")
+    out = Path("out/reel-31-rough-v2-preview.mp4" if preview else "out/reel-31-rough-v2.mp4")
     out.parent.mkdir(exist_ok=True)
     W, H = (540, 960) if preview else (720, 1280)
     args = ["ffmpeg", "-v", "error", "-y"]

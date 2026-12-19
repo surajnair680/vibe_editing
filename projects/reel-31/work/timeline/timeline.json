@@ -1,6 +1,6 @@
 {
 "project": "reel-31",
-"version": "rough-v1",
+"version": "rough-v2",
 "fps": 30,
 "size": [
 1080,
@@ -26,52 +26,38 @@
 "segments": [
 {
 "id": "c01",
-"src_in": 9.0,
-"src_out": 12.0,
+"src_in": 5.3,
+"src_out": 10.5,
 "speed": 1.0,
-"text": "forearm raised, fist clenched, veins out"
+"text": "walks towards the camera into the flex, fist clenched"
 },
 {
 "id": "c02",
-"src_in": 12.8,
-"src_out": 16.0,
+"src_in": 13.0,
+"src_out": 15.0,
 "speed": 1.0,
-"text": "closer clench, brachioradialis peak"
+"text": "closest clench, forearm at its most muscular"
 },
 {
 "id": "c03",
-"src_in": 32.3,
-"src_out": 35.0,
-"speed": 1.0,
-"text": "face in frame, looks at forearm"
-},
-{
-"id": "c04",
-"src_in": 40.0,
-"src_out": 42.5,
-"speed": 1.0,
-"text": "long forearm, full length"
-},
-{
-"id": "c05",
-"src_in": 88.7,
-"src_out": 91.7,
-"speed": 1.0,
-"text": "grabs the dumbbell and sits down"
-},
-{
-"id": "c06",
 "src_in": 92.7,
 "src_out": 95.7,
 "speed": 1.0,
-"text": "first wrist curl reps"
+"text": "wrist curl reps"
 },
 {
-"id": "c07",
-"src_in": 124.2,
-"src_out": 129.7,
+"id": "c04",
+"src_in": 112.7,
+"src_out": 114.7,
 "speed": 1.0,
-"text": "last grinding reps, drops the dumbbell"
+"text": "mid-set rep"
+},
+{
+"id": "c05",
+"src_in": 124.2,
+"src_out": 127.3,
+"speed": 1.0,
+"text": "last grinding reps"
 }
 ],
 "words": [],
