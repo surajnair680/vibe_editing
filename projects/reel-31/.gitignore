@@ -1,0 +1,5 @@
+raw/
+out/*.mp4
+work/proxy/
+*.wav
+work/frames/
