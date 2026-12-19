@@ -32,3 +32,7 @@
 - Grade: work/style.py (per-shot WB on the white paint, blacks down, S-curve, environment saturation x0.60, strong reds x1.05, vignette 0.40, fine grain).
 - Title: TAYCAN 4S, Avenir Next Demi Bold 92 px, tracking 0.42 em, y 1400, in at 14.65 s over 0.9 s (blur clears, 24 px rise).
 - Sound: work/mix.py, no music; riser (reversed impact) into 2.37, thump 2.37, swish 3.93, 3 clicks on the strips, swish 11.00, glint 11.75, whoosh 14.17, soft tone 14.95; code-made hum bed; about -21 LUFS.
+
+## v2 (his notes 2026-12-19)
+- Sound: ONLY the car sound (hum bed, made louder in the 220 Hz to 1.3 kHz range so phones play it); every other effect removed.
+- Slower: 60 fps shots 0.5x -> 0.4x, 1x shots -> 0.6x, stack strips 0.5 to 0.75x, via minterpolate (motion-compensated). Length 17.3 -> 21.4 s.

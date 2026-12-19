@@ -6,20 +6,21 @@ light sharpen, soft vignette, fine grain from a cached bank.
 Title: "TAYCAN 4S" in Avenir Next Demi Bold, wide tracking, white, on the floor under the car in the last shot;
 fades in with a blur that clears and a 24 px rise, drawn at sub-pixel positions (reel-21 lesson).
 
-python3 work/style.py [--stills-only]   -> out/styled_v1_video.mp4 + out/stills_styled_v1/
+python3 work/style.py [--stills-only]   -> out/styled_{V}_video.mp4 + out/stills_styled_{V}/
 """
 import os, sys, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 FF = os.path.expanduser("~/.local/bin/ffmpeg")
 HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(HERE)
-SRC = f"{PROJ}/out/rough_v1_master.mp4"
+V = "v2"
+SRC = f"{PROJ}/out/rough_{V}_master.mp4"
 W, H, FPS = 1080, 1920, 30
-EDGES = [(float(l.split()[0]), l.split()[1]) for l in open(f"{PROJ}/out/rough_v1_edges.txt")]
-N = 519
+EDGES = [(float(l.split()[0]), l.split()[1]) for l in open(f"{PROJ}/out/rough_{V}_edges.txt")]
+N = 642                                   # v2 (v1: 519)
 
 TITLE = "TAYCAN 4S"
-TITLE_IN, TITLE_DUR = 14.65, 0.9          # seconds
+TITLE_IN, TITLE_DUR = EDGES[-1][0] + 0.6, 1.1   # seconds after the closing shot starts (slower in v2)
 TITLE_Y = 1400                            # centre line, on the floor below the car, above the Reels UI
 FONT = ImageFont.truetype("/System/Library/Fonts/Avenir Next.ttc", 92, index=2)   # Demi Bold
 TRACK = 0.42                              # extra letter spacing, in em
@@ -128,8 +129,8 @@ def main():
         g = np.mean([wb_gains(fr[min(N - 1, i)]) for i in idx], 0)
         if name == "stack": g = 0.5 * g + 0.5                       # interior: keep the magenta glow
         gains.append(g.astype(np.float32)); print(f"{name:10s} WB gains B,G,R = {np.round(g, 3)}")
-    od = f"{PROJ}/out/stills_styled_v1"; os.makedirs(od, exist_ok=True)
-    grid = {int(round(k * 2.5 * FPS)) for k in range(8) if int(round(k * 2.5 * FPS)) < N}
+    od = f"{PROJ}/out/stills_styled_{V}"; os.makedirs(od, exist_ok=True)
+    grid = {int(round(k * 2.5 * FPS)) for k in range(10) if int(round(k * 2.5 * FPS)) < N}
     extra = {int(round(EDGES[k][0] * FPS)) + 20 for k in range(len(EDGES))} | {int(TITLE_IN * FPS) + 8, int((TITLE_IN + TITLE_DUR) * FPS) + 5, N - 1}
     if stills_only:
         for i in sorted(grid | extra):
@@ -138,7 +139,7 @@ def main():
         print("stills done"); return
     enc = subprocess.Popen([FF, "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast",
-                            "-pix_fmt", "yuv420p", f"{PROJ}/out/styled_v1_video.mp4"], stdin=subprocess.PIPE)
+                            "-pix_fmt", "yuv420p", f"{PROJ}/out/styled_{V}_video.mp4"], stdin=subprocess.PIPE)
     for i in range(N):
         out = draw_title(grade(fr[i], gains[shot_of(i)], i), i / FPS)
         if i in grid or i in extra:

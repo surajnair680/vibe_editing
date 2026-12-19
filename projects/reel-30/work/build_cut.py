@@ -4,7 +4,11 @@ Per shot: decode the source range (vidstab smoothing where marked), pick frames 
 blur the green number plate (colour track) and the red Auto Express signage, frame to 9:16.
 Shot 5 is the 3-strip stack of horizontal clips.
 
-python3 work/build_cut.py            -> out/rough_v1_master.mp4 + out/stills_rough_v1/
+python3 work/build_cut.py            -> out/rough_v2_master.mp4 + out/stills_rough_v2/
+
+v2 (his note "slowed down a tad"): every shot slower and about 25 % longer (17.3 s -> 21.4 s).
+Speeds that are not a whole number of source frames per output frame use motion-compensated
+interpolation (ffmpeg minterpolate), so 0.4x on 60 fps and 0.6x / 0.75x on 30 fps stay smooth.
 """
 import os, subprocess, numpy as np, cv2
 
@@ -16,25 +20,27 @@ TMP = os.path.join(HERE, "tmp"); os.makedirs(TMP, exist_ok=True)
 W, H, FPS = 1080, 1920, 30
 
 # name, clip, src in, frames out, speed, stab, plate, sign_ymax (source px, None = no sign blur), framing
-SHOTS = [
-    dict(name="hook",     clip="4045", t=1.60,  n=71, speed=0.5, stab=False, plate=True,  sign=850,  frame="hook"),
-    dict(name="wheel",    clip="4031", t=1.50,  n=47, speed=0.5, stab=True,  plate=False, sign=None, frame=dict(z=1.0)),
-    dict(name="lightbar", clip="4034", t=11.70, n=47, speed=0.5, stab=True,  plate=True,  sign=None, frame=dict(z=1.30, ay=1.0)),
-    dict(name="front34",  clip="4041", t=2.50,  n=47, speed=0.5, stab=True,  plate=True,  sign=900,  frame=dict(z=1.0)),
-    dict(name="stack",    clip=None,              n=71),
-    dict(name="sill",     clip="4046", t=1.00,  n=47, speed=1.0, stab=True,  plate=False, sign=None, frame=dict(z=1.0)),
-    dict(name="crest",    clip="4029", t=3.40,  n=48, speed=1.0, stab=True,  plate=False, sign=None, frame=dict(z=1.0)),
-    dict(name="headlight",clip="4040", t=2.20,  n=47, speed=0.5, stab=True,  plate=True,  sign=900,  frame=dict(z=1.0)),
-    dict(name="close",    clip="4043", t=0.50,  n=94, speed=1.0, stab=True,  plate=True,  sign=1000, frame=dict(z=1.0)),
+VERSION = "v2"
+SHOTS = [   # v1 speeds/frames: hook .5/71, wheel .5/47, lightbar .5/47, front34 .5/47, stack 71, sill 1/47, crest 1/48, headlight .5/47, close 1/94
+    dict(name="hook",     clip="4045", t=1.60,  n=89,  speed=0.4,  stab=False, plate=True,  sign=850,  frame="hook"),
+    dict(name="wheel",    clip="4031", t=1.50,  n=59,  speed=0.4,  stab=True,  plate=False, sign=None, frame=dict(z=1.0)),
+    dict(name="lightbar", clip="4034", t=11.70, n=59,  speed=0.4,  stab=True,  plate=True,  sign=None, frame=dict(z=1.30, ay=1.0)),
+    dict(name="front34",  clip="4041", t=2.50,  n=59,  speed=0.4,  stab=True,  plate=True,  sign=900,  frame=dict(z=1.0)),
+    dict(name="stack",    clip=None,               n=89),
+    dict(name="sill",     clip="4046", t=1.00,  n=59,  speed=0.6,  stab=True,  plate=False, sign=None, frame=dict(z=1.0)),
+    dict(name="crest",    clip="4029", t=3.40,  n=59,  speed=0.6,  stab=True,  plate=False, sign=None, frame=dict(z=1.0)),
+    dict(name="headlight",clip="4040", t=2.20,  n=59,  speed=0.4,  stab=True,  plate=True,  sign=900,  frame=dict(z=1.0)),
+    dict(name="close",    clip="4043", t=0.50,  n=110, speed=0.6,  stab=True,  plate=True,  sign=1000, frame=dict(z=1.0)),
 ]
-STACK = [("4020", 3.0), ("4023", 1.5), ("4022", 5.0)]   # top, middle, bottom; land 0, 12, 24 frames in
+STACK = [("4020", 3.0, 0.75), ("4023", 1.5, 0.5), ("4022", 5.0, 0.75)]   # top, middle, bottom
+STACK_GAP = 15                                                          # frames between strip landings
 
 def src_fps(clip):
     o = subprocess.run([FF, "-hide_banner", "-i", f"{SRC}/IMG_{clip}.MOV"], capture_output=True, text=True).stderr
     import re
     return float(re.search(r"([\d.]+) fps", o).group(1))
 
-def decode(clip, t, dur, stab, size=None):
+def decode(clip, t, dur, stab, size=None, interp_fps=None):
     p = f"{SRC}/IMG_{clip}.MOV"
     vf = []
     if stab:
@@ -42,6 +48,8 @@ def decode(clip, t, dur, stab, size=None):
         subprocess.run([FF, "-nostdin", "-v", "error", "-y", "-ss", str(t), "-t", str(dur), "-i", p,
                         "-vf", f"vidstabdetect=shakiness=6:accuracy=15:result={trf}", "-f", "null", "-"], check=True)
         vf.append(f"vidstabtransform=input={trf}:smoothing=18:optzoom=1:interpol=bicubic")
+    if interp_fps:
+        vf.append(f"minterpolate=fps={interp_fps:.4f}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1")
     if size: vf.append(f"scale={size[0]}:{size[1]}")
     cmd = [FF, "-nostdin", "-v", "error", "-ss", str(t), "-t", str(dur), "-i", p]
     if vf: cmd += ["-vf", ",".join(vf)]
@@ -120,7 +128,11 @@ def shot_frames(s):
     fps = src_fps(s["clip"])
     step = s["speed"] * fps / FPS          # source frames per output frame
     dur = s["n"] * step / fps + 0.2
-    fr = decode(s["clip"], s["t"], dur, s["stab"])
+    if abs(step - round(step)) > 0.05:     # not whole frames: interpolate to the exact output rate
+        fr = decode(s["clip"], s["t"], dur, s["stab"], interp_fps=FPS / s["speed"])
+        fps, step = FPS / s["speed"], 1.0
+    else:
+        fr = decode(s["clip"], s["t"], dur, s["stab"])
     track = PlateTrack()
     if s["plate"]:   # prime with the first frame that shows the plate, so frame 0 is covered too
         for k in range(0, len(fr), 3):
@@ -142,16 +154,19 @@ def stack_frames(n):
     SW, SH, GAP = 1080, 608, 16
     top = (H - 3 * SH - 2 * GAP) // 2
     strips = []
-    for clip, t in STACK:
-        fps = src_fps(clip); step = fps / FPS
-        fr = decode(clip, t, n * step / fps + 0.2, stab=False, size=(SW, SH))
+    for clip, t, sp in STACK:
+        fps = src_fps(clip); step = sp * fps / FPS
+        if abs(step - round(step)) > 0.05:
+            fr = decode(clip, t, n * step / fps + 0.2, stab=False, size=(SW, SH), interp_fps=FPS / sp); step = 1.0
+        else:
+            fr = decode(clip, t, n * step / fps + 0.2, stab=False, size=(SW, SH))
         strips.append((fr, step))
     for i in range(n):
         out = np.zeros((H, W, 3), np.uint8)
         for k, (fr, step) in enumerate(strips):
-            start = 12 * k; j = i - start
+            start = STACK_GAP * k; j = i - start
             if j < 0: continue
-            a = ease(j / 11); dx = int(round((1 - a) * 90 * (1 if k % 2 == 0 else -1)))
+            a = ease(j / 14); dx = int(round((1 - a) * 90 * (1 if k % 2 == 0 else -1)))
             img = fr[min(len(fr) - 1, int(round(j * step)))]
             y = top + k * (SH + GAP)
             M = np.float32([[1, 0, dx], [0, 1, 0]])
@@ -160,26 +175,26 @@ def stack_frames(n):
         yield out
 
 def main():
-    os.makedirs(f"{PROJ}/out/stills_rough_v1", exist_ok=True)
-    master = f"{PROJ}/out/rough_v1_master.mp4"
+    os.makedirs(f"{PROJ}/out/stills_rough_{VERSION}", exist_ok=True)
+    master = f"{PROJ}/out/rough_{VERSION}_master.mp4"
     enc = subprocess.Popen([FF, "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast",
                             "-pix_fmt", "yuv420p", master], stdin=subprocess.PIPE)
     idx = 0; edges = []
-    still_at = {int(round(k * 2.5 * FPS)) for k in range(0, 8)}
+    still_at = {int(round(k * 2.5 * FPS)) for k in range(0, 10)}
     for s in SHOTS:
         edges.append((idx, s["name"]))
         gen = stack_frames(s["n"]) if s["name"] == "stack" else shot_frames(s)
         mid = idx + s["n"] // 2 if s["name"] != "stack" else idx + s["n"] - 1
         for f in gen:
             if idx == mid:
-                cv2.imwrite(f"{PROJ}/out/stills_rough_v1/shot_{len(edges)}_{s['name']}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 90])
+                cv2.imwrite(f"{PROJ}/out/stills_rough_{VERSION}/shot_{len(edges)}_{s['name']}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 90])
             if idx in still_at:
-                cv2.imwrite(f"{PROJ}/out/stills_rough_v1/t{idx / FPS:05.2f}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 90])
+                cv2.imwrite(f"{PROJ}/out/stills_rough_{VERSION}/t{idx / FPS:05.2f}.jpg", f, [cv2.IMWRITE_JPEG_QUALITY, 90])
             enc.stdin.write(f.tobytes()); idx += 1
         print(f"{s['name']:10s} done, total {idx} frames ({idx / FPS:.2f} s)", flush=True)
     enc.stdin.close(); enc.wait()
-    with open(f"{PROJ}/out/rough_v1_edges.txt", "w") as fh:
+    with open(f"{PROJ}/out/rough_{VERSION}_edges.txt", "w") as fh:
         for i, nm in edges: fh.write(f"{i / FPS:.3f} {nm}\n")
     print("master", master)
 
