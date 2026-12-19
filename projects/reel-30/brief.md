@@ -8,7 +8,7 @@
 - Number plate (MH01EN6390): blurred everywhere it shows.
 - No people in the background: crop them out.
 - Grade: full premium look (clean whites, deep blacks, fluorescent green removed, red/magenta accents kept).
-- After Effects project: YES after the edit (he changed his mind, 2026-12-19). ae-export skill, comp at the delivered 30 fps, preview set to Auto.
+- After Effects project: NO (he cancelled it after the final, 2026-12-19).
 - Music: NONE (his call, 2026-12-19). Sound = moderate real SFX + a low electric hum / garage room tone, so it never feels silent.
 - Title: one clean "TAYCAN 4S" at the end.
 
@@ -36,3 +36,6 @@
 ## v2 (his notes 2026-12-19)
 - Sound: ONLY the car sound (hum bed, made louder in the 220 Hz to 1.3 kHz range so phones play it); every other effect removed.
 - Slower: 60 fps shots 0.5x -> 0.4x, 1x shots -> 0.6x, stack strips 0.5 to 0.75x, via minterpolate (motion-compensated). Length 17.3 -> 21.4 s.
+
+## Final (approved 2026-12-19)
+- v3 = v2 with no black flash at the stack cut (8.87 s). Rendered WITHOUT sound (his call). out/reel-30-final.mp4 (crf 17), out/reel-30-final-1file.mp4 (crf 19). 642 frames, no black frames.
