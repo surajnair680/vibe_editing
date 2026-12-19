@@ -2,8 +2,7 @@
 (his taste), drawn at sub-pixel positions (warpAffine on premultiplied RGBA). Frame size 1080x1920.
 
 Flex part (0 to CUT): the quoted hook, left-aligned over the t-shirt chest, clear of his face and his forearm.
-Training part (CUT to end): the hook moves to the floor area under him (clear of his back and arms) and the punchline
-slides in below it in yellow.
+Training part (CUT to end): only the punchline, in yellow, over the floor area under him (clear of his back and arms).
 """
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -81,9 +80,9 @@ def items(hook, t):
     if t < CUT:
         it, _ = layout(HOOKS_FLEX[hook], 68, 470, 64, 720, "left", WHITE, -0.22)   # first words in by frame 1
         return it, False
-    it, yb = layout(HOOKS_GYM[hook], 66, 980, 540, 1300, "centre", WHITE, -10.0)   # already in place
-    it2, _ = layout(PUNCH, 66, 980, 540, yb + 16, "centre", YELLOW, CUT + 0.15)
-    return it + it2, True
+    # his note: the hook stays in the flex part only; the gym part carries only the punchline
+    it2, _ = layout(PUNCH, 74, 980, 540, 1340, "centre", YELLOW, CUT + 0.15)
+    return it2, True
 
 
 _bands = {}
