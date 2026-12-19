@@ -1,119 +1,66 @@
-"""reel-31 on-screen text. White Inter Bold, soft drop shadow, no animation (his reel-31 note: "the text should be there directly")
-, drawn at sub-pixel positions (warpAffine on premultiplied RGBA). Frame size 1080x1920.
-
-Flex part (0 to CUT): the quoted hook, left-aligned over the t-shirt chest, clear of his face and his forearm.
-Training part (CUT to end): only the punchline, in yellow, over the floor area under him (clear of his back and arms).
+"""reel-31 on-screen text, v2 (his note: top-right "first quadrant", very clearly visible, black background).
+Static (no animation: "the text should be there directly"). Each line is a solid box, centred,
+in the upper area that is clear in every frame (wall in the flex shots, ceiling in the gym shots),
+below Instagram's top bar. Frame size 1080x1920.
+  STYLE "black": white Inter ExtraBold on black boxes (punchline in yellow on black)
+  STYLE "yellow": black text on yellow boxes for the punchline, white on black for the hook
 """
 import cv2, numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 
-FONT = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
-# "|" = line break. Flex lines are short (left column over the chest), gym lines are wide (floor area).
-HOOKS_FLEX = {"A": "\u201cTraining|forearms|directly is|not required\u201d",
-              "B": "\u201cTraining|forearms|directly is|a waste of|time\u201d"}
-HOOKS_GYM = {"A": "\u201cTraining forearms directly|is not required\u201d",
-             "B": "\u201cTraining forearms directly|is a waste of time\u201d"}
-PUNCH = "is something only|a fool would say."
-CUT = 8.4                      # edit time the training clip starts (make_cut.py: 5.2 + 3.2)
-WHITE, YELLOW = (255, 255, 255), (255, 211, 77)
-STAGGER, DUR, SLIDE = 0.0, 0.0, 0.0       # his note: no text animation, text is simply there
-
+FONT = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+# v3 (his note): centred in the upper part, inside Instagram's safe zone (below the top bar ~250 px), ending
+# above his biceps (flex close-ups: sleeve ends ~840) and above his upper arm in the gym (box ends by ~460)
+HOOK = ["\u201cTraining forearms", "directly is a", "waste of time\u201d"]
+PUNCH = ["is something only", "a fool would say."]
+CUT = 8.4                       # edit time the gym clip starts
+SIZE, CX, TOP = 64, 540, 270   # font px, centre x of the boxes, top of the first box
+PADX, PADY, GAP, RAD = 26, 14, 8, 14
+WHITE, BLACK, YELLOW = (255, 255, 255), (0, 0, 0), (255, 211, 77)
+STYLE = "black"
 _cache = {}
 
 
-def word_img(w, size, color):
-    k = (w, size, color)
-    if k not in _cache:
-        f = ImageFont.truetype(FONT, size)
-        x0, y0, x1, y1 = f.getbbox(w)
-        pad = 24
-        W, H = x1 - x0 + 2 * pad, int(size * 1.25) + 2 * pad
-        txt = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(txt).text((pad - x0, pad), w, font=f, fill=255)
-        sh = txt.filter(ImageFilter.GaussianBlur(7))
-        a_t = np.asarray(txt, np.float32) / 255
-        a_s = np.roll(np.roll(np.asarray(sh, np.float32) / 255 * 0.65, 3, 0), 2, 1)
-        a = a_t + a_s * (1 - a_t)
-        rgb = np.zeros((H, W, 3), np.float32)
-        col = np.array(color[::-1], np.float32)            # BGR
-        rgb[:] = col * a_t[..., None]                       # premultiplied (shadow is black)
-        _cache[k] = (np.dstack([rgb, a * 255]).astype(np.float32), x1 - x0, pad)
+def block(lines, fg, bg):
+    """one RGBA image of stacked right-aligned boxes; returns (premultiplied BGRA float, width)"""
+    k = (tuple(lines), fg, bg)
+    if k in _cache:
+        return _cache[k]
+    f = ImageFont.truetype(FONT, SIZE)
+    asc, desc = f.getmetrics()
+    lh = asc + desc // 2
+    boxes = []
+    for ln in lines:
+        w = f.getlength(ln)
+        boxes.append((w + 2 * PADX, lh + 2 * PADY, ln))
+    W = int(max(b[0] for b in boxes)) + 2
+    H = int(sum(b[1] for b in boxes) + GAP * (len(boxes) - 1)) + 2
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    y = 0
+    for bw, bh, ln in boxes:
+        x0 = (W - bw) / 2
+        d.rounded_rectangle([x0, y, x0 + bw, y + bh], RAD, fill=bg + (240,))
+        d.text((x0 + PADX, y + PADY - 2), ln, font=f, fill=fg + (255,))
+        y += bh + GAP
+    a = np.asarray(im, np.float32)
+    rgb = a[..., :3][..., ::-1] * (a[..., 3:4] / 255)
+    _cache[k] = (np.dstack([rgb, a[..., 3]]), W)
     return _cache[k]
 
 
-def wrap(words, size, maxw):
-    f = ImageFont.truetype(FONT, size)
-    sp = f.getlength(" ")
-    lines, cur, w = [], [], 0
-    for x in words:
-        lw = f.getlength(x)
-        if cur and w + sp + lw > maxw:
-            lines.append(cur); cur, w = [], 0
-        w = w + (sp if cur else 0) + lw
-        cur.append(x)
-    lines.append(cur)
-    return lines, sp
-
-
-def layout(text, size, maxw, x, y, align, color, t0, lh=1.12):
-    """list of (word, size, color, x, y, start time); x is the left edge (align left) or the centre (align centre)"""
-    f = ImageFont.truetype(FONT, size)
-    sp = f.getlength(" ")
-    lines = [ln.split() for ln in text.split("|")]
-    out, k = [], 0
-    for i, ln in enumerate(lines):
-        widths = [f.getlength(w) for w in ln]
-        total = sum(widths) + sp * (len(ln) - 1)
-        cx = x if align == "left" else x - total / 2
-        for w, ww in zip(ln, widths):
-            out.append((w, size, color, cx, y + i * size * lh, t0 + k * STAGGER))
-            cx += ww + sp; k += 1
-    return out, y + len(lines) * size * lh
-
-
-def ease(u):
-    if u != u:                                  # nan from 0/0 when DUR is 0
-        return 1.0
-    u = min(max(u, 0.0), 1.0)
-    return 1 - (1 - u) ** 3
-
-
-def items(hook, t):
+def draw(frame, t, style=None):
+    style = style or STYLE
     if t < CUT:
-        it, _ = layout(HOOKS_FLEX[hook], 68, 470, 64, 720, "left", WHITE, 0.0)
-        return it, False
-    # his note: the hook stays in the flex part only; the gym part carries only the punchline
-    it2, _ = layout(PUNCH, 74, 980, 540, 1340, "centre", YELLOW, CUT)
-    return it2, True
-
-
-_bands = {}
-
-
-def _band(H, W, top=1180, bottom=1720, depth=0.42):
-    if (H, W) not in _bands:
-        y = np.arange(H, dtype=np.float32)
-        u = np.clip((y - top) / 160, 0, 1) * np.clip((bottom + 160 - y) / 160, 0, 1)
-        _bands[(H, W)] = (1 - depth * u)[:, None, None]
-    return _bands[(H, W)]
-
-
-def draw(frame, t, hook="B"):
-    """frame: BGR uint8 1080x1920, returns a new frame with the text"""
-    out = frame.astype(np.float32)
-    its, gym = items(hook, t)
-    if gym:                                   # soft dark band behind the floor text so it reads over the bench bar
-        out *= _band(out.shape[0], out.shape[1])
-    for w, size, color, x, y, ts in its:
-        u = ease((t - ts) / DUR) if DUR > 0 else float(t >= ts)
-        if u <= 0:
-            continue
-        img, _, pad = word_img(w, size, color)
-        dx = x - pad + SLIDE * (1 - u)
-        dy = y - pad
-        M = np.float32([[1, 0, dx], [0, 1, dy]])
-        lay = cv2.warpAffine(img, M, (out.shape[1], out.shape[0]), flags=cv2.INTER_LINEAR,
-                             borderMode=cv2.BORDER_CONSTANT, borderValue=0)
-        a = lay[..., 3:4] / 255 * u
-        out = out * (1 - a) + lay[..., :3] * u
-    return np.clip(out, 0, 255).astype(np.uint8)
+        img, W = block(HOOK, WHITE, BLACK)
+    elif style == "yellow":
+        img, W = block(PUNCH, BLACK, YELLOW)
+    else:
+        img, W = block(PUNCH, YELLOW, BLACK)
+    out = frame.copy()
+    h, w = img.shape[:2]
+    x0, y0 = int(round(CX - w / 2)), TOP
+    roi = out[y0:y0 + h, x0:x0 + w].astype(np.float32)
+    a = img[..., 3:4] / 255
+    out[y0:y0 + h, x0:x0 + w] = np.clip(roi * (1 - a) + img[..., :3], 0, 255).astype(np.uint8)
+    return out
