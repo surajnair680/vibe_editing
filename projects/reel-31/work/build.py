@@ -4,6 +4,7 @@ import cv2, subprocess, sys
 sys.path.insert(0, "work")
 from hdr import hdr
 import text as T
+import band          # bulking series band, DAY chip (reel-25/29 style), applied last
 
 src, dst = sys.argv[1], sys.argv[2]
 cap = cv2.VideoCapture(src)
@@ -17,7 +18,9 @@ while True:
     if not ok:
         break
     f = cv2.resize(hdr(f), (1080, 1920), interpolation=cv2.INTER_LANCZOS4)
-    enc.stdin.write(T.draw(f, i / 30).tobytes())
+    f = T.draw(f, i / 30)
+    f = band.apply(f[..., ::-1].copy())[..., ::-1]     # band works in RGB
+    enc.stdin.write(f.tobytes())
     i += 1
 enc.stdin.close(); enc.wait()
 print(dst, i, "frames")
