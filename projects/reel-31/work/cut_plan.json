@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "length": 16.2,
+ "length": 17.4,
  "segments": [
   {
    "src_in": 5.3,
@@ -9,8 +9,8 @@
    "edit_in": 0.0
   },
   {
-   "src_in": 13.0,
-   "src_out": 15.0,
+   "src_in": 12.8,
+   "src_out": 16.0,
    "text": "closest clench, forearm at its most muscular",
    "edit_in": 5.2
   },
@@ -18,7 +18,7 @@
    "src_in": 92.7,
    "src_out": 101.7,
    "text": "three clean wrist curl reps, one take, bottom to bottom",
-   "edit_in": 7.2
+   "edit_in": 8.4
   }
  ]
 }
