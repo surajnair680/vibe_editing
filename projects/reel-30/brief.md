@@ -8,7 +8,7 @@
 - Number plate (MH01EN6390): blurred everywhere it shows.
 - No people in the background: crop them out.
 - Grade: full premium look (clean whites, deep blacks, fluorescent green removed, red/magenta accents kept).
-- After Effects project: YES after the edit (he changed his mind, 2026-12-19). ae-export skill, comp at the delivered 30 fps, preview set to Auto.
+- After Effects project: NO (he cancelled it after the final, 2026-12-19).
 - Music: NONE (his call, 2026-12-19). Sound = moderate real SFX + a low electric hum / garage room tone, so it never feels silent.
 - Title: one clean "TAYCAN 4S" at the end.
 
