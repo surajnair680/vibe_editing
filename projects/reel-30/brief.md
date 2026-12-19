@@ -27,3 +27,8 @@
 
 - Auto Express signage: blurred (his note, 2026-12-19), red-region blur in work/build_cut.py `blur_sign`.
 - Rough cut v1: work/build_cut.py -> out/rough_v1_master.mp4 (17.3 s, 519 frames).
+
+## Style v1
+- Grade: work/style.py (per-shot WB on the white paint, blacks down, S-curve, environment saturation x0.60, strong reds x1.05, vignette 0.40, fine grain).
+- Title: TAYCAN 4S, Avenir Next Demi Bold 92 px, tracking 0.42 em, y 1400, in at 14.65 s over 0.9 s (blur clears, 24 px rise).
+- Sound: work/mix.py, no music; riser (reversed impact) into 2.37, thump 2.37, swish 3.93, 3 clicks on the strips, swish 11.00, glint 11.75, whoosh 14.17, soft tone 14.95; code-made hum bed; about -21 LUFS.
