@@ -4,3 +4,4 @@ Raw (not in git, ask the user again if lost): raw/flex.mp4 = VID20261218115334.m
 2. Cut: `python3 work/make_cut.py --preview` (540x960) or without the flag (720x1280). Cut list lives in CUTS in that file.
 3. Timeline: `python3 work/plan_timeline.py`, then tools/timeline export / make_proxy / build_page.
 Timeline page: https://claude.ai/artifact/RUPUoabEyYkQ3MPnFoyfct (slug c62e4355-eb55-4033-8365-bcdb30f24819)
+4. HDR: `python3 work/hdr.py out/reel-31-rough-v4.mp4 out/reel-31-v5-hdr.mp4` (strength 1.0, approved from stills 2026-12-19).
