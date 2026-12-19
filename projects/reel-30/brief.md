@@ -39,3 +39,6 @@
 
 ## Final (approved 2026-12-19)
 - v3 = v2 with no black flash at the stack cut (8.87 s). Rendered WITHOUT sound (his call). out/reel-30-final.mp4 (crf 17), out/reel-30-final-1file.mp4 (crf 19). 642 frames, no black frames.
+
+## Alt version (his request, 2026-12-19)
+- Signs visible, plate blurred, cleaner: `NOSIGN=1 python3 work/build_cut.py` then `STYLE_V=v2nosign CLEAN=1 python3 work/style.py` -> out/reel-30-final-signs-visible.mp4 (crf 17, 20 MiB, silent). CLEAN = no added grain, hqdn3d 2.5/3/5/5, sharpen 0.15 (noise 1.15 -> 0.36).

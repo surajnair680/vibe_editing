@@ -20,7 +20,8 @@ TMP = os.path.join(HERE, "tmp"); os.makedirs(TMP, exist_ok=True)
 W, H, FPS = 1080, 1920, 30
 
 # name, clip, src in, frames out, speed, stab, plate, sign_ymax (source px, None = no sign blur), framing
-VERSION = "v2"
+NOSIGN = os.environ.get("NOSIGN") == "1"     # his alt version: Auto Express signs left visible, plate still blurred
+VERSION = "v2nosign" if NOSIGN else "v2"
 SHOTS = [   # v1 speeds/frames: hook .5/71, wheel .5/47, lightbar .5/47, front34 .5/47, stack 71, sill 1/47, crest 1/48, headlight .5/47, close 1/94
     dict(name="hook",     clip="4045", t=1.60,  n=89,  speed=0.4,  stab=False, plate=True,  sign=850,  frame="hook"),
     dict(name="wheel",    clip="4031", t=1.50,  n=59,  speed=0.4,  stab=True,  plate=False, sign=None, frame=dict(z=1.0)),
@@ -141,7 +142,7 @@ def shot_frames(s):
     for i in range(s["n"]):
         f = fr[min(len(fr) - 1, int(round(i * step)))].copy()
         if s["plate"]: track(f)
-        if s["sign"]: blur_sign(f, s["sign"])
+        if s["sign"] and not NOSIGN: blur_sign(f, s["sign"])
         if s["frame"] == "hook":
             yield frame_hook(f, s["t"] + i * step / fps, i, s["n"])
         else:
