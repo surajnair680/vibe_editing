@@ -24,3 +24,6 @@
 | 7 | 11.01-12.59 | 4029 3.40-4.97 | 1x | camera glides onto the bonnet crest | vidstab | glint shimmer |
 | 8 | 12.59-14.16 | 4040 2.20-2.99 | 0.5x | rises from wheel to headlight | vidstab | |
 | 9 | 14.16-17.30 | 4043 0.50-3.64 | 1x | wide bookend, "TAYCAN 4S" fades in | title, plate blur | soft hit, hum fades out |
+
+- Auto Express signage: blurred (his note, 2026-12-19), red-region blur in work/build_cut.py `blur_sign`.
+- Rough cut v1: work/build_cut.py -> out/rough_v1_master.mp4 (17.3 s, 519 frames).

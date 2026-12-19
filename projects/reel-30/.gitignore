@@ -4,3 +4,4 @@ out/
 *.MOV
 *.mp4
 !assets/**/*.mp3
+work/tmp/
