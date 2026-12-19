@@ -507,6 +507,8 @@ Other docs and when to read them: `docs/README.md`.
 - **[reel-30] Privacy blurs by colour:** green Indian EV plate found per frame by HSV + aspect 1.2 to 7 (angled plates are near square), with a track that falls back to the last box; dealer signage blurred as red regions above a height limit. `blur_sign`, `PlateTrack` in `projects/reel-30/work/build_cut.py`. A plate checker by sharpness flags blur edges too: look at the frame before believing it.
 - **[reel-30] Grade check by numbers, not thumbnails:** my "premium" grade looked the same as the source in small side-by-sides and had actually raised saturation (pink ceiling counted as red). Print mean saturation / value before and after, and limit the red-keep mask to saturated pixels.
 
+- **[reel-30] Grain vs dark phone footage:** on a dim garage shoot he asked to "reduce some of the noise" after the final. Added grain (0.012) plus sharpening 0.35 doubled the phone's own noise. For dark car / product footage default to no added grain, `hqdn3d=2.5:3:5:5` before the grade, sharpen 0.15 (`CLEAN=1` in `projects/reel-30/work/style.py`). He also preferred the dealer's signage visible in the end; blur only plates unless asked.
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
