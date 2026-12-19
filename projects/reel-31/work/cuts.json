@@ -1,0 +1,58 @@
+[
+ {
+  "clip": "flex",
+  "src_in": 9.0,
+  "src_out": 12.0,
+  "edit_in": 0.0,
+  "edit_out": 3.0,
+  "note": "forearm raised, fist clenched, veins out"
+ },
+ {
+  "clip": "flex",
+  "src_in": 12.8,
+  "src_out": 16.0,
+  "edit_in": 3.0,
+  "edit_out": 6.2,
+  "note": "closer clench, brachioradialis peak"
+ },
+ {
+  "clip": "flex",
+  "src_in": 32.3,
+  "src_out": 35.0,
+  "edit_in": 6.2,
+  "edit_out": 8.9,
+  "note": "face in frame, looks at forearm"
+ },
+ {
+  "clip": "flex",
+  "src_in": 40.0,
+  "src_out": 42.5,
+  "edit_in": 8.9,
+  "edit_out": 11.4,
+  "note": "long forearm, full length"
+ },
+ {
+  "clip": "train",
+  "src_in": 20.0,
+  "src_out": 23.0,
+  "edit_in": 11.4,
+  "edit_out": 14.4,
+  "note": "grabs the dumbbell and sits down"
+ },
+ {
+  "clip": "train",
+  "src_in": 24.0,
+  "src_out": 27.0,
+  "edit_in": 14.4,
+  "edit_out": 17.4,
+  "note": "first wrist curl reps"
+ },
+ {
+  "clip": "train",
+  "src_in": 55.5,
+  "src_out": 61.0,
+  "edit_in": 17.4,
+  "edit_out": 22.9,
+  "note": "last grinding reps, drops the dumbbell"
+ }
+]

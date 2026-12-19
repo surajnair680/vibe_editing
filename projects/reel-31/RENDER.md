@@ -1,0 +1,6 @@
+# reel-31 render notes
+Raw (not in git, ask the user again if lost): raw/flex.mp4 = VID20261218115334.mp4 (maroon tee flex), raw/train.mp4 = VID20261218194328.mp4 (wrist curls).
+1. Audio: `ffmpeg -i raw/<c>.mp4 -vn -ar 48000 -ac 2 work/audio/<c>_48k.wav` for flex and train.
+2. Cut: `python3 work/make_cut.py --preview` (540x960) or without the flag (720x1280). Cut list lives in CUTS in that file.
+3. Timeline: `python3 work/plan_timeline.py`, then tools/timeline export / make_proxy / build_page.
+Timeline page: https://claude.ai/artifact/RUPUoabEyYkQ3MPnFoyfct (slug c62e4355-eb55-4033-8365-bcdb30f24819)
