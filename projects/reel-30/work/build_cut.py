@@ -166,7 +166,8 @@ def stack_frames(n):
         for k, (fr, step) in enumerate(strips):
             start = STACK_GAP * k; j = i - start
             if j < 0: continue
-            a = ease(j / 14); dx = int(round((1 - a) * 90 * (1 if k % 2 == 0 else -1)))
+            a = ease((j + 5) / 19) if k == 0 else ease(j / 14)   # top strip already ~70 % in on frame 0: no black flash at the cut
+            dx = int(round((1 - a) * 90 * (1 if k % 2 == 0 else -1)))
             img = fr[min(len(fr) - 1, int(round(j * step)))]
             y = top + k * (SH + GAP)
             M = np.float32([[1, 0, dx], [0, 1, 0]])
