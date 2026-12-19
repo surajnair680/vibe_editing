@@ -15,7 +15,7 @@
 ## Beat sheet v1 (no music; cuts keep a steady 0.79 s pulse, 2 pulses per shot like the reference's 1.2 to 1.6 s holds)
 | # | edit time | source (clip, in-out) | speed | picture | tool | audio |
 |---|---|---|---|---|---|---|
-| 1 | 0.00-2.36 | 4045 1.60-2.78 | 0.5x | front, headlights on, camera settling back, slow push | vidstab + grade | room tone, soft riser |
+| 1 | 0.00-2.36 | 4045 1.60-2.78 | 0.5x | front, headlights on, TIGHT and car centred (zoom 1.22 -> 1.30 on the car, his note), plate blurred by colour track (work/hook/hook_frame.py) | vidstab + grade | room tone, soft riser |
 | 2 | 2.36-3.93 | 4031 1.50-2.29 | 0.5x | wheel + red caliper | vidstab | low impact |
 | 3 | 3.93-5.51 | 4034 11.70-12.49 | 0.5x | rear light bar, zoomed to lose the person at top | vidstab, crop | swish |
 | 4 | 5.51-7.08 | 4041 2.50-3.29 | 0.5x | front 3/4 wide | vidstab, plate blur | |
