@@ -537,6 +537,10 @@ Learned on reel-29 (2026-12-17), Day 74 soya reply to a Reddit post:
 - **Bulking series day reels get the top band (reel-25 style, pushed down):** ask about it at the brief.
 - **Build render caches before parallel workers start** (a half-written card PNG cost 54 frames).
 
+Learned on reel-31 (2026-12-19), a forearm flex + wrist curl reel:
+- **Rep footage is one continuous take of 2 or 3 clean reps, cut bottom to bottom,** never several short rep pieces
+  ("just abrupt cuts"). Skip setup and the drop at the end; show a walk-in to camera before a flex, keep flexes short.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.

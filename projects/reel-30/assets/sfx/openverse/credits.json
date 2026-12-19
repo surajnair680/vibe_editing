@@ -1,0 +1,602 @@
+{
+  "music-cinematic-01": {
+    "openverse_id": "b8d9b313-2d4f-410c-a9d8-bd57d7cb4e1d",
+    "title": "Stuttgart",
+    "creator": "Portrayal",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/1317779",
+    "attribution": "\"Stuttgart\" by Portrayal is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-cinematic-01.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-cinematic-01.wav"
+    },
+    "measure": {
+      "length_s": 215.38,
+      "bpm": 76.9,
+      "peak_dbfs": 0.7,
+      "loudness_db": -11.8,
+      "quiet_start_s": 6.3,
+      "brightness_hz": 3459,
+      "tone": "mid",
+      "shape": "music"
+    }
+  },
+  "music-cinematic-02": {
+    "openverse_id": "8217e1c7-6a8c-4c59-9c9f-82fe9b760322",
+    "title": "Antigone et Cr\u00e9on",
+    "creator": "Ehma",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/1687319",
+    "attribution": "\"Antigone et Cr\u00e9on\" by Ehma is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-cinematic-02.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-cinematic-02.wav"
+    },
+    "measure": {
+      "length_s": 160.69,
+      "bpm": 80.0,
+      "peak_dbfs": -0.3,
+      "loudness_db": -24.5,
+      "quiet_start_s": 0.89,
+      "brightness_hz": 793,
+      "tone": "dark",
+      "shape": "music"
+    }
+  },
+  "music-cinematic-03": {
+    "openverse_id": "1691990d-7e36-41d4-a914-28684f3b0f59",
+    "title": "Status Quo",
+    "creator": "recyclesound",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/1531755",
+    "attribution": "\"Status Quo\" by recyclesound is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-cinematic-03.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-cinematic-03.wav"
+    },
+    "measure": {
+      "length_s": 164.68,
+      "bpm": 139.5,
+      "peak_dbfs": -0.1,
+      "loudness_db": -16.5,
+      "quiet_start_s": 0.63,
+      "brightness_hz": 2078,
+      "tone": "mid",
+      "shape": "music"
+    }
+  },
+  "music-electronic-01": {
+    "openverse_id": "30fc05fb-b630-404c-8d63-70ee98ad77db",
+    "title": "an industrial electronic approach to techno",
+    "creator": "direct_y",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/225617",
+    "attribution": "\"an industrial electronic approach to techno\" by direct_y is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-electronic-01.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-electronic-01.wav"
+    },
+    "measure": {
+      "length_s": 247.71,
+      "bpm": 142.9,
+      "peak_dbfs": -1.0,
+      "loudness_db": -14.9,
+      "quiet_start_s": 0.0,
+      "brightness_hz": 5516,
+      "tone": "bright",
+      "shape": "music"
+    }
+  },
+  "music-electronic-02": {
+    "openverse_id": "ad4c1356-323f-4b9a-8353-3d67d27c7140",
+    "title": "Electronic Vibrations",
+    "creator": "No Control",
+    "license": "by",
+    "license_version": "2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/fr/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/1014174",
+    "attribution": "\"Electronic Vibrations\" by No Control is licensed under CC BY 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.0/fr/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-electronic-02.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-electronic-02.wav"
+    },
+    "measure": {
+      "length_s": 295.0,
+      "bpm": 127.7,
+      "peak_dbfs": -1.0,
+      "loudness_db": -10.6,
+      "quiet_start_s": 0.03,
+      "brightness_hz": 3476,
+      "tone": "mid",
+      "shape": "music"
+    }
+  },
+  "music-electronic-03": {
+    "openverse_id": "c79b20ab-af2c-42af-bdab-3300a3ea67ac",
+    "title": "Electron Wake [techno]",
+    "creator": "Hardcore Scm",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/1196244",
+    "attribution": "\"Electron Wake [techno]\" by Hardcore Scm is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-electronic-03.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-electronic-03.wav"
+    },
+    "measure": {
+      "length_s": 288.0,
+      "bpm": 176.5,
+      "peak_dbfs": -1.0,
+      "loudness_db": -13.0,
+      "quiet_start_s": 0.17,
+      "brightness_hz": 4460,
+      "tone": "bright",
+      "shape": "music"
+    }
+  },
+  "music-trailer-01": {
+    "openverse_id": "ede67d2c-735a-45da-9e79-a041277e0eeb",
+    "title": "Dark Moment - Dark Epic Trailer",
+    "creator": "E. Erkut",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/1308699",
+    "attribution": "\"Dark Moment - Dark Epic Trailer\" by E. Erkut is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-trailer-01.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-trailer-01.wav"
+    },
+    "measure": {
+      "length_s": 96.13,
+      "bpm": 107.1,
+      "peak_dbfs": -3.0,
+      "loudness_db": -20.6,
+      "quiet_start_s": 0.89,
+      "brightness_hz": 1276,
+      "tone": "mid",
+      "shape": "music"
+    }
+  },
+  "music-trailer-02": {
+    "openverse_id": "a9fd2e6b-2f78-4472-92ba-c09584707388",
+    "title": "Fusion - Dark Epic Trailer",
+    "creator": "E. Erkut",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/1308697",
+    "attribution": "\"Fusion - Dark Epic Trailer\" by E. Erkut is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-trailer-02.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-trailer-02.wav"
+    },
+    "measure": {
+      "length_s": 97.45,
+      "bpm": 162.2,
+      "peak_dbfs": -4.3,
+      "loudness_db": -16.5,
+      "quiet_start_s": 0.88,
+      "brightness_hz": 942,
+      "tone": "dark",
+      "shape": "music"
+    }
+  },
+  "music-trailer-03": {
+    "openverse_id": "b451fe4b-b1c8-415f-baee-b8bb071617fc",
+    "title": "Heaviness - Dark Epic Trailer",
+    "creator": "E. Erkut",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/1308698",
+    "attribution": "\"Heaviness - Dark Epic Trailer\" by E. Erkut is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-trailer-03.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-trailer-03.wav"
+    },
+    "measure": {
+      "length_s": 76.54,
+      "bpm": 120.0,
+      "peak_dbfs": -2.9,
+      "loudness_db": -19.5,
+      "quiet_start_s": 0.05,
+      "brightness_hz": 1125,
+      "tone": "dark",
+      "shape": "music"
+    }
+  },
+  "music-ambient-01": {
+    "openverse_id": "b3071a42-fa8e-403e-9bf6-ae052760ff9a",
+    "title": "Ambient Flight (Electro Vocal Mix)",
+    "creator": "Zeropage",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/20237",
+    "attribution": "\"Ambient Flight (Electro Vocal Mix)\" by Zeropage is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-ambient-01.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-ambient-01.wav"
+    },
+    "measure": {
+      "length_s": 264.0,
+      "bpm": 73.2,
+      "peak_dbfs": 0.6,
+      "loudness_db": -12.8,
+      "quiet_start_s": 0.0,
+      "brightness_hz": 4283,
+      "tone": "bright",
+      "shape": "music"
+    }
+  },
+  "music-ambient-02": {
+    "openverse_id": "7d573956-f2f0-457a-9ed6-3b2de0280c4e",
+    "title": "Ambient Dance",
+    "creator": "Zeropage",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/23557",
+    "attribution": "\"Ambient Dance\" by Zeropage is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-ambient-02.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-ambient-02.wav"
+    },
+    "measure": {
+      "length_s": 228.75,
+      "bpm": 127.7,
+      "peak_dbfs": 0.1,
+      "loudness_db": -9.1,
+      "quiet_start_s": 0.0,
+      "brightness_hz": 2934,
+      "tone": "mid",
+      "shape": "music"
+    }
+  },
+  "music-ambient-03": {
+    "openverse_id": "297e676f-18e5-478c-9a39-e707f56eb5be",
+    "title": "Ambient Voyager",
+    "creator": "Zeropage",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/20231",
+    "attribution": "\"Ambient Voyager\" by Zeropage is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-ambient-03.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-ambient-03.wav"
+    },
+    "measure": {
+      "length_s": 234.98,
+      "bpm": 100.0,
+      "peak_dbfs": 0.2,
+      "loudness_db": -10.2,
+      "quiet_start_s": 0.72,
+      "brightness_hz": 977,
+      "tone": "dark",
+      "shape": "music"
+    }
+  },
+  "music-deep-01": {
+    "openverse_id": "9eda79b7-ff45-4e29-bc6a-86a4e1dde1ab",
+    "title": "HOW DEEP IS YOUR LOVE",
+    "creator": "Ezequiel Vega",
+    "license": "by",
+    "license_version": "2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/ar/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/865372",
+    "attribution": "\"HOW DEEP IS YOUR LOVE\" by Ezequiel Vega is licensed under CC BY 2.5. To view a copy of this license, visit https://creativecommons.org/licenses/by/2.5/ar/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-deep-01.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-deep-01.wav"
+    },
+    "measure": {
+      "length_s": 72.39,
+      "bpm": 153.8,
+      "peak_dbfs": -0.0,
+      "loudness_db": -12.1,
+      "quiet_start_s": 0.0,
+      "brightness_hz": 3072,
+      "tone": "mid",
+      "shape": "music"
+    }
+  },
+  "music-deep-02": {
+    "openverse_id": "f6025a51-5902-42a8-87a2-f58083147767",
+    "title": "deep purple",
+    "creator": "The Whisky project",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/211280",
+    "attribution": "\"deep purple\" by The Whisky project is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-deep-02.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-deep-02.wav"
+    },
+    "measure": {
+      "length_s": 155.0,
+      "bpm": 120.0,
+      "peak_dbfs": -1.0,
+      "loudness_db": -23.5,
+      "quiet_start_s": 0.0,
+      "brightness_hz": 2058,
+      "tone": "mid",
+      "shape": "music"
+    }
+  },
+  "music-deep-03": {
+    "openverse_id": "6986980d-9f50-4784-ab85-61f5ad55e362",
+    "title": "Deep in the ancient forest",
+    "creator": "zero-project",
+    "license": "by",
+    "license_version": "3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "jamendo",
+    "page": "https://www.jamendo.com/track/1196209",
+    "attribution": "\"Deep in the ancient forest\" by zero-project is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/music-deep-03.mp3",
+      "wav": "projects/reel-30/work/audio/openverse/music-deep-03.wav"
+    },
+    "measure": {
+      "length_s": 252.0,
+      "bpm": 100.0,
+      "peak_dbfs": 0.0,
+      "loudness_db": -16.8,
+      "quiet_start_s": 7.07,
+      "brightness_hz": 1845,
+      "tone": "mid",
+      "shape": "music"
+    }
+  },
+  "whoosh-01": {
+    "openverse_id": "f1dc6045-7965-41de-87f8-4731d2583fd2",
+    "title": "Swosh swoosh whoosh air sound, free, high quality",
+    "creator": "qubodup",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/qubodup/sounds/60026",
+    "attribution": "\"Swosh swoosh whoosh air sound, free, high quality\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/whoosh-01.mp3",
+      "wav": "projects/reel-30/assets/sfx/openverse/whoosh-01.wav"
+    },
+    "measure": {
+      "length_s": 0.49,
+      "sound_s": 0.48,
+      "peak_dbfs": -7.3,
+      "loudness_db": -22.4,
+      "attack_ms": 70,
+      "peak_at_s": 0.07,
+      "tail_ms": 400,
+      "brightness_hz": 2071,
+      "tone": "mid",
+      "low_end": 0.05,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  },
+  "whoosh-02": {
+    "openverse_id": "b7ae7822-8ec5-4a82-b6f8-d539b51caa61",
+    "title": "Swipe Whoosh",
+    "creator": "qubodup",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/qubodup/sounds/60007",
+    "attribution": "\"Swipe Whoosh\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/whoosh-02.mp3",
+      "wav": "projects/reel-30/assets/sfx/openverse/whoosh-02.wav"
+    },
+    "measure": {
+      "length_s": 0.448,
+      "sound_s": 0.27,
+      "peak_dbfs": -0.3,
+      "loudness_db": -18.6,
+      "attack_ms": 50,
+      "peak_at_s": 0.05,
+      "tail_ms": 210,
+      "brightness_hz": 1860,
+      "tone": "mid",
+      "low_end": 0.08,
+      "hits": 1,
+      "shape": "hit"
+    }
+  },
+  "whoosh-03": {
+    "openverse_id": "edf585a5-7c4f-48ac-9587-49d492c86de8",
+    "title": "Melee Combat Whoosh",
+    "creator": "EminYILDIRIM",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/EminYILDIRIM/sounds/539172",
+    "attribution": "\"Melee Combat Whoosh\" by EminYILDIRIM is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/whoosh-03.mp3",
+      "wav": "projects/reel-30/assets/sfx/openverse/whoosh-03.wav"
+    },
+    "measure": {
+      "length_s": 0.8,
+      "sound_s": 0.62,
+      "peak_dbfs": -6.4,
+      "loudness_db": -25.0,
+      "attack_ms": 50,
+      "peak_at_s": 0.06,
+      "tail_ms": 560,
+      "brightness_hz": 1520,
+      "tone": "mid",
+      "low_end": 0.46,
+      "hits": 2,
+      "shape": "hit"
+    }
+  },
+  "whoosh-04": {
+    "openverse_id": "416a411f-c8e5-4279-a985-466c19f21794",
+    "title": "13th Whoosh Swing Sound",
+    "creator": "qubodup",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/qubodup/sounds/60000",
+    "attribution": "\"13th Whoosh Swing Sound\" by qubodup is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/whoosh-04.mp3",
+      "wav": "projects/reel-30/assets/sfx/openverse/whoosh-04.wav"
+    },
+    "measure": {
+      "length_s": 0.522,
+      "sound_s": 0.42,
+      "peak_dbfs": -0.3,
+      "loudness_db": -17.9,
+      "attack_ms": 100,
+      "peak_at_s": 0.11,
+      "tail_ms": 310,
+      "brightness_hz": 2071,
+      "tone": "mid",
+      "low_end": 0.33,
+      "hits": 2,
+      "shape": "swoosh"
+    }
+  },
+  "impact-01": {
+    "openverse_id": "210a2965-2408-40d4-a1fc-97caed05f251",
+    "title": "Impact",
+    "creator": "chriskalos",
+    "license": "cc0",
+    "license_version": "1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/chriskalos/sounds/172779",
+    "attribution": "\"Impact\" by chriskalos is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "needs_credit": false,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/impact-01.mp3",
+      "wav": "projects/reel-30/assets/sfx/openverse/impact-01.wav"
+    },
+    "measure": {
+      "length_s": 2.624,
+      "sound_s": 2.23,
+      "peak_dbfs": 0.1,
+      "loudness_db": -12.2,
+      "attack_ms": 530,
+      "peak_at_s": 0.75,
+      "tail_ms": 1690,
+      "brightness_hz": 1593,
+      "tone": "mid",
+      "low_end": 0.43,
+      "hits": 3,
+      "shape": "swell"
+    }
+  },
+  "impact-02": {
+    "openverse_id": "f29163f7-cbc2-45e2-a266-ede2fd6f4ad0",
+    "title": "Shield Bash Impact",
+    "creator": "Hybrid_V",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/Hybrid_V/sounds/319590",
+    "attribution": "\"Shield Bash Impact\" by Hybrid_V is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/impact-02.mp3",
+      "wav": "projects/reel-30/assets/sfx/openverse/impact-02.wav"
+    },
+    "measure": {
+      "length_s": 0.899,
+      "sound_s": 0.62,
+      "peak_dbfs": 0.8,
+      "loudness_db": -10.9,
+      "attack_ms": 150,
+      "peak_at_s": 0.16,
+      "tail_ms": 460,
+      "brightness_hz": 3883,
+      "tone": "mid",
+      "low_end": 0.22,
+      "hits": 1,
+      "shape": "swoosh"
+    }
+  },
+  "impact-03": {
+    "openverse_id": "117fb482-12a0-4cdc-ae0a-30725a77ce5f",
+    "title": "Impact-LeatherBelt-001.wav",
+    "creator": "DWOBoyle",
+    "license": "by",
+    "license_version": "4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "freesound",
+    "page": "https://freesound.org/people/DWOBoyle/sounds/144266",
+    "attribution": "\"Impact-LeatherBelt-001.wav\" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.",
+    "needs_credit": true,
+    "files": {
+      "original": "projects/reel-30/assets/sfx/openverse/orig/impact-03.mp3",
+      "wav": "projects/reel-30/assets/sfx/openverse/impact-03.wav"
+    },
+    "measure": {
+      "length_s": 0.461,
+      "sound_s": 0.36,
+      "peak_dbfs": -3.4,
+      "loudness_db": -21.0,
+      "attack_ms": 90,
+      "peak_at_s": 0.1,
+      "tail_ms": 260,
+      "brightness_hz": 3654,
+      "tone": "mid",
+      "low_end": 0.2,
+      "hits": 2,
+      "shape": "swoosh"
+    }
+  }
+}
