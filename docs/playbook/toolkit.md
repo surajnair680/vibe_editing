@@ -103,3 +103,4 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 ## Session tools
 `session-handoff` (move to a new chat), `vibe-wrap-up` (end of session lessons), `brand-intake` (his brand files for
 the motion pack), `tools/seek_render.mjs` (render any `window.seek` page), `tools/lemo.sh` (Lemo commands).
+- **HDR / clarity look for muscles (reel-31):** `projects/reel-31/work/hdr.py`, per-frame cv2: large-radius local contrast on lightness, mild CLAHE, fine sharpening, +12 % saturation; highlights and shadows protected. Makes veins and muscle lines pop; about 40 s for 17 s at 720p.
