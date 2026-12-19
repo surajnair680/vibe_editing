@@ -9,7 +9,7 @@ FPS = 30
 # (clip, source in, source out, note)
 CUTS = [
     ("flex", 5.3, 10.5, "walks towards the camera into the flex, fist clenched"),
-    ("flex", 13.0, 15.0, "closest clench, forearm at its most muscular"),
+    ("flex", 12.8, 16.0, "closest clench, forearm at its most muscular"),
     ("train", 24.0, 33.0, "three clean wrist curl reps, one take, bottom to bottom"),
 ]
 
@@ -20,7 +20,7 @@ def snap(t):
 
 def main():
     preview = "--preview" in sys.argv
-    out = Path("out/reel-31-rough-v3-preview.mp4" if preview else "out/reel-31-rough-v3.mp4")
+    out = Path("out/reel-31-rough-v4-preview.mp4" if preview else "out/reel-31-rough-v4.mp4")
     out.parent.mkdir(exist_ok=True)
     W, H = (540, 960) if preview else (720, 1280)
     args = ["ffmpeg", "-v", "error", "-y"]

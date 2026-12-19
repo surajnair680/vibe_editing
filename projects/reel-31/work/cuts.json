@@ -9,18 +9,18 @@
  },
  {
   "clip": "flex",
-  "src_in": 13.0,
-  "src_out": 15.0,
+  "src_in": 12.8,
+  "src_out": 16.0,
   "edit_in": 5.2,
-  "edit_out": 7.2,
+  "edit_out": 8.4,
   "note": "closest clench, forearm at its most muscular"
  },
  {
   "clip": "train",
   "src_in": 24.0,
   "src_out": 33.0,
-  "edit_in": 7.2,
-  "edit_out": 16.2,
+  "edit_in": 8.4,
+  "edit_out": 17.4,
   "note": "three clean wrist curl reps, one take, bottom to bottom"
  }
 ]
