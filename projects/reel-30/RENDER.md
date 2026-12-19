@@ -8,3 +8,5 @@ Raw clips (not in git): ~/Downloads/taycan/IMG_40xx.MOV (32 clips from his Drive
 3. Final, no audio (his call): libx264 crf 17 (38 MiB, 2 parts at 11 s for sending) and crf 19 one file (24 MiB),
    `-g 30 -keyint_min 30 -sc_threshold 0 -an -movflags +faststart`.
 Sound: none in the final. work/mix.py holds the car hum (v2) and the v1 effects, if ever wanted.
+
+Alt version (signs visible, less noise): NOSIGN=1 build_cut.py, then STYLE_V=v2nosign CLEAN=1 style.py, encode as in step 3 (crf 17 = 20 MiB, one file).

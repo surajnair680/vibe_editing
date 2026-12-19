@@ -13,7 +13,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 FF = os.path.expanduser("~/.local/bin/ffmpeg")
 HERE = os.path.dirname(os.path.abspath(__file__)); PROJ = os.path.dirname(HERE)
-V = "v2"
+V = os.environ.get("STYLE_V", "v2")
+CLEAN = os.environ.get("CLEAN") == "1"      # his note "reduce some of the noise": no added grain, hqdn3d denoise, softer sharpen          # v2nosign = his alt version without the signage blur
 SRC = f"{PROJ}/out/rough_{V}_master.mp4"
 W, H, FPS = 1080, 1920, 30
 EDGES = [(float(l.split()[0]), l.split()[1]) for l in open(f"{PROJ}/out/rough_{V}_edges.txt")]
@@ -32,7 +33,8 @@ def shot_of(i):
     return k
 
 def read_frames(idx_list=None):
-    raw = subprocess.run([FF, "-nostdin", "-v", "error", "-i", SRC, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+    vf = ["-vf", "hqdn3d=luma_spatial=2.5:chroma_spatial=3:luma_tmp=5:chroma_tmp=5"] if CLEAN else []
+    raw = subprocess.run([FF, "-nostdin", "-v", "error", "-i", SRC, *vf, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
                          capture_output=True, check=True).stdout
     fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
     return fr
@@ -77,9 +79,9 @@ def grade(f, gains, i):
     hsv[..., 1] = np.clip(hsv[..., 1], 0, 255)
     x = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32) / 255.0
     bl = cv2.GaussianBlur(x, (0, 0), 1.2)
-    x = x + 0.35 * (x - bl)                                           # light sharpen
+    x = x + (0.15 if CLEAN else 0.35) * (x - bl)                      # light sharpen
     x = x * VIG
-    x = x + (0.012 * GRAIN[i % len(GRAIN)])[..., None]
+    if not CLEAN: x = x + (0.012 * GRAIN[i % len(GRAIN)])[..., None]
     return (np.clip(x, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 # ---- title -------------------------------------------------------------------------------
@@ -129,7 +131,7 @@ def main():
         g = np.mean([wb_gains(fr[min(N - 1, i)]) for i in idx], 0)
         if name == "stack": g = 0.5 * g + 0.5                       # interior: keep the magenta glow
         gains.append(g.astype(np.float32)); print(f"{name:10s} WB gains B,G,R = {np.round(g, 3)}")
-    od = f"{PROJ}/out/stills_styled_{V}"; os.makedirs(od, exist_ok=True)
+    od = f"{PROJ}/out/stills_styled_{V}{'_clean' if CLEAN else ''}"; os.makedirs(od, exist_ok=True)
     grid = {int(round(k * 2.5 * FPS)) for k in range(10) if int(round(k * 2.5 * FPS)) < N}
     extra = {int(round(EDGES[k][0] * FPS)) + 20 for k in range(len(EDGES))} | {int(TITLE_IN * FPS) + 8, int((TITLE_IN + TITLE_DUR) * FPS) + 5, N - 1}
     if stills_only:
@@ -139,7 +141,7 @@ def main():
         print("stills done"); return
     enc = subprocess.Popen([FF, "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "14", "-preset", "veryfast",
-                            "-pix_fmt", "yuv420p", f"{PROJ}/out/styled_{V}_video.mp4"], stdin=subprocess.PIPE)
+                            "-pix_fmt", "yuv420p", f"{PROJ}/out/styled_{V}{'_clean' if CLEAN else ''}_video.mp4"], stdin=subprocess.PIPE)
     for i in range(N):
         out = draw_title(grade(fr[i], gains[shot_of(i)], i), i / FPS)
         if i in grid or i in extra:
