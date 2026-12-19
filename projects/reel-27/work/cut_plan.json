@@ -1,0 +1,165 @@
+{
+ "fps": 30,
+ "segments": [
+  {
+   "src_in": 0.0,
+   "src_out": 0.6,
+   "text": "react1"
+  },
+  {
+   "src_in": 9.333333333333334,
+   "src_out": 12.0,
+   "text": "react1"
+  },
+  {
+   "src_in": 12.0,
+   "src_out": 18.333333333333332,
+   "text": "react2"
+  },
+  {
+   "src_in": 20.833333333333336,
+   "src_out": 22.6,
+   "text": "Bhai, context kaha hai?"
+  },
+  {
+   "src_in": 23.06666666666667,
+   "src_out": 26.06666666666667,
+   "text": "B6: clip 5, home, shirtless back (first second of the clip is blurry phone set-up)"
+  },
+  {
+   "src_in": 26.06666666666667,
+   "src_out": 29.06666666666667,
+   "text": "B7: clip 6, shirt on"
+  },
+  {
+   "src_in": 29.06666666666667,
+   "src_out": 30.56666666666667,
+   "text": "B8: clip 7, turns to leave (cut before he walks to the phone)"
+  },
+  {
+   "src_in": 30.56666666666667,
+   "src_out": 33.06666666666667,
+   "text": "B9: clip 8, out the door"
+  },
+  {
+   "src_in": 33.06666666666667,
+   "src_out": 35.06666666666667,
+   "text": "B10: clip 9, lift selfie with bag"
+  },
+  {
+   "src_in": 35.06666666666667,
+   "src_out": 38.06666666666667,
+   "text": "B11: clip 19, sits down with the dumbbells (bystander legs cropped)"
+  },
+  {
+   "src_in": 38.06666666666667,
+   "src_out": 42.06666666666667,
+   "text": "B12: clip 21, kick up, lie back"
+  },
+  {
+   "src_in": 42.06666666666667,
+   "src_out": 47.56666666666667,
+   "text": "B13: clip 22, side reps"
+  },
+  {
+   "src_in": 47.56666666666667,
+   "src_out": 52.06666666666667,
+   "text": "B14: clip 23, last reps, sits up"
+  },
+  {
+   "src_in": 52.06666666666667,
+   "src_out": 54.56666666666667,
+   "text": "B15: clip 10, front angle, getting set"
+  },
+  {
+   "src_in": 54.56666666666667,
+   "src_out": 58.56666666666667,
+   "text": "B16: clip 11, kick up, pressing"
+  },
+  {
+   "src_in": 58.56666666666667,
+   "src_out": 62.06666666666667,
+   "text": "B17: clip 13, reps slowing"
+  },
+  {
+   "src_in": 62.06666666666667,
+   "src_out": 68.56666666666666,
+   "text": "B18: clip 14, hardest last reps"
+  },
+  {
+   "src_in": 68.56666666666666,
+   "src_out": 71.56666666666666,
+   "text": "B19: clip 16, next set"
+  },
+  {
+   "src_in": 71.56666666666666,
+   "src_out": 75.56666666666666,
+   "text": "B20: clip 18, last reps, sits up"
+  },
+  {
+   "src_in": 75.56666666666666,
+   "src_out": 79.06666666666666,
+   "text": "B21: clip 24, forearm close-up"
+  },
+  {
+   "src_in": 79.06666666666666,
+   "src_out": 84.06666666666666,
+   "text": "B22: clip 1, mirror front flex"
+  },
+  {
+   "src_in": 84.06666666666666,
+   "src_out": 87.06666666666666,
+   "text": "B23: clip 3, side turn"
+  },
+  {
+   "src_in": 87.06666666666666,
+   "src_out": 92.06666666666666,
+   "text": "B24: clip 4, back double biceps"
+  },
+  {
+   "src_in": 92.06666666666666,
+   "src_out": 94.06666666666666,
+   "text": "B25: clip 2, relaxes in the mirror"
+  },
+  {
+   "src_in": 94.06666666666666,
+   "src_out": 97.06666666666666,
+   "text": "B26: clip 25, gym pan, after the workout"
+  },
+  {
+   "src_in": 97.06666666666666,
+   "src_out": 102.56666666666666,
+   "text": "B27: clip 26, birthday song (landscape: fitted on a blurred copy)"
+  },
+  {
+   "src_in": 102.56666666666666,
+   "src_out": 105.06666666666666,
+   "text": "B28: clip 27, cake cutting (landscape)"
+  },
+  {
+   "src_in": 105.06666666666666,
+   "src_out": 107.56666666666666,
+   "text": "B29: clip 28, walking to the restaurant"
+  },
+  {
+   "src_in": 107.56666666666666,
+   "src_out": 112.06666666666666,
+   "text": "B30: clip 29, restaurant: menu, room pan, brother sits (ends before grandma yawns at 5.9 s)"
+  },
+  {
+   "src_in": 112.06666666666666,
+   "src_out": 115.46666666666667,
+   "text": "B31: clip 30, table pan"
+  },
+  {
+   "src_in": 115.46666666666667,
+   "src_out": 117.96666666666667,
+   "text": "B32: clip 32, soup"
+  },
+  {
+   "src_in": 117.96666666666667,
+   "src_out": 121.23333333333335,
+   "text": "B33: clip 31, beer, last shot"
+  }
+ ]
+}

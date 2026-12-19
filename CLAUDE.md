@@ -509,6 +509,34 @@ Learned on reel-25 (2026-12-04), bulking day 62 hooks:
 - **Text never covers his physique, not just his face:** when a split goes full screen, move captions and labels off
   the arms (below the hands or above the head). He caught captions over his biceps in the stills.
 
+Learned on reel-25 wrap-up (2026-12-10), bulking day 62:
+- **The hook starts on his first word** (cut to 1 frame before the voice onset; "breathing space is risky"), and hook
+  contrast labels are on screen from frame 1 so the contrast reads before he says it.
+- **Read an ambiguous note against what's on screen:** "Day 62 pop" was the intro card, not the band chip. Ask or show one still.
+- **His song: drops on the biggest cuts, cuts on the beat, music clearly audible** (voice about 13 dB over it).
+  `projects/reel-25/work/music_v8.py`, `retime_beats.py`. Exercise clips show one full rep.
+
+Learned on reel-27 (2026-12-09), a rep range reaction reel:
+- **Reaction hooks: the other clip starts the moment his camera lands** (0.6 s, not 1.0): "Attention is money."
+  Render each beat to its own file so a note re-renders one beat only (`projects/reel-27/work/beats.py`).
+
+Learned on reel-28 (2026-12-16), Day 73 belt squat with a Berserk poster behind him:
+- **A graphic "behind" him needs a union of mattes:** MediaPipe alone dropped his forearm on every rep; max it with
+  rembg u2net_human_seg per frame, and trace moving machine parts (the handle) as tracked splines. Check stills
+  across every rep, since his timeline note times are rough. `projects/reel-28/work/build/comp.py`.
+- **The After Effects project is an offer, not a default** ("I don't want AE project" for a gym clip): ask once.
+  Small one-off jobs (captions, an IG render) skip the reel-name claim until the repo is needed.
+
+Learned on reel-29 (2026-12-17), Day 74 soya reply to a Reddit post:
+- **Captions in the centre of the screen,** big (66 to 80 px); move them only off his face, his physique and content
+  meant to be screenshotted (recipes: on the card's bottom border). Low captions cost three rounds.
+- **Reaction memes and GIFs go on raw:** no cut-out, circle or rounded corners, plain cut in and out, watermark
+  cropped (`projects/reel-29/reactions.py`). One still per option before building a meme idea.
+- **Music on a hard beat: clearly audible** (7 dB under, then he wanted the voice +4 dB, so about 11 dB); land the
+  song's drop on the biggest cut by offsetting its start (`projects/reel-29/work/mix.py`).
+- **Bulking series day reels get the top band (reel-25 style, pushed down):** ask about it at the brief.
+- **Build render caches before parallel workers start** (a half-written card PNG cost 54 frames).
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.

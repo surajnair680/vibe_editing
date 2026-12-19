@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip), [reel-29] reel-29 (Day 74 soya reply to a Reddit post: post card with circle head pop, recipe cards with Codex dish photos, raw reaction memes, Hinglish captions, trap track, series band, 2026-12-17).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -432,6 +432,77 @@ Other docs and when to read them: `docs/README.md`.
   mid-task and says "if you don't understand, ask me questions": restate his layout idea in one line, then show one
   still instead of a long question list. "Make the low res preview" counts as his go for that preview.
 
+  [reel-29] He asked "how long?" or "is it done?" on five renders. My estimates ran short because the graphics frames come last and are 2 to 3 times slower than the plain ones: estimate from the slow frames, and when he asks, answer with frames done of total and minutes left, then block on the render and send it the moment it is checked.
+- **Reaction hooks: the reacted clip starts the moment his camera lands [reel-27].** "I dont want a delay. This is
+  short form content. Attention is money." A 1.0 s pull-out before the other creator's clip started was too long; cut
+  as the camera lands (0.6 s) and let the card arrive on the cut. His phone pull-out is the visual hook; the turn to
+  press play gets cut.
+- **Beat-by-beat renders for review [reel-27].** He wants a note on one beat to re-render only that beat ("the goal is
+  to be time efficient"). Render each beat to its own file (`projects/reel-27/work/beats.py`), join by stream copy,
+  keep mattes cached. Shortening an earlier beat needs no re-render of later beats when each beat's content is defined
+  in source frames and the overlay clock (card time) is relative to its own start.
+  B-roll beats: one beat per clip, the file named by its content (`V<clip>_<inframe>_<frames>[_crop]`), so a
+  reorder or a length change elsewhere reuses every file and `render` with no names only builds what is missing
+  (28 beats at 540 in 80 s on 4 workers). Voice runs separately in the mix, so B-roll notes never touch audio.
+- **Vlog-order B-roll [reel-27].** Over a voiceover answer he wanted the B-roll as his day in order (home, gym,
+  flexing, then the gym pan, cake, walk, dinner), not matched to each line: "For that we can use motion graphics".
+  Ask which he wants before mapping clips to lines.
+- **Card "behind me and my bench" in a busy gym [reel-27]: he rejected it** ("image behind me thing is not working")
+  and asked for a plain centred overlay that may cover the B-roll. A small top-left card mostly hidden by his body
+  reads as broken, not as depth. Offer behind-the-subject only where the subject overlaps a small part of the card.
+  The matte code still works if needed: `projects/reel-27/work/fg_matte.py` (person matte x depth nearness).
+- **Exercise GIFs from fitness sites are often two poses with a fade, not motion:** check frame durations before
+  promising smooth motion; rebuild at 30 fps from the two key poses with an eased fade. Copy each frame while
+  iterating (`[f.convert("RGB") for f in ImageSequence.Iterator(g)]`): keeping the iterator's frames gives the same
+  image every time, and his first version of the card never moved ("its just a static image").
+- **Hinglish captions in the Kallaway kit [reel-27]:** use his approved Roman transcript aligned to Scribe's word
+  times (skeleton match after rough romanising: 339/339 words), never the auto romanisation. compose.py's automatic
+  red key word picks Hindi fillers ("jaise", "nikalna" over "Panvel"): hand-set phrase breaks and mark the red word
+  per phrase (`projects/reel-27/work/transcripts/voice_clean/phrases.txt`, `work/captions.py`). On footage the kit
+  red #E0102A on the dark pill is too dark; #FF4655 reads. He wanted captions centred, and on Salman's clip too
+  even though it has burned-in captions; the centre moves only off his face, the card and his physique.
+- **Running list for a "3 things" explanation [reel-27]:** he asked for a list with nested sub-points "so that the viewer
+  is not lost". What he approved: transparent (white text + strong soft shadow, no box), in the TOP LEFT corner under the
+  Reels top bar (y 190), showing only the current point and its sub-points (all three points stack while he names
+  them), each line slides in on its spoken word, the old point fades out over 0.3 s as the next slides in. A full list
+  down the left half covered his face in selfie B-roll and pushed the captions and card aside; he asked for the
+  compact top-left version everywhere. Captions stay centred. `projects/reel-27/work/listicle.py`.
+- **Meme and clip cards over B-roll [reel-27]:** his taste: no white border, no rounded corners (square picture + soft
+  shadow only). Memes over a shot of him go SMALL in the top right ("first quadrant") so he and his physique stay
+  visible; memes over neutral B-roll can be big and centred with the caption under them. A training clip that
+  illustrates a line plays as a card over the vlog B-roll, not full screen ("so the viewer still feels the mini vlog").
+  `projects/reel-27/work/memes.py` (images, GIFs and a video card) He also wants them to cut straight in and out on their word (no rise, no fade).
+- **HDR look on muscle shots only [reel-27]:** CLAHE on L blended 65 %, unsharp mask (sigma 2.2, 1.7/-0.7) and +8 %
+  saturation makes muscle lines and veins pop on phone footage; he wanted it on the physique clips, the curl and the
+  shirt-on clip, nowhere else. Start it on the first shot of a run of muscle shots: starting one cut late made the
+  filter "too obvious". `hdr()` in `projects/reel-27/work/broll.py`.
+- **Music under a reaction part [reel-27]:** about 29 dB under the voices while Salman's clip and his reaction play
+  (13 dB under was "a bit too loud", 21 dB was "still loud": the viewer should focus on the clip; barely there), then the drop on the first B-roll cut
+  and about 13 dB under his voiceover (stem RMS while talking). `projects/reel-27/work/music.py`.
+- **Series label on every bulking reel [reel-27]:** he picked reel-25's paper band again from 5 mocked options (band,
+  top pill, lower-left tag, corner badge, vertical edge label), with SQUARE video corners under it this time. Apply it
+  as the last pass in the join (ffmpeg crop + pad + overlay, `projects/reel-27/work/band.py`) so beats never re-render
+  for it, and move low captions up 200 px in content coordinates so they stay where he approved them on screen.
+- **Final delivery default [reel-27]:** he expects the crf he chose before without being asked again: crf 26, preset
+  slow, keyframe every second (109.5 s 1080x1920 = 49.75 MiB, 2 parts). Master crf 16 from the beat files.
+- **[r25] The hook starts on his first word, zero lead-in.** "Slight breathing space is risky since its the hook." Measure the voice envelope in 10 ms steps and start the reel 1 frame before the first word's onset (reel-25: onset 0.86 s, cut 25 frames). Music can already be running under it. Check this before the first stills, not at the end.
+- **[r25] Contrast labels in a hook show from frame 1, not when he says them.** "I want this to appear from the start, not just when I'm saying it, so that the viewer can see the contrast from the start." He marked the exact spots on a screenshot (left of the certificate, left of his head). A label moves with what it belongs to (the degree card rides up with its panel, the body card follows his head when his clip goes full screen). `stack_label()` in `projects/reel-25/hooks/hook1.py`.
+- **[r25] Series identity: a slim top band on the whole reel.** He wanted the series name and day fixed on screen. I showed mock-ups (full frame vs slim band) and renders of both; he picked the slim 200 px band ("BULKING SERIES" left, red "DAY 62" chip right). In the series intro line he also wants the red stacked card ("DAY" small over a big "62", the style of the hook's labels), popping in on the first word of "This is bulking...", above the title. A plain pill there was rejected. Code: `projects/reel-25/work/band.py`, the card in `series_title()` of `projects/reel-25/work/body_scene.py`.
+- **[r25] Kallaway graphics without hiding his footage: push, don't overlay.** He tried an overlay with him cut out on top, then chose a split where the graphic panel slides in from the top and pushes the footage down ("kind of like split screen"), with no wasted padding in the panel (panel 470 to 515 px of 1920). `frame()` in `projects/reel-25/work/body_scene.py`.
+- **[r25] He doesn't want Scrapeatlas used** ("dont use scrapeatlas"). For Pinterest or other references, ask him for links or uploads instead.
+
+- **He declined the After Effects project for a short gym clip (reel-28):** "I don't want AE project". The
+  AE handover rule is an offer, not a default: ask in one line at the end and build only on a yes. [r28]
+- **Quick one-off jobs (transcribe a clip, add captions, render for IG) don't need the project ceremony first:** he
+  interrupted the reel-name claim during a caption job. Do the job in the scratchpad, and claim a `reel-NN` folder
+  only once something needs the repo (a timeline page, a multi-step edit). [r28]
+- **Book-font captions he picked (Day 63, reel-28 session):** yellow #FFD23F, EB Garamond 600 at 66 px with a soft
+  shadow, centred low in the frame (top about 1290 px). Showing three font samples first got a one-letter answer. [r28]
+- **Show one still per option, then build exactly his pick [reel-29].** "Just show me stills of each option. Just one still for each option." He chose option 2 of the whisper meme and then added his own idea (speech bubble on the guy, arrows labelled You and Me) after "First tell me if you understand what I mean": restate the idea in a few lines, wait for yes, then make one still.
+- **"Rough thingy" means literally that [reel-29].** For the confident-guy meme "on my face" he wanted the clip as a plain rectangle over his face in the comp, nothing inside the circle, no mask, no face swap. When a note could mean an AI effect or a plain overlay, offer the plain one first.
+- **Bulking series day reels get the series band: ask at the brief [reel-29].** He remembered "bulking series day 74 in the top" only after the final. Given the reel-25 band pushed down (cuts the bottom 200 px, here the bottom of his circle) vs shrunk to fit, he picked the push-down again: the series looks the same every day. Ask "series band, which day?" in the first message for any gym or diet reel.
+- **Taste notes from reel-29:** recipe cards without credit lines ("not required"); reaction assets raw and unstyled; captions big and central; music clearly audible on a hard beat; voice still clearly on top.
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
@@ -549,6 +620,12 @@ Other docs and when to read them: `docs/README.md`.
   and pick by index (`fps=25,trim=start_frame=25:end_frame=25+n,setpts=N/25/TB`), and split a piece that crosses a
   camera change into two inputs instead of `split` + `concat` in one graph. `projects/reel-24/work/make_cut.py`. [r24]
 
+- **Syncing a reaction to the clip he watched [reel-27]:** his phone mic picks up the other video faintly. Correlate
+  the 300-3000 Hz log envelope of each reaction clip against the clip's audio over lags in 10 ms steps (r 0.66-0.79);
+  confirm with matching word times from a forced-Hindi Scribe pass on the bleed. His split clips turned out to be one
+  continuous recording (react1 ends at 2.66 s of the clip, react2 starts there). Code: `timeline()` and notes in
+  `projects/reel-27/RENDER.md`.
+
 ## 4. Cut-outs (mattes)
 - **No single model does it all.** Compare on the actual image before committing: [r03]
   - MediaPipe selfie_multiclass: good person region, rough edges, lumpy heads. Class 1 = hair (useful), 0 = background.
@@ -600,8 +677,43 @@ Other docs and when to read them: `docs/README.md`.
   **A hand that enters from the edge of his camera frame looks like "somebody else's palm stuck on my head"** when the
   arm ends inside the canvas: place his frame so that edge lands off-screen. Code: `projects/reel-23/work/bubble.py`.
   rembg at half resolution plus 2 parallel workers (`work/matte_worker.py`) took the hook from ~17 to ~7 min.
+- **Screenshot on screen + circle pop: bottom centre beats the corner [reel-29]:** with a Reddit post in a card on top,
+  he asked for the circle in the bottom centre (a bottom-left circle left a dead grey area on the right). Centred, his
+  frame's edge lands inside the canvas, so limit the breakout to a column around the head
+  (`free = (y < CY) & |x - head_x| < 215`), or a shoulder pokes out of the circle and ends in a hard line.
+  Post card camera + marker highlights timed to his words: `projects/reel-29/scene.py`.
+- **Head pop over a dark brick wall: rembg alone looks pasted on [reel-29].** He said "my head popping out of the
+  circle is not looking proper": half-res u2net gave blobby hair with flat tops and notches, and lost the back of his
+  head when he tilted it (dark hair on dark brick). Fix: max(rembg, MediaPipe person confidence), guided filter on the
+  frame (`cv2.ximgproc.guidedFilter(img, comb, 8, 8e-4)`, keeps the real curls), never grow more than ~6 px past
+  `comb > 0.5`, biggest piece only, 9 px opening for brick specks. `matte2()` in `projects/reel-29/scene.py`.
+  Check head crops at full size across 6 to 8 moments before sending stills.
 
 ## 5. Effects that worked (copy the code from the project, never import across projects)
+
+- **Poster "behind" him and the machine (reel-28, 2026-12-16):** a graphic placed on the wall behind him needs
+  two front mattes. (1) Him: MediaPipe selfie_multiclass alone dropped his forearm at the bottom of every rep
+  (thin, moving, low model resolution); he caught it on the timeline ("my left forearm is not looking proper").
+  Union it with rembg u2net_human_seg run on a crop around the graphic (700x700, about 0.3 s a frame, 3 workers in
+  parallel): that keeps the whole arm and hand. isnet-general-use broke the arm up. (2) Machine parts in front: a
+  belt-squat handle is part of the lever and MOVES (rest pose, then about 115 px right and 65 px up once loaded),
+  so trace each pose as a thick spline and track the lift and rack frames by template matching. Phone shake was
+  only about 4 px. Move the graphic so a machine part clearly crosses it, or the overlap reads as a clipped corner.
+  Code: `projects/reel-28/work/build/` (comp.py, handle2.py, track.py).
+  The union is `max(MediaPipe, u2net crop mask, handle mask)` in `comp.py`; u2net runs once per frame in
+  `u2run.py` (1200 frames, 3 workers). Check stills every 0.3 s across each whole rep, not only at his note
+  times: they were "not very accurate" and the problem was on every rep. [r28]
+- **Gym clip to music (reel-28):** find the BPM and drop, cut on bar lines, and put the drop on the frame the first
+  rep starts going down; an intro line in the song ("Domain expansion") lands on the setup. `work/build/build.py`.
+  No librosa here: numpy/scipy onset envelope gave 96 BPM, grid phase 0.055 s and the drop at 40.055 s; running
+  Scribe on the song's intro found the spoken lines and their times. Start the song 10 s before the drop so the
+  drop lands at edit 10.00 s, then verify the drop offset in the draft (0 ms). [r28]
+- **Gym progress reel structure he asked for (reel-28):** about 1.5 s of just the loaded machine, then he walks in,
+  does every rep, walks away. Shorten the long wait before the first rep by cutting it out, not by speeding it up.
+  Progress panel: the reference image as a panel with "Day N of Bulk / exercise / weight x reps" and last time's
+  number in parentheses underneath ("(Day 63: 260kg x 5)"). Keep that bracket line at about 90 % of the main size:
+  smaller read as "too small". Text: Saira Extra Condensed 500, white with a 7 px red stroke (#E0161B,
+  paint-order stroke fill), `work/build/ov_final.mjs`. [r28]
 All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Deterministic (seeded) so re-renders match.
 - Light-snap silhouette from one photo: normal for a beat, flash to blown-out white with rays, body to black, one
   flicker, cool to blue. `back_layers`, `sil_frame`, `b_snap`. [r03]
@@ -752,6 +864,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   content (not just black + red, which is type) and few dark pixels or real colour. His old keyed cut-out gets a
   MediaPipe matte, eroded 2 px to drop the dark fringe; white caption words on his hair stay type.
   Code: `projects/reel-23/work/recolor.py`. He allows rebuilding an element when editing it directly looks bad.
+- **Reaction memes and GIFs go on the plain video, raw [reel-29].** For a quick reaction asset (anime facepalm, a cooking GIF) he said: no cut-out, no circle, no rounded corners, "use them as it is", for "a natural raw feeling and not an overly edited feeling". Lay the asset straight on the normal talking-head frame in empty space clear of the face (top right there), hard cut in and out, GIFs at their own frame rate, looped. Crop off other sites' watermarks. `projects/reel-29/reactions.py`.
+- **Recipe / screenshot cards with Codex dish photos [reel-29].** One card per recipe (1000x1020: Codex photoreal dish photo 1536x1024 cropped to 440 px, title, macro chips with the protein chip in the accent colour, Ingredients and Method columns in Inter Medium 25), switched on each spoken "this" with a 0.38 s slide (new card in from the right, old one out left), him in the circle below. Condense each recipe to 6 ingredients and 5 steps so it reads in a screenshot. Codex photos bring Instagram's "AI info" label (he was told, kept them). `projects/reel-29/recipes.py`.
+- **Meme labels on a still: bubble and arrows [reel-29].** Speech bubble drawn as one shape (body plus tail, no seam) that grows from the tail tip (scale 0.55 to 1 with a fade), arrows that draw along a curve, white pill labels "You" and "Me". Use screen coordinates, not card coordinates. `projects/reel-29/meme.py`.
+- **A meme clip over his face, rough [reel-29].** 340x434 rectangle centred on the head-pop position (top at y 1150, covers his hair), the clip's best 1.5 s (hands on head, grin) for the line, hard cut in and out. `conf_overlay()` in `projects/reel-29/reactions.py`.
 
 ## 6. Text and captions
 - **Captions must appear exactly as each word is spoken (reel-18 v4).** Hand-set item times and Whisper times
@@ -822,6 +938,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   more, about x 130-950, y 230-1690). v1 and v2 lost the title on the grid. Keep all cover text inside about
   x 190-890, y 400-1380, leave the top right clear for the play icon, and send a grid-tile crop preview with every
   cover. Look and code: `projects/thumb-bulking-day60/thumb.html` (reel-22 light-tone type, `render.cjs`).
+- **Captions in the centre of the screen [reel-29].** Low captions (y 1640, then 1548) got "too much in the bottom" twice; a per-scene layout that dodged elements was overruled with "keep all the captions in the center". Default: y 960, big (78 px Inter Bold), white with a soft shadow; over text (recipe cards, a post paragraph) dark text on a white pill. Ask only if the centre would hide his face. `projects/reel-29/captions.py`.
+- **Screenshot content stays clear of captions [reel-29].** Over recipe cards he wanted captions on the card's bottom border (y 1118, 60 px, white pill, between the last recipe line and his hair), "so that the viewer can at least screenshot the recipe".
+- **Hinglish captions, chunking that never makes one-word lines [reel-29].** Roman script from a hand TR table (Scribe gives Devanagari). Split each sentence (punctuation or a 0.28 s pause) into the fewest lines of at most 4 words that fit the width, then the most even widths (small DP in `split()`); the first greedy split gave "I" / "think" / "my" one word at a time. Each word slides in 26 px from the right with an eased 0.18 s fade, drawn at sub-pixel positions. Over text use dark text on a white pill (a halo alone was not enough). `projects/reel-29/captions.py`.
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
@@ -981,6 +1100,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 
 - **Captions and labels must never sit on his arms or physique (reel-25).** In a split, captions on the divider were fine, but when the bottom clip went full screen they stayed at mid-height and covered his biceps, and a label covered his hands. He caught it at once ("You literally hid my biceps"). When a layout changes, move captions and labels with it: below the hands or above the head. Check every still for text over arms, chest or abs, not just the face. Code: `projects/reel-25/hooks/hook1.py` (CAP_LOW).
 - **In a split screen his half must show his arms, not just his face (reel-25).** A 50/50 split cropped him to face and shoulders; he asked to be "more visible, especially my vascular biceps". Give him about two thirds (graphic on top at 620 px of 1920) and crop from the hair down past the forearms. `MID` in `projects/reel-25/hooks/hook1.py`.
+- **[r25] Fit his chosen song to the edit by its drops.** Measure the bass envelope (scipy; librosa isn't installed): GRAILED is about 137 BPM, intro 0 to 7.07 s, drop at 7.07, bass-out break 49.5 to 52.16, drop 2 at 52.16. Put drop 1 on the biggest scene cut (the vest flex at 7.8 s), stretch the break by whole beats (repeat a 2-beat slice that ends on the drop's grid) so drop 2 lands on a section start (the "One small step a week" scene), and snap every body cut to the beat grid (no cut moved more than half a beat). Verify each drop and cut frame by frame. Code: `projects/reel-25/work/music_v8.py`, `projects/reel-25/work/retime_beats.py`.
+- **Land the song's drop on the biggest cut by offsetting its start [reel-29].** Find the drop to 10 ms in the low band (here the 808 at 19.46 s, with a pickup hit at 19.34), start the song at drop minus cut time (0.61 s) so it lands on the cut out of the post (edit 18.85) and the music still plays from 0:00. His trap track at 13 dB under the voice was "very feeble"; 7 dB under was the fix (reel-25 was 13 dB on a different song: measure, and lean louder for hard beats). `projects/reel-29/work/mix.py`.
+- **Voice up after a music boost [reel-29].** After raising the music to 7 dB under the voice he asked "increase my voice volume" on the final: +4 dB (11 dB over the music) with the music and master gain untouched. A plain +4 dB pushed peaks 3 dB over the ceiling; compress the voice stem alone (ratio 3) and match its average, then alimiter with `latency=1` (without it the limiter shifts audio 3 ms). Measure limiter work on aligned signals (unaligned it falsely showed 25 %). So the balance he ends on for a hard beat: music about 11 dB under the voice. `projects/reel-29/work/mix.py`.
 
 ## 8. Workflow and process
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
@@ -1321,6 +1443,17 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   `-force_key_frames 29` did not make the segment muxer split at 29 s (it split at the next keyframe, 37.3 s); read the
   real part length with ffprobe and cut the WAV from that. Compare parts with DECODED framemd5: `-c copy` framemd5
   hashes differ after segmenting even when every frame is identical.
+- **[r25] Sizes for an 85 s 1080x1920 reel with grain:** crf 18 = 142 MB (5 parts), crf 22 = 84 MB (3 parts), crf 26 = 49 MB (2 parts). He asked "26 would still look good?"; I explained that Instagram re-encodes to about crf 26 anyway and showed a full-size crop at all three; he chose crf 26 in 2 parts. Split at 43 s, audio muxed per part from the mix WAV, checked with decoded framemd5 (a `-c copy` framemd5 differs after concat because of the bitstream format, so compare decoded frames).
+- **[r25] A late note that falls inside one delivered part: re-render and resend only that part.** Render the changed body range, splice it, run the band pass for that part only, then compare decoded frames with the old part so only the noted range changed (reel-25: only 0:11.3 to 0:14.7 differed).
+
+- **IG render of a phone clip (Day 63, 1154 frames, ~38 s):** crf 17 came out 62 MB, over the 30 MiB send limit.
+  Two-pass about 5.8 Mbps from the source with the original audio copied landed at 27.8 MB, no visible loss.
+  reel-28 (40 s, 1080x1920, music): two-pass 5500k, preset slow, bt709 + AAC 256k = 27.5 MiB. [r28]
+- **Fonts in this container:** github raw and fonts.gstatic downloads failed; `npm pack @fontsource/<font>` gives
+  the woff2 files. Node scripts load Playwright with `createRequire` from `$(npm root -g)`, and pages that use
+  local fonts must be written to an html file and opened with `goto` (setContent with file:// URLs loads nothing). [r28]
+- **Render times on reel-29 (48.9 s, 1467 frames, 4 workers):** full low-res draft about 9 to 10 min, a 7 s range 2 to 3 min, full 1080x1920 frames about 13 min (graphics frames are the slow ones, so progress looks fast then slows), CRF 14 master plus CRF 26 slow about 2 min. The series band as a last pass straight from the master to CRF 26: 1.3 min. Final 14.2 MiB, one file.
+- **His delivery setting is already in this file: look it up, don't ask [reel-29].** He half-remembered "26 something" from another session; the reel-27 entry had it (CRF 26, preset slow, keyframe every second). Swap the audio in fresh from the mix WAV with `-c:v copy` instead of re-encoding it twice.
 
 ## 10. Mistakes made (so they never repeat)
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]
@@ -1469,3 +1602,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Exercise clips show at least one full rep** (reel-25, 2026-12-05): he called a pec deck clip that cut from squeeze to stretch "abrupt". Pick the window from a 6 fps strip of the raw clip so it runs stretch -> squeeze -> stretch (his fly reps take about 2.1 s). If the slot is shorter than one rep, ask to lengthen it rather than cut mid-rep.
 - **Series band** (reel-25): slim 200 px paper band on top for the whole reel ("BULKING SERIES" left, red "DAY 62" chip right), applied as a last pass (`projects/reel-25/work/band.py`, `apply_band.py`). Place captions in content coordinates (screen = y + 200), so the old screen 1300 becomes content 1100. Drop any in-video day pill so it doesn't repeat.
 - **Music level with his own track** (reel-25, 2026-12-05): with a song he picks, he wants the music clearly audible, not buried. Voice about 13 dB over the music while he talks (not 18), about 5 dB more in the pauses. Instrumental versions of a song keep the same arrangement but can sit about 0.1 s later in the file: find the offset by cross-correlating the bass envelopes and move every edit point by it. Code: `projects/reel-25/work/music_v8.py`.
+- **[r25] Read his note against what's on screen before building.** "Day 62 to pop" meant the element in the series intro, not the band's chip; I started animating the band and he stopped me ("what I meant was the thing that comes on screen"). When a note could mean two elements, name both in one line and ask, or show a still of the one you picked first.
+- **[r25] Scripted find-and-replace edits can swallow code.** A replace on one line turned `STEP = 10; BOX = 48` into a comment, and another dropped `N = len(v)`. After any scripted edit, run the script or grep the changed lines before rendering.
+- **A lessons push to the default branch carried an unfinished video folder (reel-28):** the lessons commit was
+  pushed from the session branch, so the in-progress `projects/reel-28/` went to the default branch too. Always
+  cherry-pick only the shared-file commit onto `origin/<default>` in a temporary branch or worktree. [r28]
+- **Parallel render workers raced on a disk cache [reel-29].** After deleting the recipe card cache, four workers rebuilt it at once and one read a half-written PNG ("image file is truncated"); 54 frames were missing and the wait loop hung. Build any cache once before starting workers, and write cache files to a temp name then `os.replace`.
+- **A sed edit on a line holding two settings deleted one of them [reel-29]** (`UNDER = 13.0; GAP_UP = 4.0` became `UNDER = 7.0 ...`, then NameError). One setting per line, and edit with a Python replace plus `assert old in s`.

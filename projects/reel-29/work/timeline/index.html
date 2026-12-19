@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<title>reel-29 soya reply Timeline</title>
+<meta name="claude:search" content="A dark video editing timeline for one reel: a player on top and stacked tracks below for cuts, voice waveform and words. You play the rough cut, trim pieces, and pin notes at exact moments. Looks like a multitrack edit suite.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: editing-suite. Player + inspector on top (side by side when wide), transport bar, full-width multitrack
+   timeline below with sticky track labels. Deliberately dark only, like every edit suite. */
+:root {
+  --bg: #121418; --panel: #1a1d23; --panel2: #20242b; --line: #2b3039; --fg: #e9ebef; --muted: #959cab;
+  --cut: #2f6f7d; --cut-hi: #58b6c8; --voice: #7d93c4; --word: #3a4150; --gfx: #4f8a5b; --sfx: #b98a4c;
+  --music: #8070ad; --note: #e0b84f; --head: #ff5a52; --changed: #e09a3e; --ok: #5bb37a;
+  --ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --labw: 76px;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--ui); font-size: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 28px; }
+button { font: inherit; color: inherit; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 11px; cursor: pointer; touch-action: manipulation; }
+button:hover { border-color: #3d4452; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--cut-hi); outline-offset: 1px; }
+button.primary { background: var(--cut); border-color: var(--cut); color: #fff; font-weight: 600; }
+button.warn { color: #ffb1ac; }
+button:disabled { opacity: .45; cursor: default; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.title { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.title h1 { font-size: 18px; margin: 0; font-weight: 700; letter-spacing: .01em; }
+.chip { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; }
+.modes { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; }
+.modes button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; color: var(--muted); }
+.modes button[aria-selected="true"] { background: var(--panel2); color: var(--fg); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+.stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; }
+.frame { position: relative; height: min(58vh, 620px); aspect-ratio: 9 / 16; max-width: 100%; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; visibility: hidden; }
+.frame video.on { visibility: visible; }
+.frame .empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 20px; font-size: 13px; }
+.side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+.banner { border-color: #5a4320; background: #241d12; color: #f0d2a2; font-size: 13px; line-height: 1.45; }
+.quote { font-size: 15px; line-height: 1.45; margin: 0 0 10px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; margin-bottom: 12px; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; font-family: var(--mono); font-size: 12.5px; }
+.nudge { display: grid; grid-template-columns: 64px repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; margin-bottom: 6px; }
+.nudge span { color: var(--muted); font-size: 12px; }
+.nudge button { padding: 7px 0; font-family: var(--mono); font-size: 12px; }
+.row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.hint { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin: 0; }
+.changed { color: var(--changed); font-weight: 600; }
+.chlist { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.chlist li { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.chlist li span { min-width: 0; }
+.chlist button { padding: 3px 8px; font-size: 12px; }
+textarea { width: 100%; min-height: 70px; resize: vertical; background: var(--panel2); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; box-sizing: border-box; }
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 8px; }
+.transport .tc { font-family: var(--mono); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 9.5ch; }
+.transport .len { font-family: var(--mono); color: var(--muted); font-size: 12.5px; }
+.transport .grow { flex: 1; }
+#play { min-width: 74px; font-weight: 600; }
+.tl { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+#scroller { overflow-x: auto; overflow-y: hidden; position: relative; -webkit-overflow-scrolling: touch; }
+#inner { position: relative; }
+.trow { position: relative; border-bottom: 1px solid var(--line); }
+.trow:last-child { border-bottom: 0; }
+.tlabel { position: sticky; left: 0; z-index: 4; width: var(--labw); height: 100%; box-sizing: border-box; background: var(--panel);
+  border-right: 1px solid var(--line); font-size: 11px; font-weight: 600; color: var(--muted); padding: 0 8px;
+  display: flex; align-items: center; text-transform: uppercase; letter-spacing: .06em; }
+.lane { position: absolute; top: 0; bottom: 0; left: var(--labw); right: 0; }
+.ruler .tick { position: absolute; top: 0; bottom: 0; border-left: 1px solid #333945; }
+.ruler .tick b { position: absolute; top: 4px; left: 4px; font: 500 10.5px var(--mono); color: var(--muted); white-space: nowrap; }
+.ruler .tick.minor { top: 60%; border-color: #2a2f38; }
+.blk { position: absolute; top: 5px; bottom: 5px; border-radius: 6px; overflow: hidden; box-sizing: border-box; cursor: pointer;
+  font-size: 11.5px; line-height: 1.25; padding: 4px 6px; white-space: nowrap; text-overflow: ellipsis; color: #f2f5f8; }
+.cut { background: var(--cut); border: 1px solid #3b8797; }
+.cut.alt { background: #296270; }
+.cut.mod { box-shadow: inset 0 -3px 0 var(--changed); }
+.cut.sel { background: #3a8a9b; border-color: var(--cut-hi); box-shadow: 0 0 0 2px var(--cut-hi); z-index: 2; padding-left: 18px; padding-right: 18px; }
+.cut .n { font: 700 10px var(--mono); opacity: .75; margin-right: 5px; }
+.hdl { position: absolute; top: 0; bottom: 0; width: 18px; z-index: 3; touch-action: none; cursor: ew-resize; display: grid; place-items: center; }
+.hdl::after { content: ""; width: 5px; height: 70%; border-radius: 3px; background: #fff; }
+.hdl.l { left: 0; } .hdl.r { right: 0; }
+.word { position: absolute; top: 4px; bottom: 4px; background: var(--word); border-radius: 4px; font-size: 10.5px; color: #cdd3dd; padding: 2px 3px; overflow: hidden; white-space: nowrap; box-sizing: border-box; }
+.item { background: var(--sfx); }
+.item.gfx { background: var(--gfx); } .item.music { background: var(--music); }
+.pin { position: absolute; top: 3px; bottom: 3px; width: 18px; margin-left: -9px; border-radius: 5px; background: var(--note); color: #241a00; font: 700 11px var(--ui); display: grid; place-items: center; cursor: pointer; }
+.pin.done { opacity: .45; }
+.none { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #5d6472; font-size: 11.5px; white-space: nowrap; }
+canvas.wave { position: absolute; top: 0; left: 0; pointer-events: none; }
+#playhead { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--head); z-index: 5; pointer-events: none; }
+#playhead::before { content: ""; position: absolute; top: 0; left: -5px; border: 6px solid transparent; border-top-color: var(--head); }
+.status { font-size: 12.5px; color: var(--muted); }
+.status.ok { color: var(--ok); }
+@media (max-width: 760px) {
+  body { display: flex; flex-direction: column; }
+  .stage { display: contents; }
+  .top { order: 0; } .viewer { order: 1; } .transport { order: 2; } .tl { order: 3; } .side { order: 4; margin-top: 14px; }
+  .viewer { display: flex; justify-content: center; }
+  .frame { height: min(46vh, 520px); }
+  :root { --labw: 62px; }
+  .tlabel { font-size: 9.5px; letter-spacing: .03em; padding: 0 6px; overflow: hidden; }
+  .transport .grow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<header class="top">
+  <div class="title"><h1 id="pname">Timeline</h1><span class="chip" id="pver"></span></div>
+  <div class="modes" role="tablist" aria-label="What plays">
+    <button id="mRender" role="tab" aria-selected="true">Last render</button>
+    <button id="mLive" role="tab" aria-selected="false">Live cut</button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="viewer">
+    <div class="frame" id="frame">
+      <video id="vr" playsinline preload="auto"></video>
+      <video id="va" playsinline preload="auto"></video>
+      <video id="vb" playsinline preload="auto"></video>
+      <div class="empty" id="nomedia" hidden></div>
+    </div>
+  </div>
+  <aside class="side">
+    <div class="card banner" id="banner" hidden></div>
+    <div class="card" id="inspector"></div>
+    <div class="card" id="changes"></div>
+  </aside>
+</main>
+
+<div class="transport">
+  <button id="play" aria-label="Play">Play</button>
+  <button id="back" aria-label="Back one frame">-1f</button>
+  <button id="fwd" aria-label="Forward one frame">+1f</button>
+  <span class="tc" id="tc">0:00.00</span><span class="len" id="len"></span>
+  <span class="grow"></span>
+  <button id="zout" aria-label="Zoom out">-</button>
+  <button id="zin" aria-label="Zoom in">+</button>
+  <button id="addnote">Add note here</button>
+  <span class="status" id="savebar"></span>
+</div>
+
+<section class="tl" aria-label="Timeline">
+  <div id="scroller"><div id="inner"><div id="playhead"></div></div></div>
+</section>
+
+<script type="application/json" id="tl-data">{"project":"reel-29 soya reply","version":"final-voice-up","fps":30,"size":[1080,1920],"sources":{"length":120.62,"parts":[{"label":"Part 1","file":"take1.mp4","start":0.0,"end":120.62}]},"segments":[{"id":"c01","src_in":3.4,"src_out":22.2667,"speed":1.25,"text":"r/fitnessindia पे मैंने एक post देखा that says, \"Only vegetarian gym bros can understand the pain.\" And यहाँ पे इसने bread के अंदर boiled soya chunks डाला है और वो ऐसे ही खा रहा है। Because he says, \"Being a vegetarian, you don't have many options to meet your protein goals.\""},{"id":"c02","src_in":23.1333,"src_out":23.8,"speed":1.25,"text":"So,"},{"id":"c03","src_in":24.6333,"src_out":26.3333,"speed":1.25,"text":"some of you vegetarian guys,"},{"id":"c04","src_in":28.2,"src_out":30.5333,"speed":1.25,"text":"I feel bad for you and I feel bad for this guy."},{"id":"c05","src_in":30.9667,"src_out":35.5667,"speed":1.25,"text":"But reality ये है कि you don't have to eat such boring bland meals."},{"id":"c06","src_in":39.9667,"src_out":47.8333,"speed":1.25,"text":"Soya is an amazing source of protein, but issue है कि taste कुछ खास नहीं है। But all you need is some cooking skills."},{"id":"c07","src_in":65.7333,"src_out":74.7333,"speed":1.25,"text":"You can follow this tasty recipe, this, this, or even this. Screenshot कर लो, try कर लो।"},{"id":"c08","src_in":75.6333,"src_out":83.7333,"speed":1.25,"text":"मैं खुद बहुत साल soya chunks खाकर ही मेरा protein intake fulfill किया है। And as you can see, I think my transformation is quite good."},{"id":"c09","src_in":103.0667,"src_out":109.0667,"speed":1.25,"text":"अगर कोई तुम्हें बोलता है कि तुम्हें एक अच्छा physique बनाने के लिए एक boring bland lifestyle follow करना पड़ेगा, don't listen to them."},{"id":"c10","src_in":109.8,"src_out":111.8,"speed":1.25,"text":"And yes, don't eat this."}],"words":[{"w":"r/fitnessindia","s":3.78,"e":4.88},{"w":"पे","s":4.98,"e":5.18},{"w":"मैंने","s":5.32,"e":5.46},{"w":"एक","s":5.5,"e":5.66},{"w":"post","s":5.7,"e":5.92},{"w":"देखा","s":6.0,"e":6.28},{"w":"that","s":6.5,"e":6.66},{"w":"says,","s":6.74,"e":7.04},{"w":"\"Only","s":7.36,"e":7.68},{"w":"vegetarian","s":7.74,"e":8.3},{"w":"gym","s":8.36,"e":8.52},{"w":"bros","s":8.56,"e":8.88},{"w":"can","s":8.98,"e":9.16},{"w":"understand","s":9.2,"e":9.68},{"w":"the","s":9.72,"e":9.78},{"w":"pain.\"","s":9.88,"e":10.14},{"w":"And","s":11.0,"e":11.24},{"w":"यहाँ","s":11.32,"e":11.52},{"w":"पे","s":11.58,"e":11.68},{"w":"इसने","s":11.74,"e":12.18},{"w":"bread","s":12.82,"e":13.06},{"w":"के","s":13.14,"e":13.2},{"w":"अंदर","s":13.24,"e":13.54},{"w":"boiled","s":13.74,"e":14.08},{"w":"soya","s":14.28,"e":14.54},{"w":"chunks","s":14.6,"e":14.82},{"w":"डाला","s":14.88,"e":15.08},{"w":"है","s":15.1,"e":15.24},{"w":"और","s":16.0,"e":16.059},{"w":"वो","s":16.079,"e":16.14},{"w":"ऐसे","s":16.2,"e":16.36},{"w":"ही","s":16.379,"e":16.42},{"w":"खा","s":16.48,"e":16.58},{"w":"रहा","s":16.64,"e":16.7},{"w":"है।","s":16.72,"e":17.1},{"w":"Because","s":17.14,"e":17.4},{"w":"he","s":17.42,"e":17.52},{"w":"says,","s":17.6,"e":17.92},{"w":"\"Being","s":18.18,"e":18.4},{"w":"a","s":18.44,"e":18.48},{"w":"vegetarian,","s":18.52,"e":19.02},{"w":"you","s":19.1,"e":19.2},{"w":"don't","s":19.26,"e":19.44},{"w":"have","s":19.48,"e":19.66},{"w":"many","s":19.72,"e":19.88},{"w":"options","s":19.94,"e":20.34},{"w":"to","s":20.92,"e":21.0},{"w":"meet","s":21.04,"e":21.24},{"w":"your","s":21.28,"e":21.36},{"w":"protein","s":21.42,"e":21.76},{"w":"goals.\"","s":21.82,"e":22.1},{"w":"So,","s":23.36,"e":23.6},{"w":"some","s":24.82,"e":24.96},{"w":"of","s":25.02,"e":25.1},{"w":"you","s":25.14,"e":25.18},{"w":"vegetarian","s":25.22,"e":25.7},{"w":"guys,","s":25.78,"e":26.14},{"w":"you","s":26.8,"e":26.88},{"w":"guys","s":26.92,"e":27.12},{"w":"are","s":27.16,"e":27.24},{"w":"insufferable.","s":27.3,"e":27.96},{"w":"I","s":28.38,"e":28.44},{"w":"feel","s":28.5,"e":28.64},{"w":"bad","s":28.7,"e":28.88},{"w":"for","s":28.94,"e":29.02},{"w":"you","s":29.06,"e":29.16},{"w":"and","s":29.24,"e":29.34},{"w":"I","s":29.4,"e":29.44},{"w":"feel","s":29.5,"e":29.62},{"w":"bad","s":29.68,"e":29.84},{"w":"for","s":29.88,"e":29.98},{"w":"this","s":30.02,"e":30.16},{"w":"guy.","s":30.22,"e":30.42},{"w":"But","s":31.12,"e":31.24},{"w":"reality","s":31.28,"e":31.74},{"w":"ये","s":31.8,"e":31.92},{"w":"है","s":31.96,"e":32.08},{"w":"कि","s":32.159,"e":32.299},{"w":"you","s":32.82,"e":32.88},{"w":"don't","s":32.92,"e":33.06},{"w":"have","s":33.1,"e":33.24},{"w":"to","s":33.28,"e":33.4},{"w":"eat","s":33.46,"e":33.68},{"w":"such","s":33.84,"e":34.12},{"w":"boring","s":34.24,"e":34.6},{"w":"bland","s":34.66,"e":34.94},{"w":"meals.","s":35.0,"e":35.44},{"w":"All","s":36.44,"e":36.54},{"w":"you","s":36.58,"e":36.66},{"w":"need","s":36.72,"e":36.98},{"w":"is","s":37.04,"e":37.2},{"w":"some","s":37.28,"e":37.48},{"w":"cooking","s":37.56,"e":37.84},{"w":"skills.","s":37.92,"e":38.34},{"w":"Soya","s":40.36,"e":40.6},{"w":"is","s":40.64,"e":40.74},{"w":"an","s":40.76,"e":40.84},{"w":"amazing","s":40.88,"e":41.26},{"w":"source","s":41.32,"e":41.5},{"w":"of","s":41.54,"e":41.62},{"w":"protein,","s":41.68,"e":42.02},{"w":"but","s":42.48,"e":42.64},{"w":"issue","s":42.74,"e":42.96},{"w":"है","s":43.0,"e":43.16},{"w":"कि","s":43.24,"e":43.4},{"w":"taste","s":43.9,"e":44.18},{"w":"कुछ","s":44.22,"e":44.38},{"w":"खास","s":44.42,"e":44.66},{"w":"नहीं","s":44.72,"e":44.82},{"w":"है।","s":44.84,"e":45.64},{"w":"But","s":45.66,"e":45.82},{"w":"all","s":45.9,"e":46.0},{"w":"you","s":46.04,"e":46.12},{"w":"need","s":46.18,"e":46.34},{"w":"is","s":46.5,"e":46.68},{"w":"some","s":46.76,"e":46.94},{"w":"cooking","s":47.0,"e":47.24},{"w":"skills.","s":47.32,"e":47.7},{"w":"So,","s":50.78,"e":50.84},{"w":"you","s":50.92,"e":51.0},{"w":"can","s":51.02,"e":51.18},{"w":"follow","s":51.24,"e":51.5},{"w":"this","s":51.62,"e":51.76},{"w":"recipe,","s":51.82,"e":52.22},{"w":"this","s":53.18,"e":53.32},{"w":"tasty","s":53.38,"e":53.66},{"w":"recipe.","s":53.7,"e":54.08},{"w":"You","s":56.72,"e":56.8},{"w":"can","s":56.84,"e":56.98},{"w":"follow","s":57.04,"e":57.3},{"w":"this","s":57.38,"e":57.52},{"w":"tasty","s":57.58,"e":57.84},{"w":"recipe","s":57.9,"e":58.26},{"w":"or","s":59.08,"e":59.22},{"w":"this,","s":59.3,"e":59.56},{"w":"or","s":60.56,"e":60.68},{"w":"this,","s":60.78,"e":61.04},{"w":"or","s":61.28,"e":61.4},{"w":"even","s":61.48,"e":61.74},{"w":"this.","s":61.82,"e":62.1},{"w":"You","s":65.9,"e":65.98},{"w":"can","s":66.02,"e":66.18},{"w":"follow","s":66.24,"e":66.54},{"w":"this","s":66.68,"e":66.82},{"w":"tasty","s":66.86,"e":67.14},{"w":"recipe,","s":67.2,"e":67.58},{"w":"this,","s":68.62,"e":68.9},{"w":"this,","s":70.2,"e":70.5},{"w":"or","s":71.4,"e":71.54},{"w":"even","s":71.64,"e":71.96},{"w":"this.","s":72.22,"e":72.52},{"w":"Screenshot","s":73.18,"e":73.62},{"w":"कर","s":73.68,"e":73.8},{"w":"लो,","s":73.86,"e":73.94},{"w":"try","s":74.02,"e":74.18},{"w":"कर","s":74.24,"e":74.36},{"w":"लो।","s":74.4,"e":74.64},{"w":"मैं","s":75.78,"e":75.92},{"w":"खुद","s":75.98,"e":76.18},{"w":"बहुत","s":76.22,"e":76.44},{"w":"साल","s":76.5,"e":76.7},{"w":"soya","s":76.76,"e":76.98},{"w":"chunks","s":77.04,"e":77.38},{"w":"खाकर","s":77.52,"e":77.72},{"w":"ही","s":77.74,"e":77.88},{"w":"मेरा","s":77.94,"e":78.12},{"w":"protein","s":78.14,"e":78.44},{"w":"intake","s":78.48,"e":78.72},{"w":"fulfill","s":78.76,"e":79.08},{"w":"किया","s":79.16,"e":79.26},{"w":"है।","s":79.3,"e":79.82},{"w":"And","s":79.86,"e":79.98},{"w":"as","s":80.02,"e":80.14},{"w":"you","s":80.16,"e":80.22},{"w":"can","s":80.26,"e":80.42},{"w":"see,","s":80.52,"e":80.7},{"w":"I","s":81.8,"e":81.86},{"w":"think","s":81.94,"e":82.22},{"w":"my","s":82.26,"e":82.38},{"w":"transformation","s":82.42,"e":83.0},{"w":"is","s":83.04,"e":83.14},{"w":"quite","s":83.18,"e":83.36},{"w":"good.","s":83.4,"e":83.64},{"w":"ये","s":85.94,"e":86.02},{"w":"जो","s":86.06,"e":86.16},{"w":"notion","s":86.2,"e":86.56},{"w":"है","s":86.62,"e":86.76},{"w":"कि","s":86.9,"e":87.0},{"w":"तुम्हें","s":87.06,"e":87.38},{"w":"एक","s":87.68,"e":87.8},{"w":"boring","s":87.84,"e":88.22},{"w":"bland","s":88.38,"e":88.64},{"w":"lifestyle","s":88.68,"e":89.06},{"w":"follow","s":89.12,"e":89.36},{"w":"करना--","s":89.4,"e":89.62},{"w":"ये","s":90.3,"e":90.4},{"w":"जो","s":90.44,"e":90.52},{"w":"notion","s":90.56,"e":90.86},{"w":"है","s":90.92,"e":91.02},{"w":"कि","s":91.08,"e":91.14},{"w":"तुम्हें","s":91.18,"e":91.32},{"w":"एक","s":91.36,"e":91.48},{"w":"boring","s":91.52,"e":91.84},{"w":"bland","s":91.9,"e":92.18},{"w":"lifestyle","s":92.24,"e":92.7},{"w":"follow","s":93.16,"e":93.36},{"w":"करना","s":93.42,"e":93.66},{"w":"पड़ेगा","s":93.7,"e":94.04},{"w":"to","s":94.1,"e":94.18},{"w":"meet","s":94.22,"e":94.38},{"w":"your","s":94.42,"e":94.5},{"w":"protein","s":94.54,"e":94.86},{"w":"goals.","s":94.92,"e":95.26},{"w":"अगर","s":96.8,"e":96.98},{"w":"तुम्हें","s":97.06,"e":97.24},{"w":"कोई","s":97.26,"e":97.4},{"w":"बोलता","s":97.44,"e":97.7},{"w":"है","s":97.72,"e":97.78},{"w":"कि","s":97.82,"e":97.9},{"w":"तुम्हें","s":97.94,"e":98.1},{"w":"अच्छा","s":98.14,"e":98.38},{"w":"physique","s":98.42,"e":98.68},{"w":"बनाने","s":98.72,"e":98.98},{"w":"के","s":99.0,"e":99.06},{"w":"लिए","s":99.08,"e":99.16},{"w":"एक","s":99.16,"e":99.24},{"w":"boring","s":99.26,"e":99.58},{"w":"bland","s":99.64,"e":99.84},{"w":"lifestyle","s":99.9,"e":100.26},{"w":"follow","s":100.3,"e":100.5},{"w":"करना","s":100.56,"e":100.78},{"w":"पड़ेगा,","s":100.82,"e":101.12},{"w":"don't","s":101.5,"e":101.66},{"w":"listen","s":101.7,"e":101.94},{"w":"to","s":102.04,"e":102.12},{"w":"them.","s":102.14,"e":102.26},{"w":"अगर","s":103.24,"e":103.4},{"w":"कोई","s":103.46,"e":103.58},{"w":"तुम्हें","s":103.62,"e":103.8},{"w":"बोलता","s":103.84,"e":104.12},{"w":"है","s":104.16,"e":104.26},{"w":"कि","s":104.3,"e":104.4},{"w":"तुम्हें","s":104.44,"e":104.62},{"w":"एक","s":104.64,"e":104.7},{"w":"अच्छा","s":104.76,"e":104.98},{"w":"physique","s":105.02,"e":105.32},{"w":"बनाने","s":105.34,"e":105.6},{"w":"के","s":105.64,"e":105.7},{"w":"लिए","s":105.74,"e":105.82},{"w":"एक","s":105.82,"e":105.9},{"w":"boring","s":105.96,"e":106.24},{"w":"bland","s":106.3,"e":106.52},{"w":"lifestyle","s":106.58,"e":106.92},{"w":"follow","s":106.98,"e":107.18},{"w":"करना","s":107.22,"e":107.44},{"w":"पड़ेगा,","s":107.48,"e":107.72},{"w":"don't","s":108.22,"e":108.38},{"w":"listen","s":108.42,"e":108.64},{"w":"to","s":108.68,"e":108.76},{"w":"them.","s":108.8,"e":108.96},{"w":"And","s":109.98,"e":110.1},{"w":"yes,","s":110.14,"e":110.38},{"w":"don't","s":111.1,"e":111.26},{"w":"eat","s":111.3,"e":111.44},{"w":"this.","s":111.48,"e":111.68}],"peaks":{"rate":100,"data":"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"},"tracks":[{"id":"graphics","label":"Graphics","items":[{"id":"g1","label":"Post: top + r/Fitness_India zoom","start":0.0,"end":2.6,"anchor":"edit","detail":"circle pop bottom centre"},{"id":"g2","label":"Post: title highlight","start":2.6,"end":6.1,"anchor":"edit","detail":"circle pop bottom centre"},{"id":"g3","label":"Post: photo, push into soya chunks","start":6.1,"end":11.0,"anchor":"edit","detail":"circle pop bottom centre"},{"id":"g4","label":"Post: caption highlight","start":11.0,"end":15.1,"anchor":"edit","detail":"circle pop bottom centre"},{"id":"g5","label":"Post: back to top, username on 'this guy'","start":15.1,"end":18.85,"anchor":"edit","detail":"circle pop bottom centre"},{"id":"x1","label":"Anime facepalm (raw overlay)","start":25.62,"end":27.05,"anchor":"edit","detail":"taste kuch khaas nahi hai, top right"},{"id":"x2","label":"Cooking GIF (raw overlay)","start":27.05,"end":28.83,"anchor":"edit","detail":"some cooking skills, top right"},{"id":"r1","label":"Recipe 1/4 Cheesy soya","start":28.83,"end":31.1,"anchor":"edit","detail":"recipe card, Codex dish photo, circle pop"},{"id":"r2","label":"Recipe 2/4 Lemon garlic soya","start":31.1,"end":32.36,"anchor":"edit","detail":"recipe card, Codex dish photo, circle pop"},{"id":"r3","label":"Recipe 3/4 Soya chukauni","start":32.36,"end":33.51,"anchor":"edit","detail":"recipe card, Codex dish photo, circle pop"},{"id":"r4","label":"Recipe 4/4 Soya tikki","start":33.51,"end":36.03,"anchor":"edit","detail":"recipe card, Codex dish photo, circle pop"},{"id":"g6","label":"Transformation: Before photo","start":36.03,"end":39.33,"anchor":"edit","detail":"circle pop bottom centre"},{"id":"g7","label":"Transformation: Now photo joins","start":39.33,"end":42.51,"anchor":"edit","detail":"circle pop bottom centre"},{"id":"x3","label":"Confident guy over his face","start":40.96,"end":42.51,"anchor":"edit","detail":"transformation is quite good"},{"id":"g8","label":"Meme: speech bubble + 'You' arrow","start":42.51,"end":46.59,"anchor":"edit","detail":"circle pop bottom centre"},{"id":"g9","label":"Meme: 'Me' arrow (don't listen)","start":46.59,"end":47.31,"anchor":"edit","detail":"circle pop bottom centre"},{"id":"g10","label":"Post: sandwich (don't eat this)","start":47.31,"end":48.9,"anchor":"edit","detail":"circle pop bottom centre"}]},{"id":"music","label":"Music","items":[{"id":"m1","label":"Bouncy trap: intro (from 0.61 s)","start":0.0,"end":18.85,"anchor":"edit","detail":"ducked 7 dB under voice"},{"id":"m2","label":"Drop on 'But reality'","start":18.85,"end":38.6,"anchor":"edit","detail":"808 drop lands on the cut"},{"id":"m3","label":"Breakdown + 1.2 s fade","start":38.6,"end":48.9,"anchor":"edit","detail":""}]}],"media":{"preview":"/_blob/e333c4dfda9e17f203046e2acfe06d76","proxy":"/_blob/dae14d85b04a4e7c428ab0b7b51bf65e"}}</script>
+<script>
+(() => {
+"use strict";
+const T = JSON.parse(document.getElementById("tl-data").textContent);
+const FPS = T.fps || 30, FR = 1 / FPS;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const snap = (t) => Math.round(t * FPS) / FPS;
+const tc = (t) => { const c = Math.round(Math.max(0, t) * 100), s = Math.floor(c / 100);   // m:ss.hh (hundredths, not frames)
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + "." + String(c % 100).padStart(2, "0"); };
+const sec = (t) => t.toFixed(2) + " s";
+const labw = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--labw")) || 76;
+
+/* ---------- state ---------- */
+const S = { mode: "render", t: 0, playing: false, pps: 46, sel: null, edits: { cuts: {}, shifts: {} },
+  status: "draft", notes: [], db: null, saveMsg: "", draftNote: null, confirmReset: false };
+const baseSegs = T.segments.map((g) => ({ ...g }));
+const segIndex = Object.fromEntries(baseSegs.map((g, i) => [g.id, i]));
+const parts = T.sources.parts;
+const partOf = (s) => parts.find((p) => s >= p.start - 1e-6 && s < p.end + 1e-6) || parts[0];
+const peaks = T.peaks ? Uint8Array.from(atob(T.peaks.data), (c) => c.charCodeAt(0)) : null;
+
+function build(useEdits) {
+  let t = 0; const out = [];
+  baseSegs.forEach((g, i) => {
+    const o = useEdits ? S.edits.cuts[g.id] : null;
+    if (o && o.deleted) return;
+    const a = o && o.src_in != null ? o.src_in : g.src_in, b = o && o.src_out != null ? o.src_out : g.src_out;
+    const sp = g.speed || 1, len = Math.round((b - a) / sp * FPS) / FPS;
+    out.push({ ...g, n: i + 1, src_in: a, src_out: b, speed: sp, edit_in: t, len, mod: !!o });
+    t += len;
+  });
+  return out;
+}
+let SEG = build(false), LEN = 0;
+const recompute = () => { SEG = build(S.mode === "live"); LEN = SEG.length ? SEG[SEG.length - 1].edit_in + SEG[SEG.length - 1].len : 0; };
+const nEdits = () => Object.keys(S.edits.cuts).length + Object.keys(S.edits.shifts).length;
+function segAt(t, segs = SEG) { let lo = 0, hi = segs.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (segs[m].edit_in <= t + 1e-9) lo = m; else hi = m - 1; } return lo; }
+function editToSrc(t, segs = SEG) { const g = segs[segAt(t, segs)]; return g ? g.src_in + (t - g.edit_in) * g.speed : 0; }
+function srcToEdit(s, segs = SEG) {   // null when that moment of the take is cut out
+  for (const g of segs) if (s >= g.src_in - 1e-6 && s <= g.src_out + 1e-6) return g.edit_in + (s - g.src_in) / g.speed;
+  return null; }
+function srcToEditNear(s, segs = SEG) { const e = srcToEdit(s, segs); if (e != null) return e;
+  const g = segs.find((x) => x.src_in >= s); return g ? g.edit_in : LEN; }
+
+/* ---------- media ---------- */
+const vr = $("vr"), va = $("va"), vb = $("vb");
+const hasPreview = !!(T.media && T.media.preview), hasProxy = !!(T.media && T.media.proxy);
+if (hasPreview) vr.src = T.media.preview;
+if (hasProxy) { va.src = T.media.proxy; vb.src = T.media.proxy; }
+const E = { k: 0, act: va, nxt: vb, unlocked: false };
+function show(v) { [vr, va, vb].forEach((x) => x.classList.toggle("on", x === v)); }
+function noMedia(msg) { const n = $("nomedia"); n.hidden = !msg; n.textContent = msg || ""; }
+function syncMedia() {
+  if (S.mode === "render") {
+    if (!hasPreview) { noMedia("No render uploaded for this version yet."); show(null); return; }
+    noMedia(""); show(vr); try { vr.currentTime = Math.min(S.t, LEN); } catch (e) {}
+  } else {
+    if (!hasProxy) { noMedia("Live cut needs the low-res copy of the raw takes. Ask Claude to add it."); show(null); return; }
+    noMedia(""); liveLoad(S.t);
+  }
+}
+function liveLoad(t) {
+  if (!SEG.length) return; E.k = segAt(t); const g = SEG[E.k];
+  E.act.playbackRate = g.speed; try { E.act.currentTime = g.src_in + (t - g.edit_in) * g.speed; } catch (e) {}
+  show(E.act); prepNext();
+}
+function prepNext() { const g = SEG[E.k + 1]; if (!g) return; E.nxt.playbackRate = g.speed; try { E.nxt.currentTime = g.src_in; } catch (e) {} }
+function contiguous(a, b) { return b && Math.abs(b.src_in - a.src_out) < FR * 0.6 && b.speed === a.speed; }
+
+async function play() {
+  if (S.mode === "render" ? !hasPreview : !hasProxy) return;
+  if (S.t >= LEN - FR) { S.t = 0; syncMedia(); }
+  S.playing = true; $("play").textContent = "Pause";
+  try {
+    if (S.mode === "render") await vr.play();
+    else {
+      if (!E.unlocked) { E.unlocked = true; E.nxt.muted = true; E.nxt.play().then(() => { E.nxt.pause(); E.nxt.muted = false; prepNext(); }).catch(() => { E.nxt.muted = false; }); }
+      await E.act.play();
+    }
+  } catch (e) { pause(); }
+}
+function pause() { S.playing = false; $("play").textContent = "Play"; [vr, va, vb].forEach((v) => { try { v.pause(); } catch (e) {} }); }
+vr.addEventListener("ended", () => { pause(); });
+
+function tick() {
+  if (S.playing) {
+    if (S.mode === "render") { S.t = vr.currentTime; if (S.t >= LEN) pause(); }
+    else {
+      let g = SEG[E.k];
+      if (g && E.act.currentTime >= g.src_out - 0.012) {
+        const nx = SEG[E.k + 1];
+        if (!nx) { S.t = LEN; pause(); }
+        else if (contiguous(g, nx)) { E.k++; prepNext(); }
+        else { E.k++; const old = E.act; E.act = E.nxt; E.nxt = old; E.act.play().catch(() => {}); old.pause(); show(E.act); prepNext(); }
+        g = SEG[E.k];
+      }
+      if (S.playing && g) S.t = g.edit_in + (E.act.currentTime - g.src_in) / g.speed;
+    }
+    follow();
+  }
+  drawHead();
+  requestAnimationFrame(tick);
+}
+
+/* ---------- timeline ---------- */
+const sc = $("scroller"), inner = $("inner");
+const TRACKS = (() => {
+  const extra = T.tracks || [];
+  const def = [{ id: "gfx", label: "Graphics" }, { id: "sfx", label: "SFX" }, { id: "music", label: "Music" }];
+  const tr = [{ id: "ruler", label: "", h: 24 }, { id: "cuts", label: "Cuts", h: 48 }, { id: "voice", label: "Voice", h: 40 }, { id: "words", label: "Words", h: 26 }];
+  const seen = new Set();
+  extra.forEach((x) => { seen.add(x.id); tr.push({ id: x.id, label: x.label || x.id, h: 30, items: x.items || [], kind: x.kind || x.id }); });
+  def.forEach((d) => { if (!seen.has(d.id)) tr.push({ ...d, h: 30, items: [], kind: d.id }); });
+  tr.push({ id: "notes", label: "Notes", h: 28 });
+  return tr;
+})();
+TRACKS.forEach((tr) => {
+  const row = document.createElement("div"); row.className = "trow" + (tr.id === "ruler" ? " ruler" : ""); row.style.height = tr.h + "px";
+  row.innerHTML = '<div class="tlabel">' + esc(tr.label) + '</div><div class="lane" id="lane-' + tr.id + '"></div>';
+  inner.insertBefore(row, $("playhead")); tr.lane = row.querySelector(".lane");
+});
+const wave = document.createElement("canvas"); wave.className = "wave"; TRACKS.find((t) => t.id === "voice").lane.appendChild(wave);
+const X = (t) => t * S.pps;
+
+function render() {
+  recompute();
+  const W = Math.max(X(LEN) + 60, sc.clientWidth - labw());
+  inner.style.width = (W + labw()) + "px";
+  const L = (id) => TRACKS.find((t) => t.id === id).lane;
+  // ruler
+  const step = S.pps > 120 ? 0.5 : S.pps > 50 ? 1 : S.pps > 22 ? 2 : 5; let h = "";
+  for (let t = 0; t <= LEN + step; t += step) {
+    const major = Math.abs(t / (step * 2) - Math.round(t / (step * 2))) < 1e-6 || step >= 2;
+    h += '<div class="tick' + (major ? "" : " minor") + '" style="left:' + X(t) + 'px">' + (major ? "<b>" + tc(t).replace(/\.00$/, "") + "</b>" : "") + "</div>";
+  }
+  L("ruler").innerHTML = h;
+  // cuts
+  h = "";
+  SEG.forEach((g, i) => {
+    const sel = S.sel && S.sel.type === "cut" && S.sel.id === g.id;
+    h += '<div class="blk cut' + (i % 2 ? " alt" : "") + (g.mod ? " mod" : "") + (sel ? " sel" : "") + '" data-cut="' + g.id + '" style="left:' + X(g.edit_in) + "px;width:" + Math.max(2, X(g.len) - 1) + 'px">' +
+      '<span class="n">' + g.n + "</span>" + esc(g.text) + (sel && S.mode === "live" ? '<div class="hdl l" data-h="in"></div><div class="hdl r" data-h="out"></div>' : "") + "</div>";
+  });
+  L("cuts").innerHTML = h;
+  // words
+  h = "";
+  if (S.pps >= 30) T.words.forEach((w) => {
+    const a = srcToEdit(w.s), b = srcToEdit(w.e); if (a == null) return;
+    const e = b == null ? a + (w.e - w.s) : b; const wd = X(e - a);
+    h += '<div class="word" style="left:' + X(a) + "px;width:" + Math.max(2, wd - 1) + 'px">' + (wd > 20 ? esc(w.w) : "") + "</div>";
+  });
+  else h = '<span class="none">Zoom in to see words</span>';
+  L("words").innerHTML = h;
+  // extra tracks
+  TRACKS.filter((t) => t.items).forEach((tr) => {
+    if (!tr.items.length) { tr.lane.innerHTML = '<span class="none">Nothing yet</span>'; return; }
+    tr.lane.innerHTML = tr.items.map((it) => {
+      const sh = (S.mode === "live" && S.edits.shifts[it.id]) || 0;
+      let a = it.anchor === "src" ? srcToEditNear(it.start) : (S.mode === "live" ? srcToEditNear(editToSrc(it.start, build(false))) : it.start);
+      const d = (it.end || it.start + 0.3) - it.start; a += sh;
+      const sel = S.sel && S.sel.type === "item" && S.sel.id === it.id;
+      return '<div class="blk item ' + esc(tr.kind) + '" data-item="' + esc(it.id) + '" data-track="' + esc(tr.id) + '" style="left:' + X(a) + "px;width:" + Math.max(6, X(d)) + "px" + (sel ? ";outline:2px solid #fff" : "") + '">' + esc(it.label || "") + "</div>";
+    }).join("");
+  });
+  // notes
+  const open = S.notes.filter((n) => !n.done);
+  L("notes").innerHTML = S.notes.length ? S.notes.map((n, i) => '<div class="pin' + (n.done ? " done" : "") + '" data-note="' + esc(n.id) + '" style="left:' + X(srcToEditNear(n.src_t)) + 'px" title="' + esc(n.text) + '">' + (i + 1) + "</div>").join("")
+    : '<span class="none">Tap "Add note here" to pin a note at the playhead</span>';
+  $("len").textContent = "/ " + tc(LEN);
+  drawWave(); drawHead(); pinHints(); renderSide();
+}
+function drawWave() {
+  const lane = TRACKS.find((t) => t.id === "voice").lane;
+  const vw = Math.max(1, sc.clientWidth - labw()), hgt = lane.clientHeight, dpr = window.devicePixelRatio || 1;
+  const x0 = Math.max(0, sc.scrollLeft);
+  wave.style.left = x0 + "px"; wave.style.width = vw + "px"; wave.style.height = hgt + "px";
+  wave.width = Math.round(vw * dpr); wave.height = Math.round(hgt * dpr);
+  const c = wave.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, vw, hgt);
+  if (!peaks) return; c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--voice");
+  const rate = T.peaks.rate, mid = hgt / 2;
+  for (let x = 0; x < vw; x++) {
+    const t0 = (x0 + x) / S.pps, t1 = (x0 + x + 1) / S.pps; if (t0 > LEN) break;
+    const g = SEG[segAt(t0)]; if (!g) continue;
+    const s0 = g.src_in + (t0 - g.edit_in) * g.speed, s1 = g.src_in + (Math.min(t1, g.edit_in + g.len) - g.edit_in) * g.speed;
+    let m = 0; for (let i = Math.floor(s0 * rate); i <= Math.ceil(s1 * rate) && i < peaks.length; i++) m = Math.max(m, peaks[i]);
+    const a = (m / 255) * (hgt / 2 - 3); if (a > 0.5) c.fillRect(x, mid - a, 1, a * 2);
+  }
+}
+function drawHead() { $("playhead").style.left = (labw() + X(S.t)) + "px"; $("tc").textContent = tc(S.t); }
+function follow() { const x = X(S.t), vw = sc.clientWidth - labw(); if (x < sc.scrollLeft || x > sc.scrollLeft + vw - 30) sc.scrollLeft = Math.max(0, x - vw * 0.3); }
+function pinHints() { inner.querySelectorAll(".none").forEach((n) => { n.style.left = (sc.scrollLeft + 10) + "px"; }); }
+sc.addEventListener("scroll", () => { drawWave(); pinHints(); }, { passive: true });
+
+function seek(t) { S.t = Math.max(0, Math.min(snap(t), Math.max(0, LEN - FR))); if (S.playing) pause(); syncMedia(); drawHead(); }
+inner.addEventListener("click", (e) => {
+  if (e.target.closest(".hdl")) return;
+  const cut = e.target.closest("[data-cut]"), note = e.target.closest("[data-note]"), item = e.target.closest("[data-item]");
+  const t = (e.clientX - inner.getBoundingClientRect().left - labw()) / S.pps;
+  if (note) { S.sel = { type: "note", id: note.dataset.note }; S.draftNote = null; render(); return; }
+  if (item) { S.sel = { type: "item", id: item.dataset.item, track: item.dataset.track }; render(); return; }
+  if (cut) { S.sel = { type: "cut", id: cut.dataset.cut }; S.draftNote = null; seek(t); render(); return; }
+  if (t >= 0) seek(t);
+});
+
+/* ---------- trims ---------- */
+function curOf(id) { const g = baseSegs[segIndex[id]], o = S.edits.cuts[id] || {}; return { a: o.src_in != null ? o.src_in : g.src_in, b: o.src_out != null ? o.src_out : g.src_out, del: !!o.deleted }; }
+function limits(id) {   // stay inside the take, never overlap the neighbouring pieces of the same take
+  const i = segIndex[id], g = baseSegs[i], p = partOf(g.src_in);
+  let lo = p.start, hi = p.end - FR;
+  for (let j = i - 1; j >= 0; j--) { const c = curOf(baseSegs[j].id); if (c.del) continue; if (partOf(baseSegs[j].src_in) === p) lo = Math.max(lo, c.b); break; }
+  for (let j = i + 1; j < baseSegs.length; j++) { const c = curOf(baseSegs[j].id); if (c.del) continue; if (partOf(baseSegs[j].src_in) === p) hi = Math.min(hi, c.a); break; }
+  return { lo, hi };
+}
+function setCut(id, a, b) {
+  const g = baseSegs[segIndex[id]], lim = limits(id);
+  a = snap(Math.max(lim.lo, Math.min(a, b - 2 * FR))); b = snap(Math.min(lim.hi, Math.max(b, a + 2 * FR)));
+  const o = { ...(S.edits.cuts[id] || {}) }; o.src_in = a; o.src_out = b;
+  if (Math.abs(a - g.src_in) < FR / 2) delete o.src_in; if (Math.abs(b - g.src_out) < FR / 2) delete o.src_out;
+  if (!Object.keys(o).length) delete S.edits.cuts[id]; else S.edits.cuts[id] = o;
+}
+function changed() { if (S.playing) pause(); S.status = "draft"; S.confirmReset = false; render(); if (S.mode === "live") syncMedia(); queueSave(); }
+function nudge(id, which, d) { const c = curOf(id); if (which === "in") setCut(id, c.a + d, c.b); else setCut(id, c.a, c.b + d); changed(); }
+function setMode(m) {
+  if (m === "live" && !hasProxy) return;
+  const src = editToSrc(S.t); pause(); S.mode = m; recompute(); S.t = Math.min(srcToEditNear(src), Math.max(0, LEN - FR));
+  $("mRender").setAttribute("aria-selected", m === "render"); $("mLive").setAttribute("aria-selected", m === "live");
+  render(); syncMedia();
+}
+$("mRender").onclick = () => setMode("render");
+$("mLive").onclick = () => setMode("live");
+let drag = null;
+inner.addEventListener("pointerdown", (e) => {
+  const hd = e.target.closest(".hdl"); if (!hd) return;
+  const id = hd.closest("[data-cut]").dataset.cut, c = curOf(id);
+  drag = { id, which: hd.dataset.h, x0: e.clientX, a: c.a, b: c.b, sp: baseSegs[segIndex[id]].speed || 1 };
+  hd.setPointerCapture(e.pointerId); e.preventDefault(); if (S.playing) pause();
+});
+inner.addEventListener("pointermove", (e) => {
+  if (!drag) return; const d = (e.clientX - drag.x0) / S.pps * drag.sp;
+  if (drag.which === "in") setCut(drag.id, drag.a + d, drag.b); else setCut(drag.id, drag.a, drag.b + d);
+  render();
+});
+const endDrag = () => { if (!drag) return; const d = drag; drag = null; recompute();
+  const g = SEG.find((x) => x.id === d.id); if (g) S.t = d.which === "in" ? g.edit_in : Math.max(g.edit_in, g.edit_in + g.len - 1); changed(); };
+inner.addEventListener("pointerup", endDrag); inner.addEventListener("pointercancel", endDrag);
+
+/* ---------- side panels ---------- */
+function renderSide() {
+  const b = $("banner"), n = nEdits();
+  if (S.mode === "render" && n) { b.hidden = false; b.innerHTML = "You are watching the last render (" + esc(T.version) + "). Your " + n + " change" + (n > 1 ? "s" : "") + " play in <b>Live cut</b>."; }
+  else if (S.mode === "live") { b.hidden = false; b.innerHTML = "Live cut plays your trims straight away from a low-res copy of the raw takes. Graphics and effects show up after Claude renders them."; }
+  else b.hidden = true;
+  const I = $("inspector"); const sel = S.sel;
+  if (S.draftNote) {
+    I.innerHTML = "<h2>New note at " + tc(S.draftNote.t) + "</h2>" + '<label class="hint" for="notetext">What should change here?</label><textarea id="notetext" placeholder="e.g. move this whoosh earlier"></textarea>' +
+      '<div class="row-btns"><button class="primary" id="savenote">Save note</button><button id="cancelnote">Cancel</button></div>';
+    $("notetext").focus(); $("savenote").onclick = saveNote; $("cancelnote").onclick = () => { S.draftNote = null; renderSide(); };
+  } else if (sel && sel.type === "cut") {
+    const i = segIndex[sel.id], g = baseSegs[i], c = curOf(sel.id), p = partOf(g.src_in), live = S.mode === "live";
+    I.innerHTML = "<h2>Cut " + (i + 1) + " of " + baseSegs.length + " · " + esc(p.label) + "</h2>" + '<p class="quote">"' + esc(g.text) + '"</p>' +
+      '<dl class="kv"><dt>From the take</dt><dd>' + sec(c.a) + " to " + sec(c.b) + "</dd><dt>Length</dt><dd>" + sec(c.b - c.a) + "</dd>" +
+      (S.edits.cuts[sel.id] ? '<dt>Rendered as</dt><dd class="changed">' + sec(g.src_in) + " to " + sec(g.src_out) + "</dd>" : "") + "</dl>" +
+      (c.del ? '<p class="hint">This cut is deleted from the edit.</p>' :
+        live ? '<div class="nudge"><span>Start</span><button data-n="in,-0.1">-0.1s</button><button data-n="in,-' + FR + '">-1f</button><button data-n="in,' + FR + '">+1f</button><button data-n="in,0.1">+0.1s</button></div>' +
+          '<div class="nudge"><span>End</span><button data-n="out,-0.1">-0.1s</button><button data-n="out,-' + FR + '">-1f</button><button data-n="out,' + FR + '">+1f</button><button data-n="out,0.1">+0.1s</button></div>' +
+          '<p class="hint">Minus moves the point earlier in the take, plus later. You can also drag the handles on the block.</p>'
+          : '<p class="hint">Switch to <b>Live cut</b> to trim this cut and hear it straight away.</p>') +
+      '<div class="row-btns">' + (live && !c.del ? '<button id="playcut">Play this cut</button>' : "") +
+      (live ? (c.del ? '<button id="restore">Restore cut</button>' : '<button class="warn" id="delcut">Delete cut</button>') : "") +
+      (S.edits.cuts[sel.id] ? '<button id="resetcut">Undo changes</button>' : "") + "</div>";
+    I.querySelectorAll("[data-n]").forEach((bt) => { const [w, d] = bt.dataset.n.split(","); bt.onclick = () => nudge(sel.id, w, parseFloat(d)); });
+    const pc = $("playcut"); if (pc) pc.onclick = () => { const s = SEG.find((x) => x.id === sel.id); if (s) { seek(s.edit_in); play(); } };
+    const dc = $("delcut"); if (dc) dc.onclick = () => { S.edits.cuts[sel.id] = { ...(S.edits.cuts[sel.id] || {}), deleted: true }; changed(); };
+    const rs = $("restore"); if (rs) rs.onclick = () => { const o = { ...S.edits.cuts[sel.id] }; delete o.deleted; if (Object.keys(o).length) S.edits.cuts[sel.id] = o; else delete S.edits.cuts[sel.id]; changed(); };
+    const rc = $("resetcut"); if (rc) rc.onclick = () => { delete S.edits.cuts[sel.id]; changed(); };
+  } else if (sel && sel.type === "note") {
+    const nt = S.notes.find((x) => x.id === sel.id);
+    if (!nt) { S.sel = null; return renderSide(); }
+    I.innerHTML = "<h2>Note at " + tc(srcToEditNear(nt.src_t)) + (nt.done ? " · done" : "") + '</h2><p class="quote"></p><div class="row-btns"><button id="gonote">Go there</button><button class="warn" id="delnote">Delete note</button></div>';
+    I.querySelector(".quote").textContent = nt.text;
+    $("gonote").onclick = () => seek(srcToEditNear(nt.src_t));
+    $("delnote").onclick = () => delNote(nt.id);
+  } else if (sel && sel.type === "item") {
+    const tr = TRACKS.find((x) => x.id === sel.track), it = tr && tr.items.find((x) => x.id === sel.id);
+    I.innerHTML = it ? "<h2>" + esc(tr.label) + '</h2><p class="quote"></p><dl class="kv"><dt>Starts</dt><dd>' + sec(it.start) + (it.anchor === "src" ? " (take time)" : "") + "</dd></dl>" : "<h2>Item</h2>";
+    if (it) I.querySelector(".quote").textContent = (it.label || "") + (it.detail ? " · " + it.detail : "");
+  } else {
+    I.innerHTML = "<h2>How to use</h2><p class=\"hint\">Tap a cut to see where it comes from. Switch to <b>Live cut</b> to trim it with the buttons or the handles and hear the change at once. " +
+      "Tap anywhere on the timeline to jump there, then <b>Add note here</b> to pin a note for Claude. Pinch or use - and + to zoom. Everything saves by itself. When you are finished, say done in the chat.</p>";
+  }
+  // changes
+  const C = $("changes"), ids = Object.keys(S.edits.cuts), open = S.notes.filter((x) => !x.done);
+  let h = "<h2>Your changes</h2>";
+  if (!ids.length && !open.length) h += '<p class="hint">No changes or notes yet. Trim a cut in Live cut or tap Add note here. Everything saves by itself.</p>';
+  else {
+    h += '<ul class="chlist">' + ids.map((id) => { const i = segIndex[id], g = baseSegs[i], o = S.edits.cuts[id];
+      let d = o.deleted ? "deleted" : [o.src_in != null ? "start " + fmtD(o.src_in - g.src_in) : "", o.src_out != null ? "end " + fmtD(o.src_out - g.src_out) : ""].filter(Boolean).join(", ");
+      return '<li><span>Cut ' + (i + 1) + ' "' + esc(short(g.text)) + '": ' + d + '</span><button data-undo="' + id + '">Undo</button></li>'; }).join("") +
+      open.map((nt) => '<li><span>Note at ' + tc(srcToEditNear(nt.src_t)) + ': "' + esc(short(nt.text)) + '"</span></li>').join("") + "</ul>";
+    if (ids.length) h += '<div class="row-btns">' + (S.confirmReset ? '<button class="warn" id="resetyes">Yes, undo all trims</button><button id="resetno">Keep them</button>' : '<button id="resetall">Undo all trims</button>') + "</div>";
+  }
+  h += '<p class="status' + (S.saveMsg === "Saved" ? " ok" : "") + '" id="savemsg">' + esc(S.saveMsg === "Saved" ? "Saved. Say done in the chat when you're finished." : S.saveMsg) + "</p>";
+  C.innerHTML = h;
+  const cnt = ids.length + open.length, sb = $("savebar");
+  sb.textContent = cnt && S.saveMsg === "Saved" ? "Saved. Say done in the chat when you're finished." : cnt ? S.saveMsg : "";
+  sb.className = "status" + (cnt && S.saveMsg === "Saved" ? " ok" : "");
+  C.querySelectorAll("[data-undo]").forEach((bt) => bt.onclick = () => { delete S.edits.cuts[bt.dataset.undo]; changed(); });
+  const ra = $("resetall"); if (ra) ra.onclick = () => { S.confirmReset = true; renderSide(); };
+  const ry = $("resetyes"); if (ry) ry.onclick = () => { S.edits.cuts = {}; S.edits.shifts = {}; changed(); };
+  const rn = $("resetno"); if (rn) rn.onclick = () => { S.confirmReset = false; renderSide(); };
+}
+const fmtD = (d) => (d > 0 ? "+" : "") + d.toFixed(2) + " s";
+const short = (s) => s.length > 34 ? s.slice(0, 32) + "..." : s;
+
+/* ---------- storage (page database) ---------- */
+let saving = Promise.resolve(), saveTimer = null;
+function queueSave(now) {
+  if (!S.db) { S.saveMsg = "Saving is not available in this view, so changes stay on this screen only."; renderSide(); return; }
+  S.saveMsg = "Saving..."; clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { saving = saving.then(() => S.db.doc("edits/current").set({ base: T.version, cuts: S.edits.cuts, shifts: S.edits.shifts, status: S.status, updated: new Date().toISOString() }))
+    .then(() => { S.saveMsg = "Saved"; renderSide(); }).catch((e) => { S.saveMsg = "Could not save (" + (e && e.code || "error") + "). Try again in a moment."; renderSide(); }); }, now ? 0 : 600);
+}
+function saveNote() {
+  const txt = ($("notetext").value || "").trim(); if (!txt) return;
+  const t = S.draftNote.t, src = editToSrc(t);
+  const note = { src_t: Math.round(src * 1000) / 1000, edit_t: Math.round(t * 1000) / 1000, mode: S.mode, version: T.version, text: txt, done: false, created: new Date().toISOString() };
+  S.draftNote = null;
+  if (!S.db) { S.notes.push({ id: "local" + Date.now(), ...note }); S.saveMsg = "Saving is not available in this view."; render(); return; }
+  S.db.collection("notes").add(note).then(() => { S.status = "draft"; queueSave(true); }).catch((e) => { S.saveMsg = "Could not save the note (" + (e && e.code || "error") + ")."; renderSide(); });
+}
+function delNote(id) { S.sel = null; if (!S.db || id.startsWith("local")) { S.notes = S.notes.filter((n) => n.id !== id); render(); return; }
+  S.db.doc("notes/" + id).delete().catch(() => {}); }
+$("addnote").onclick = () => { if (S.playing) pause(); S.sel = null; S.draftNote = { t: S.t }; renderSide(); $("inspector").scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+
+async function connect() {
+  try { if (!window.claude || !window.claude.use) return; const db = await window.claude.use("db"); if (!db) return; S.db = db; } catch (e) { return; }
+  const timer = setTimeout(() => { if (!S.loaded) { S.saveMsg = "Your saved changes can't be reached yet."; renderSide(); } }, 10000);
+  S.db.doc("edits/current").onSnapshot((d) => {
+    if (!d.metadata.fromCache) { clearTimeout(timer); S.loaded = true; }
+    if (d.metadata.hasPendingWrites) return;
+    const v = d.exists ? d.data() : null;
+    if (v && v.base === T.version) { S.edits = { cuts: JSON.parse(JSON.stringify(v.cuts || {})), shifts: JSON.parse(JSON.stringify(v.shifts || {})) }; S.status = v.status || "draft"; }
+    else if (!v) { S.edits = { cuts: {}, shifts: {} }; S.status = "draft"; }
+    if (nEdits() && S.mode === "render" && !S.autoLive && hasProxy) { S.autoLive = true; setMode("live"); } else render();
+  }, (e) => { clearTimeout(timer); S.saveMsg = "Saved changes are unavailable (" + e.code + ")."; renderSide(); });
+  S.db.collection("notes").orderBy("src_t").onSnapshot((q) => {
+    S.notes = q.docs.map((d) => ({ id: d.id, ...d.data() })); render();
+  }, () => {});
+}
+
+/* ---------- controls ---------- */
+$("play").onclick = () => (S.playing ? pause() : play());
+$("back").onclick = () => seek(S.t - FR);
+$("fwd").onclick = () => seek(S.t + FR);
+function zoom(f, cx) { const vw = sc.clientWidth - labw(); cx = cx == null ? vw / 2 : cx; const tAt = (sc.scrollLeft + cx) / S.pps;
+  S.pps = Math.max(8, Math.min(600, S.pps * f)); render(); sc.scrollLeft = Math.max(0, tAt * S.pps - cx); drawWave(); }
+$("zin").onclick = () => zoom(1.5); $("zout").onclick = () => zoom(1 / 1.5);
+sc.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - sc.getBoundingClientRect().left - labw()); }, { passive: false });
+let pinch = null;
+sc.addEventListener("touchstart", (e) => { if (e.touches.length === 2) { const [a, b] = e.touches; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), pps: S.pps, cx: (a.clientX + b.clientX) / 2 - sc.getBoundingClientRect().left - labw(), sl: sc.scrollLeft }; } }, { passive: true });
+sc.addEventListener("touchmove", (e) => { if (!pinch || e.touches.length !== 2) return; e.preventDefault(); const [a, b] = e.touches;
+  const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); const tAt = (pinch.sl + pinch.cx) / pinch.pps;
+  S.pps = Math.max(8, Math.min(600, pinch.pps * d / pinch.d)); render(); sc.scrollLeft = Math.max(0, tAt * S.pps - pinch.cx); drawWave(); }, { passive: false });
+sc.addEventListener("touchend", () => { pinch = null; });
+document.addEventListener("keydown", (e) => { if (e.target.tagName === "TEXTAREA") return;
+  if (e.code === "Space") { e.preventDefault(); S.playing ? pause() : play(); }
+  else if (e.key === "ArrowLeft") seek(S.t - (e.shiftKey ? 1 : FR)); else if (e.key === "ArrowRight") seek(S.t + (e.shiftKey ? 1 : FR)); });
+window.addEventListener("resize", () => render());
+
+/* ---------- start ---------- */
+$("pname").textContent = T.project; $("pver").textContent = T.version;
+if (!hasProxy) { $("mLive").disabled = true; $("mLive").title = "No low-res copy of the raw takes yet"; }
+S.pps = Math.max(18, Math.min(60, (sc.clientWidth - labw()) / 12));
+render(); syncMedia(); requestAnimationFrame(tick); connect();
+})();
+</script>
