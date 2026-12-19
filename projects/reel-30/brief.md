@@ -8,7 +8,7 @@
 - Number plate (MH01EN6390): blurred everywhere it shows.
 - No people in the background: crop them out.
 - Grade: full premium look (clean whites, deep blacks, fluorescent green removed, red/magenta accents kept).
-- After Effects project: no (his call for this video).
+- After Effects project: YES after the edit (he changed his mind, 2026-12-19). ae-export skill, comp at the delivered 30 fps, preview set to Auto.
 - Open: music, SFX level, title yes/no.
 
 ## Beat sheet v1 (music: "Stuttgart" by Portrayal, CC BY 3.0, from 3.96 s in the track; beat 0.787 s; drop at edit 2.36)
