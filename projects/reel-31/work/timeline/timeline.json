@@ -1,6 +1,6 @@
 {
 "project": "reel-31",
-"version": "v5-hdr",
+"version": "v6",
 "fps": 30,
 "size": [
 1080,
@@ -62,7 +62,29 @@
 "start": 0,
 "end": 17.4,
 "anchor": "edit",
-"detail": "work/hdr.py strength 1.0: muscle-size local contrast, fine sharpening, +12% saturation"
+"detail": "work/hdr.py strength 1.0"
+}
+]
+},
+{
+"id": "text",
+"label": "Text",
+"items": [
+{
+"id": "t1",
+"label": "“Training forearms directly is a waste of time”",
+"start": 0,
+"end": 8.4,
+"anchor": "edit",
+"detail": "white on black boxes, centred, top 270 px, static"
+},
+{
+"id": "t2",
+"label": "is something only a fool would say.",
+"start": 8.4,
+"end": 17.4,
+"anchor": "edit",
+"detail": "yellow on black boxes, centred, top 270 px, static"
 }
 ]
 }
