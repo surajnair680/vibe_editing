@@ -1,5 +1,5 @@
-"""reel-31 on-screen text. White Inter Bold, soft drop shadow, each word slides in from the right with an eased fade
-(his taste), drawn at sub-pixel positions (warpAffine on premultiplied RGBA). Frame size 1080x1920.
+"""reel-31 on-screen text. White Inter Bold, soft drop shadow, no animation (his reel-31 note: "the text should be there directly")
+, drawn at sub-pixel positions (warpAffine on premultiplied RGBA). Frame size 1080x1920.
 
 Flex part (0 to CUT): the quoted hook, left-aligned over the t-shirt chest, clear of his face and his forearm.
 Training part (CUT to end): only the punchline, in yellow, over the floor area under him (clear of his back and arms).
@@ -16,7 +16,7 @@ HOOKS_GYM = {"A": "\u201cTraining forearms directly|is not required\u201d",
 PUNCH = "is something only|a fool would say."
 CUT = 8.4                      # edit time the training clip starts (make_cut.py: 5.2 + 3.2)
 WHITE, YELLOW = (255, 255, 255), (255, 211, 77)
-STAGGER, DUR, SLIDE = 0.07, 0.38, 42.0
+STAGGER, DUR, SLIDE = 0.0, 0.0, 0.0       # his note: no text animation, text is simply there
 
 _cache = {}
 
@@ -72,16 +72,18 @@ def layout(text, size, maxw, x, y, align, color, t0, lh=1.12):
 
 
 def ease(u):
+    if u != u:                                  # nan from 0/0 when DUR is 0
+        return 1.0
     u = min(max(u, 0.0), 1.0)
     return 1 - (1 - u) ** 3
 
 
 def items(hook, t):
     if t < CUT:
-        it, _ = layout(HOOKS_FLEX[hook], 68, 470, 64, 720, "left", WHITE, -0.22)   # first words in by frame 1
+        it, _ = layout(HOOKS_FLEX[hook], 68, 470, 64, 720, "left", WHITE, 0.0)
         return it, False
     # his note: the hook stays in the flex part only; the gym part carries only the punchline
-    it2, _ = layout(PUNCH, 74, 980, 540, 1340, "centre", YELLOW, CUT + 0.15)
+    it2, _ = layout(PUNCH, 74, 980, 540, 1340, "centre", YELLOW, CUT)
     return it2, True
 
 
@@ -103,7 +105,7 @@ def draw(frame, t, hook="B"):
     if gym:                                   # soft dark band behind the floor text so it reads over the bench bar
         out *= _band(out.shape[0], out.shape[1])
     for w, size, color, x, y, ts in its:
-        u = ease((t - ts) / DUR)
+        u = ease((t - ts) / DUR) if DUR > 0 else float(t >= ts)
         if u <= 0:
             continue
         img, _, pad = word_img(w, size, color)
