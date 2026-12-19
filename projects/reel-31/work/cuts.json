@@ -1,0 +1,26 @@
+[
+ {
+  "clip": "flex",
+  "src_in": 5.3,
+  "src_out": 10.5,
+  "edit_in": 0.0,
+  "edit_out": 5.2,
+  "note": "walks towards the camera into the flex, fist clenched"
+ },
+ {
+  "clip": "flex",
+  "src_in": 13.0,
+  "src_out": 15.0,
+  "edit_in": 5.2,
+  "edit_out": 7.2,
+  "note": "closest clench, forearm at its most muscular"
+ },
+ {
+  "clip": "train",
+  "src_in": 24.0,
+  "src_out": 33.0,
+  "edit_in": 7.2,
+  "edit_out": 16.2,
+  "note": "three clean wrist curl reps, one take, bottom to bottom"
+ }
+]
