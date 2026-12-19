@@ -503,6 +503,10 @@ Other docs and when to read them: `docs/README.md`.
 - **Bulking series day reels get the series band: ask at the brief [reel-29].** He remembered "bulking series day 74 in the top" only after the final. Given the reel-25 band pushed down (cuts the bottom 200 px, here the bottom of his circle) vs shrunk to fit, he picked the push-down again: the series looks the same every day. Ask "series band, which day?" in the first message for any gym or diet reel.
 - **Taste notes from reel-29:** recipe cards without credit lines ("not required"); reaction assets raw and unstyled; captions big and central; music clearly audible on a hard beat; voice still clearly on top.
 
+- **[reel-30] Car reels: let the car breathe.** On a cinematic Porsche Taycan reel he removed every sound effect I placed ("only keep the car sound") and asked for slower shots. What he kept: no music, only a car hum bed; 60 fps clips at 0.4x (motion-compensated `minterpolate`), detail shots about 2 s, about 21 s total. Start product / car edits slow and near-silent, offer SFX as an option. Code: `projects/reel-30/work/build_cut.py`, `mix.py`.
+- **[reel-30] Privacy blurs by colour:** green Indian EV plate found per frame by HSV + aspect 1.2 to 7 (angled plates are near square), with a track that falls back to the last box; dealer signage blurred as red regions above a height limit. `blur_sign`, `PlateTrack` in `projects/reel-30/work/build_cut.py`. A plate checker by sharpness flags blur edges too: look at the frame before believing it.
+- **[reel-30] Grade check by numbers, not thumbnails:** my "premium" grade looked the same as the source in small side-by-sides and had actually raised saturation (pink ceiling counted as red). Print mean saturation / value before and after, and limit the red-keep mask to saturated pixels.
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
