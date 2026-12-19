@@ -1,6 +1,6 @@
 {
 "project": "reel-31",
-"version": "rough-v2",
+"version": "rough-v3",
 "fps": 30,
 "size": [
 1080,
@@ -41,23 +41,9 @@
 {
 "id": "c03",
 "src_in": 92.7,
-"src_out": 95.7,
+"src_out": 101.7,
 "speed": 1.0,
-"text": "wrist curl reps"
-},
-{
-"id": "c04",
-"src_in": 112.7,
-"src_out": 114.7,
-"speed": 1.0,
-"text": "mid-set rep"
-},
-{
-"id": "c05",
-"src_in": 124.2,
-"src_out": 127.3,
-"speed": 1.0,
-"text": "last grinding reps"
+"text": "three clean wrist curl reps, one take, bottom to bottom"
 }
 ],
 "words": [],

@@ -18,25 +18,9 @@
  {
   "clip": "train",
   "src_in": 24.0,
-  "src_out": 27.0,
+  "src_out": 33.0,
   "edit_in": 7.2,
-  "edit_out": 10.2,
-  "note": "wrist curl reps"
- },
- {
-  "clip": "train",
-  "src_in": 44.0,
-  "src_out": 46.0,
-  "edit_in": 10.2,
-  "edit_out": 12.2,
-  "note": "mid-set rep"
- },
- {
-  "clip": "train",
-  "src_in": 55.5,
-  "src_out": 58.6,
-  "edit_in": 12.2,
-  "edit_out": 15.3,
-  "note": "last grinding reps"
+  "edit_out": 16.2,
+  "note": "three clean wrist curl reps, one take, bottom to bottom"
  }
 ]
