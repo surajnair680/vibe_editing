@@ -1,6 +1,6 @@
 {
 "project": "reel-31",
-"version": "v6",
+"version": "v7-music",
 "fps": 30,
 "size": [
 1080,
@@ -27,23 +27,23 @@
 {
 "id": "c01",
 "src_in": 5.3,
-"src_out": 10.5,
+"src_out": 10.3667,
 "speed": 1.0,
 "text": "walks towards the camera into the flex, fist clenched"
 },
 {
 "id": "c02",
-"src_in": 12.8,
+"src_in": 12.6667,
 "src_out": 16.0,
 "speed": 1.0,
 "text": "closest clench, forearm at its most muscular"
 },
 {
 "id": "c03",
-"src_in": 92.7,
+"src_in": 92.1667,
 "src_out": 101.7,
 "speed": 1.0,
-"text": "three clean wrist curl reps, one take, bottom to bottom"
+"text": "three clean wrist curl reps, one take, ends at the bottom of the third rep"
 }
 ],
 "words": [],
@@ -60,7 +60,7 @@
 "id": "g1",
 "label": "HDR clarity",
 "start": 0,
-"end": 17.4,
+"end": 17.933,
 "anchor": "edit",
 "detail": "work/hdr.py strength 1.0"
 }
@@ -82,9 +82,31 @@
 "id": "t2",
 "label": "is something only a fool would say.",
 "start": 8.4,
-"end": 17.4,
+"end": 17.933,
 "anchor": "edit",
 "detail": "yellow on black boxes, centred, top 270 px, static"
+}
+]
+},
+{
+"id": "music",
+"label": "Music",
+"items": [
+{
+"id": "m1",
+"label": "song build-up (song 11.32 s on)",
+"start": 0,
+"end": 8.4,
+"anchor": "edit",
+"detail": "assets/music/song.mp3, 126 BPM; cut at 5.067 sits on a beat"
+},
+{
+"id": "m2",
+"label": "DROP (song 19.72 s) on the gym cut",
+"start": 8.4,
+"end": 17.933,
+"anchor": "edit",
+"detail": "5 bars, 0.35 s fade at the end, -14 LUFS, raw sound muted"
 }
 ]
 }

@@ -7,10 +7,13 @@ from pathlib import Path
 
 FPS = 30
 # (clip, source in, source out, note)
+# v7: retimed to the song (assets/music/song.mp3, 126 BPM, drop hit at 19.72 s). Song starts at 11.32 s so the drop
+# lands on the gym cut (edit 8.4); the walk-in/close-up cut sits 7 beats before the drop (edit 5.067); the gym part
+# is exactly 5 bars (9.53 s) and ends at the bottom of the third rep.
 CUTS = [
-    ("flex", 5.3, 10.5, "walks towards the camera into the flex, fist clenched"),
-    ("flex", 12.8, 16.0, "closest clench, forearm at its most muscular"),
-    ("train", 24.0, 33.0, "three clean wrist curl reps, one take, bottom to bottom"),
+    ("flex", 5.3, 10.3667, "walks towards the camera into the flex, fist clenched"),
+    ("flex", 12.6667, 16.0, "closest clench, forearm at its most muscular"),
+    ("train", 23.4667, 33.0, "three clean wrist curl reps, one take, ends at the bottom of the third rep"),
 ]
 
 
@@ -20,7 +23,7 @@ def snap(t):
 
 def main():
     preview = "--preview" in sys.argv
-    out = Path("out/reel-31-rough-v4-preview.mp4" if preview else "out/reel-31-rough-v4.mp4")
+    out = Path("out/reel-31-rough-v7-preview.mp4" if preview else "out/reel-31-rough-v7.mp4")
     out.parent.mkdir(exist_ok=True)
     W, H = (540, 960) if preview else (720, 1280)
     args = ["ffmpeg", "-v", "error", "-y"]

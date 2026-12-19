@@ -1,6 +1,62 @@
-{"tracks":[
- {"id":"grade","label":"Grade","items":[{"id":"g1","label":"HDR clarity","start":0,"end":17.4,"anchor":"edit","detail":"work/hdr.py strength 1.0"}]},
- {"id":"text","label":"Text","items":[
-  {"id":"t1","label":"\u201cTraining forearms directly is a waste of time\u201d","start":0,"end":8.4,"anchor":"edit","detail":"white on black boxes, centred, top 270 px, static"},
-  {"id":"t2","label":"is something only a fool would say.","start":8.4,"end":17.4,"anchor":"edit","detail":"yellow on black boxes, centred, top 270 px, static"}]}
-]}
+{
+ "tracks": [
+  {
+   "id": "grade",
+   "label": "Grade",
+   "items": [
+    {
+     "id": "g1",
+     "label": "HDR clarity",
+     "start": 0,
+     "end": 17.933,
+     "anchor": "edit",
+     "detail": "work/hdr.py strength 1.0"
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "label": "Text",
+   "items": [
+    {
+     "id": "t1",
+     "label": "\u201cTraining forearms directly is a waste of time\u201d",
+     "start": 0,
+     "end": 8.4,
+     "anchor": "edit",
+     "detail": "white on black boxes, centred, top 270 px, static"
+    },
+    {
+     "id": "t2",
+     "label": "is something only a fool would say.",
+     "start": 8.4,
+     "end": 17.933,
+     "anchor": "edit",
+     "detail": "yellow on black boxes, centred, top 270 px, static"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Music",
+   "items": [
+    {
+     "id": "m1",
+     "label": "song build-up (song 11.32 s on)",
+     "start": 0,
+     "end": 8.4,
+     "anchor": "edit",
+     "detail": "assets/music/song.mp3, 126 BPM; cut at 5.067 sits on a beat"
+    },
+    {
+     "id": "m2",
+     "label": "DROP (song 19.72 s) on the gym cut",
+     "start": 8.4,
+     "end": 17.933,
+     "anchor": "edit",
+     "detail": "5 bars, 0.35 s fade at the end, -14 LUFS, raw sound muted"
+    }
+   ]
+  }
+ ]
+}

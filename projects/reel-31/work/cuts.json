@@ -2,25 +2,25 @@
  {
   "clip": "flex",
   "src_in": 5.3,
-  "src_out": 10.5,
+  "src_out": 10.366666666666667,
   "edit_in": 0.0,
-  "edit_out": 5.2,
+  "edit_out": 5.0667,
   "note": "walks towards the camera into the flex, fist clenched"
  },
  {
   "clip": "flex",
-  "src_in": 12.8,
+  "src_in": 12.666666666666666,
   "src_out": 16.0,
-  "edit_in": 5.2,
+  "edit_in": 5.0667,
   "edit_out": 8.4,
   "note": "closest clench, forearm at its most muscular"
  },
  {
   "clip": "train",
-  "src_in": 24.0,
+  "src_in": 23.466666666666665,
   "src_out": 33.0,
   "edit_in": 8.4,
-  "edit_out": 17.4,
-  "note": "three clean wrist curl reps, one take, bottom to bottom"
+  "edit_out": 17.9333,
+  "note": "three clean wrist curl reps, one take, ends at the bottom of the third rep"
  }
 ]

@@ -2,4 +2,5 @@ raw/
 out/*.mp4
 work/proxy/
 *.wav
+!assets/music/*.mp3
 work/frames/
