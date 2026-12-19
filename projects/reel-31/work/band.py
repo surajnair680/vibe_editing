@@ -1,6 +1,6 @@
 """reel-31: copied from projects/reel-29/band.py (reel-25 band), chip DAY 76 (his number).
 Slim top band for the bulking series (his pick on reel-25, 2026-12-05): light paper band 200 px tall with "BULKING SERIES"
-left and a red "DAY 74" chip right; the reel's frame sits under it, full width, rounded top corners, pushed down 200 px
+left and a red "DAY 74" chip right; the reel's frame sits under it, full width, straight top edge (his reel-31 note), pushed down 200 px
 (its bottom 200 px is cut). apply(rgb uint8 HxWx3) -> rgb. Content coords: screen y = content y + BAND."""
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -15,7 +15,7 @@ def _ground():
     g[dots] = g[dots] * (1 - m[dots, None]) + 17 * m[dots, None]; return g.astype(np.uint8)
 def _static():
     bg = Image.fromarray(_ground()).convert('RGBA')
-    m = Image.new('L', (W, H - BAND), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, W - 1, H - BAND + 63), radius=32, fill=255)
+    m = Image.new('L', (W, H - BAND), 0); ImageDraw.Draw(m).rectangle((0, 0, W - 1, H - BAND), fill=255)   # his note: straight edge, no rounded corners
     sh = Image.new('L', (W, H), 0); sh.paste(m.point(lambda x: int(x * 0.35)), (0, BAND - 6)); sh = sh.filter(ImageFilter.GaussianBlur(12))
     bg.alpha_composite(Image.merge('RGBA', (Image.new('L', (W, H), 0),) * 3 + (sh,)))
     d = ImageDraw.Draw(bg); cy = BAND / 2 + 30
