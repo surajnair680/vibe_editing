@@ -15,3 +15,5 @@ Post caption (approved draft):
 A lot of people say you don't need to train forearms directly, because holding heavy weights on deadlifts, rows and pull-ups is enough. Gripping heavy weight does work your forearms, but only by holding them still in one position. The muscles never go through a full stretch and squeeze, and that's what makes a muscle grow.
 
 That's why I do wrist curls like these at the end of my workout. Slow, controlled reps, letting the wrist go all the way down and curling it all the way up. A few sets is all it takes, and it's the easiest way to build forearms that heavy lifting alone isn't growing.
+
+Scheduled via HyperProfile: Sun 20 Dec 2026, 12:00 PM IST, id bca726cc-a89d-4dc1-931e-60514d56026a, cover out/covers/cover_day76.jpg (his Toji manga Day 76 thumbnail), caption out/covers/caption.txt.
