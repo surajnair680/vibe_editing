@@ -2,7 +2,7 @@
 0:00-22.30 is a split screen: the card on top (on a blurred, darkened copy of the shot), him in the bottom half framed
 from hair to chest. From 22.30 the shot is full screen again (the split ends on a cut).
   DM, their first message from frame 1; second bubble as he says "I think" (3.03)
-  Reddit post card 5.17-18.60, highlights as he reads: quote 9.37, "Turns out" 12.53, TOTAL row on "1250" 16.13
+  Reddit post card 6.15-18.60 (on "r/fitnessIndia"; was 5.17, too soon after the DM), highlights as he reads: quote 9.37, "Turns out" 12.53, TOTAL row on "1250" 16.13
   DM again 18.60 with both messages; his reply arrives on "par actually" (20.75)
 Cards glide in (ease-out, 0.35 s, 40 px rise + fade), drawn at sub-pixel positions (warpAffine, premultiplied).
   python3 work/comp/comp.py stills 0 2.5 5 ...   -> work/comp/stills/t*.png
@@ -12,6 +12,7 @@ import sys, json, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw
 W, H, FPS = 1080, 1920, 30
 SPLIT_END = 22.30
+R_IN = 6.15                     # Reddit card glides in on "r/fitnessIndia" (word at 6.25); his note: DM needs time to register
 TOP = 960                       # top panel height; him below
 CROP_Y = 440                    # which band of the full frame shows in the bottom half (hair to chest)
 
@@ -59,11 +60,11 @@ def shadow(dst, w, h, x, y, a):                # soft drop shadow under a card
 
 DM_BOTTOM = TOP - 110            # DM cards are bottom-anchored: new bubbles push the old ones up, as in Instagram
 
-def dm(dst, old, new, t, t_change, t_in=None, dur=0.3):
+def dm(dst, old, new, t, t_change, t_in=None, dur=0.3, fade=1.0):
     """Bubble arrives at t_change: the new state (bottom-anchored) slides up from where the old one sat; only rows
     the old state did not have fade in, so nothing ghosts."""
-    a_in = ease((t - t_in) / 0.35) if t_in is not None else 1.0
-    rise = 40 * (1 - a_in)
+    a_in = (ease((t - t_in) / 0.35) if t_in is not None else 1.0) * fade
+    rise = 40 * (1 - a_in / fade if fade else 0)
     k = 1.0 if old is None else ease((t - t_change) / dur)
     h0 = new.shape[0] if old is None else old.shape[0]
     x = (W - new.shape[1]) / 2
@@ -98,7 +99,7 @@ def reddit(dst, t):
         reg = img[y0:y1, x0:xe]; a = reg[..., 3:]
         reg[..., :3] = reg[..., :3] * 0.66 + np.array([1.0, 0.83, 0.1], np.float32) * 0.34 * a
     x, y, sc = reddit_xy(t)
-    a_in = ease((t - 5.17) / 0.35); y += 40 * (1 - a_in)
+    a_in = ease((t - R_IN) / 0.35); y += 40 * (1 - a_in)
     if abs(sc - 1) > 1e-3:
         img = cv2.resize(img, (round(RW * sc), round(RH * sc)), interpolation=cv2.INTER_LINEAR)
     shadow(dst, img.shape[1], img.shape[0], x, y, a_in); place(dst, img, x, y, a_in)
@@ -112,8 +113,9 @@ def compose(frame, t):                          # frame: HxWx3 uint8 RGB
     out[:TOP] = bg[400:400 + TOP] * 0.32
     out[TOP:] = f[CROP_Y:CROP_Y + H - TOP]
     top = out[:TOP]
-    if t < 5.17:   dm(top, DM1, DMA, t, 3.03) if t >= 3.03 else dm(top, None, DM1, t, None)
-    elif t < 18.60: reddit(top, t)
+    if t < R_IN:   dm(top, DM1, DMA, t, 3.03, fade=1 - ease((t - R_IN + 0.15) / 0.15)) if t >= 3.03 else dm(top, None, DM1, t, None)
+    elif t < 18.60:
+        reddit(top, t)
     else:          dm(top, DMA, DMB, t, 20.75, t_in=18.60) if t >= 20.75 else dm(top, None, DMA, t, None, t_in=18.60)
     cv2.line(out, (0, TOP), (W, TOP), (0, 0, 0), 2)
     return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)

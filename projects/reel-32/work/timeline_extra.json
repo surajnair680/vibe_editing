@@ -1,12 +1,73 @@
-{"tracks": [
- {"name": "Graphics", "items": [
-  {"id": "g0", "label": "Split screen (card top, you bottom)", "start": 0.0, "end": 22.30, "anchor": "edit", "detail": "Top: card on blurred dark copy of the shot. Bottom: you, hair to chest. Ends on the cut at 22.30."},
-  {"id": "g1", "label": "DM: 1st message", "start": 0.0, "end": 3.03, "anchor": "edit", "detail": "On screen from frame 1"},
-  {"id": "g2", "label": "DM: 2nd bubble arrives", "start": 3.03, "end": 5.17, "anchor": "edit", "detail": "On 'I think', pushes the first one up"},
-  {"id": "g3", "label": "Reddit card", "start": 5.17, "end": 9.0, "anchor": "edit", "detail": "Glides in, full post"},
-  {"id": "g4", "label": "Zoom: quote lines", "start": 9.0, "end": 15.6, "anchor": "edit", "detail": "Highlight 'For years...' 9.37, 'Turns out...' 12.53"},
-  {"id": "g5", "label": "Zoom: TOTAL row", "start": 15.6, "end": 18.60, "anchor": "edit", "detail": "TOTAL row lights up on '1250' at 16.13"},
-  {"id": "g6", "label": "DM returns", "start": 18.60, "end": 20.75, "anchor": "edit", "detail": "Both messages"},
-  {"id": "g7", "label": "DM: your reply", "start": 20.75, "end": 22.30, "anchor": "edit", "detail": "'You are just not eating enough.' on 'par actually', with Seen"}
- ]}
-]}
+{
+ "tracks": [
+  {
+   "name": "Graphics",
+   "items": [
+    {
+     "id": "g0",
+     "label": "Split screen (card top, you bottom)",
+     "start": 0.0,
+     "end": 22.3,
+     "anchor": "edit",
+     "detail": "Top: card on blurred dark copy of the shot. Bottom: you, hair to chest. Ends on the cut at 22.30."
+    },
+    {
+     "id": "g1",
+     "label": "DM: 1st message",
+     "start": 0.0,
+     "end": 3.03,
+     "anchor": "edit",
+     "detail": "On screen from frame 1"
+    },
+    {
+     "id": "g2",
+     "label": "DM: 2nd bubble arrives",
+     "start": 3.03,
+     "end": 6.15,
+     "anchor": "edit",
+     "detail": "On 'I think', pushes the first one up; fades out 6.0-6.15"
+    },
+    {
+     "id": "g3",
+     "label": "Reddit card",
+     "start": 6.15,
+     "end": 9.0,
+     "anchor": "edit",
+     "detail": "Glides in on 'r/fitnessIndia' (moved from 5.17: DM needed time to register)"
+    },
+    {
+     "id": "g4",
+     "label": "Zoom: quote lines",
+     "start": 9.0,
+     "end": 15.6,
+     "anchor": "edit",
+     "detail": "Highlight 'For years...' 9.37, 'Turns out...' 12.53"
+    },
+    {
+     "id": "g5",
+     "label": "Zoom: TOTAL row",
+     "start": 15.6,
+     "end": 18.6,
+     "anchor": "edit",
+     "detail": "TOTAL row lights up on '1250' at 16.13"
+    },
+    {
+     "id": "g6",
+     "label": "DM returns",
+     "start": 18.6,
+     "end": 20.75,
+     "anchor": "edit",
+     "detail": "Both messages"
+    },
+    {
+     "id": "g7",
+     "label": "DM: your reply",
+     "start": 20.75,
+     "end": 22.3,
+     "anchor": "edit",
+     "detail": "'You are just not eating enough.' on 'par actually', with Seen"
+    }
+   ]
+  }
+ ]
+}

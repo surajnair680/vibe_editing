@@ -1,6 +1,6 @@
 {
 "project": "reel-32 fast metabolism myth",
-"version": "v1-draft",
+"version": "v2-draft",
 "fps": 30,
 "size": [
 1080,
@@ -1399,17 +1399,17 @@
 "id": "g2",
 "label": "DM: 2nd bubble arrives",
 "start": 3.03,
-"end": 5.17,
+"end": 6.15,
 "anchor": "edit",
-"detail": "On 'I think', pushes the first one up"
+"detail": "On 'I think', pushes the first one up; fades out 6.0-6.15"
 },
 {
 "id": "g3",
 "label": "Reddit card",
-"start": 5.17,
+"start": 6.15,
 "end": 9.0,
 "anchor": "edit",
-"detail": "Glides in, full post"
+"detail": "Glides in on 'r/fitnessIndia' (moved from 5.17: DM needed time to register)"
 },
 {
 "id": "g4",
