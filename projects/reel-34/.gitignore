@@ -1,0 +1,6 @@
+raw/
+out/*.mp4
+out/frames/
+work/shapes/
+*.wav
+refs/*.mp4
