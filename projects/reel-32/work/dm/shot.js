@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
-  for (const [q, k] of [['', 'a'], ['?reply=1', 'b']]) {
+  for (const [q, k] of [['?n=1', '1'], ['?n=2', 'a'], ['?n=3', 'b']]) {
     await p.goto('file://' + __dirname + '/dm.html' + q); await p.waitForTimeout(300);
     await p.screenshot({ path: `${__dirname}/dm_${k}.png` });
     const box = await p.evaluate(() => {
