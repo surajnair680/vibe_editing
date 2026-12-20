@@ -41,8 +41,11 @@ def split_pauses(a, b, gap=0.45, keep_gap=0.25):
         else: i += 1
     out.append((cur, b)); return out
 segs, t = [], 0.0
-for s, e in keep:
-    for a, b in split_pauses(snap(onset(s)), snap(offset(e))):
+OPEN_AT = 0.0   # his note: the opening camera move toward his face (0.0 to 1.0 s) is the visual hook, keep it
+for k, (s, e) in enumerate(keep):
+    parts = split_pauses(snap(onset(s)), snap(offset(e)))
+    if k == 0: parts[0] = (OPEN_AT, parts[0][1])   # silent lead-in kept whole, never pause-trimmed
+    for a, b in parts:
         segs.append({"src_in": a, "src_out": b, "edit_in": round(t, 4)})
         t = snap(t + b - a)
 print(f"floor {floor:.1f} dB, length {t:.2f} s")
