@@ -960,6 +960,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   photo under a loose, tilted red pen scribble (seeded zigzag passes) reads like a real edited screenshot. His reply
   pops in as the purple-blue outgoing bubble with "Seen". Code: `projects/reel-32/work/dm/` (dm.html, shot.js,
   round.py). [r32]
+- **Give the hook graphic time to register; bring the next card on its keyword, not at the sentence start.** The DM
+  hook (2 messages) was up 5.2 s and he said "the viewer is not getting enough time to register the DM part"; the
+  Reddit card now enters on the word "r/fitnessIndia" (+1.1 s). Hand cards over one after the other (old fades out
+  in 0.15 s, new glides in), never see-through overlapping. `projects/reel-32/work/comp/comp.py`. [r32]
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
