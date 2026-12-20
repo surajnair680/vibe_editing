@@ -542,6 +542,9 @@ Learned on reel-31 (2026-12-19), a forearm flex + wrist curl reel:
   ("just abrupt cuts"). Skip setup and the drop at the end; show a walk-in to camera before a flex, keep flexes short.
 - **Bulking series band: straight edge, no rounded corners** (`projects/reel-31/work/band.py`), and ask the day number
   at the start; never guess it from dates (guessed 75, it was 76). Short gym reels: static text, no animation.
+- **Gym reel hook text: upper centre, one black box per line, inside the Instagram safe zone,** biceps and forearms
+  clear (`projects/reel-31/work/text.py`). **HyperProfile posts never show in Instagram's own scheduled list;** say so
+  when confirming a schedule and check the post went live after its time.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
