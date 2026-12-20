@@ -1,3 +1,18 @@
-{"tracks": [{"id": "gfx", "label": "Graphics", "items": [
-  {"id": "g1", "label": "Instagram DM", "start": 1.30, "end": 3.83, "anchor": "edit",
-   "detail": "Incoming DM bubble above his head: 'Bro, I just end up gaining fat when I am bulking'. Rises in on 'Bro', fades out on the cut."}]}]}
+{
+ "tracks": [
+  {
+   "id": "gfx",
+   "label": "Graphics",
+   "items": [
+    {
+     "id": "g1",
+     "label": "Instagram DM",
+     "start": 0.0,
+     "end": 3.5,
+     "anchor": "edit",
+     "detail": "Incoming DM bubble above his head: Bro, I just end up gaining fat when I am bulking. On screen from frame 0, fades out on the cut."
+    }
+   ]
+  }
+ ]
+}

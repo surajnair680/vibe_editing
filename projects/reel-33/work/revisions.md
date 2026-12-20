@@ -4,3 +4,4 @@
   incoming Instagram DM bubble above his head (reel-32 kit), 1.30 to 3.83 s. Low-res preview on the timeline page.
 - v3 (timeline note at 0.6 s): DM bubble on screen from frame 0 (no entrance), fades out on the cut at 3.63;
   camera move 0.0 to 1.0 s played at 1.25x (now 0.8 s). Cut 92.87 s. Stills + 5 s draft sent, waiting for go.
+- v4: camera move at 1.5x (0.67 s, v3 was 1.25x). Cut 92.73 s. Low-res preview on the timeline page; note marked done.
