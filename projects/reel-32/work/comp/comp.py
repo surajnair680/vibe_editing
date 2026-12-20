@@ -6,7 +6,8 @@ from hair to chest. From 22.30 the shot is full screen again (the split ends on 
   DM again 18.60 with both messages; his reply arrives on "par actually" (20.75)
 Cards glide in (ease-out, 0.35 s, 40 px rise + fade), drawn at sub-pixel positions (warpAffine, premultiplied).
   python3 work/comp/comp.py stills 0 2.5 5 ...   -> work/comp/stills/t*.png
-  python3 work/comp/comp.py render               -> out/reel-32-v1.mp4"""
+  python3 work/comp/comp.py render               -> out/reel-32-v1.mp4
+  python3 work/comp/comp.py draft                -> out/reel-32-v1-draft.mp4 (720p, for the timeline)"""
 import sys, json, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw
 W, H, FPS = 1080, 1920, 30
@@ -127,10 +128,13 @@ if sys.argv[1] == "stills":
     for a in sys.argv[2:]:
         t = float(a); Image.fromarray(compose(read_frame(t), t)).save(f"work/comp/stills/t{t:05.2f}.png")
 else:
+    draft = sys.argv[1] == "draft"      # draft: 720x1280 crf 23 -> out/reel-32-v1-draft.mp4 (timeline preview)
+    dst = "out/reel-32-v1-draft.mp4" if draft else "out/reel-32-v1.mp4"
+    venc = ["-vf", "scale=720:1280:flags=lanczos", "-crf", "23"] if draft else ["-crf", "14"]
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", "out/reel-32-rough.mp4", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                            "-i", "out/reel-32-rough.mp4", "-map", "0:v", "-map", "1:a", "-c:a", "copy", "-c:v", "libx264", "-crf", "14",
-                            "-preset", "veryfast", "-pix_fmt", "yuv420p", "-g", "30", "-movflags", "+faststart", "out/reel-32-v1.mp4"], stdin=subprocess.PIPE)
+                            "-i", "out/reel-32-rough.mp4", "-map", "0:v", "-map", "1:a", "-c:a", "copy", "-c:v", "libx264", *venc,
+                            "-preset", "veryfast", "-pix_fmt", "yuv420p", "-g", "30", "-movflags", "+faststart", dst], stdin=subprocess.PIPE)
     i = 0
     while True:
         b = dec.stdout.read(W * H * 3)

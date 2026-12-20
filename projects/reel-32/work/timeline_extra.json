@@ -1,7 +1,12 @@
 {"tracks": [
  {"name": "Graphics", "items": [
-  {"id": "g1", "label": "IG DM: their 2 messages", "start": 0.0, "end": 5.17, "anchor": "edit", "detail": "Code-built Instagram DM bubbles (work/dm/bubbles_a.png), upper part of frame, sender photo scribbled red"},
-  {"id": "g2", "label": "Reddit post card", "start": 5.17, "end": 18.60, "anchor": "edit", "detail": "r/Fitness_India post cropped from his screenshot; TOTAL row highlights on '1250 to 1350' (about 0:14)"},
-  {"id": "g3", "label": "IG DM: your reply pops in", "start": 18.60, "end": 22.30, "anchor": "edit", "detail": "Same DM card, 'You are just not eating enough.' slides in with Seen (work/dm/bubbles_b.png)"}
+  {"id": "g0", "label": "Split screen (card top, you bottom)", "start": 0.0, "end": 22.30, "anchor": "edit", "detail": "Top: card on blurred dark copy of the shot. Bottom: you, hair to chest. Ends on the cut at 22.30."},
+  {"id": "g1", "label": "DM: 1st message", "start": 0.0, "end": 3.03, "anchor": "edit", "detail": "On screen from frame 1"},
+  {"id": "g2", "label": "DM: 2nd bubble arrives", "start": 3.03, "end": 5.17, "anchor": "edit", "detail": "On 'I think', pushes the first one up"},
+  {"id": "g3", "label": "Reddit card", "start": 5.17, "end": 9.0, "anchor": "edit", "detail": "Glides in, full post"},
+  {"id": "g4", "label": "Zoom: quote lines", "start": 9.0, "end": 15.6, "anchor": "edit", "detail": "Highlight 'For years...' 9.37, 'Turns out...' 12.53"},
+  {"id": "g5", "label": "Zoom: TOTAL row", "start": 15.6, "end": 18.60, "anchor": "edit", "detail": "TOTAL row lights up on '1250' at 16.13"},
+  {"id": "g6", "label": "DM returns", "start": 18.60, "end": 20.75, "anchor": "edit", "detail": "Both messages"},
+  {"id": "g7", "label": "DM: your reply", "start": 20.75, "end": 22.30, "anchor": "edit", "detail": "'You are just not eating enough.' on 'par actually', with Seen"}
  ]}
 ]}
