@@ -954,6 +954,12 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Screenshot content stays clear of captions [reel-29].** Over recipe cards he wanted captions on the card's bottom border (y 1118, 60 px, white pill, between the last recipe line and his hair), "so that the viewer can at least screenshot the recipe".
 - **Hinglish captions, chunking that never makes one-word lines [reel-29].** Roman script from a hand TR table (Scribe gives Devanagari). Split each sentence (punctuation or a 0.28 s pause) into the fewest lines of at most 4 words that fit the width, then the most even widths (small DP in `split()`); the first greedy split gave "I" / "think" / "my" one word at a time. Each word slides in 26 px from the right with an eased 0.18 s fade, drawn at sub-pixel positions. Over text use dark text on a white pill (a halo alone was not enough). `projects/reel-29/captions.py`.
 - **Hook text in short gym reels: upper centre, black boxes, inside the Instagram safe zone** [r31]. He first said "first quadrant", then mid-build "put it in the center on the upper part of the screen, such that my biceps and forearms are visible... according to the safe zone". Text on his body is fine as long as the biceps and forearms stay clear. What he approved: Inter ExtraBold 64 px, one black rounded box per line (pad 26 x 14, radius 14, 8 px gap, alpha 240), top of the block at y 270 of 1920 (before the series band push), white for the quoted setup line, yellow (255, 211, 77) for the punchline. It covered his face for the first 0.8 s of the walk-in and he chose to keep it rather than move or delay it. Code: `projects/reel-31/work/text.py`.
+- **Fake DM / chat screenshots: build them in code, show only the bubbles, hide the sender with a red markup
+  scribble.** He picked a code-built Instagram DM over Codex to avoid the "AI info" label, then asked to drop the
+  status bar, header and profile block ("just the message bubble"), and called a blurred profile photo fake: a sharp
+  photo under a loose, tilted red pen scribble (seeded zigzag passes) reads like a real edited screenshot. His reply
+  pops in as the purple-blue outgoing bubble with "Seen". Code: `projects/reel-32/work/dm/` (dm.html, shot.js,
+  round.py). [r32]
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
