@@ -548,6 +548,12 @@ Other docs and when to read them: `docs/README.md`.
   Code: `projects/reel-19/reanimate/wordwave/` (states.py `denoise`, render.py `_clean_piece`, jitter.py).
 
 ## 3. Footage handling
+- **His phone films at an uneven frame rate even when ffprobe says 30/1**: 32.9 ms frames plus one 69 ms frame every
+  3.6 s. Counting frames after `-ss` (`setpts=PTS-STARTPTS,trim=end_frame=N`) drifted the picture up to 2 frames
+  ahead of the voice. Place frames by timestamp: `fps=30:start_time=0:round=near` before the trim. Also build the
+  voice track sample-exact in numpy, not with `-ss` + `atrim` per piece (each piece came out ~3 ms long, 88 ms over
+  26 pieces, and concat then duplicated video frames). Check pictures against the source decoded with
+  `-fps_mode passthrough` and its real pts. Code: `projects/reel-33/work/make_cut.py`, `check_sync.py`. [r33]
 - **Google Flow watermark**: small sparkle at about (0.93, 0.93) of the frame. A punch-in (zoom >= 1.15) hides it. [r03]
 - Horizontal clips in a 9:16 edit: crop (fine from 4K, soft but OK from 1080p under grain), frame in the middle with
   soft edges on black, or use as background. Never stretch, never blurred copy behind. [r03]
