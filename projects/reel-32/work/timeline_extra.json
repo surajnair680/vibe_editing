@@ -1,0 +1,7 @@
+{"tracks": [
+ {"name": "Graphics", "items": [
+  {"id": "g1", "label": "IG DM: their 2 messages", "start": 0.0, "end": 5.17, "anchor": "edit", "detail": "Code-built Instagram DM bubbles (work/dm/bubbles_a.png), upper part of frame, sender photo scribbled red"},
+  {"id": "g2", "label": "Reddit post card", "start": 5.17, "end": 18.60, "anchor": "edit", "detail": "r/Fitness_India post cropped from his screenshot; TOTAL row highlights on '1250 to 1350' (about 0:14)"},
+  {"id": "g3", "label": "IG DM: your reply pops in", "start": 18.60, "end": 22.30, "anchor": "edit", "detail": "Same DM card, 'You are just not eating enough.' slides in with Seen (work/dm/bubbles_b.png)"}
+ ]}
+]}
