@@ -1,5 +1,7 @@
 # keep heavy media out of git (scripts in work/ and paid audio are kept)
 raw/
+work/gen/orange_canvas.png
+work/gen/greek_ref.png
 out/
 *.mp4
 *.mov
