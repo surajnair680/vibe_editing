@@ -1,6 +1,6 @@
 {
 "project": "reel-32 fast metabolism myth",
-"version": "v2-draft",
+"version": "v3-draft",
 "fps": 30,
 "size": [
 1080,
@@ -1377,7 +1377,6 @@
 },
 "tracks": [
 {
-"name": "Graphics",
 "items": [
 {
 "id": "g0",
@@ -1442,8 +1441,72 @@
 "end": 22.3,
 "anchor": "edit",
 "detail": "'You are just not eating enough.' on 'par actually', with Seen"
+},
+{
+"id": "g8",
+"label": "Track your calories once",
+"start": 22.3,
+"end": 25.02,
+"anchor": "edit",
+"detail": "Food log counts up to 1,250 kcal (numbers from the Reddit post)"
+},
+{
+"id": "g9",
+"label": "Add 200 to 300 calories",
+"start": 26.42,
+"end": 29.77,
+"anchor": "edit",
+"detail": "Red block lands on 'What you eat now'"
+},
+{
+"id": "g10",
+"label": "Calorie dense foods",
+"start": 31.1,
+"end": 33.73,
+"anchor": "edit",
+"detail": "PLACEHOLDER photos: peanut butter, oats"
+},
+{
+"id": "g11",
+"label": "Weekly average goes up",
+"start": 33.73,
+"end": 37.1,
+"anchor": "edit",
+"detail": "Daily dots, then the red average line"
 }
-]
+],
+"id": "gfx",
+"label": "Graphics"
+},
+{
+"items": [
+{
+"id": "m1",
+"label": "Skinny photo",
+"start": 2.23,
+"end": 3.53,
+"anchor": "edit",
+"detail": "Bottom half, on 'not gaining weight'"
+},
+{
+"id": "m2",
+"label": "Realization clip",
+"start": 25.02,
+"end": 26.42,
+"anchor": "edit",
+"detail": "On 'paani ka paani'"
+},
+{
+"id": "m3",
+"label": "The stare",
+"start": 39.03,
+"end": 40.5,
+"anchor": "edit",
+"detail": "Full screen after 'numbers won't' (still image)"
+}
+],
+"id": "memes",
+"label": "Memes"
 }
 ],
 "media": {

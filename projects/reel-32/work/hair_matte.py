@@ -4,6 +4,7 @@ work/matte/kw_cut_alpha.mp4 + work/kw_cut.mp4 -> work/matte/kw_cut_hair.mp4   (u
 import cv2, numpy as np, subprocess
 OPEN, LUM, OLIVE = 41, 72, 16
 W, H = 1080, 1920
+CUTS = [0] + [round(c * 30) - 669 for c in (25.7667, 29.7667, 33.7333, 37.1)]     # picture cuts, frames in kw_cut
 el = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
 def clean(f, a):
     a = cv2.resize(a, (W, H))
@@ -36,5 +37,6 @@ if __name__ == "__main__":
         "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-pix_fmt", "yuv420p", "work/matte/kw_cut_hair.mp4"], stdin=subprocess.PIPE)
     with Pool(4) as pool: buf = pool.map(job, frames(), chunksize=8)
     for i in range(len(buf)):                                                # 3-frame average against flicker
-        p.stdin.write(np.mean(buf[max(0, i - 1):i + 2], 0, dtype=np.float32).astype(np.uint8).tobytes())
+        g = max(c for c in CUTS if c <= i); h = min([c for c in CUTS if c > i] + [len(buf)])    # never across a jump cut (ghost hair)
+        p.stdin.write(np.mean(buf[max(g, i - 1):min(h, i + 2)], 0, dtype=np.float32).astype(np.uint8).tobytes())
     p.stdin.close(); p.wait(); print(len(buf), "frames")

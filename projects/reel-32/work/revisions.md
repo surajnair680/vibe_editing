@@ -11,3 +11,7 @@
 ## v3 stills, round 2 (Dec 22)
 - "Use the white theme from Day 60": explaining part moved from dark to the light-tone look of reel-13 (grey screentone, dark text, marker accents, red key word). Both memes sit on the same light ground.
 - "+200 to 300" on one line. New hair matte `work/hair_matte.py` (light ground showed wall hooks stuck to the hair).
+
+## v3 draft (Dec 22): out/reel-32-v3-draft.mp4, 40.5 s, on the timeline
+- Stills approved. Fixed on the way: ghost hair at jump cuts (matte average crossed cuts), captions held past two cuts.
+- Open: peanut butter and oats photos are placeholders; the stare is a still image; no music or SFX yet.
