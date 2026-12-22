@@ -15,6 +15,39 @@ CJ = word("बड़ा", 7.3); GOD = word("So", 23.24); DORA = word("I", 25.6)
 BEATS = [("orange", word("gaining", 2.27), CJ), ("cj", CJ, word("जब", 13.5)), ("shake", E(4), GOD),
          ("greek", GOD, DORA), ("doraemon_fat", DORA, word("gain", 32.26)),
          ("meal", word("more", 60.12), E(12)), ("kali", word("आज", 102.3), E(15))]
+# v7: his clips and photos, full screen (work/broll.py, baked by work/bake_clips.py). Each holds 2.4 s or longer.
+def spoken(phrase, after=50.0):                # edit time where this run of words starts
+    p = phrase.split()
+    for i in range(len(W)):
+        if all(q in w["w"] for q, w in zip(p, W[i:i + len(p)])):
+            try: t = ed(W[i]["s"])
+            except ValueError: continue
+            if t >= after: return t
+    raise ValueError(phrase)
+WAIST, FAT, TAPE = spoken("One great hack"), spoken("अगर every week"), spoken("measure your waist")
+PRESS = spoken("And in the gym")
+FULL = [("machine", spoken("And also make"), spoken("does not have")), ("waist", WAIST, PRESS),
+        ("press", PRESS, spoken("You have more energy")), ("photo", spoken("You have more fuel"), spoken("और अगर gym")),
+        ("flex", spoken("So keep bulking"), 999.0)]
+WK = [FAT + round((PRESS - FAT) * i / 3 * 30) / 30 for i in range(3)]      # week 2, 3, 4 start here
+_cap, _self = {}, {}
+def clip(n, i):                                                       # frame i of a baked clip, read in order
+    c = _cap.get(n)
+    if c is None or i < c[1]: c = _cap[n] = [cv2.VideoCapture(f"work/frames/clip_{n}.mp4"), -1, None]
+    while c[1] < i:
+        ok, f = c[0].read()
+        if not ok: break
+        c[1] += 1; c[2] = f
+    return cv2.cvtColor(c[2], cv2.COLOR_BGR2RGB)
+def waist(t):                                                         # lean selfie, tape wraps on "measure", then week 2 to 4
+    import broll as b
+    k = 1 + sum(t >= x - 1e-4 for x in WK); p = np.clip((t - TAPE) / .6, 0, 1); p = 1 - (1 - p) ** 3
+    if k not in _self: _self[k] = b.selfie(k)
+    im = _self[k].copy()
+    if p > .02: im = b.tape(im, k, p)
+    z = 1 + .05 * (t - WAIST) / (PRESS - WAIST)                       # one slow push through the whole beat
+    im = cv2.warpAffine(im, np.float32([[z, 0, 540 * (1 - z)], [0, z, 1100 * (1 - z)]]), (1080, 1920), flags=cv2.INTER_CUBIC)
+    return im if k == 1 else b.label(im, f"Week {k}")
 dm.T_OUT = CJ - dm.D_OUT                       # the DM stays as long as the orange T-shirt guy
 IMG = {n: cv2.cvtColor(cv2.imread(f"assets/panels/{n}.png"), cv2.COLOR_BGR2RGB) for n, *_ in BEATS if n != "kali"}
 _k = None
@@ -25,11 +58,17 @@ def kali(t):                                                          # his clip
         _k = np.frombuffer(b, np.uint8).reshape(-1, 760, 1080, 3)
     return _k[int(t * 10 + 1e-6) % len(_k)]
 def compose(f, t):
+    for n, a, b in FULL:
+        if a - 1e-4 <= t < b - 1e-4: return waist(t) if n == "waist" else clip(n, round((t - a) * 30))
     for n, a, b in BEATS:
         if a - 1e-4 <= t < b - 1e-4:
             if n == "orange": f = IMG[n]
             else:
                 o = np.empty_like(f); o[:760] = kali(t - a) if n == "kali" else IMG[n]; o[760:] = f[440:1600]; f = o
     return dm.compose(f, t, "top")
+def _bubble():
+    import broll as b; return b.bubble(IMG["meal"])
+IMG["meal"] = _bubble()                        # cloud: "I'm bulking bro"
 if __name__ == "__main__":
-    for b in BEATS: print("%-13s %6.2f - %6.2f  (%.2f s)" % (b[0], b[1], b[2], b[2] - b[1]))
+    print("weeks", WK, "tape", TAPE)
+    for b in BEATS + FULL: print("%-13s %6.2f - %6.2f  (%.2f s)" % (b[0], b[1], b[2], b[2] - b[1]))

@@ -18,3 +18,6 @@
   (VID_20261219_175756, VID20261211132126, VID20261211131403 spare, VID20261128194612 = raw/gym1..4.mp4).
 - v7 stills, note: "HDR is not on my face at all, the skin looks different from my arm" (red tee photo). Face, hair and beard now get half
   the HDR strength (FACE = 0.5 in work/broll.py), in every HDR shot; soft edge at the neck.
+- v7 rendered low-res (go given on the stills): machine 52.03-55.87, selfie 62.70 (tape 64.70), week 2/3/4 from 66.37/68.77/71.20,
+  press 73.60-77.77, red tee photo 79.00-82.27, side flex 88.93-end. Red tee uses a plain slow push: the parallax cut-out gave halos, a
+  double light tube and pushed his face out of frame. Rebuild: bake_clips.py machine|press|flex, bake_photo.py, render_preview.py v7.

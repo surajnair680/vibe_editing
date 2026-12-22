@@ -31,11 +31,11 @@ def grade(rgb, s=1.0):
     return (g * a + rgb * (1 - a) + .5).clip(0, 255).astype(np.uint8)
 # clip: file, start in the clip, crop (x, y, w) at 9:16 in upright source pixels
 CLIPS = {"machine": ("raw/gym1.mp4", 1.15, (190, 250, 720)), "press": ("raw/gym2.mp4", 42.5, (0, 60, 680)),
-         "flex": ("raw/gym4.mp4", 10.2, (150, 210, 860))}
+         "flex": ("raw/gym4.mp4", 10.0, (150, 210, 860))}
 def crop(f, name):
     x, y, w = CLIPS[name][2]; h = round(w * 16 / 9)
     return cv2.resize(f[y:y+h, x:x+w], (W, HH), interpolation=cv2.INTER_LANCZOS4)
-FONT = lambda n: ImageFont.truetype("fonts/Inter-Bold.ttf" if os.path.exists("fonts/Inter-Bold.ttf") else os.environ["F"], n)
+FONT = lambda n: ImageFont.truetype("fonts/Inter-Bold.ttf" if os.path.exists("fonts/Inter-Bold.ttf") else __import__('subprocess').run(['fc-match','-f','%{file}','Inter:bold'],capture_output=True,text=True).stdout, n)
 def selfie(k):                                              # k = week 1..4, whole height, his face and waist in frame
     im = cv2.cvtColor(cv2.imread("assets/img/selfie_lean.jpg" if k == 1 else f"work/gen/waist_{k}.png"), cv2.COLOR_BGR2RGB)
     im = cv2.resize(im, (1080, 1622), interpolation=cv2.INTER_LANCZOS4)[10:]

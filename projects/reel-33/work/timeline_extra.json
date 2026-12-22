@@ -58,7 +58,7 @@
      "start": 29.233,
      "end": 33.667,
      "anchor": "edit",
-     "detail": "Split: on top, him below"
+     "detail": "Split: on top with the cloud \"I'm bulking bro\", him below"
     },
     {
      "id": "a_kali",
@@ -67,6 +67,70 @@
      "end": 46.367,
      "anchor": "edit",
      "detail": "Split: on top, him below"
+    },
+    {
+     "id": "b_machine",
+     "label": "One-arm machine",
+     "start": 52.033,
+     "end": 55.867,
+     "anchor": "edit",
+     "detail": "Full screen, one continuous rep, HDR on him only"
+    },
+    {
+     "id": "b_waist",
+     "label": "Selfie, tape on waist",
+     "start": 62.7,
+     "end": 66.367,
+     "anchor": "edit",
+     "detail": "Full screen, tape wraps on \"measure\""
+    },
+    {
+     "id": "b_w2",
+     "label": "Week 2",
+     "start": 66.367,
+     "end": 68.767,
+     "anchor": "edit",
+     "detail": "Waist grows, tape gets longer"
+    },
+    {
+     "id": "b_w3",
+     "label": "Week 3",
+     "start": 68.767,
+     "end": 71.2,
+     "anchor": "edit",
+     "detail": "Waist grows, tape gets longer"
+    },
+    {
+     "id": "b_w4",
+     "label": "Week 4",
+     "start": 71.2,
+     "end": 73.6,
+     "anchor": "edit",
+     "detail": "Waist grows, tape gets longer"
+    },
+    {
+     "id": "b_press",
+     "label": "Dumbbell press",
+     "start": 73.6,
+     "end": 77.767,
+     "anchor": "edit",
+     "detail": "Full screen, one continuous rep, HDR on him only"
+    },
+    {
+     "id": "b_photo",
+     "label": "Red tee photo",
+     "start": 79.0,
+     "end": 82.267,
+     "anchor": "edit",
+     "detail": "Slow push in, HDR on him, light on the face"
+    },
+    {
+     "id": "b_flex",
+     "label": "Side flex",
+     "start": 88.933,
+     "end": 92.733,
+     "anchor": "edit",
+     "detail": "Full screen to the end, HDR on him only"
     }
    ]
   }
