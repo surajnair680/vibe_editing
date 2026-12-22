@@ -16,3 +16,5 @@
   on the table guy; machine clip 52.0; selfie with tape 62.7, week 2/3/4 bellies (Codex) from 66.3; press 73.5; red tee photo
   78.9; side flex 88.9 to the end (front pose dropped: he is on his phone and a man crosses). Raw clips: ask him again if lost
   (VID_20261219_175756, VID20261211132126, VID20261211131403 spare, VID20261128194612 = raw/gym1..4.mp4).
+- v7 stills, note: "HDR is not on my face at all, the skin looks different from my arm" (red tee photo). Face, hair and beard now get half
+  the HDR strength (FACE = 0.5 in work/broll.py), in every HDR shot; soft edge at the neck.

@@ -6,8 +6,10 @@ sys.path.insert(0, "work"); import hdr as H
 from PIL import Image, ImageDraw, ImageFont
 W, HH = 1080, 1920
 _seg = None
-def body(rgb):
+FACE = 0.5                                                  # his note: a little HDR on the face too, so its skin matches the arms
+def body(rgb, face=None):
     global _seg
+    face = FACE if face is None else face
     import mediapipe as mp
     from mediapipe.tasks import python as mpt
     from mediapipe.tasks.python import vision
@@ -15,13 +17,14 @@ def body(rgb):
         _seg = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(output_confidence_masks=True,
             base_options=mpt.BaseOptions(model_asset_path=os.path.expanduser("~/.cache/vibe/selfie_multiclass.tflite"))))
     m = _seg.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb))).confidence_masks
-    a = np.clip(m[2].numpy_view().squeeze() + m[4].numpy_view().squeeze(), 0, 1).astype(np.float32)
+    v = [x.numpy_view().squeeze() for x in m]               # 1 hair + beard, 2 body skin, 3 face skin, 4 clothes
+    a = np.clip(v[2] + v[4] + face * (v[1] + v[3]), 0, 1).astype(np.float32)
     a = cv2.resize(a, (rgb.shape[1], rgb.shape[0]))
-    n, lab, st, _ = cv2.connectedComponentsWithStats((a > .4).astype(np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats((a > .2).astype(np.uint8))
     if n > 1:                                               # keep pieces of him, drop small far-away people
         keep = [i for i in range(1, n) if st[i, 4] > .12 * st[1:, 4].max()]
         a = a * cv2.dilate(np.isin(lab, keep).astype(np.uint8), np.ones((25, 25))).astype(np.float32)
-    return cv2.GaussianBlur(a, (0, 0), 5)
+    return cv2.GaussianBlur(a, (0, 0), 9)
 def grade(rgb, s=1.0):
     g = cv2.cvtColor(H.hdr(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), s), cv2.COLOR_BGR2RGB)
     a = body(rgb)[..., None]
