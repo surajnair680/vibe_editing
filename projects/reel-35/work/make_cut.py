@@ -16,3 +16,5 @@ open('work/cut/list.txt','w').write(''.join(f"file 'p{k:02d}.mp4'\n" for k in ra
 o=f'out/reel-35-rough-{V}.mp4'
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-i','work/cut/list.txt','-i','work/cut/voice.wav','-c:v','libx264','-crf','24','-preset','fast','-g','30','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',o],check=True)
 print(o,sum(N),'frames',os.path.getsize(o)/2**20,'MiB')
+# near-lossless picture for the compositor: same frames as the approved cut, constant 30 fps (take1 itself is VFR, never index it by fps)
+subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-i','work/cut/list.txt','-an','-c:v','libx264','-crf','8','-preset','veryfast','-g','15','-bf','0','-pix_fmt','yuv420p','work/cut/him.mp4'],check=True)

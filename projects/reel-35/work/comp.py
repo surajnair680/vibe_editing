@@ -1,5 +1,5 @@
 """reel-35 compositor (1080x1920, light Kallaway look of Day 60 + series band).
-  python3 work/comp.py stills 0,2.5,5 [--dir out/stills]     python3 work/comp.py video a b out.mp4 [--scale .5]
+  python3 work/comp.py stills 0,2.5,5 [--dir out/stills]     python3 work/comp.py mattes k n   |   python3 work/comp.py video f0 f1 out.mp4 [--scale .5]
 Beats: MEAL him cut out over the meal | SPLIT panel page + strip with head pop | FULL him | CLIP footage full screen.
 Panel frames: stills from out/panel_stills (rendered on demand), video from out/panel.mp4."""
 import sys, os, json, subprocess, cv2, numpy as np
@@ -37,11 +37,11 @@ def clip(f):
     return CL[f]
 def seg(t): return max((g for g in S if g['edit_in']<=t+1e-4),key=lambda g:g['edit_in'])
 def src_t(t): g=seg(t); return min(g['src_in']+t-g['edit_in'],g['src_out']-1/30)
-def him(t): return clip('raw/take1.mp4').at(src_t(t))
+def him(t): return clip('work/cut/him.mp4').at(t)      # edit time; made by make_cut.py
 _s={}
 def matte(t):
-    """person alpha at 1080x1920: u2net_human_seg gated by MediaPipe person (cached per source frame)"""
-    n=int(round(src_t(t)*30)); p=f'work/matte/{n:05d}.png'
+    """person alpha at 1080x1920: u2net_human_seg gated by MediaPipe person (cached per edit frame)"""
+    n=int(round(t*30)); p=f'work/matte/{n:05d}.png'
     if os.path.exists(p): return cv2.imread(p,0)
     os.makedirs('work/matte',exist_ok=True)
     if not _s:
@@ -56,12 +56,19 @@ def matte(t):
     m=cv2.resize(np.squeeze(m).astype(np.float32),(f.shape[1],f.shape[0]))
     gate=cv2.dilate((m>.4).astype(np.uint8),np.ones((9,9),np.uint8)).astype(np.float32)
     a=np.maximum(a*cv2.GaussianBlur(gate,(0,0),2),np.clip((m-.75)/.2,0,1))
+    b=(a>.5).astype(np.uint8); cl=cv2.morphologyEx(b,cv2.MORPH_CLOSE,cv2.getStructuringElement(2,(17,17))); cl[:int(.3*a.shape[0])]=b[:int(.3*a.shape[0])]
+    cs,hi=cv2.findContours(cl,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE); fill=np.zeros_like(b)      # the fuzzy mic: close small holes below the hair
+    for c,h in zip(cs,hi[0] if hi is not None else []):
+        if h[3]>=0 and cv2.contourArea(c)<4000: cv2.drawContours(fill,[c],-1,1,-1)
+    fill|=(cl&~b&1); fill[:int(.3*a.shape[0])]=0; a=np.maximum(a,cv2.GaussianBlur(fill.astype(np.float32),(0,0),1))
     a=cv2.resize(np.clip((a-.12)/.76,0,1),(W,H),interpolation=cv2.INTER_CUBIC)
     a=(np.clip(cv2.GaussianBlur(a,(0,0),1.2),0,1)*255).astype(np.uint8); tmp=p+f'.{os.getpid()}.png'; cv2.imwrite(tmp,a); os.replace(tmp,p); return a
 PAN=None
 def panel(t):
     global PAN
-    if PAN: return clip(PAN).at(t).astype(np.float32)
+    if PAN:
+        a=next(b[0] for b in BEATS if b[0]-1e-4<=t<b[1]-1e-4); a=round(a*30)/30
+        return clip(f'out/panel_{a:05.2f}.mp4').at(t-a).astype(np.float32)
     f=f'out/panel_stills/t{t:g}'.replace('.','_')+'.png'
     if not os.path.exists(f):
         d=f'out/panel_stills/tmp{os.getpid()}'
@@ -129,3 +136,16 @@ if __name__=='__main__':
     if sys.argv[1]=='stills':
         d=sys.argv[sys.argv.index('--dir')+1] if '--dir' in sys.argv else 'out/stills'; os.makedirs(d,exist_ok=True)
         for t in map(float,sys.argv[2].split(',')): cv2.imwrite(f'{d}/{t:05.2f}.png',frame(t)[:,:,::-1])
+    elif sys.argv[1]=='mattes':      # worker k of n: contiguous chunk of every frame that needs a cut-out
+        k,n=int(sys.argv[2]),int(sys.argv[3]); F=[i for i in range(1354) if next(b[2] for b in BEATS if b[0]-1e-4<=i/30<b[1]-1e-4) in ('MEAL','SPLIT')]
+        F=F[len(F)*k//n:len(F)*(k+1)//n]
+        for j,i in enumerate(F):
+            matte(i/30)
+            if j%25==0: print(j,len(F),flush=True)
+    elif sys.argv[1]=='video':
+        PAN=True; a,b=int(sys.argv[2]),int(sys.argv[3]); sc=float(sys.argv[sys.argv.index('--scale')+1]) if '--scale' in sys.argv else 1
+        w,h=int(W*sc),int(H*sc)
+        p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','18' if sc<1 else '14','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv',sys.argv[4]],stdin=subprocess.PIPE)
+        for i in range(a,b):
+            f=frame(i/30); p.stdin.write((cv2.resize(f,(w,h),interpolation=cv2.INTER_AREA) if sc<1 else f).tobytes())
+        p.stdin.close(); assert p.wait()==0
