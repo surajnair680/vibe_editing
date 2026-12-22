@@ -22,8 +22,8 @@ No em dashes. Use only the words given here. Exact scene times:
    lower right if there is no room, wipes in with white text "0.5 to 1 kg a month" (Inter Black 60).
 3. 33.87 to 39.43. Title "Building muscle" / "is *slow*" (slow = marker with red underline, in at 34.97). Graphic: three photos side by
    side p1.jpg, p2.jpg, p3.jpg, each 310 x 640, x 60, 385, 710, y 440, square corners, never cropped further, never tinted. In at
-   33.95, 34.97, 35.87 (glide up 30 px, fade). Under them, y 1100 to 1160, a thin grey line with a red line drawing over it left to
-   right from 34.0 to 36.4 and a dot under each photo. No dates (not known yet), leave an empty span.k-date under each dot.
+   33.95, 34.97, 35.87 (glide up 30 px, fade). Nothing under them: no line, dots, dates or
+   timeline (his note: keep it open ended).
 4. 48.57 to 52.03. Title "Eat only what" / "your *muscles* need" . Graphic: a big glass in SVG (front view, about 380 wide, 620 high,
    base at y 1170, thin dark outline, soft highlights), red dashed line across it at 72 % height with a label "What muscles need" to the
    right (Inter Bold 42), in at 50.10. Warm amber liquid (#E9A23B) pours in from the top in a thin stream from 48.7 and rises,

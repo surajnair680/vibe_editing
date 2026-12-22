@@ -1,7 +1,7 @@
 """v8 stills: panel frame + him in the strip for each new graphic, plus the first bulk photo. Needs kw_cut_hair.mp4 and the panel page."""
 import sys, subprocess, os, cv2, numpy as np; sys.path.insert(0, "work"); import kw
 from PIL import Image, ImageDraw, ImageFont
-T = [21.8, 24.2, 28.4, 34.5, 38.2, 49.6, 51.7, 56.5, 60.0, 62.4, 83.9, 88.5]
+T = [21.8, 24.2, 28.4, 34.5, 38.2, 49.6, 51.7, 58.4, 60.6, 62.4, 83.9, 86.5]
 os.makedirs("out/panel_stills", exist_ok=True)
 subprocess.run(["node", "tools/seek_render.mjs", "projects/reel-33/mg/panel/index.html", "--size", "1080x1920", "--at", ",".join(map(str, T)), "--dir", "projects/reel-33/out/panel_stills"], cwd="../..", check=True)
 N = [round(t * 30) for t in T]; tops = {s: [kw.idx(n) for n in np.linspace(s[0], s[1] - 1, 7).astype(int)] for s in kw.SCENES}
