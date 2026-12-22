@@ -472,6 +472,9 @@ Other docs and when to read them: `docs/README.md`.
   visible; memes over neutral B-roll can be big and centred with the caption under them. A training clip that
   illustrates a line plays as a card over the vlog B-roll, not full screen ("so the viewer still feels the mini vlog").
   `projects/reel-27/work/memes.py` (images, GIFs and a video card) He also wants them to cut straight in and out on their word (no rise, no fade).
+- **HDR on his body only, but the face gets a little too.** He wants the gym left untouched ("otherwise it just looks overly
+  edited"), yet a body mask that skips the face made the face skin look different from his arm. MediaPipe multiclass: body skin
+  and clothes at full strength, face, hair and beard at 0.5, soft edge. `body()` / `grade()` in `projects/reel-33/work/broll.py`. [r33]
 - **HDR look on muscle shots only [reel-27]:** CLAHE on L blended 65 %, unsharp mask (sigma 2.2, 1.7/-0.7) and +8 %
   saturation makes muscle lines and veins pop on phone footage; he wanted it on the physique clips, the curl and the
   shirt-on clip, nowhere else. Start it on the first shot of a run of muscle shots: starting one cut late made the
