@@ -1,0 +1,401 @@
+[
+{
+"t": "60 grams of protein",
+"s": 0.073,
+"e": 1.193,
+"seg": 0,
+"off": 1.233
+},
+{
+"t": "agar tumne ek hi",
+"s": 1.233,
+"e": 2.113,
+"seg": 0,
+"off": 2.173
+},
+{
+"t": "meal mein kha liya,",
+"s": 2.173,
+"e": 2.873,
+"seg": 0,
+"off": 3.0
+},
+{
+"t": "toh tumne saara",
+"s": 3.087,
+"e": 3.767,
+"seg": 1,
+"off": 3.847
+},
+{
+"t": "protein waste",
+"s": 3.847,
+"e": 4.447,
+"seg": 1,
+"off": 4.507
+},
+{
+"t": "kar diya.",
+"s": 4.507,
+"e": 4.933,
+"seg": 1,
+"off": 4.9333
+},
+{
+"t": "kyunki tumhara body",
+"s": 4.94,
+"e": 5.82,
+"seg": 2,
+"off": 6.06
+},
+{
+"t": "ek meal mein",
+"s": 6.06,
+"e": 6.66,
+"seg": 2,
+"off": 6.7
+},
+{
+"t": "sirf 30 grams",
+"s": 6.7,
+"e": 7.58,
+"seg": 2,
+"off": 7.62
+},
+{
+"t": "of protein hi",
+"s": 7.62,
+"e": 8.3,
+"seg": 2,
+"off": 8.34
+},
+{
+"t": "absorb kar sakta hai.",
+"s": 8.34,
+"e": 9.267,
+"seg": 2,
+"off": 9.2667
+},
+{
+"t": "If your trainer",
+"s": 9.38,
+"e": 10.0,
+"seg": 3,
+"off": 10.06
+},
+{
+"t": "told you this,",
+"s": 10.06,
+"e": 10.62,
+"seg": 3,
+"off": 11.26
+},
+{
+"t": "then he is",
+"s": 11.26,
+"e": 11.58,
+"seg": 3,
+"off": 11.62
+},
+{
+"t": "a piece of...",
+"s": 11.62,
+"e": 12.14,
+"seg": 3,
+"off": 12.1667
+},
+{
+"t": "ye study mein",
+"s": 12.26,
+"e": 12.88,
+"seg": 4,
+"off": 12.92
+},
+{
+"t": "inhone teen logon se",
+"s": 12.92,
+"e": 14.14,
+"seg": 4,
+"off": 14.18
+},
+{
+"t": "workout karaya.",
+"s": 14.18,
+"e": 14.9,
+"seg": 4,
+"off": 14.9
+},
+{
+"t": "unhe diya",
+"s": 14.96,
+"e": 15.34,
+"seg": 5,
+"off": 15.38
+},
+{
+"t": "0 grams,",
+"s": 15.38,
+"e": 16.04,
+"seg": 5,
+"off": 16.26
+},
+{
+"t": "25 grams",
+"s": 16.26,
+"e": 16.92,
+"seg": 5,
+"off": 16.94
+},
+{
+"t": "and 100 grams",
+"s": 16.94,
+"e": 17.6,
+"seg": 5,
+"off": 17.64
+},
+{
+"t": "of milk protein.",
+"s": 17.64,
+"e": 18.4,
+"seg": 5,
+"off": 18.4
+},
+{
+"t": "In the end,",
+"s": 18.427,
+"e": 18.847,
+"seg": 6,
+"off": 18.947
+},
+{
+"t": "muscle growth response",
+"s": 18.947,
+"e": 19.907,
+"seg": 6,
+"off": 19.967
+},
+{
+"t": "mein koi difference",
+"s": 19.967,
+"e": 20.587,
+"seg": 6,
+"off": 20.627
+},
+{
+"t": "hi nahi dekha.",
+"s": 20.627,
+"e": 21.167,
+"seg": 6,
+"off": 21.1667
+},
+{
+"t": "So basically,",
+"s": 21.22,
+"e": 21.78,
+"seg": 7,
+"off": 21.82
+},
+{
+"t": "you can be flexible",
+"s": 21.82,
+"e": 22.66,
+"seg": 7,
+"off": 22.72
+},
+{
+"t": "about how much",
+"s": 22.72,
+"e": 23.3,
+"seg": 7,
+"off": 23.34
+},
+{
+"t": "protein you consume",
+"s": 23.34,
+"e": 24.22,
+"seg": 7,
+"off": 24.36
+},
+{
+"t": "and stop trying",
+"s": 24.36,
+"e": 25.22,
+"seg": 7,
+"off": 25.26
+},
+{
+"t": "to be so meticulous.",
+"s": 25.26,
+"e": 26.26,
+"seg": 7,
+"off": 26.3667
+},
+{
+"t": "For example,",
+"s": 26.48,
+"e": 27.06,
+"seg": 8,
+"off": 27.12
+},
+{
+"t": "mere current bulk mein",
+"s": 27.12,
+"e": 28.06,
+"seg": 8,
+"off": 28.1
+},
+{
+"t": "main lunch mein hi",
+"s": 28.1,
+"e": 28.66,
+"seg": 8,
+"off": 28.7
+},
+{
+"t": "70 grams of protein",
+"s": 28.7,
+"e": 29.8,
+"seg": 8,
+"off": 29.86
+},
+{
+"t": "kha leta hoon,",
+"s": 29.86,
+"e": 30.28,
+"seg": 8,
+"off": 30.3667
+},
+{
+"t": "which is the majority",
+"s": 30.5,
+"e": 31.34,
+"seg": 9,
+"off": 31.38
+},
+{
+"t": "of protein I need",
+"s": 31.38,
+"e": 32.14,
+"seg": 9,
+"off": 32.18
+},
+{
+"t": "to consume",
+"s": 32.18,
+"e": 32.72,
+"seg": 9,
+"off": 33.04
+},
+{
+"t": "throughout the day.",
+"s": 33.04,
+"e": 33.64,
+"seg": 9,
+"off": 33.6667
+},
+{
+"t": "And as you can see,",
+"s": 33.713,
+"e": 34.513,
+"seg": 10,
+"off": 35.053
+},
+{
+"t": "this shit works.",
+"s": 35.053,
+"e": 35.793,
+"seg": 10,
+"off": 35.9
+},
+{
+"t": "Total daily",
+"s": 35.94,
+"e": 36.58,
+"seg": 11,
+"off": 36.64
+},
+{
+"t": "protein intake",
+"s": 36.64,
+"e": 37.3,
+"seg": 11,
+"off": 37.34
+},
+{
+"t": "is what matters,",
+"s": 37.34,
+"e": 38.08,
+"seg": 11,
+"off": 38.66
+},
+{
+"t": "not how it is",
+"s": 38.66,
+"e": 39.32,
+"seg": 11,
+"off": 39.36
+},
+{
+"t": "distributed",
+"s": 39.36,
+"e": 39.94,
+"seg": 11,
+"off": 40.22
+},
+{
+"t": "throughout the day.",
+"s": 40.22,
+"e": 40.84,
+"seg": 11,
+"off": 40.8667
+},
+{
+"t": "Building an",
+"s": 40.907,
+"e": 41.247,
+"seg": 12,
+"off": 41.307
+},
+{
+"t": "amazing physique",
+"s": 41.307,
+"e": 42.007,
+"seg": 12,
+"off": 42.047
+},
+{
+"t": "is so simple,",
+"s": 42.047,
+"e": 42.827,
+"seg": 12,
+"off": 42.907
+},
+{
+"t": "you don't have to",
+"s": 42.907,
+"e": 43.387,
+"seg": 12,
+"off": 43.427
+},
+{
+"t": "complicate it.",
+"s": 43.427,
+"e": 44.047,
+"seg": 12,
+"off": 44.0667
+},
+{
+"t": "See you",
+"s": 44.233,
+"e": 44.433,
+"seg": 13,
+"off": 44.473
+},
+{
+"t": "in the next one.",
+"s": 44.473,
+"e": 45.133,
+"seg": 13,
+"off": 45.1334
+}
+]
