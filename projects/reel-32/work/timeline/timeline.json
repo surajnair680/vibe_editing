@@ -1,6 +1,6 @@
 {
 "project": "reel-32 fast metabolism myth",
-"version": "v4-draft",
+"version": "v5-draft",
 "fps": 30,
 "size": [
 1080,
@@ -1443,18 +1443,10 @@
 "detail": "'You are just not eating enough.' on 'par actually', with Seen"
 },
 {
-"id": "g8",
-"label": "Track your calories once",
-"start": 22.3,
-"end": 23.74,
-"anchor": "edit",
-"detail": "Food log counts up to 1,250 kcal (numbers from the Reddit post)"
-},
-{
 "id": "g9",
 "label": "Add 200 to 300 calories",
 "start": 27.2,
-"end": 29.77,
+"end": 31.1,
 "anchor": "edit",
 "detail": "Red block lands on 'What you eat now'"
 },
@@ -1477,10 +1469,10 @@
 {
 "id": "g12",
 "label": "Total 1,250 kcal",
-"start": 23.74,
+"start": 22.3,
 "end": 27.2,
 "anchor": "edit",
-"detail": "Stays above the realization clip"
+"detail": "Big from the first word, moves up above the realization clip"
 }
 ],
 "id": "gfx",
@@ -1510,7 +1502,7 @@
 "start": 37.1,
 "end": 40.0,
 "anchor": "edit",
-"detail": "On 'Your feelings can lie, but numbers won't', with Feelings / Numbers labels"
+"detail": "Feelings / Numbers labels static from its first frame"
 }
 ],
 "id": "memes",

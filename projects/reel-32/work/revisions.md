@@ -26,3 +26,4 @@
 ## v5 stills (Dec 22)
 - His note at 0:37.8 on v4: Feelings / Numbers and their arrows are static, there from the image's first frame.
 - 2.4 s hold rule (my proposal, waiting for his yes): total only instead of the food log (4.9 s with the clip), Add 200 to 300 runs to 31.1 over the old full-screen shot, foods on screen from their first frame.
+- Stills approved; v5 draft rendered (out/reel-32-v5-draft.mp4) and on the timeline.
