@@ -33,9 +33,15 @@ def frames():
 def job(x): cv2.setNumThreads(1); return clean(*x).astype(np.uint8)
 if __name__ == "__main__":
     from multiprocessing import Pool
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{W}x{H}", "-r", "30", "-i", "-",
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray", "-s", "540x960", "-r", "30", "-i", "-",
         "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-pix_fmt", "yuv420p", "work/matte/kw_cut_hair.mp4"], stdin=subprocess.PIPE)
-    with Pool(4) as pool: buf = pool.map(job, frames(), chunksize=8)
+    from threading import Semaphore
+    sem = Semaphore(24)                                                       # at most 24 full frames in memory (map() loaded them all: out of memory)
+    def feed():
+        for x in frames(): sem.acquire(); yield x
+    buf = []
+    with Pool(3) as pool:
+        for r in pool.imap(job, feed(), chunksize=1): buf.append(cv2.resize(r, (540, 960), interpolation=cv2.INTER_AREA)); sem.release()
     for i in range(len(buf)):                                                # 3-frame average against flicker
         g = max(c for c in CUTS if c <= i); h = min([c for c in CUTS if c > i] + [len(buf)])    # never across a jump cut (ghost hair)
         p.stdin.write(np.mean(buf[max(g, i - 1):min(h, i + 2)], 0, dtype=np.float32).astype(np.uint8).tobytes())
