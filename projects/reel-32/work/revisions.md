@@ -2,3 +2,8 @@
 - His note: "The viewer is not getting enough time to register the DM part. You are bringing the Reddit screenshot too quickly."
   Reddit card now glides in on the word "r/fitnessIndia" (0:06.15) instead of at the sentence start (0:05.17).
   DM on screen 6.15 s (both messages 3.1 s). Reddit full view 6.15-9.0, zooms unchanged. Nothing else changed.
+## v2-draft -> v3 (2026-12-22, in progress)
+- Timeline notes: The Machinist photo at 0:02.33 (bottom half, 2.23-3.53); realization clip at 0:25.1 (25.02-26.42);
+  stare meme at 0:39.03 (after "won't", held to 40.5; the GIF arrived as one still frame).
+- "Don't put rounded corners in the image. keep them as it is. Images as well as GIFs": square corners on every image.
+- Explaining parts (22.30 on) in the edit-like-kallawaymarketing look: spec in kw/SPEC.md, plan in kw_plan.json.

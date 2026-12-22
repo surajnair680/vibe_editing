@@ -1,0 +1,61 @@
+{
+ "fps": 30,
+ "duration": 16.733,
+ "speaker": "work/kw_cut.mp4",
+ "matte": "work/matte/kw_cut_alpha.mp4",
+ "panel": "out/panel_memes.mp4",
+ "words": "work/kw_words.json",
+ "strip": {
+  "scale": 0.7,
+  "band_top": "auto",
+  "popout": 60,
+  "popout_limit": 66,
+  "popout_dark": 105
+ },
+ "full": {
+  "zoom": 1.0,
+  "anchor": [
+   0.5,
+   0.33
+  ],
+  "caption_y": 520
+ },
+ "serif": [],
+ "caption_phrases": {
+  "max_words": 3,
+  "max_chars": 20,
+  "gap": 0.25
+ },
+ "caption_accent": "#E0102A",
+ "cuts": [
+  2.72,
+  3.47,
+  4.12,
+  7.47,
+  8.79,
+  11.43,
+  14.8
+ ],
+ "segments": [
+  {
+   "start": 0,
+   "end": 7.467,
+   "layout": "split"
+  },
+  {
+   "start": 7.467,
+   "end": 8.8,
+   "layout": "full"
+  },
+  {
+   "start": 8.8,
+   "end": 14.8,
+   "layout": "split"
+  },
+  {
+   "start": 14.8,
+   "end": 16.733,
+   "layout": "full"
+  }
+ ]
+}

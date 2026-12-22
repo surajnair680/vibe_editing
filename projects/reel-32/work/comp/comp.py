@@ -24,8 +24,8 @@ def rounded(img, r):
     m = Image.new("L", img.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, img.width - 1, img.height - 1), r, fill=255)
     img = img.convert("RGBA"); img.putalpha(m); return img
 
-def card_from(path, width):     # scale a card PNG to a width, as premultiplied float
-    im = Image.open(path).convert("RGBA"); h = round(im.height * width / im.width)
+def card_from(path, width):     # scale a card PNG to a width, as premultiplied float; transparent corners filled black (square)
+    im = Image.open(path).convert("RGBA"); sq = Image.new("RGBA", im.size, (0, 0, 0, 255)); sq.alpha_composite(im); im = sq; h = round(im.height * width / im.width)
     p = f"work/comp/_c_{path.split('/')[-1]}"; im.resize((width, h), Image.LANCZOS).save(p); return rgba(p)
 
 # Reddit card: post only, padded in its own background colour, rounded, thin grey edge
@@ -33,13 +33,19 @@ SC = 0.93
 red = Image.open("assets/img/reddit_screenshot.webp").convert("RGB").crop((425, 275, 1475, 900))
 pad = 26; bg = red.getpixel((5, 5))
 canvas = Image.new("RGB", (red.width + 2 * pad, red.height + 2 * pad), bg); canvas.paste(red, (pad, pad))
-canvas = rounded(canvas, 30); ImageDraw.Draw(canvas).rounded_rectangle((0, 0, canvas.width - 1, canvas.height - 1), 30, outline=(60, 60, 64, 255), width=2)
+canvas = canvas.convert("RGBA")     # square corners, no frame: images stay as they are (his note)
 canvas = canvas.resize((round(canvas.width * SC), round(canvas.height * SC)), Image.LANCZOS); canvas.save("work/comp/reddit_card.png")
 REDDIT = rgba("work/comp/reddit_card.png")
 # highlight boxes in card pixels (crop coords + pad, then scale)
 HL = {"quote": (16, 530, 574, 566, 9.37), "turns": (16, 581, 326, 615, 12.53), "total": (30, 456, 1012, 510, 16.13)}
 HL = {k: ([round((v + pad) * SC) for v in box[:4]], box[4]) for k, box in HL.items()}
 DM1, DMA, DMB = (card_from(f"work/dm/bubbles_{k}.png", 1010) for k in "1ab")
+
+# The Machinist photo, whole and uncropped, in the bottom half on "not gaining weight" (his timeline note at 2.33);
+# plain cut in and out, the DM above stays untouched
+SKINNY_T = (2.23, 3.53)
+_sk = Image.open("assets/reactions/skinny.jpg").convert("RGB")
+SKINNY = np.asarray(_sk.resize((round(_sk.width * 960 / _sk.height), 960), Image.LANCZOS)).astype(np.float32) / 255
 
 def ease(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3
 
@@ -112,6 +118,9 @@ def compose(frame, t):                          # frame: HxWx3 uint8 RGB
     bg = cv2.resize(cv2.GaussianBlur(small, (0, 0), 6), (W, H), interpolation=cv2.INTER_LINEAR)
     out[:TOP] = bg[400:400 + TOP] * 0.32
     out[TOP:] = f[CROP_Y:CROP_Y + H - TOP]
+    if SKINNY_T[0] <= t < SKINNY_T[1]:
+        out[TOP:] = bg[CROP_Y:CROP_Y + H - TOP] * 0.32
+        x0 = (W - SKINNY.shape[1]) // 2; out[TOP:, x0:x0 + SKINNY.shape[1]] = SKINNY
     top = out[:TOP]
     if t < R_IN:   dm(top, DM1, DMA, t, 3.03, fade=1 - ease((t - R_IN + 0.15) / 0.15)) if t >= 3.03 else dm(top, None, DM1, t, None)
     elif t < 18.60:
