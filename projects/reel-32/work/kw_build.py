@@ -13,4 +13,6 @@ if sys.argv[1] == "memes":
         "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", "out/panel_memes.mp4"], check=True)
 else:
     g = Image.open("assets/reactions/stare.gif").convert("RGB"); h = round(1080 * g.height / g.width)
-    c = Image.new("RGB", (1080, 1920), (7, 7, 7)); c.paste(g.resize((1080, h), Image.LANCZOS), (0, (1920 - h) // 2)); c.save(sys.argv[2])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "15.5", "-i", "out/panel.mp4", "-frames:v", "1", "work/ground.png"], check=True)
+    c = Image.open("work/ground.png").convert("RGB")      # the Day 60 light ground
+    c.paste(g.resize((1080, h), Image.LANCZOS), (0, (1920 - h) // 2)); c.save(sys.argv[2])

@@ -7,3 +7,7 @@
   stare meme at 0:39.03 (after "won't", held to 40.5; the GIF arrived as one still frame).
 - "Don't put rounded corners in the image. keep them as it is. Images as well as GIFs": square corners on every image.
 - Explaining parts (22.30 on) in the edit-like-kallawaymarketing look: spec in kw/SPEC.md, plan in kw_plan.json.
+
+## v3 stills, round 2 (Dec 22)
+- "Use the white theme from Day 60": explaining part moved from dark to the light-tone look of reel-13 (grey screentone, dark text, marker accents, red key word). Both memes sit on the same light ground.
+- "+200 to 300" on one line. New hair matte `work/hair_matte.py` (light ground showed wall hooks stuck to the hair).
