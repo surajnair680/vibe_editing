@@ -1676,3 +1676,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **A sed edit on a line holding two settings deleted one of them [reel-29]** (`UNDER = 13.0; GAP_UP = 4.0` became `UNDER = 7.0 ...`, then NameError). One setting per line, and edit with a Python replace plus `assert old in s`.
 - **Guessed the series day number [r31].** I read DAY 75 off the dates of earlier reels; it was DAY 76 and the final render was redone. Ask the day number, never infer it.
 - **The unfinished reel-31 folder reached the default branch early [r31]** because a shared-file push went out with the session branch merged in. Same rule as reel-28: shared-file commits go to the default branch by cherry-pick in a worktree only.
+
+### reel-35 (2026-12-22): phone takes have an uneven frame rate
+- **Never pick a frame of a phone take as `round(t * fps)`.** The take was 29.98 fps on average with uneven gaps, so by
+  the middle the picture was up to 115 ms off and OpenCV seeks landed on other frames again. Compose from the approved
+  cut re-encoded at constant 30 fps (`work/cut/him.mp4` from `projects/reel-35/work/make_cut.py`), key mattes by edit
+  frame, and compare the talking shots with the approved cut at offsets of -4 to +4 frames (`work/qa.py`).
+- **A fuzzy mic drops out of the cut-out** on some frames: close small holes below the hair (`matte()` in `work/comp.py`).
+- **Kallaway page scenes:** set `data-start` a little before the scene's first frame, or rounding gives one black frame.
