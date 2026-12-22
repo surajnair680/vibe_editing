@@ -39,3 +39,4 @@
 
 ## v8 stills (Dec 22)
 - His note: "why yellow in the start?" then "use red throughout". Opening key words are now red (255, 45, 62), one step brighter than #E0102A for the dark wall (compared with the exact red and with a white outline). Reddit highlighter stays yellow.
+- Stills approved; v8 draft rendered (out/reel-32-v8-draft.mp4) and on the timeline. Music and SFX still open.
