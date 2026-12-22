@@ -5,5 +5,6 @@ Raw: `raw/take1.mp4` (VID20261220171119.mp4, 3:10, 720x1280 rotated, 30 fps nomi
 3. `python3 work/plan_cut.py` -> `work/cut_plan.json`; `python3 work/make_cut.py` -> `out/reel-33-rough-cut.mp4`; `python3 work/check_sync.py`
 4. DM bubble: `cd work/dm && node shot.js && python3 round.py`; overlay in `work/dm_overlay.py`
 5. Assets: `python3 work/build_assets.py`; beats and times in `work/overlays.py`; needs `raw/kali.mp4` (mukbang clip, not in git: ask him again)
-6. Low res: `python3 work/render_preview.py v5` (33 s). `work/render.py` is the older v4 full render: switch it to `overlays.compose` for the final
+6. Light graphics (v8): `sh work/render_panel.sh` (30 s) makes `work/frames/kw/`; him in the strip needs `work/matte/kw_cut_hair.mp4` (`work/hair_matte.py`), geometry in `work/kw.py`
+6b. Low res: `python3 work/render_preview.py v8` (80 s). `work/render.py` is the older v4 full render: switch it to `overlays.compose` for the final
 Timeline page: https://claude.ai/artifact/WaSKA8xGGC8U8uXRPoy9tr (tools/timeline, media in work/timeline/media.json)

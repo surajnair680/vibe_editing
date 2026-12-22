@@ -26,7 +26,7 @@ def head_top(a): r = np.where((a > 128).mean(1) > .03)[0]; return r[0] / a.shape
 def compose(panel, src, alpha, head, pop=60, lim=95):
     out = panel.astype(np.float32).copy(); oy = int(TOP - pop - head * SH); wh = H - TOP
     sp = cv2.resize(src, (FW, SH), interpolation=cv2.INTER_AREA).astype(np.float32)
-    fill = cv2.GaussianBlur(cv2.resize(src, (SW, int(1920 * SW / 1080)), interpolation=cv2.INTER_AREA), (0, 0), 25).astype(np.float32)
+    fh = int(1920 * SW / 1080); fill = cv2.resize(cv2.GaussianBlur(cv2.resize(src, (SW // 4, fh // 4), interpolation=cv2.INTER_AREA).astype(np.float32), (0, 0), 6.25), (SW, fh), interpolation=cv2.INTER_CUBIC)
     fy = int(np.clip((TOP - oy) * SW / FW, 0, fill.shape[0] - wh)); c = fill[fy:fy + wh].copy()
     part = sp[TOP - oy:TOP - oy + wh]; ramp = np.clip(np.minimum(np.arange(FW), np.arange(FW)[::-1]) / 40, 0, 1)[None, :, None]
     t = c[:len(part), FX:FX + FW]; t[:] = t * (1 - ramp) + part * ramp

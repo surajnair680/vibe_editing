@@ -25,3 +25,5 @@
   1 = reel-29 before.jpg, 2 = sent 12-22, 3 = mirror selfie. First bulk photo full screen 7.00-9.40, no HDR (GTA guy now 4.60-7.00, shake 9.40).
 - v8 stills sent. Kimi wrote the page, I fixed it: real food cut-out, no line, dots or dates under the progress photos (his note: "no year or
   timeline keep it open ended"), bigger glass, "Fat" label from 59.33 and "Mostly fat" from 85.33 (they were on under 1 s), graph without weeks.
+- v8 approved at the stills, low res rendered and on the timeline. Title lines now fade in top to bottom (line 2 used to pop in first). Blur in the
+  strip made at a quarter size, render in 12 even chunks: 128 s down to 79 s. Next: his notes, then captions, music, SFX, full res.

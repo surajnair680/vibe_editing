@@ -62,7 +62,24 @@ def kali(t):                                                          # his clip
         b = subprocess.run(["ffmpeg", "-v", "error", "-i", "raw/kali.mp4", "-vf", "crop=640:450:0:0,scale=1080:760:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
         _k = np.frombuffer(b, np.uint8).reshape(-1, 760, 1080, 3)
     return _k[int(t * 10 + 1e-6) % len(_k)]
+_kw = {}
+def _seq(path, i):                                                    # frame i of a file, cheap when read in order
+    c = _kw.get(path)
+    if c is None or i < c[1]: c = _kw[path] = [cv2.VideoCapture(path), -1, None]
+    if i - c[1] > 60 : c[0].set(cv2.CAP_PROP_POS_FRAMES, i); c[1] = i - 1
+    while c[1] < i:
+        ok, g = c[0].read(); assert ok, (path, i); c[1] += 1; c[2] = g
+    return c[2]
+def kallaway(f, n):                                                   # v8: light graphic scene k with him in the strip
+    import kw
+    k, (a, b) = next((k, r) for k, r in enumerate(kw.SCENES) if r[0] <= n < r[1])
+    if ("head", k) not in _kw:
+        A = kw.grab("work/matte/kw_cut_hair.mp4", {kw.idx(int(m)) for m in np.linspace(a, b - 1, 7)})
+        _kw["head", k] = float(np.median([kw.head_top(x[..., 0]) for x in A.values()]))
+    return kw.compose(_seq(f"work/frames/kw/s{k}.mp4", n - a)[..., ::-1], f, _seq("work/matte/kw_cut_hair.mp4", kw.idx(n))[..., 0], _kw["head", k])
 def compose(f, t):
+    n = round(t * 30)
+    if any(a <= n < b for a, b in ((575, 877), (1016, 1183), (1457, 1561), (1676, 1881), (2468, 2668))): return kallaway(f, n)
     for n, a, b in FULL:
         if a - 1e-4 <= t < b - 1e-4: return waist(t) if n == "waist" else first_bulk(t - a) if n == "first_bulk" else clip(n, round((t - a) * 30))
     for n, a, b in BEATS:

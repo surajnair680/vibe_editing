@@ -24,14 +24,22 @@
      "id": "a_cj",
      "label": "GTA hands on head",
      "start": 4.6,
-     "end": 7.5,
+     "end": 7.0,
      "anchor": "edit",
      "detail": "Split: on top, him below"
     },
     {
+     "id": "k_bulk",
+     "label": "First bulk photo",
+     "start": 7.0,
+     "end": 9.4,
+     "anchor": "edit",
+     "detail": "Full screen, your photo raw, no filter"
+    },
+    {
      "id": "a_shake",
      "label": "Shake guy",
-     "start": 9.167,
+     "start": 9.4,
      "end": 12.067,
      "anchor": "edit",
      "detail": "Split: on top, him below"
@@ -53,12 +61,36 @@
      "detail": "Split: on top, him below"
     },
     {
+     "id": "k_cal",
+     "label": "200 to 300 calories",
+     "start": 19.167,
+     "end": 22.867,
+     "anchor": "edit",
+     "detail": "Light graphic: 2 bananas + 1 spoon peanut butter, you in the strip below"
+    },
+    {
+     "id": "k_slow",
+     "label": "0.5 to 1 kg a month",
+     "start": 22.867,
+     "end": 29.233,
+     "anchor": "edit",
+     "detail": "Light graphic: weighing scale and the days of a month"
+    },
+    {
      "id": "a_meal",
      "label": "Guy at the table",
      "start": 29.233,
      "end": 33.667,
      "anchor": "edit",
      "detail": "Split: on top with the cloud \"I'm bulking bro\", him below"
+    },
+    {
+     "id": "k_prog",
+     "label": "Building muscle is slow",
+     "start": 33.867,
+     "end": 39.433,
+     "anchor": "edit",
+     "detail": "Light graphic: your 3 photos, earliest to latest, no dates"
     },
     {
      "id": "a_kali",
@@ -69,12 +101,28 @@
      "detail": "Split: on top, him below"
     },
     {
+     "id": "k_need",
+     "label": "What muscles need",
+     "start": 48.567,
+     "end": 52.033,
+     "anchor": "edit",
+     "detail": "Light graphic: glass fills to the line and stops"
+    },
+    {
      "id": "b_machine",
      "label": "One-arm machine",
      "start": 52.033,
      "end": 55.867,
      "anchor": "edit",
      "detail": "Full screen, one continuous rep, HDR on him only"
+    },
+    {
+     "id": "k_fat",
+     "label": "The extra turns to fat",
+     "start": 55.867,
+     "end": 62.7,
+     "anchor": "edit",
+     "detail": "Light graphic: glass overflows into the Fat tub"
     },
     {
      "id": "b_waist",
@@ -123,6 +171,14 @@
      "end": 82.267,
      "anchor": "edit",
      "detail": "Slow push in, HDR on him, light on the face"
+    },
+    {
+     "id": "k_stuck",
+     "label": "Weight up, strength stuck",
+     "start": 82.267,
+     "end": 88.933,
+     "anchor": "edit",
+     "detail": "Light graphic: weight line goes up, strength stays flat, gap is mostly fat"
     },
     {
      "id": "b_flex",
