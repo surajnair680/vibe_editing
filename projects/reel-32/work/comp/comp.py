@@ -9,7 +9,7 @@ Cards glide in (ease-out, 0.35 s, 40 px rise + fade), drawn at sub-pixel positio
   python3 work/comp/comp.py render               -> out/reel-32-v1.mp4
   python3 work/comp/comp.py draft                -> out/reel-32-v1-draft.mp4 (720p, for the timeline)"""
 import sys, json, subprocess, numpy as np, cv2
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W, H, FPS = 1080, 1920, 30
 SPLIT_END = 22.30
 R_IN = 6.15                     # Reddit card glides in on "r/fitnessIndia" (word at 6.25); his note: DM needs time to register
@@ -112,6 +112,21 @@ def reddit(dst, t):
         img = cv2.resize(img, (round(RW * sc), round(RH * sc)), interpolation=cv2.INTER_LINEAR)
     shadow(dst, img.shape[1], img.shape[0], x, y, a_in); place(dst, img, x, y, a_in)
 
+# Captions for the opening (work/opening_captions.json, *word* = accent): Inter Bold like the explaining part, bigger (70 px),
+# white + the highlighter yellow, in the empty wall between the split line and his hair. Red does not read on that wall.
+CAP_Y, CAPS, _CAP = 1046, json.load(open("work/opening_captions.json")), {}
+_F = ImageFont.truetype("../../.claude/skills/edit-like-kallawaymarketing/kit/example/fonts/Inter-Variable.ttf", 70); _F.set_variation_by_name("Bold")
+def caption(out, t):
+    c = next((c for c in CAPS if c["s"] - 1e-3 <= t < c["e"] - 1e-3), None)
+    if not c: return
+    if c["t"] not in _CAP:
+        tr = -0.03 * 70; run = [(ch, i % 2) for i, p in enumerate(c["t"].split("*")) for ch in p]
+        im = Image.new("RGBA", (round(sum(_F.getlength(ch) + tr for ch, _ in run)) + 80, 160), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 40
+        for ch, hot in run: d.text((x, 80), ch, font=_F, fill=(255, 212, 26) if hot else (255, 255, 255), anchor="lm"); x += _F.getlength(ch) + tr
+        sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(9)).point(lambda v: min(255, int(v * 1.1))))
+        sh.alpha_composite(im); a = np.asarray(sh).astype(np.float32) / 255; a = a.copy(); a[..., :3] *= a[..., 3:]; _CAP[c["t"]] = a
+    a = _CAP[c["t"]]; assert a.shape[1] <= W; place(out, a, (W - a.shape[1]) // 2, CAP_Y - 80)
+
 def compose(frame, t):                          # frame: HxWx3 uint8 RGB
     if t >= SPLIT_END: return frame
     f = frame.astype(np.float32) / 255
@@ -129,6 +144,7 @@ def compose(frame, t):                          # frame: HxWx3 uint8 RGB
         reddit(top, t)
     else:          dm(top, DMA, DMB, t, 20.75, t_in=18.60) if t >= 20.75 else dm(top, None, DMA, t, None, t_in=18.60)
     cv2.line(out, (0, TOP), (W, TOP), (0, 0, 0), 2)
+    caption(out, t)
     return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 def read_frame(t):
