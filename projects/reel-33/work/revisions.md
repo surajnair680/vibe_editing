@@ -10,3 +10,5 @@
   Hard Aesthetics logo cropped off the meal photo; Doraemon head (cut from his picture) on a Codex fat statue. Stills sent.
 - v5 render: guy at the table starts earlier, on "more than 1 kg of weight every month" (29.23 to 33.67); DM panel has square
   corners (reel-32 rule). Stills approved. Low-res preview on the timeline page, all 7 notes marked done.
+- v6 ("the assets appear and disappear too quickly"): orange + DM 1.93 to 4.60, GTA to 7.50, shake 9.17 to 12.07, Greek god to
+  14.43, Doraemon to 16.93 (2.4 to 2.9 s each, were 1.0 to 2.2). Table and mukbang clips unchanged (4.4 and 4.0 s).

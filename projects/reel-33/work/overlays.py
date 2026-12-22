@@ -10,9 +10,12 @@ def ed(t):
 W = json.load(open("work/words.json"))
 def word(txt, near): return ed(min((w for w in W if txt in w["w"]), key=lambda w: abs(w["s"] - near))["s"])
 E = lambda i: S[i]["edit_in"]
-BEATS = [("orange", word("gaining", 2.27), E(2)), ("cj", word("बड़ा", 7.3), E(3)), ("shake", word("1000", 19.0), E(5)),
-         ("greek", word("Greek", 24.6), word("turned", 25.8)), ("doraemon_fat", word("turned", 25.8), E(6)),
+# v6 note: "appear and disappear too quickly" -> about 2.4 s minimum each; hold over the next line rather than cut away
+CJ = word("बड़ा", 7.3); GOD = word("So", 23.24); DORA = word("I", 25.6)
+BEATS = [("orange", word("gaining", 2.27), CJ), ("cj", CJ, word("जब", 13.5)), ("shake", E(4), GOD),
+         ("greek", GOD, DORA), ("doraemon_fat", DORA, word("gain", 32.26)),
          ("meal", word("more", 60.12), E(12)), ("kali", word("आज", 102.3), E(15))]
+dm.T_OUT = CJ - dm.D_OUT                       # the DM stays as long as the orange T-shirt guy
 IMG = {n: cv2.cvtColor(cv2.imread(f"assets/panels/{n}.png"), cv2.COLOR_BGR2RGB) for n, *_ in BEATS if n != "kali"}
 _k = None
 def kali(t):                                                          # his clip at its own 10 fps
