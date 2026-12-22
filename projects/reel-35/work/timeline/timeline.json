@@ -1,6 +1,6 @@
 {
 "project": "reel-35",
-"version": "draft-v3",
+"version": "draft-v4",
 "fps": 30,
 "size": [
 1080,
@@ -1488,7 +1488,7 @@
 },
 {
 "id": "g2",
-"label": "30 gram myth graphic",
+"label": "30 gram rule graphic",
 "start": 4.9333,
 "end": 9.2667,
 "anchor": "edit",
