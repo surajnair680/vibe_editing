@@ -23,3 +23,9 @@ out/stills/v5_[0-9]*.png
 out/stills/v7_[0-9]*.png
 work/par/
 work/frames/
+work/matte/
+out/panel_stills/
+out/stills/v8_[0-9]*.png
+kw/kimi.*
+kw/done
+work/gen/food/log.txt

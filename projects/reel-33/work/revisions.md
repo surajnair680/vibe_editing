@@ -21,3 +21,5 @@
 - v7 rendered low-res (go given on the stills): machine 52.03-55.87, selfie 62.70 (tape 64.70), week 2/3/4 from 66.37/68.77/71.20,
   press 73.60-77.77, red tee photo 79.00-82.27, side flex 88.93-end. Red tee uses a plain slow push: the parallax cut-out gave halos, a
   double light tube and pushed his face out of frame. Rebuild: bake_clips.py machine|press|flex, bake_photo.py, render_preview.py v7.
+- v8 in progress: light Kallaway scenes (spec kw/SPEC.md, page mg/panel, strip work/kw.py, stills work/stills_v8.py). His progress photos:
+  1 = reel-29 before.jpg, 2 = sent 12-22, 3 = mirror selfie. First bulk photo full screen 7.00-9.40, no HDR (GTA guy now 4.60-7.00, shake 9.40).

@@ -12,7 +12,7 @@ def word(txt, near): return ed(min((w for w in W if txt in w["w"]), key=lambda w
 E = lambda i: S[i]["edit_in"]
 # v6 note: "appear and disappear too quickly" -> about 2.4 s minimum each; hold over the next line rather than cut away
 CJ = word("बड़ा", 7.3); GOD = word("So", 23.24); DORA = word("I", 25.6)
-BEATS = [("orange", word("gaining", 2.27), CJ), ("cj", CJ, word("जब", 13.5)), ("shake", E(4), GOD),
+BEATS = [("orange", word("gaining", 2.27), CJ), ("cj", CJ, 7.0), ("shake", 9.4, GOD),
          ("greek", GOD, DORA), ("doraemon_fat", DORA, word("gain", 32.26)),
          ("meal", word("more", 60.12), E(12)), ("kali", word("आज", 102.3), E(15))]
 # v7: his clips and photos, full screen (work/broll.py, baked by work/bake_clips.py). Each holds 2.4 s or longer.
@@ -26,7 +26,7 @@ def spoken(phrase, after=50.0):                # edit time where this run of wor
     raise ValueError(phrase)
 WAIST, FAT, TAPE = spoken("One great hack"), spoken("अगर every week"), spoken("measure your waist")
 PRESS = spoken("And in the gym")
-FULL = [("machine", spoken("And also make"), spoken("does not have")), ("waist", WAIST, PRESS),
+FULL = [("first_bulk", 7.0, 9.4), ("machine", spoken("And also make"), spoken("does not have")), ("waist", WAIST, PRESS),
         ("press", PRESS, spoken("You have more energy")), ("photo", spoken("You have more fuel"), spoken("और अगर gym")),
         ("flex", spoken("So keep bulking"), 999.0)]
 WK = [FAT + round((PRESS - FAT) * i / 3 * 30) / 30 for i in range(3)]      # week 2, 3, 4 start here
@@ -39,6 +39,11 @@ def clip(n, i):                                                       # frame i 
         if not ok: break
         c[1] += 1; c[2] = f
     return cv2.cvtColor(c[2], cv2.COLOR_BGR2RGB)
+def first_bulk(u):                                                    # raw photo, full width, slow push toward the belly
+    if "fb" not in _self:
+        im = cv2.cvtColor(cv2.imread("assets/img/first_bulk.jpg"), cv2.COLOR_BGR2RGB); _self["fb"] = im[:1920]
+    z = 1 + .05 * u / 2.4
+    return cv2.warpAffine(_self["fb"], np.float32([[z, 0, 700 * (1 - z)], [0, z, 0]]), (1080, 1920), flags=cv2.INTER_CUBIC)
 def waist(t):                                                         # lean selfie, tape wraps on "measure", then week 2 to 4
     import broll as b
     k = 1 + sum(t >= x - 1e-4 for x in WK); p = np.clip((t - TAPE) / .6, 0, 1); p = 1 - (1 - p) ** 3
@@ -59,7 +64,7 @@ def kali(t):                                                          # his clip
     return _k[int(t * 10 + 1e-6) % len(_k)]
 def compose(f, t):
     for n, a, b in FULL:
-        if a - 1e-4 <= t < b - 1e-4: return waist(t) if n == "waist" else clip(n, round((t - a) * 30))
+        if a - 1e-4 <= t < b - 1e-4: return waist(t) if n == "waist" else first_bulk(t - a) if n == "first_bulk" else clip(n, round((t - a) * 30))
     for n, a, b in BEATS:
         if a - 1e-4 <= t < b - 1e-4:
             if n == "orange": f = IMG[n]
