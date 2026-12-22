@@ -10,18 +10,20 @@ SR = 48000
 v, _ = sf.read("work/audio/voice_norm.wav")
 pieces = []
 for i, s in enumerate(plan["segments"]):
-    a, n = round(s["src_in"] * SR), round((s["src_out"] - s["src_in"]) * 30) * SR // 30
-    x = v[a:a + n].copy()
+    sp = s.get("speed", 1.0)
+    a, n = round(s["src_in"] * SR), round((s["src_out"] - s["src_in"]) / sp * 30) * SR // 30
+    src = v[a:a + round((s["src_out"] - s["src_in"]) * SR)]
+    x = src[:n].copy() if sp == 1.0 else np.interp(np.linspace(0, len(src) - 1, n), np.arange(len(src)), src)   # silent room tone only
     fi, fo = int(0.008 * SR), int((0.15 if i == len(plan["segments"]) - 1 else 0.008) * SR)
     x[:fi] *= np.linspace(0, 1, fi); x[-fo:] *= np.linspace(1, 0, fo)
     pieces.append(x)
 sf.write("work/audio/cut_voice.wav", np.concatenate(pieces), SR, subtype="PCM_24")
 ins, parts = [], []
 for i, s in enumerate(plan["segments"]):
-    d = s["src_out"] - s["src_in"]
+    sp = s.get("speed", 1.0); d = s["src_out"] - s["src_in"]
     ins += ["-ss", f"{s['src_in']:.5f}", "-t", f"{d + 0.5:.5f}", "-i", "raw/take1.mp4"]
     k = i
-    parts.append(f"[{k}:v]fps=30:start_time=0:round=near,trim=end_frame={round(d * 30)},setpts=PTS-STARTPTS,"
+    parts.append(f"[{k}:v]fps=30:start_time=0:round=near,trim=end_frame={round(d * 30)},setpts=(PTS-STARTPTS)/{sp},fps=30:round=near,trim=end_frame={round(d / sp * 30)},"
                  f"scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p[v{i}]")
 n = len(parts)
 fc = ";".join(parts) + ";" + "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[v]"

@@ -1,0 +1,9 @@
+# reel-33 render notes
+Raw: `raw/take1.mp4` (VID20261220171119.mp4, 3:10, 720x1280 rotated, 30 fps nominal, uneven frame timing). Not in git: ask him to upload it again.
+1. `python3 ../../tools/transcribe_elevenlabs.py raw/take1.mp4 -o work/words.json` (already done, committed)
+2. Voice: `assets/audio/take1_isolated.mp3` (ElevenLabs isolation, paid, committed) -> `work/audio/voice.wav` -> `voice_norm.wav` (-16 LUFS)
+3. `python3 work/plan_cut.py` -> `work/cut_plan.json`; `python3 work/make_cut.py` -> `out/reel-33-rough-cut.mp4`; `python3 work/check_sync.py`
+4. DM bubble: `cd work/dm && node shot.js && python3 round.py`; overlay in `work/dm_overlay.py`
+5. Assets: `python3 work/build_assets.py`; beats and times in `work/overlays.py`; needs `raw/kali.mp4` (mukbang clip, not in git: ask him again)
+6. Low res: `python3 work/render_preview.py v5` (33 s). `work/render.py` is the older v4 full render: switch it to `overlays.compose` for the final
+Timeline page: https://claude.ai/artifact/WaSKA8xGGC8U8uXRPoy9tr (tools/timeline, media in work/timeline/media.json)

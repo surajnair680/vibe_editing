@@ -1,0 +1,2228 @@
+{
+"project": "reel-33",
+"version": "v6",
+"fps": 30,
+"size": [
+1080,
+1920
+],
+"sources": {
+"length": 181.8667,
+"parts": [
+{
+"label": "Source",
+"file": "",
+"start": 0,
+"end": 181.86666666666667
+}
+]
+},
+"segments": [
+{
+"id": "c01",
+"src_in": 0.0,
+"src_out": 1.0,
+"speed": 1.5,
+"text": ""
+},
+{
+"id": "c02",
+"src_in": 1.0,
+"src_out": 3.8333333333333335,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c03",
+"src_in": 6.233333333333333,
+"src_out": 8.466666666666667,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c04",
+"src_in": 11.7,
+"src_out": 15.133333333333333,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c05",
+"src_in": 18.466666666666665,
+"src_out": 21.233333333333334,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c06",
+"src_in": 23.1,
+"src_out": 26.766666666666666,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c07",
+"src_in": 30.933333333333334,
+"src_out": 34.43333333333333,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c08",
+"src_in": 37.36666666666667,
+"src_out": 41.0,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c09",
+"src_in": 44.7,
+"src_out": 47.733333333333334,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c10",
+"src_in": 50.766666666666666,
+"src_out": 53.43333333333333,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c11",
+"src_in": 59.333333333333336,
+"src_out": 62.733333333333334,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c12",
+"src_in": 63.13333333333333,
+"src_out": 64.96666666666667,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c13",
+"src_in": 68.53333333333333,
+"src_out": 74.06666666666666,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c14",
+"src_in": 99.2,
+"src_out": 105.36666666666666,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c15",
+"src_in": 106.03333333333333,
+"src_out": 107.03333333333333,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c16",
+"src_in": 111.96666666666667,
+"src_out": 117.46666666666667,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c17",
+"src_in": 121.96666666666667,
+"src_out": 125.4,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c18",
+"src_in": 125.8,
+"src_out": 129.7,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c19",
+"src_in": 132.23333333333332,
+"src_out": 135.53333333333333,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c20",
+"src_in": 139.13333333333333,
+"src_out": 142.83333333333334,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c21",
+"src_in": 143.26666666666668,
+"src_out": 150.53333333333333,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c22",
+"src_in": 157.6,
+"src_out": 160.0,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c23",
+"src_in": 161.13333333333333,
+"src_out": 164.13333333333333,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c24",
+"src_in": 165.0,
+"src_out": 172.4,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c25",
+"src_in": 172.7,
+"src_out": 175.23333333333332,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c26",
+"src_in": 177.46666666666667,
+"src_out": 178.73333333333332,
+"speed": 1.0,
+"text": ""
+},
+{
+"id": "c27",
+"src_in": 179.2,
+"src_out": 181.86666666666667,
+"speed": 1.0,
+"text": ""
+}
+],
+"words": [
+{
+"w": "Bro,",
+"s": 1.34,
+"e": 1.48
+},
+{
+"w": "I",
+"s": 1.56,
+"e": 1.64
+},
+{
+"w": "just",
+"s": 1.68,
+"e": 1.82
+},
+{
+"w": "end",
+"s": 1.9,
+"e": 2.06
+},
+{
+"w": "up",
+"s": 2.1,
+"e": 2.2
+},
+{
+"w": "gaining",
+"s": 2.26,
+"e": 2.56
+},
+{
+"w": "fat",
+"s": 2.7,
+"e": 2.94
+},
+{
+"w": "when",
+"s": 3.0,
+"e": 3.12
+},
+{
+"w": "I",
+"s": 3.16,
+"e": 3.18
+},
+{
+"w": "am",
+"s": 3.18,
+"e": 3.28
+},
+{
+"w": "bulking.",
+"s": 3.32,
+"e": 3.72
+},
+{
+"w": "Because",
+"s": 6.34,
+"e": 6.64
+},
+{
+"w": "तुम",
+"s": 6.7,
+"e": 6.82
+},
+{
+"w": "एक",
+"s": 6.88,
+"e": 7.0
+},
+{
+"w": "बहुत",
+"s": 7.06,
+"e": 7.28
+},
+{
+"w": "बड़ा",
+"s": 7.34,
+"e": 7.54
+},
+{
+"w": "गलती",
+"s": 7.58,
+"e": 7.84
+},
+{
+"w": "कर",
+"s": 7.9,
+"e": 8.0
+},
+{
+"w": "रहे",
+"s": 8.039,
+"e": 8.14
+},
+{
+"w": "हो।",
+"s": 8.16,
+"e": 8.38
+},
+{
+"w": "और",
+"s": 11.82,
+"e": 11.9
+},
+{
+"w": "यह",
+"s": 11.94,
+"e": 12.08
+},
+{
+"w": "same",
+"s": 12.14,
+"e": 12.38
+},
+{
+"w": "गलती",
+"s": 12.44,
+"e": 12.72
+},
+{
+"w": "मैंने",
+"s": 12.78,
+"e": 12.98
+},
+{
+"w": "भी",
+"s": 13.02,
+"e": 13.12
+},
+{
+"w": "किया",
+"s": 13.16,
+"e": 13.3
+},
+{
+"w": "था",
+"s": 13.34,
+"e": 13.42
+},
+{
+"w": "जब",
+"s": 13.48,
+"e": 13.62
+},
+{
+"w": "मैंने",
+"s": 13.66,
+"e": 13.9
+},
+{
+"w": "पहली",
+"s": 13.96,
+"e": 14.16
+},
+{
+"w": "बार",
+"s": 14.2,
+"e": 14.36
+},
+{
+"w": "bulk",
+"s": 14.4,
+"e": 14.58
+},
+{
+"w": "किया",
+"s": 14.66,
+"e": 14.8
+},
+{
+"w": "था।",
+"s": 14.86,
+"e": 15.06
+},
+{
+"w": "मैं",
+"s": 18.62,
+"e": 18.72
+},
+{
+"w": "around",
+"s": 18.76,
+"e": 19.0
+},
+{
+"w": "1000",
+"s": 19.04,
+"e": 19.36
+},
+{
+"w": "calories",
+"s": 19.44,
+"e": 19.84
+},
+{
+"w": "के",
+"s": 19.9,
+"e": 19.98
+},
+{
+"w": "surplus",
+"s": 20.04,
+"e": 20.42
+},
+{
+"w": "पे",
+"s": 20.48,
+"e": 20.58
+},
+{
+"w": "खा",
+"s": 20.62,
+"e": 20.72
+},
+{
+"w": "रहा",
+"s": 20.78,
+"e": 20.86
+},
+{
+"w": "था।",
+"s": 20.92,
+"e": 21.14
+},
+{
+"w": "So",
+"s": 23.24,
+"e": 23.32
+},
+{
+"w": "instead",
+"s": 23.38,
+"e": 23.64
+},
+{
+"w": "of",
+"s": 23.7,
+"e": 23.78
+},
+{
+"w": "turning",
+"s": 23.86,
+"e": 24.14
+},
+{
+"w": "into",
+"s": 24.18,
+"e": 24.38
+},
+{
+"w": "a",
+"s": 24.4,
+"e": 24.46
+},
+{
+"w": "Greek",
+"s": 24.56,
+"e": 24.78
+},
+{
+"w": "god,",
+"s": 24.86,
+"e": 25.06
+},
+{
+"w": "I",
+"s": 25.6,
+"e": 25.7
+},
+{
+"w": "turned",
+"s": 25.76,
+"e": 25.92
+},
+{
+"w": "into",
+"s": 25.96,
+"e": 26.14
+},
+{
+"w": "Doraemon.",
+"s": 26.18,
+"e": 26.64
+},
+{
+"w": "So",
+"s": 31.08,
+"e": 31.2
+},
+{
+"w": "how",
+"s": 31.24,
+"e": 31.4
+},
+{
+"w": "do",
+"s": 31.44,
+"e": 31.48
+},
+{
+"w": "you",
+"s": 31.5,
+"e": 31.6
+},
+{
+"w": "make",
+"s": 31.66,
+"e": 31.86
+},
+{
+"w": "sure",
+"s": 31.9,
+"e": 32.06
+},
+{
+"w": "you",
+"s": 32.1,
+"e": 32.18
+},
+{
+"w": "gain",
+"s": 32.259,
+"e": 32.479
+},
+{
+"w": "more",
+"s": 32.54,
+"e": 32.68
+},
+{
+"w": "of",
+"s": 32.72,
+"e": 32.84
+},
+{
+"w": "muscle",
+"s": 32.9,
+"e": 33.26
+},
+{
+"w": "and",
+"s": 33.44,
+"e": 33.56
+},
+{
+"w": "less",
+"s": 33.64,
+"e": 33.82
+},
+{
+"w": "of",
+"s": 33.86,
+"e": 33.96
+},
+{
+"w": "fat?",
+"s": 34.04,
+"e": 34.28
+},
+{
+"w": "200",
+"s": 37.44,
+"e": 37.92
+},
+{
+"w": "to",
+"s": 37.98,
+"e": 38.04
+},
+{
+"w": "300",
+"s": 38.12,
+"e": 38.5
+},
+{
+"w": "calories",
+"s": 38.6,
+"e": 38.96
+},
+{
+"w": "का",
+"s": 39.0,
+"e": 39.12
+},
+{
+"w": "surplus",
+"s": 39.18,
+"e": 39.66
+},
+{
+"w": "is",
+"s": 39.78,
+"e": 40.02
+},
+{
+"w": "more",
+"s": 40.1,
+"e": 40.32
+},
+{
+"w": "than",
+"s": 40.36,
+"e": 40.48
+},
+{
+"w": "enough.",
+"s": 40.52,
+"e": 40.86
+},
+{
+"w": "And",
+"s": 44.82,
+"e": 44.98
+},
+{
+"w": "the",
+"s": 45.04,
+"e": 45.12
+},
+{
+"w": "rate",
+"s": 45.16,
+"e": 45.42
+},
+{
+"w": "at",
+"s": 45.46,
+"e": 45.56
+},
+{
+"w": "which",
+"s": 45.6,
+"e": 45.78
+},
+{
+"w": "you",
+"s": 45.8,
+"e": 45.92
+},
+{
+"w": "gain",
+"s": 46.0,
+"e": 46.22
+},
+{
+"w": "weight",
+"s": 46.28,
+"e": 46.54
+},
+{
+"w": "should",
+"s": 46.72,
+"e": 46.88
+},
+{
+"w": "be",
+"s": 46.92,
+"e": 47.02
+},
+{
+"w": "very",
+"s": 47.06,
+"e": 47.26
+},
+{
+"w": "slow.",
+"s": 47.34,
+"e": 47.64
+},
+{
+"w": "Half",
+"s": 50.86,
+"e": 51.14
+},
+{
+"w": "kg",
+"s": 51.22,
+"e": 51.54
+},
+{
+"w": "to",
+"s": 51.62,
+"e": 51.7
+},
+{
+"w": "1",
+"s": 51.76,
+"e": 51.92
+},
+{
+"w": "kg",
+"s": 52.0,
+"e": 52.24
+},
+{
+"w": "is",
+"s": 52.3,
+"e": 52.44
+},
+{
+"w": "more",
+"s": 52.5,
+"e": 52.7
+},
+{
+"w": "than",
+"s": 52.74,
+"e": 52.84
+},
+{
+"w": "enough.",
+"s": 52.88,
+"e": 53.28
+},
+{
+"w": "If",
+"s": 56.08,
+"e": 56.2
+},
+{
+"w": "you",
+"s": 56.24,
+"e": 56.28
+},
+{
+"w": "are",
+"s": 56.3,
+"e": 56.4
+},
+{
+"w": "gaining",
+"s": 56.44,
+"e": 56.7
+},
+{
+"w": "more",
+"s": 56.74,
+"e": 56.9
+},
+{
+"w": "than",
+"s": 56.94,
+"e": 57.1
+},
+{
+"w": "1",
+"s": 57.18,
+"e": 57.36
+},
+{
+"w": "kg",
+"s": 57.42,
+"e": 57.64
+},
+{
+"w": "of",
+"s": 57.72,
+"e": 57.82
+},
+{
+"w": "fat--",
+"s": 57.9,
+"e": 58.2
+},
+{
+"w": "if",
+"s": 59.46,
+"e": 59.56
+},
+{
+"w": "you",
+"s": 59.6,
+"e": 59.64
+},
+{
+"w": "are",
+"s": 59.66,
+"e": 59.74
+},
+{
+"w": "gaining",
+"s": 59.8,
+"e": 60.08
+},
+{
+"w": "more",
+"s": 60.12,
+"e": 60.3
+},
+{
+"w": "than",
+"s": 60.32,
+"e": 60.5
+},
+{
+"w": "1",
+"s": 60.58,
+"e": 60.76
+},
+{
+"w": "kg",
+"s": 60.84,
+"e": 61.16
+},
+{
+"w": "of",
+"s": 61.34,
+"e": 61.54
+},
+{
+"w": "weight",
+"s": 61.6,
+"e": 61.84
+},
+{
+"w": "every",
+"s": 61.96,
+"e": 62.2
+},
+{
+"w": "month,",
+"s": 62.28,
+"e": 62.56
+},
+{
+"w": "you",
+"s": 63.26,
+"e": 63.32
+},
+{
+"w": "are",
+"s": 63.32,
+"e": 63.42
+},
+{
+"w": "probably",
+"s": 63.48,
+"e": 63.92
+},
+{
+"w": "eating",
+"s": 63.96,
+"e": 64.239
+},
+{
+"w": "too",
+"s": 64.34,
+"e": 64.459
+},
+{
+"w": "much.",
+"s": 64.519,
+"e": 64.78
+},
+{
+"w": "Muscle",
+"s": 68.72,
+"e": 68.96
+},
+{
+"w": "building",
+"s": 69.02,
+"e": 69.3
+},
+{
+"w": "is",
+"s": 69.34,
+"e": 69.42
+},
+{
+"w": "a",
+"s": 69.48,
+"e": 69.52
+},
+{
+"w": "very",
+"s": 69.58,
+"e": 69.76
+},
+{
+"w": "slow",
+"s": 69.84,
+"e": 70.02
+},
+{
+"w": "process",
+"s": 70.08,
+"e": 70.46
+},
+{
+"w": "and",
+"s": 70.5,
+"e": 70.66
+},
+{
+"w": "therefore",
+"s": 70.72,
+"e": 71.26
+},
+{
+"w": "the",
+"s": 71.32,
+"e": 71.4
+},
+{
+"w": "rate",
+"s": 71.44,
+"e": 71.62
+},
+{
+"w": "at",
+"s": 71.66,
+"e": 71.76
+},
+{
+"w": "which",
+"s": 71.8,
+"e": 71.96
+},
+{
+"w": "you",
+"s": 71.98,
+"e": 72.08
+},
+{
+"w": "gain",
+"s": 72.16,
+"e": 72.36
+},
+{
+"w": "weight",
+"s": 72.42,
+"e": 72.62
+},
+{
+"w": "should",
+"s": 72.76,
+"e": 72.96
+},
+{
+"w": "be",
+"s": 73.0,
+"e": 73.12
+},
+{
+"w": "slow",
+"s": 73.2,
+"e": 73.48
+},
+{
+"w": "as",
+"s": 73.6,
+"e": 73.74
+},
+{
+"w": "well.",
+"s": 73.78,
+"e": 74.0
+},
+{
+"w": "And",
+"s": 79.5,
+"e": 79.66
+},
+{
+"w": "bulking",
+"s": 79.76,
+"e": 80.12
+},
+{
+"w": "is",
+"s": 80.2,
+"e": 80.36
+},
+{
+"w": "not",
+"s": 80.44,
+"e": 80.6
+},
+{
+"w": "an",
+"s": 80.64,
+"e": 80.74
+},
+{
+"w": "excuse",
+"s": 80.8,
+"e": 81.2
+},
+{
+"w": "to",
+"s": 81.26,
+"e": 81.38
+},
+{
+"w": "act",
+"s": 81.7,
+"e": 81.86
+},
+{
+"w": "like",
+"s": 81.9,
+"e": 82.04
+},
+{
+"w": "a",
+"s": 82.1,
+"e": 82.16
+},
+{
+"w": "child",
+"s": 82.22,
+"e": 82.58
+},
+{
+"w": "and",
+"s": 82.8,
+"e": 82.92
+},
+{
+"w": "indulge",
+"s": 83.0,
+"e": 83.34
+},
+{
+"w": "in",
+"s": 83.38,
+"e": 83.48
+},
+{
+"w": "dessert",
+"s": 83.52,
+"e": 83.88
+},
+{
+"w": "every",
+"s": 83.94,
+"e": 84.18
+},
+{
+"w": "day.",
+"s": 84.24,
+"e": 84.42
+},
+{
+"w": "Bulking",
+"s": 95.94,
+"e": 96.28
+},
+{
+"w": "is",
+"s": 96.32,
+"e": 96.44
+},
+{
+"w": "not",
+"s": 96.48,
+"e": 96.62
+},
+{
+"w": "an",
+"s": 96.66,
+"e": 96.76
+},
+{
+"w": "excuse",
+"s": 96.8,
+"e": 97.2
+},
+{
+"w": "to",
+"s": 97.22,
+"e": 97.32
+},
+{
+"w": "act",
+"s": 97.38,
+"e": 97.54
+},
+{
+"w": "like",
+"s": 97.58,
+"e": 97.72
+},
+{
+"w": "a",
+"s": 97.78,
+"e": 97.84
+},
+{
+"w": "child.",
+"s": 97.9,
+"e": 98.26
+},
+{
+"w": "Bulking",
+"s": 99.44,
+"e": 99.78
+},
+{
+"w": "is",
+"s": 99.82,
+"e": 99.94
+},
+{
+"w": "not",
+"s": 99.98,
+"e": 100.12
+},
+{
+"w": "an",
+"s": 100.16,
+"e": 100.24
+},
+{
+"w": "excuse",
+"s": 100.3,
+"e": 100.66
+},
+{
+"w": "to",
+"s": 100.68,
+"e": 100.78
+},
+{
+"w": "act",
+"s": 100.84,
+"e": 101.0
+},
+{
+"w": "like",
+"s": 101.04,
+"e": 101.16
+},
+{
+"w": "a",
+"s": 101.2,
+"e": 101.28
+},
+{
+"w": "child",
+"s": 101.32,
+"e": 101.56
+},
+{
+"w": "and",
+"s": 101.58,
+"e": 101.66
+},
+{
+"w": "tell",
+"s": 101.72,
+"e": 101.82
+},
+{
+"w": "yourself,",
+"s": 101.86,
+"e": 102.24
+},
+{
+"w": "आज",
+"s": 102.34,
+"e": 102.48
+},
+{
+"w": "तो",
+"s": 102.52,
+"e": 102.6
+},
+{
+"w": "मैं",
+"s": 102.66,
+"e": 102.74
+},
+{
+"w": "jelly",
+"s": 102.78,
+"e": 102.98
+},
+{
+"w": "भी",
+"s": 103.0,
+"e": 103.1
+},
+{
+"w": "खाऊंगा,",
+"s": 103.14,
+"e": 103.4
+},
+{
+"w": "ice",
+"s": 103.44,
+"e": 103.58
+},
+{
+"w": "cream",
+"s": 103.62,
+"e": 103.78
+},
+{
+"w": "भी",
+"s": 103.82,
+"e": 103.9
+},
+{
+"w": "खाऊंगा,",
+"s": 103.96,
+"e": 104.2
+},
+{
+"w": "cookies",
+"s": 104.28,
+"e": 104.62
+},
+{
+"w": "भी",
+"s": 104.66,
+"e": 104.76
+},
+{
+"w": "खाऊंगा,",
+"s": 104.82,
+"e": 105.16
+},
+{
+"w": "cake",
+"s": 106.14,
+"e": 106.34
+},
+{
+"w": "भी",
+"s": 106.38,
+"e": 106.46
+},
+{
+"w": "खाऊंगा।",
+"s": 106.5,
+"e": 106.88
+},
+{
+"w": "You",
+"s": 112.06,
+"e": 112.16
+},
+{
+"w": "still",
+"s": 112.26,
+"e": 112.46
+},
+{
+"w": "need",
+"s": 112.5,
+"e": 112.62
+},
+{
+"w": "to",
+"s": 112.66,
+"e": 112.72
+},
+{
+"w": "be",
+"s": 112.76,
+"e": 112.84
+},
+{
+"w": "disciplined",
+"s": 112.9,
+"e": 113.3
+},
+{
+"w": "enough",
+"s": 113.34,
+"e": 113.56
+},
+{
+"w": "to",
+"s": 113.6,
+"e": 113.68
+},
+{
+"w": "make",
+"s": 113.74,
+"e": 113.92
+},
+{
+"w": "sure",
+"s": 113.96,
+"e": 114.12
+},
+{
+"w": "कि",
+"s": 114.16,
+"e": 114.22
+},
+{
+"w": "तुम",
+"s": 114.26,
+"e": 114.38
+},
+{
+"w": "उतना",
+"s": 114.44,
+"e": 114.7
+},
+{
+"w": "ही",
+"s": 114.72,
+"e": 114.78
+},
+{
+"w": "surplus",
+"s": 114.82,
+"e": 115.2
+},
+{
+"w": "खा",
+"s": 115.28,
+"e": 115.38
+},
+{
+"w": "रहे",
+"s": 115.44,
+"e": 115.52
+},
+{
+"w": "हो",
+"s": 115.54,
+"e": 115.64
+},
+{
+"w": "जितना",
+"s": 115.7,
+"e": 115.96
+},
+{
+"w": "तुम्हारे",
+"s": 116.0,
+"e": 116.28
+},
+{
+"w": "muscles",
+"s": 116.36,
+"e": 116.66
+},
+{
+"w": "को",
+"s": 116.7,
+"e": 116.8
+},
+{
+"w": "जरूरत",
+"s": 116.86,
+"e": 117.2
+},
+{
+"w": "है।",
+"s": 117.24,
+"e": 117.4
+},
+{
+"w": "And",
+"s": 122.12,
+"e": 122.24
+},
+{
+"w": "also",
+"s": 122.28,
+"e": 122.56
+},
+{
+"w": "make",
+"s": 122.62,
+"e": 122.8
+},
+{
+"w": "sure",
+"s": 122.82,
+"e": 122.96
+},
+{
+"w": "you",
+"s": 123.0,
+"e": 123.04
+},
+{
+"w": "are",
+"s": 123.08,
+"e": 123.16
+},
+{
+"w": "training",
+"s": 123.2,
+"e": 123.54
+},
+{
+"w": "hard",
+"s": 123.58,
+"e": 123.8
+},
+{
+"w": "in",
+"s": 123.84,
+"e": 123.92
+},
+{
+"w": "the",
+"s": 123.94,
+"e": 124.0
+},
+{
+"w": "gym.",
+"s": 124.06,
+"e": 124.3
+},
+{
+"w": "Otherwise,",
+"s": 124.64,
+"e": 125.12
+},
+{
+"w": "your",
+"s": 125.94,
+"e": 126.06
+},
+{
+"w": "body",
+"s": 126.12,
+"e": 126.34
+},
+{
+"w": "does",
+"s": 126.38,
+"e": 126.52
+},
+{
+"w": "not",
+"s": 126.56,
+"e": 126.72
+},
+{
+"w": "have",
+"s": 126.8,
+"e": 126.96
+},
+{
+"w": "any",
+"s": 126.98,
+"e": 127.16
+},
+{
+"w": "reason",
+"s": 127.22,
+"e": 127.58
+},
+{
+"w": "to",
+"s": 127.66,
+"e": 127.78
+},
+{
+"w": "use",
+"s": 128.02,
+"e": 128.199
+},
+{
+"w": "that",
+"s": 128.259,
+"e": 128.419
+},
+{
+"w": "surplus",
+"s": 128.46,
+"e": 128.9
+},
+{
+"w": "to",
+"s": 128.96,
+"e": 129.039
+},
+{
+"w": "build",
+"s": 129.08,
+"e": 129.24
+},
+{
+"w": "muscle.",
+"s": 129.32,
+"e": 129.639
+},
+{
+"w": "और",
+"s": 132.36,
+"e": 132.48
+},
+{
+"w": "वो",
+"s": 132.52,
+"e": 132.66
+},
+{
+"w": "surplus",
+"s": 132.72,
+"e": 133.04
+},
+{
+"w": "जो",
+"s": 133.08,
+"e": 133.18
+},
+{
+"w": "use",
+"s": 133.24,
+"e": 133.4
+},
+{
+"w": "नहीं",
+"s": 133.46,
+"e": 133.6
+},
+{
+"w": "होगा,",
+"s": 133.62,
+"e": 133.88
+},
+{
+"w": "will",
+"s": 134.46,
+"e": 134.6
+},
+{
+"w": "be",
+"s": 134.64,
+"e": 134.72
+},
+{
+"w": "stored",
+"s": 134.78,
+"e": 134.96
+},
+{
+"w": "as",
+"s": 135.02,
+"e": 135.12
+},
+{
+"w": "fat.",
+"s": 135.18,
+"e": 135.42
+},
+{
+"w": "One",
+"s": 139.34,
+"e": 139.5
+},
+{
+"w": "great",
+"s": 139.56,
+"e": 139.8
+},
+{
+"w": "hack",
+"s": 139.86,
+"e": 140.1
+},
+{
+"w": "that",
+"s": 140.14,
+"e": 140.26
+},
+{
+"w": "you",
+"s": 140.28,
+"e": 140.36
+},
+{
+"w": "can",
+"s": 140.4,
+"e": 140.52
+},
+{
+"w": "use",
+"s": 140.62,
+"e": 140.8
+},
+{
+"w": "is",
+"s": 140.84,
+"e": 141.02
+},
+{
+"w": "measure",
+"s": 141.32,
+"e": 141.58
+},
+{
+"w": "your",
+"s": 141.62,
+"e": 141.74
+},
+{
+"w": "waist",
+"s": 141.8,
+"e": 142.12
+},
+{
+"w": "every",
+"s": 142.22,
+"e": 142.46
+},
+{
+"w": "day.",
+"s": 142.52,
+"e": 142.64
+},
+{
+"w": "अगर",
+"s": 143.42,
+"e": 143.62
+},
+{
+"w": "every",
+"s": 143.68,
+"e": 143.94
+},
+{
+"w": "week",
+"s": 144.06,
+"e": 144.36
+},
+{
+"w": "तुम्हारा",
+"s": 144.64,
+"e": 144.94
+},
+{
+"w": "waist",
+"s": 145.0,
+"e": 145.26
+},
+{
+"w": "बहुत",
+"s": 145.4,
+"e": 145.66
+},
+{
+"w": "fast",
+"s": 145.74,
+"e": 146.12
+},
+{
+"w": "बढ़",
+"s": 146.68,
+"e": 146.86
+},
+{
+"w": "रहा",
+"s": 146.9,
+"e": 147.0
+},
+{
+"w": "है,",
+"s": 147.0,
+"e": 147.08
+},
+{
+"w": "that",
+"s": 147.26,
+"e": 147.4
+},
+{
+"w": "means",
+"s": 147.44,
+"e": 147.62
+},
+{
+"w": "you",
+"s": 147.66,
+"e": 147.68
+},
+{
+"w": "are",
+"s": 147.7,
+"e": 147.78
+},
+{
+"w": "probably",
+"s": 147.82,
+"e": 148.3
+},
+{
+"w": "gaining",
+"s": 148.36,
+"e": 148.64
+},
+{
+"w": "too",
+"s": 148.68,
+"e": 148.78
+},
+{
+"w": "much",
+"s": 148.84,
+"e": 149.0
+},
+{
+"w": "fat",
+"s": 149.06,
+"e": 149.3
+},
+{
+"w": "and",
+"s": 149.76,
+"e": 149.84
+},
+{
+"w": "not",
+"s": 149.88,
+"e": 150.08
+},
+{
+"w": "muscle.",
+"s": 150.12,
+"e": 150.46
+},
+{
+"w": "And",
+"s": 157.74,
+"e": 157.9
+},
+{
+"w": "in",
+"s": 157.96,
+"e": 158.04
+},
+{
+"w": "the",
+"s": 158.08,
+"e": 158.16
+},
+{
+"w": "gym,",
+"s": 158.22,
+"e": 158.4
+},
+{
+"w": "your",
+"s": 158.48,
+"e": 158.58
+},
+{
+"w": "strength",
+"s": 158.7,
+"e": 159.0
+},
+{
+"w": "has",
+"s": 159.04,
+"e": 159.24
+},
+{
+"w": "to",
+"s": 159.28,
+"e": 159.38
+},
+{
+"w": "go",
+"s": 159.42,
+"e": 159.54
+},
+{
+"w": "up.",
+"s": 159.6,
+"e": 159.8
+},
+{
+"w": "I",
+"s": 161.3,
+"e": 161.34
+},
+{
+"w": "mean,",
+"s": 161.38,
+"e": 161.52
+},
+{
+"w": "तुम",
+"s": 161.66,
+"e": 161.8
+},
+{
+"w": "caloric",
+"s": 161.88,
+"e": 162.22
+},
+{
+"w": "surplus",
+"s": 162.26,
+"e": 162.62
+},
+{
+"w": "में",
+"s": 162.68,
+"e": 162.74
+},
+{
+"w": "हो।",
+"s": 162.84,
+"e": 162.96
+},
+{
+"w": "You",
+"s": 163.02,
+"e": 163.04
+},
+{
+"w": "have",
+"s": 163.08,
+"e": 163.22
+},
+{
+"w": "more",
+"s": 163.28,
+"e": 163.44
+},
+{
+"w": "energy.",
+"s": 163.48,
+"e": 163.94
+},
+{
+"w": "You",
+"s": 165.12,
+"e": 165.18
+},
+{
+"w": "have",
+"s": 165.22,
+"e": 165.4
+},
+{
+"w": "more",
+"s": 165.46,
+"e": 165.7
+},
+{
+"w": "fuel",
+"s": 165.78,
+"e": 166.12
+},
+{
+"w": "that",
+"s": 166.4,
+"e": 166.5
+},
+{
+"w": "your",
+"s": 166.52,
+"e": 166.62
+},
+{
+"w": "body",
+"s": 166.66,
+"e": 166.9
+},
+{
+"w": "can",
+"s": 166.94,
+"e": 167.06
+},
+{
+"w": "use",
+"s": 167.12,
+"e": 167.24
+},
+{
+"w": "to",
+"s": 167.28,
+"e": 167.38
+},
+{
+"w": "build",
+"s": 167.44,
+"e": 167.6
+},
+{
+"w": "muscle.",
+"s": 167.68,
+"e": 168.02
+},
+{
+"w": "और",
+"s": 168.4,
+"e": 168.48
+},
+{
+"w": "अगर",
+"s": 168.52,
+"e": 168.72
+},
+{
+"w": "gym",
+"s": 168.76,
+"e": 168.9
+},
+{
+"w": "में",
+"s": 168.94,
+"e": 169.02
+},
+{
+"w": "तुम्हारा",
+"s": 169.06,
+"e": 169.34
+},
+{
+"w": "strength",
+"s": 169.4,
+"e": 169.66
+},
+{
+"w": "नहीं",
+"s": 169.72,
+"e": 169.86
+},
+{
+"w": "बढ़",
+"s": 169.9,
+"e": 170.04
+},
+{
+"w": "रहा",
+"s": 170.08,
+"e": 170.16
+},
+{
+"w": "है,",
+"s": 170.18,
+"e": 170.22
+},
+{
+"w": "that",
+"s": 170.32,
+"e": 170.48
+},
+{
+"w": "means",
+"s": 170.54,
+"e": 170.74
+},
+{
+"w": "you",
+"s": 170.78,
+"e": 170.82
+},
+{
+"w": "are",
+"s": 170.84,
+"e": 170.94
+},
+{
+"w": "probably",
+"s": 170.98,
+"e": 171.42
+},
+{
+"w": "not",
+"s": 171.46,
+"e": 171.64
+},
+{
+"w": "gaining",
+"s": 171.7,
+"e": 171.9
+},
+{
+"w": "muscle",
+"s": 171.96,
+"e": 172.24
+},
+{
+"w": "and",
+"s": 172.82,
+"e": 172.92
+},
+{
+"w": "whatever",
+"s": 172.96,
+"e": 173.34
+},
+{
+"w": "weight",
+"s": 173.62,
+"e": 173.8
+},
+{
+"w": "you",
+"s": 173.84,
+"e": 173.88
+},
+{
+"w": "are",
+"s": 173.9,
+"e": 173.98
+},
+{
+"w": "gaining",
+"s": 174.02,
+"e": 174.28
+},
+{
+"w": "is",
+"s": 174.32,
+"e": 174.44
+},
+{
+"w": "mostly",
+"s": 174.5,
+"e": 174.82
+},
+{
+"w": "fat.",
+"s": 174.88,
+"e": 175.14
+},
+{
+"w": "So",
+"s": 177.6,
+"e": 177.7
+},
+{
+"w": "keep",
+"s": 177.82,
+"e": 178.02
+},
+{
+"w": "bulking,",
+"s": 178.06,
+"e": 178.48
+},
+{
+"w": "keep",
+"s": 179.34,
+"e": 179.56
+},
+{
+"w": "making",
+"s": 179.6,
+"e": 179.86
+},
+{
+"w": "those",
+"s": 179.9,
+"e": 180.1
+},
+{
+"w": "gains",
+"s": 180.18,
+"e": 180.56
+},
+{
+"w": "and",
+"s": 180.76,
+"e": 180.88
+},
+{
+"w": "let's",
+"s": 180.94,
+"e": 181.14
+},
+{
+"w": "get",
+"s": 181.18,
+"e": 181.36
+},
+{
+"w": "jacked.",
+"s": 181.42,
+"e": 181.78
+},
+{
+"w": "So",
+"s": 183.18,
+"e": 183.3
+},
+{
+"w": "keep",
+"s": 183.36,
+"e": 183.52
+},
+{
+"w": "bulking,",
+"s": 183.58,
+"e": 183.94
+},
+{
+"w": "keep",
+"s": 184.2,
+"e": 184.38
+},
+{
+"w": "making",
+"s": 184.42,
+"e": 184.66
+},
+{
+"w": "those",
+"s": 184.7,
+"e": 184.86
+},
+{
+"w": "gains",
+"s": 184.92,
+"e": 185.24
+},
+{
+"w": "and",
+"s": 185.28,
+"e": 185.4
+},
+{
+"w": "let's",
+"s": 185.46,
+"e": 185.66
+},
+{
+"w": "get",
+"s": 185.7,
+"e": 185.86
+},
+{
+"w": "jacked.",
+"s": 185.94,
+"e": 186.32
+}
+],
+"peaks": {
+"rate": 100,
+"data": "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"
+},
+"tracks": [
+{
+"id": "gfx",
+"label": "Graphics",
+"items": [
+{
+"id": "g1",
+"label": "Instagram DM",
+"start": 0.0,
+"end": 4.6,
+"anchor": "edit",
+"detail": "Incoming DM bubble above his head: Bro, I just end up gaining fat when I am bulking. On screen from frame 0, stays until the GTA guy comes in."
+},
+{
+"id": "a_orange",
+"label": "Orange T-shirt guy",
+"start": 1.933,
+"end": 4.6,
+"anchor": "edit",
+"detail": "Full screen, DM on top"
+},
+{
+"id": "a_cj",
+"label": "GTA hands on head",
+"start": 4.6,
+"end": 7.5,
+"anchor": "edit",
+"detail": "Split: on top, him below"
+},
+{
+"id": "a_shake",
+"label": "Shake guy",
+"start": 9.167,
+"end": 12.067,
+"anchor": "edit",
+"detail": "Split: on top, him below"
+},
+{
+"id": "a_greek",
+"label": "Greek god",
+"start": 12.067,
+"end": 14.433,
+"anchor": "edit",
+"detail": "Split: on top, him below"
+},
+{
+"id": "a_doraemon_fat",
+"label": "Doraemon, fat statue",
+"start": 14.433,
+"end": 16.933,
+"anchor": "edit",
+"detail": "Split: on top, him below"
+},
+{
+"id": "a_meal",
+"label": "Guy at the table",
+"start": 29.233,
+"end": 33.667,
+"anchor": "edit",
+"detail": "Split: on top, him below"
+},
+{
+"id": "a_kali",
+"label": "Mukbang clip",
+"start": 42.333,
+"end": 46.367,
+"anchor": "edit",
+"detail": "Split: on top, him below"
+}
+]
+}
+],
+"media": {
+"preview": null,
+"proxy": null
+}
+}
