@@ -1684,3 +1684,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   frame, and compare the talking shots with the approved cut at offsets of -4 to +4 frames (`work/qa.py`).
 - **A fuzzy mic drops out of the cut-out** on some frames: close small holes below the hair (`matte()` in `work/comp.py`).
 - **Kallaway page scenes:** set `data-start` a little before the scene's first frame, or rounding gives one black frame.
+- **Never reveal the bluff before the punchline.** He sets up a false claim with a straight face, then knocks it down
+  ("If your trainer told you this, then he is a piece of..."). The first graphic said "The 30 gram myth" and "wasted?",
+  which gave the joke away: "You just revealed the bluff, then what is the point of the joke?" Until his reveal line,
+  every title, label, caption and sound plays the claim as true (no "myth", "false", question marks or crosses).
