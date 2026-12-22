@@ -12,3 +12,7 @@
   corners (reel-32 rule). Stills approved. Low-res preview on the timeline page, all 7 notes marked done.
 - v6 ("the assets appear and disappear too quickly"): orange + DM 1.93 to 4.60, GTA to 7.50, shake 9.17 to 12.07, Greek god to
   14.43, Doraemon to 16.93 (2.4 to 2.9 s each, were 1.0 to 2.2). Table and mukbang clips unchanged (4.4 and 4.0 s).
+- v7 (8 timeline notes + 4 gym clips, 2 photos): plan approved, stills sent. HDR on his body only (work/broll.py); cloud "I'm bulking bro"
+  on the table guy; machine clip 52.0; selfie with tape 62.7, week 2/3/4 bellies (Codex) from 66.3; press 73.5; red tee photo
+  78.9; side flex 88.9 to the end (front pose dropped: he is on his phone and a man crosses). Raw clips: ask him again if lost
+  (VID_20261219_175756, VID20261211132126, VID20261211131403 spare, VID20261128194612 = raw/gym1..4.mp4).
