@@ -978,6 +978,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   and `"accent_font": "marker"`, `"caption_accent": "#E0102A"` from the first still. He asked for the switch on reel-32. [r32]
 - **Head pop-out on a light ground shows every matte flaw** (wall hooks, olive rim) that black hides. Zoom in on the hair in
   about 12 frames; fix with `projects/reel-32/work/hair_matte.py` (dark + neutral colour, thin shapes removed, 25 s). [r32]
+- **A meme must land on the line it jokes about, and its characters get labels:** he asked for "Feelings" and "Numbers" with
+  arrows on the stare meme so the contrast reads. Ask what the joke is, start the meme at the first word of that line, and
+  land each label on its spoken word (last scene of `projects/reel-32/mg/panel/index.html`). [r32]
+- **Assets never cover his face:** put them beside the other graphic (photo next to the DM) or in the panel above him.
+  Food and objects are cut out on the ground, no square cards; Codex on flat blue + `projects/reel-32/work/cut_food.py`. [r32]
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
