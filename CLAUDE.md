@@ -551,6 +551,10 @@ Learned on reel-33 and reel-35 (2026-12-22), said twice:
   entrance has finished. Start each one with the line it belongs to, let it run on into the next line, and use fewer,
   longer visuals. Put the hold in seconds in the beat sheet.
 
+Learned on reel-35 (2026-12-22), a myth-busting reel:
+- **Never reveal the bluff before the punchline:** until his reveal line, on-screen text states the false claim as true
+  (no "myth", no question marks, no crosses). Read the whole script for setup and payoff before writing any title.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.
