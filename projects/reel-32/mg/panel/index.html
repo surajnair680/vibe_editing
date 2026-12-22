@@ -24,7 +24,7 @@
   .total-value .unit { font-size: 54px; font-weight: 800; letter-spacing: -.04em; }
 
   .layer { position: absolute; inset: 0; }
-  .stay { position: absolute; left: 160px; top: 405px; width: 760px; height: 108px; }
+  .stay { position: absolute; left: 230px; top: 405px; width: 620px; height: 108px; }
   .stay-label { position: absolute; left: 0; top: 30px; font: 800 50px/1 "Inter"; letter-spacing: -.04em; }
   .stay-box { position: absolute; right: 0; top: 0; width: 430px; height: 108px; line-height: 104px; padding-right: 20px; box-sizing: border-box;
     background: #E0102A; color: #fff; text-align: right; font-family: "Inter"; font-weight: 900; font-size: 76px; letter-spacing: -.055em; white-space: nowrap; }
@@ -60,24 +60,13 @@
     <span class="line">Track your calories</span>
     <span class="line"><span class="accent-in" data-in="0.88" data-anim="soft" data-dur="0.5"><em class="k-underline" data-in="0.88" data-anim="underline" data-dur="0.5">once</em></span></span>
   </h1>
-  <div class="layer" data-keys='[[0,0,0,1,1],[1.16,0,0,1,1],[1.42,0,-30,1,0]]'><div class="k-card log-card">
-    <div class="log-heading">Your day</div>
-    <div class="log-row" style="top:160px" data-in="0.02" data-anim="soft" data-dur="0.35"><span>Breakfast</span><span class="amount">350</span></div>
-    <div class="log-row" style="top:260px" data-in="0.10" data-anim="soft" data-dur="0.35"><span>Lunch</span><span class="amount">350</span></div>
-    <div class="log-row" style="top:360px" data-in="0.18" data-anim="soft" data-dur="0.35"><span>Evening snack</span><span class="amount">200</span></div>
-    <div class="log-row" style="top:460px" data-in="0.26" data-anim="soft" data-dur="0.35"><span>Dinner</span><span class="amount">350</span></div>
-    <div class="log-divider"></div>
-    <div class="total-label" data-in="0.36" data-anim="soft" data-dur="0.35">Total</div>
-    <div class="total-box" data-in="0.66" data-anim="wipe" data-dur="0.3"></div>
-    <div class="total-value" data-in="0.36" data-anim="soft" data-dur="0.35"><span data-count="0,1250,0.36,0.42">0</span><span class="unit"> kcal</span></div>
-  </div></div>
   <!-- the total stays on screen above the realization clip (kw_build.py puts the clip at y 552, 1.44 to 4.9) -->
-  <div class="stay" data-keys='[[0,0,615,1,0],[1.15,0,615,1,0],[1.16,0,615,1,1],[1.44,0,0,1,1]]'>
+  <div class="stay" data-keys='[[0,0,350,1.5,1],[1.1,0,350,1.5,1],[1.44,0,0,1,1]]'>
     <div class="stay-label">Total</div><div class="stay-box">1,250<span class="unit"> kcal</span></div>
   </div>
 </section>
 
-<section class="k-scene light tone" data-start="4.9" data-end="7.47">
+<section class="k-scene light tone" data-start="4.9" data-end="8.79">
   <h1 class="k-title"><span class="line">Add 200 to 300</span><span class="line"><em>calories</em></span></h1>
   <div class="bar-block grey-block" id="grey-block"></div>
   <div class="grey-label" data-in="5.32" data-anim="soft" data-dur="0.5">What you<br>eat now</div>
@@ -88,15 +77,13 @@
   </div>
 </section>
 
-<section class="k-scene light tone" data-start="7.47" data-end="8.79" aria-hidden="true"></section>
-
 <section class="k-scene light tone" data-start="8.79" data-end="11.43">
   <h1 class="k-title"><span class="line">Calorie</span><span class="line"><em>dense</em> foods</span></h1>
-  <div class="food left" data-in="8.85" data-anim="soft" data-dur="0.5">
+  <div class="food left">
     <img id="peanut-photo" src="../../assets/food/codex/peanut_butter_cut.png" alt="">
     <div class="food-label" id="peanut-label">Peanut butter</div>
   </div>
-  <div class="food right" data-in="8.85" data-anim="soft" data-dur="0.5">
+  <div class="food right">
     <img id="oats-photo" src="../../assets/food/codex/oats_cut.png" alt="">
     <div class="food-label" id="oats-label">Oats</div>
   </div>
@@ -130,16 +117,16 @@
 <!-- "Your feelings can lie, but numbers won't": the stare, whole, with who is who -->
 <section class="k-scene light tone" data-start="14.80" data-end="18.0">
   <img src="../../assets/reactions/stare.png" style="position:absolute; left:90px; top:328px; width:900px; height:882px">
-  <div class="who" style="left:96px; top:178px" data-in="14.9" data-anim="soft" data-dur="0.4">Feelings</div>
-  <div class="who" style="left:600px; top:178px; color:#E0102A" data-in="16.12" data-anim="soft" data-dur="0.4">Numbers</div>
+  <div class="who" style="left:96px; top:178px">Feelings</div>
+  <div class="who" style="left:600px; top:178px; color:#E0102A">Numbers</div>
   <svg class="k-svg" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute; left:0; top:0">
     <g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M236 268 C 226 310, 232 350, 252 398" stroke="#fff" stroke-width="21" data-in="15.0" data-anim="draw" data-dur="0.3"/>
-      <path d="M236 268 C 226 310, 232 350, 252 398" stroke="#111" data-in="15.0" data-anim="draw" data-dur="0.3"/>
-      <path d="M222 372 L252 398 L266 360" stroke="#111" data-in="15.22" data-anim="draw" data-dur="0.2"/>
-      <path d="M770 268 C 772 370, 748 460, 700 540" stroke="#fff" stroke-width="21" data-in="16.2" data-anim="draw" data-dur="0.3"/>
-      <path d="M770 268 C 772 370, 748 460, 700 540" stroke="#E0102A" data-in="16.2" data-anim="draw" data-dur="0.3"/>
-      <path d="M700 498 L700 540 L740 522" stroke="#E0102A" data-in="16.42" data-anim="draw" data-dur="0.2"/>
+      <path d="M236 268 C 226 310, 232 350, 252 398" stroke="#fff" stroke-width="21"/>
+      <path d="M236 268 C 226 310, 232 350, 252 398" stroke="#111"/>
+      <path d="M222 372 L252 398 L266 360" stroke="#111"/>
+      <path d="M770 268 C 772 370, 748 460, 700 540" stroke="#fff" stroke-width="21"/>
+      <path d="M770 268 C 772 370, 748 460, 700 540" stroke="#E0102A"/>
+      <path d="M700 498 L700 540 L740 522" stroke="#E0102A"/>
     </g>
   </svg>
 </section>
@@ -195,7 +182,6 @@
   };
   window.seek = function (t) {
     baseSeek(t);
-    document.querySelectorAll('.total-label,.total-box,.total-value').forEach(e => e.style.visibility = t >= 1.16 ? 'hidden' : 'visible');   // the gliding total takes over
     const grow = smooth((t - 4.9) / .55);
     grey.style.transform = `scaleY(${grow})`;
     grey.style.opacity = grow > 0 ? 1 : 0;

@@ -1,7 +1,7 @@
-"""v4 stills: one frame every 2.5 s of the whole reel (0 to 40.0) plus full-size key moments -> out/stills/."""
+"""v5 stills: one frame every 2.5 s of the whole reel (0 to 40.0) plus full-size key moments -> out/stills/."""
 import subprocess, glob, shutil, os
 from PIL import Image, ImageDraw, ImageFont
-KEY = [0.0, 4.0, 23.3, 24.6, 25.7, 29.0, 32.6, 33.4, 38.0, 38.8]
+KEY = [22.3, 23.2, 24.6, 28.2, 30.2, 31.1, 32.6, 33.4, 37.1, 39.0]
 ts = sorted(set([i * 2.5 for i in range(16)] + [39.9] + KEY)); a = [t for t in ts if t < 22.3]; b = [t for t in ts if t >= 22.3]
 for d in ("work/comp/stills", "out/kw_stills"): shutil.rmtree(d, ignore_errors=True)
 P = [subprocess.Popen(["python3", "work/comp/comp.py", "stills", *map(str, a)]),
@@ -15,4 +15,4 @@ def sheet(times, cols, w, out):
     for i, t in enumerate(times):
         x, y = 10 + i % cols * (w + 10), 10 + i // cols * (h + 50); s.paste(get(t).resize((w, h), Image.LANCZOS), (x, y)); d.text((x + 4, y + h + 6), f"{int(t // 60)}:{t % 60:04.1f}", fill="black", font=f)
     s.save(out)
-sheet([i * 2.5 for i in range(16)] + [39.9], 6, 300, "out/stills/contact_v4.png"); sheet(KEY, 5, 430, "out/stills/keyframes_v4.png")
+sheet([i * 2.5 for i in range(16)] + [39.9], 6, 300, "out/stills/contact_v5.png"); sheet(KEY, 5, 430, "out/stills/keyframes_v5.png")
