@@ -13,7 +13,8 @@ Rebuild: `python3 tools/timeline/export_timeline.py projects/reel-32 --version <
 `make_proxy.py projects/reel-32 --voice work/audio/iso.wav --src raw/take1.mp4`, `build_page.py projects/reel-32`
 (media urls in `work/timeline/media.json`), then add the claude:search meta and republish.
 
-Explaining part (22.30 on): panel `node tools/seek_render.mjs projects/reel-32/mg/panel/index.html --size 1080x1920 --fps 30 --dur 17 -o projects/reel-32/out/panel.mp4`
-(repo root), then in reel-32: `python3 work/kw_build.py memes`, `python3 work/kw_build.py end work/stare_full.png`, `python3 work/hair_matte.py`.
-Stills: `python3 work/sheet_v3.py`. Whole reel: `python3 work/assemble.py draft|final out/x.mp4` (add `--keep-a` to reuse the opening).
+Explaining part (22.30 on): panel `node tools/seek_render.mjs projects/reel-32/mg/panel/index.html --size 1080x1920 --fps 30 --dur 17.8 -o projects/reel-32/out/panel.mp4`
+(repo root), then in reel-32: `python3 work/kw_build.py memes`, `python3 work/hair_matte.py`, then hold the last frame: `ffmpeg -i work/kw_cut.mp4 -an -vf tpad=stop_mode=clone:stop=24 -crf 12 work/kw_cut_ext.mp4` (same for `matte/kw_cut_hair.mp4` -> `kw_cut_hair_ext.mp4`).
+Foods: `python3 work/cut_food.py` (Codex originals in `assets/food/codex/`).
+Stills: `python3 work/sheet_v4.py`. Whole reel: `python3 work/assemble.py draft|final out/x.mp4` (add `--keep-a` to reuse the opening).
 Timeline page: `python3 projects/reel-32/work/build_timeline.py <version> <preview url>`.

@@ -15,3 +15,9 @@
 ## v3 draft (Dec 22): out/reel-32-v3-draft.mp4, 40.5 s, on the timeline
 - Stills approved. Fixed on the way: ghost hair at jump cuts (matte average crossed cuts), captions held past two cuts.
 - Open: peanut butter and oats photos are placeholders; the stare is a still image; no music or SFX yet.
+
+## v4 stills (Dec 22), his four timeline notes on v3-draft
+- 0:00.8: Machinist photo from frame 1, beside the DM (narrower bubbles, same text size), never on his face, until 6.15.
+- 0:25.6: realization clip 23.74 to 27.20 (3.5 s, was 1.4), starts on "tab hoga"; the 1,250 total stays above it.
+- 0:31.8: peanut butter and oats made with Codex (his call), cut out, no squares.
+- 0:39.2: the stare moved to "Your feelings", 37.10 to 40.00 (2.9 s, was 1.5), labels Feelings and Numbers land on their words. Total 40.0 s.

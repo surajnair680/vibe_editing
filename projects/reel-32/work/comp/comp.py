@@ -41,11 +41,13 @@ HL = {"quote": (16, 530, 574, 566, 9.37), "turns": (16, 581, 326, 615, 12.53), "
 HL = {k: ([round((v + pad) * SC) for v in box[:4]], box[4]) for k, box in HL.items()}
 DM1, DMA, DMB = (card_from(f"work/dm/bubbles_{k}.png", 1010) for k in "1ab")
 
-# The Machinist photo, whole and uncropped, in the bottom half on "not gaining weight" (his timeline note at 2.33);
-# plain cut in and out, the DM above stays untouched
-SKINNY_T = (2.23, 3.53)
-_sk = Image.open("assets/reactions/skinny.jpg").convert("RGB")
-SKINNY = np.asarray(_sk.resize((round(_sk.width * 960 / _sk.height), 960), Image.LANCZOS)).astype(np.float32) / 255
+DMN1, DMN2 = (card_from(f"work/dm/bubbles_{k}.png", 580) for k in ("n1", "n2"))      # narrow DM, same text size, for the opening
+
+# The Machinist photo, whole and uncropped, beside the DM from frame 1 until the Reddit card (v4 note: from the start, not
+# on his face, long enough to register)
+SK_BOX = (622, 120, 770)        # x, y, height in the top half
+_sk = Image.open("assets/reactions/skinny.jpg").convert("RGBA")
+_sk.resize((round(_sk.width * SK_BOX[2] / _sk.height), SK_BOX[2]), Image.LANCZOS).save("work/comp/_c_skinny.png"); SKINNY = rgba("work/comp/_c_skinny.png")
 
 def ease(x): x = min(max(x, 0), 1); return 1 - (1 - x) ** 3
 
@@ -66,15 +68,15 @@ def shadow(dst, w, h, x, y, a):                # soft drop shadow under a card
 
 DM_BOTTOM = TOP - 110            # DM cards are bottom-anchored: new bubbles push the old ones up, as in Instagram
 
-def dm(dst, old, new, t, t_change, t_in=None, dur=0.3, fade=1.0):
+def dm(dst, old, new, t, t_change, t_in=None, dur=0.3, fade=1.0, x=None, bottom=None):
     """Bubble arrives at t_change: the new state (bottom-anchored) slides up from where the old one sat; only rows
     the old state did not have fade in, so nothing ghosts."""
     a_in = (ease((t - t_in) / 0.35) if t_in is not None else 1.0) * fade
     rise = 40 * (1 - a_in / fade if fade else 0)
     k = 1.0 if old is None else ease((t - t_change) / dur)
     h0 = new.shape[0] if old is None else old.shape[0]
-    x = (W - new.shape[1]) / 2
-    y = DM_BOTTOM - new.shape[0] + (new.shape[0] - h0) * (1 - k) + rise
+    x = (W - new.shape[1]) / 2 if x is None else x
+    y = (bottom or DM_BOTTOM) - new.shape[0] + (new.shape[0] - h0) * (1 - k) + rise
     img = new
     if k < 1:
         rows = np.ones((new.shape[0], 1, 1), np.float32); rows[h0:] = k; img = new * rows
@@ -118,11 +120,11 @@ def compose(frame, t):                          # frame: HxWx3 uint8 RGB
     bg = cv2.resize(cv2.GaussianBlur(small, (0, 0), 6), (W, H), interpolation=cv2.INTER_LINEAR)
     out[:TOP] = bg[400:400 + TOP] * 0.32
     out[TOP:] = f[CROP_Y:CROP_Y + H - TOP]
-    if SKINNY_T[0] <= t < SKINNY_T[1]:
-        out[TOP:] = bg[CROP_Y:CROP_Y + H - TOP] * 0.32
-        x0 = (W - SKINNY.shape[1]) // 2; out[TOP:, x0:x0 + SKINNY.shape[1]] = SKINNY
     top = out[:TOP]
-    if t < R_IN:   dm(top, DM1, DMA, t, 3.03, fade=1 - ease((t - R_IN + 0.15) / 0.15)) if t >= 3.03 else dm(top, None, DM1, t, None)
+    if t < R_IN:
+        kw = dict(x=22, bottom=SK_BOX[1] + SK_BOX[2], fade=1 - ease((t - R_IN + 0.15) / 0.15))
+        shadow(top, SKINNY.shape[1], SKINNY.shape[0], SK_BOX[0], SK_BOX[1], 1); place(top, SKINNY, SK_BOX[0], SK_BOX[1])
+        dm(top, DMN1, DMN2, t, 3.03, **kw) if t >= 3.03 else dm(top, None, DMN1, t, None, **kw)
     elif t < 18.60:
         reddit(top, t)
     else:          dm(top, DMA, DMB, t, 20.75, t_in=18.60) if t >= 20.75 else dm(top, None, DMA, t, None, t_in=18.60)
