@@ -70,14 +70,14 @@
      "id": "g8",
      "label": "Track your calories once",
      "start": 22.3,
-     "end": 25.02,
+     "end": 23.74,
      "anchor": "edit",
      "detail": "Food log counts up to 1,250 kcal (numbers from the Reddit post)"
     },
     {
      "id": "g9",
      "label": "Add 200 to 300 calories",
-     "start": 26.42,
+     "start": 27.2,
      "end": 29.77,
      "anchor": "edit",
      "detail": "Red block lands on 'What you eat now'"
@@ -88,7 +88,7 @@
      "start": 31.1,
      "end": 33.73,
      "anchor": "edit",
-     "detail": "PLACEHOLDER photos: peanut butter, oats"
+     "detail": "Codex cut-outs: peanut butter, oats"
     },
     {
      "id": "g11",
@@ -97,6 +97,14 @@
      "end": 37.1,
      "anchor": "edit",
      "detail": "Daily dots, then the red average line"
+    },
+    {
+     "id": "g12",
+     "label": "Total 1,250 kcal",
+     "start": 23.74,
+     "end": 27.2,
+     "anchor": "edit",
+     "detail": "Stays above the realization clip"
     }
    ],
    "id": "gfx",
@@ -107,26 +115,26 @@
     {
      "id": "m1",
      "label": "Skinny photo",
-     "start": 2.23,
-     "end": 3.53,
+     "start": 0.0,
+     "end": 6.15,
      "anchor": "edit",
-     "detail": "Bottom half, on 'not gaining weight'"
+     "detail": "Beside the DM, from the first frame"
     },
     {
      "id": "m2",
      "label": "Realization clip",
-     "start": 25.02,
-     "end": 26.42,
+     "start": 23.74,
+     "end": 27.2,
      "anchor": "edit",
-     "detail": "On 'paani ka paani'"
+     "detail": "On 'tab hoga doodh ka doodh', runs into the next line"
     },
     {
      "id": "m3",
      "label": "The stare",
-     "start": 39.03,
-     "end": 40.5,
+     "start": 37.1,
+     "end": 40.0,
      "anchor": "edit",
-     "detail": "Full screen after 'numbers won't' (still image)"
+     "detail": "On 'Your feelings can lie, but numbers won't', with Feelings / Numbers labels"
     }
    ],
    "id": "memes",

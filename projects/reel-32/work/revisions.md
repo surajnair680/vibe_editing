@@ -21,3 +21,4 @@
 - 0:25.6: realization clip 23.74 to 27.20 (3.5 s, was 1.4), starts on "tab hoga"; the 1,250 total stays above it.
 - 0:31.8: peanut butter and oats made with Codex (his call), cut out, no squares.
 - 0:39.2: the stare moved to "Your feelings", 37.10 to 40.00 (2.9 s, was 1.5), labels Feelings and Numbers land on their words. Total 40.0 s.
+- v4 draft rendered (out/reel-32-v4-draft.mp4) and on the timeline. Fixed: doubled Total while gliding, photo and DM fade together, stray arrow dots.

@@ -135,9 +135,11 @@
   <svg class="k-svg" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute; left:0; top:0">
     <g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
       <path d="M236 268 C 226 310, 232 350, 252 398" stroke="#fff" stroke-width="21" data-in="15.0" data-anim="draw" data-dur="0.3"/>
-      <path d="M236 268 C 226 310, 232 350, 252 398 M222 372 L252 398 L266 360" stroke="#111" data-in="15.0" data-anim="draw" data-dur="0.35"/>
+      <path d="M236 268 C 226 310, 232 350, 252 398" stroke="#111" data-in="15.0" data-anim="draw" data-dur="0.3"/>
+      <path d="M222 372 L252 398 L266 360" stroke="#111" data-in="15.22" data-anim="draw" data-dur="0.2"/>
       <path d="M770 268 C 772 370, 748 460, 700 540" stroke="#fff" stroke-width="21" data-in="16.2" data-anim="draw" data-dur="0.3"/>
-      <path d="M770 268 C 772 370, 748 460, 700 540 M700 498 L700 540 L740 522" stroke="#E0102A" data-in="16.2" data-anim="draw" data-dur="0.4"/>
+      <path d="M770 268 C 772 370, 748 460, 700 540" stroke="#E0102A" data-in="16.2" data-anim="draw" data-dur="0.3"/>
+      <path d="M700 498 L700 540 L740 522" stroke="#E0102A" data-in="16.42" data-anim="draw" data-dur="0.2"/>
     </g>
   </svg>
 </section>
@@ -193,6 +195,7 @@
   };
   window.seek = function (t) {
     baseSeek(t);
+    document.querySelectorAll('.total-label,.total-box,.total-value').forEach(e => e.style.visibility = t >= 1.16 ? 'hidden' : 'visible');   // the gliding total takes over
     const grow = smooth((t - 4.9) / .55);
     grey.style.transform = `scaleY(${grow})`;
     grey.style.opacity = grow > 0 ? 1 : 0;

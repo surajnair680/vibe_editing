@@ -6,9 +6,11 @@ import subprocess, sys
 draft = sys.argv[1] == "draft"; out = sys.argv[2]; K = "../../.claude/skills/edit-like-kallawaymarketing/kit/compose.py"
 N1, NK, N = 669, 531, 1200; B = [0, 132, 264, 399, NK]
 crf = "16" if draft else "12"
-run = [] if "--keep-a" in sys.argv else [["python3", "work/comp/comp.py", "draft" if draft else "render", "out/_a.mp4", str(N1)]]   # --keep-a: reuse the opening
+run = [["python3", "work/comp/comp.py", "draft" if draft else "render", "out/_a.mp4", str(N1)]]
 run += [["python3", K, "kw_plan.json", "-o", f"out/_b{i + 1}.mp4", "--start", str(s / 30), "--end", str(e / 30), "--crf", crf]
         for i, (s, e) in enumerate(zip(B, B[1:]))]
+# --only a,b1,b4: re-render just those pieces and reuse the others (same draft / final mode only)
+if "--only" in sys.argv: run = [r for n, r in zip(("a", "b1", "b2", "b3", "b4"), run) if n in sys.argv[sys.argv.index("--only") + 1].split(",")]
 P = [subprocess.Popen(c, stderr=subprocess.DEVNULL) for c in run]
 assert not any([p.wait() for p in P])
 sz = "720:1280" if draft else "1080:1920"

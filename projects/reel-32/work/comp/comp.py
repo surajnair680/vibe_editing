@@ -123,7 +123,7 @@ def compose(frame, t):                          # frame: HxWx3 uint8 RGB
     top = out[:TOP]
     if t < R_IN:
         kw = dict(x=22, bottom=SK_BOX[1] + SK_BOX[2], fade=1 - ease((t - R_IN + 0.15) / 0.15))
-        shadow(top, SKINNY.shape[1], SKINNY.shape[0], SK_BOX[0], SK_BOX[1], 1); place(top, SKINNY, SK_BOX[0], SK_BOX[1])
+        shadow(top, SKINNY.shape[1], SKINNY.shape[0], SK_BOX[0], SK_BOX[1], kw['fade']); place(top, SKINNY, SK_BOX[0], SK_BOX[1], kw['fade'])
         dm(top, DMN1, DMN2, t, 3.03, **kw) if t >= 3.03 else dm(top, None, DMN1, t, None, **kw)
     elif t < 18.60:
         reddit(top, t)
