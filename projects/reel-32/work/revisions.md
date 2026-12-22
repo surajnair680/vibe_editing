@@ -36,3 +36,6 @@
 ## v7 stills (Dec 22)
 - His note: "put captions". The opening (0 to 22.3) had none: work/opening_captions.json, drawn by caption() in work/comp/comp.py. Inter Bold 70 px, white + highlighter yellow key word, centred at y 1046 (wall above his hair). The rest already had captions, unchanged.
 - Stills approved; v7 draft rendered (out/reel-32-v7-draft.mp4) and on the timeline. Music and SFX still open.
+
+## v8 stills (Dec 22)
+- His note: "why yellow in the start?" then "use red throughout". Opening key words are now red (255, 45, 62), one step brighter than #E0102A for the dark wall (compared with the exact red and with a white outline). Reddit highlighter stays yellow.

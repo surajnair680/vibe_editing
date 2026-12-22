@@ -113,16 +113,17 @@ def reddit(dst, t):
     shadow(dst, img.shape[1], img.shape[0], x, y, a_in); place(dst, img, x, y, a_in)
 
 # Captions for the opening (work/opening_captions.json, *word* = accent): Inter Bold like the explaining part, bigger (70 px),
-# white + the highlighter yellow, in the empty wall between the split line and his hair. Red does not read on that wall.
+# white + the reel's red (his note: red throughout), in the empty wall between the split line and his hair.
 CAP_Y, CAPS, _CAP = 1046, json.load(open("work/opening_captions.json")), {}
 _F = ImageFont.truetype("../../.claude/skills/edit-like-kallawaymarketing/kit/example/fonts/Inter-Variable.ttf", 70); _F.set_variation_by_name("Bold")
+RED = (255, 45, 62)            # the reel red #E0102A, one step brighter so it looks the same and reads on the dark wall
 def caption(out, t):
     c = next((c for c in CAPS if c["s"] - 1e-3 <= t < c["e"] - 1e-3), None)
     if not c: return
     if c["t"] not in _CAP:
         tr = -0.03 * 70; run = [(ch, i % 2) for i, p in enumerate(c["t"].split("*")) for ch in p]
         im = Image.new("RGBA", (round(sum(_F.getlength(ch) + tr for ch, _ in run)) + 80, 160), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 40
-        for ch, hot in run: d.text((x, 80), ch, font=_F, fill=(255, 212, 26) if hot else (255, 255, 255), anchor="lm"); x += _F.getlength(ch) + tr
+        for ch, hot in run: d.text((x, 80), ch, font=_F, fill=RED if hot else (255, 255, 255), anchor="lm"); x += _F.getlength(ch) + tr
         sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(9)).point(lambda v: min(255, int(v * 1.1))))
         sh.alpha_composite(im); a = np.asarray(sh).astype(np.float32) / 255; a = a.copy(); a[..., :3] *= a[..., 3:]; _CAP[c["t"]] = a
     a = _CAP[c["t"]]; assert a.shape[1] <= W; place(out, a, (W - a.shape[1]) // 2, CAP_Y - 80)
