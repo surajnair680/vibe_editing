@@ -964,6 +964,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   hook (2 messages) was up 5.2 s and he said "the viewer is not getting enough time to register the DM part"; the
   Reddit card now enters on the word "r/fitnessIndia" (+1.1 s). Hand cards over one after the other (old fades out
   in 0.15 s, new glides in), never see-through overlapping. `projects/reel-32/work/comp/comp.py`. [r32]
+- **No rounded corners on images or GIFs, ever: "keep them as it is".** Said on reel-29 for reactions and again on
+  reel-32 for all images (screenshots, photos, memes), even inside the Kallaway look, whose rules round everything.
+  Whole picture, no crop, no frame, plain cut in and out. [r32]
+- **Kimi can build a whole Kallaway panel page from a spec** (scenes, exact times, positions, "read the kit first"):
+  4 scenes right first time, about 10 minutes. Spec to copy: `projects/reel-32/kw/SPEC.md`. [r32]
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
