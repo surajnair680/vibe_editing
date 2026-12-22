@@ -1,7 +1,6 @@
 # keep heavy media out of git; scripts in work/ and paid audio stay in
 raw/
 out/
-work/audio/
 work/frames/
 *.mp4
 *.mov
