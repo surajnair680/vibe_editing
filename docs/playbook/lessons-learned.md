@@ -980,6 +980,15 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **No rounded corners on images or GIFs, ever: "keep them as it is".** Said on reel-29 for reactions and again on
   reel-32 for all images (screenshots, photos, memes), even inside the Kallaway look, whose rules round everything.
   Whole picture, no crop, no frame, plain cut in and out. [r32]
+- **One accent colour for the whole reel, captions included.** Reel-32's opening captions had yellow key words (picked for contrast on a
+  dark wall) while the rest used red: "why yellow in the start?", "use red throughout". On dark footage brighten the same red a step,
+  (255, 45, 62) instead of #E0102A, with a soft shadow; no outline needed. `caption()` in `projects/reel-32/work/comp/comp.py`. [r32]
+- **Series band when the usual 200 px push-down would cut his chin:** keep him where he is, lay the band over the top 200 px and fit the
+  graphics under it (panel scenes scaled to 92.5 % from y 1230). He approved it. `projects/reel-32/work/band.py`. [r32]
+- **Progress photos: no years, dates or timeline line under them, "keep it open ended".** Three photos side by side, earliest to latest.
+  The earliest one is `projects/reel-33/assets/img/progress_1.jpg` (also reel-29 `before.jpg`): reuse it, don't ask again. [r33]
+- **Kimi can't run the renderer unless the exact command form is allowed** (`Bash(node /home/user/vibe_editing/tools/seek_render.mjs:*)`,
+  absolute path). It hung on the approval on reel-33: let it only write the page and check the stills yourself. [r33]
 - **Kimi can build a whole Kallaway panel page from a spec** (scenes, exact times, positions, "read the kit first"):
   4 scenes right first time, about 10 minutes. Spec to copy: `projects/reel-32/kw/SPEC.md`. [r32]
 - **His Kallaway look is the light "white theme" of bulking Day 60 (reel-13), not the dark one:** use `themes/light-tone.css`
@@ -1667,3 +1676,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **A sed edit on a line holding two settings deleted one of them [reel-29]** (`UNDER = 13.0; GAP_UP = 4.0` became `UNDER = 7.0 ...`, then NameError). One setting per line, and edit with a Python replace plus `assert old in s`.
 - **Guessed the series day number [r31].** I read DAY 75 off the dates of earlier reels; it was DAY 76 and the final render was redone. Ask the day number, never infer it.
 - **The unfinished reel-31 folder reached the default branch early [r31]** because a shared-file push went out with the session branch merged in. Same rule as reel-28: shared-file commits go to the default branch by cherry-pick in a worktree only.
+
+### reel-35 (2026-12-22): phone takes have an uneven frame rate
+- **Never pick a frame of a phone take as `round(t * fps)`.** The take was 29.98 fps on average with uneven gaps, so by
+  the middle the picture was up to 115 ms off and OpenCV seeks landed on other frames again. Compose from the approved
+  cut re-encoded at constant 30 fps (`work/cut/him.mp4` from `projects/reel-35/work/make_cut.py`), key mattes by edit
+  frame, and compare the talking shots with the approved cut at offsets of -4 to +4 frames (`work/qa.py`).
+- **A fuzzy mic drops out of the cut-out** on some frames: close small holes below the hair (`matte()` in `work/comp.py`).
+- **Kallaway page scenes:** set `data-start` a little before the scene's first frame, or rounding gives one black frame.
