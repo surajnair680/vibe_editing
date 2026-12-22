@@ -980,6 +980,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **No rounded corners on images or GIFs, ever: "keep them as it is".** Said on reel-29 for reactions and again on
   reel-32 for all images (screenshots, photos, memes), even inside the Kallaway look, whose rules round everything.
   Whole picture, no crop, no frame, plain cut in and out. [r32]
+- **Progress photos: no years, dates or timeline line under them, "keep it open ended".** Three photos side by side, earliest to latest.
+  The earliest one is `projects/reel-33/assets/img/progress_1.jpg` (also reel-29 `before.jpg`): reuse it, don't ask again. [r33]
+- **Kimi can't run the renderer unless the exact command form is allowed** (`Bash(node /home/user/vibe_editing/tools/seek_render.mjs:*)`,
+  absolute path). It hung on the approval on reel-33: let it only write the page and check the stills yourself. [r33]
 - **Kimi can build a whole Kallaway panel page from a spec** (scenes, exact times, positions, "read the kit first"):
   4 scenes right first time, about 10 minutes. Spec to copy: `projects/reel-32/kw/SPEC.md`. [r32]
 - **His Kallaway look is the light "white theme" of bulking Day 60 (reel-13), not the dark one:** use `themes/light-tone.css`
