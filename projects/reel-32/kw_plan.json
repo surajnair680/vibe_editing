@@ -1,5 +1,6 @@
 {
  "fps": 30,
+ "caption_hold": 0.2,
  "duration": 16.733,
  "speaker": "work/kw_cut.mp4",
  "matte": "work/matte/kw_cut_alpha.mp4",
@@ -26,7 +27,6 @@
   "max_chars": 20,
   "gap": 0.25
  },
- "caption_accent": "#E0102A",
  "cuts": [
   2.72,
   3.47,
