@@ -10,8 +10,9 @@ src, cut = dec("raw/take1.mp4", ["-fps_mode","passthrough"]), dec("out/reel-33-r
 assert len(src) == len(pts), (len(src), len(pts))
 worst = 0
 for g in json.load(open("work/cut_plan.json"))["segments"]:
-    for off in (0.1, g["src_out"]-g["src_in"]-0.1):
-        ci = round((g["edit_in"]+off)*30); t = g["src_in"] + ci/30 - g["edit_in"]
+    for off in (0.1, g["src_out"]-g["src_in"]-0.1):   # source seconds into the piece
+        sp = g.get("speed", 1.0); off = min(off / sp, (g["src_out"]-g["src_in"]) / sp - 0.1)
+        ci = round((g["edit_in"]+off)*30); t = g["src_in"] + (ci/30 - g["edit_in"]) * sp
         si = int(np.argmin(np.abs(pts-t)))
         e = {k: np.abs(cut[ci]-src[si+k]).mean() for k in range(-2,3) if 0 <= si+k < len(src)}
         b = min(e, key=e.get); ms = (pts[si+b]-t)*1000; worst = max(worst, abs(ms))

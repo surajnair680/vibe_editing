@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- reel-33 (copied from reel-32): Instagram DM thread (iOS, dark mode) built in code, so no AI label. 390x844 CSS px, render at 3x.
+     ?reply=1 shows his reply bubble. Sender's name and photo are blurred on purpose. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:390px;height:844px;background:#000;overflow:hidden;
+  font-family:"Inter",-apple-system,"SF Pro Text",Helvetica,Arial,sans-serif;color:#f5f5f5;-webkit-font-smoothing:antialiased}
+.status{height:47px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 10px 34px}
+.status .time{font-weight:600;font-size:16.5px;letter-spacing:-.2px}
+.status .icons{display:flex;gap:6px;align-items:center}
+.header{height:56px;display:flex;align-items:center;padding:0 12px 0 8px;border-bottom:.5px solid #262626}
+.header .back{width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+/* blurred "photo": a person (hair, face, shirt) on a gym-ish background, blurred so nobody can be recognised */
+.blob{position:relative;border-radius:50%;overflow:hidden;filter:blur(5px);
+  background:linear-gradient(160deg,#6d7f8f 0%,#9aa3a0 45%,#4b4f4a 100%)}
+.blob::before{content:"";position:absolute;left:30%;top:14%;width:40%;height:46%;border-radius:48% 48% 44% 44%;
+  background:radial-gradient(circle at 50% 62%,#b88a68 0 52%,transparent 53%),radial-gradient(ellipse at 50% 18%,#1c1714 0 55%,transparent 56%)}
+.blob::after{content:"";position:absolute;left:12%;top:58%;width:76%;height:60%;border-radius:45% 45% 0 0;background:#2b3646}
+.header .av{width:32px;height:32px;margin:0 10px 0 2px;overflow:hidden;border-radius:50%}
+.header .av .blob{width:100%;height:100%;transform:scale(1.25)}
+.bars{display:flex;flex-direction:column;gap:5px;flex:1}
+.bar{height:11px;border-radius:6px;background:#8e8e8e;filter:blur(3.5px);opacity:.9}
+.header .right{display:flex;gap:22px;align-items:center;padding-right:6px}
+.chat{position:absolute;top:103px;bottom:88px;left:0;right:0;padding:0 12px;display:flex;flex-direction:column;justify-content:flex-end}
+.profile{display:flex;flex-direction:column;align-items:center;margin-bottom:auto;padding-top:26px}
+.profile .big{width:96px;height:96px;border-radius:50%;overflow:hidden}
+.profile .big .blob{width:100%;height:100%;filter:blur(9px);transform:scale(1.3)}
+.profile .pbars{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.profile .meta{margin-top:10px;font-size:13px;color:#a8a8a8}
+.profile .btn{margin-top:14px;background:#363636;border-radius:9px;padding:7px 14px;font-size:14px;font-weight:600}
+.stamp{text-align:center;color:#a8a8a8;font-size:12px;font-weight:500;margin:18px 0 12px}
+.row{display:flex;align-items:flex-end;margin-top:2px}
+.row.in .sp{width:36px;flex:none}
+.mini{width:28px;height:28px;border-radius:50%;overflow:hidden;margin-right:8px;flex:none}
+.mini{position:relative;overflow:visible}
+.mini .ph2{width:28px;height:28px;border-radius:50%;overflow:hidden}
+.mini .blob{width:100%;height:100%;filter:none}
+/* red markup-pen scribble over the photo, as if he covered it in a photo editor before posting */
+.scrib{position:absolute;left:-8px;top:-7px;width:40px;height:42px;pointer-events:none;transform:rotate(-14deg)}
+.b{max-width:262px;padding:10px 14px;font-size:16px;line-height:21px;letter-spacing:-.1px;border-radius:22px}
+.in .b{background:#262626}
+.in .b.top{border-bottom-left-radius:6px}
+.in .b.bot{border-top-left-radius:6px}
+.row.out{justify-content:flex-end;margin-top:14px}
+.out .b{background:linear-gradient(170deg,#8a3df5 0%,#5b55f6 55%,#3a6ff6 100%);color:#fff}
+.seen{text-align:right;color:#a8a8a8;font-size:12px;margin:4px 4px 0;font-weight:500}
+.input{position:absolute;bottom:34px;left:12px;right:12px;height:46px;border-radius:23px;background:#262626;
+  display:flex;align-items:center;padding:0 14px 0 5px}
+.cam{width:36px;height:36px;border-radius:50%;background:#3797f0;display:flex;align-items:center;justify-content:center}
+.ph{flex:1;margin-left:11px;color:#a8a8a8;font-size:16px}
+.input .r{display:flex;gap:16px;align-items:center}
+.home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff}
+.hide{visibility:hidden}
+</style></head><body>
+<div class="status"><span class="time">4:34</span>
+ <span class="icons">
+  <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
+  <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.2 0 4.2.8 5.7 2.2l1.2-1.3C13 1.7 10.6.8 8 .8S3 1.7 1.1 3.5l1.2 1.3C3.8 3.4 5.8 2.6 8 2.6zm0 3.6c1.2 0 2.3.4 3.2 1.2l1.2-1.3C11.2 5 9.7 4.4 8 4.4S4.8 5 3.6 6.1l1.2 1.3C5.7 6.6 6.8 6.2 8 6.2zm0 3.4L6 11.5h4z" fill="#fff"/></svg>
+  <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#fff" stroke-opacity=".4" fill="none"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="#fff" fill-opacity=".45"/></svg>
+ </span></div>
+<div class="header">
+ <div class="back"><svg width="13" height="22" viewBox="0 0 13 22"><path d="M11 2 2 11l9 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <div class="av"><div class="blob"></div></div>
+ <div class="bars"><div class="bar" style="width:118px"></div><div class="bar" style="width:76px;height:9px;background:#6e6e6e"></div></div>
+ <div class="right">
+  <svg width="24" height="24" viewBox="0 0 24 24"><path d="M6.6 3.5 9 3.2l1.6 4.1-1.9 1.4a11 11 0 0 0 6.6 6.6l1.4-1.9 4.1 1.6-.3 2.4a2.2 2.2 0 0 1-2.3 1.9C10.3 18.8 5.2 13.7 4.7 5.8a2.2 2.2 0 0 1 1.9-2.3z" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round"/></svg>
+  <svg width="27" height="24" viewBox="0 0 27 24"><rect x="2" y="5" width="15" height="14" rx="3.5" stroke="#fff" stroke-width="1.9" fill="none"/><path d="m17 10 6-3.5v11L17 14" stroke="#fff" stroke-width="1.9" fill="none" stroke-linejoin="round"/></svg>
+ </div>
+</div>
+<div class="chat">
+ <div class="profile">
+  <div class="big"><div class="blob"></div></div>
+  <div class="pbars"><div class="bar" style="width:130px;height:14px;background:#bdbdbd"></div><div class="bar" style="width:92px;height:10px"></div></div>
+  <div class="meta">Instagram</div>
+  <div class="btn">View profile</div>
+ </div>
+ <div class="stamp">Today 4:12 PM</div>
+ <div class="row in"><div class="mini"><div class="ph2"><div class="blob"></div></div><svg class="scrib" id="scrib" viewBox="0 0 42 42"></svg></div><div class="b">Bro, I just end up gaining fat when I am bulking 😩</div></div>
+ <div id="reply" class="row out"><div class="b">.</div></div>
+ <div id="seen" class="seen">Seen</div>
+</div>
+<div class="input">
+ <div class="cam"><svg width="20" height="18" viewBox="0 0 20 18"><path d="M7 1.5h6l1.6 2.3H17A1.8 1.8 0 0 1 18.8 5.6v9.1a1.8 1.8 0 0 1-1.8 1.8H3a1.8 1.8 0 0 1-1.8-1.8V5.6A1.8 1.8 0 0 1 3 3.8h2.4z" fill="#fff"/><circle cx="10" cy="10" r="3.6" fill="#3797f0"/></svg></div>
+ <div class="ph">Message...</div>
+ <div class="r">
+  <svg width="22" height="22" viewBox="0 0 22 22"><rect x="7.5" y="2" width="7" height="12" rx="3.5" stroke="#fff" stroke-width="1.8" fill="none"/><path d="M4.5 10.5a6.5 6.5 0 0 0 13 0M11 17v3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+  <svg width="22" height="22" viewBox="0 0 22 22"><rect x="2" y="2" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="8" cy="8" r="1.8" fill="#fff"/><path d="m3 17 5-5 4 4 3-3 5 5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>
+  <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="8" cy="9" r="1.2" fill="#fff"/><circle cx="14" cy="9" r="1.2" fill="#fff"/><path d="M7.2 13.2a4.4 4.4 0 0 0 7.6 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+ </div>
+</div>
+<div class="home"></div>
+<script>
+// hand-drawn scribble: a few back-and-forth passes with seeded jitter, round caps, like the iOS markup pen
+(function(){let seed=7;const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const svg=document.getElementById('scrib');let d='';
+ const pass=(x0,y0,x1,y1,n,amp)=>{ // zigzag between two edges of the circle
+   d+=`M${x0+r()*2} ${y0+r()*2}`;
+   for(let i=1;i<=n;i++){const t=i/n;const side=i%2?1:-1;
+     const x=x0+(x1-x0)*t+side*amp*(0.85+r()*0.3), y=y0+(y1-y0)*t+(r()-.5)*2.2;
+     const cx=x0+(x1-x0)*(t-0.5/n)+side*amp*0.2, cy=y-(y1-y0)/n*0.5+(r()-.5)*2;
+     d+=` Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;}};
+ pass(20,5,22,37,8,14);   // vertical sweep, strokes go side to side
+ pass(6,24,35,15,6,12);   // second pass across, so no photo shows through
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#ff2a2a');p.setAttribute('stroke-width','5.6');
+ p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.appendChild(p);})();
+if(!/reply=1/.test(location.search)){document.getElementById('reply').classList.add('hide');document.getElementById('seen').textContent='';}
+</script>
+</body></html>

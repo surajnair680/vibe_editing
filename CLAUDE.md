@@ -546,6 +546,11 @@ Learned on reel-31 (2026-12-19), a forearm flex + wrist curl reel:
   clear (`projects/reel-31/work/text.py`). **HyperProfile posts never show in Instagram's own scheduled list;** say so
   when confirming a schedule and check the post went live after its time.
 
+Learned on reel-33 and reel-35 (2026-12-22), said twice:
+- **Assets and motion graphics must stay long enough to be seen:** at least about 2.4 s, longer with text, counted after the
+  entrance has finished. Start each one with the line it belongs to, let it run on into the next line, and use fewer,
+  longer visuals. Put the hold in seconds in the beat sheet.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.

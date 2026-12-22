@@ -876,6 +876,16 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   content (not just black + red, which is type) and few dark pixels or real colour. His old keyed cut-out gets a
   MediaPipe matte, eroded 2 px to drop the dark fringe; white caption words on his hair stay type.
   Code: `projects/reel-23/work/recolor.py`. He allows rebuilding an element when editing it directly looks bad.
+- **Every meme or photo insert holds about 2.4 s or longer.** Inserts timed tightly to their words (1.0 to 2.2 s) got "the
+  assets appear and disappear too quickly. The viewer is not getting any time to register what he is watching". Start
+  the insert at the beginning of its line and let it run on into the next line, without touching the voice cut; chain
+  neighbours directly instead of flashing back to him for under half a second. `BEATS` in
+  `projects/reel-33/work/overlays.py`. [r33]
+- **The same cadence rule covers motion graphics and the edit itself (said again on reel-35).** "The viewer is not getting
+  the time to see anything"; graphics must also leave "time to see what is happening on the screen" and fit "with whatever
+  I'm saying". So: count the hold from when the graphic has finished animating, give anything with text enough time to
+  read it, start it with the line it illustrates, and use fewer, longer visuals. Write each hold in seconds in the beat
+  sheet and check it before the stills. [r35]
 - **Reaction memes and GIFs go on the plain video, raw [reel-29].** For a quick reaction asset (anime facepalm, a cooking GIF) he said: no cut-out, no circle, no rounded corners, "use them as it is", for "a natural raw feeling and not an overly edited feeling". Lay the asset straight on the normal talking-head frame in empty space clear of the face (top right there), hard cut in and out, GIFs at their own frame rate, looped. Crop off other sites' watermarks. `projects/reel-29/reactions.py`.
 - **Recipe / screenshot cards with Codex dish photos [reel-29].** One card per recipe (1000x1020: Codex photoreal dish photo 1536x1024 cropped to 440 px, title, macro chips with the protein chip in the accent colour, Ingredients and Method columns in Inter Medium 25), switched on each spoken "this" with a 0.38 s slide (new card in from the right, old one out left), him in the circle below. Condense each recipe to 6 ingredients and 5 steps so it reads in a screenshot. Codex photos bring Instagram's "AI info" label (he was told, kept them). `projects/reel-29/recipes.py`.
 - **Meme labels on a still: bubble and arrows [reel-29].** Speech bubble drawn as one shape (body plus tail, no seam) that grows from the tail tip (scale 0.55 to 1 with a fade), arrows that draw along a curve, white pill labels "You" and "Me". Use screen coordinates, not card coordinates. `projects/reel-29/meme.py`.
@@ -964,6 +974,20 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   hook (2 messages) was up 5.2 s and he said "the viewer is not getting enough time to register the DM part"; the
   Reddit card now enters on the word "r/fitnessIndia" (+1.1 s). Hand cards over one after the other (old fades out
   in 0.15 s, new glides in), never see-through overlapping. `projects/reel-32/work/comp/comp.py`. [r32]
+- **No rounded corners on images or GIFs, ever: "keep them as it is".** Said on reel-29 for reactions and again on
+  reel-32 for all images (screenshots, photos, memes), even inside the Kallaway look, whose rules round everything.
+  Whole picture, no crop, no frame, plain cut in and out. [r32]
+- **Kimi can build a whole Kallaway panel page from a spec** (scenes, exact times, positions, "read the kit first"):
+  4 scenes right first time, about 10 minutes. Spec to copy: `projects/reel-32/kw/SPEC.md`. [r32]
+- **His Kallaway look is the light "white theme" of bulking Day 60 (reel-13), not the dark one:** use `themes/light-tone.css`
+  and `"accent_font": "marker"`, `"caption_accent": "#E0102A"` from the first still. He asked for the switch on reel-32. [r32]
+- **Head pop-out on a light ground shows every matte flaw** (wall hooks, olive rim) that black hides. Zoom in on the hair in
+  about 12 frames; fix with `projects/reel-32/work/hair_matte.py` (dark + neutral colour, thin shapes removed, 25 s). [r32]
+- **A meme must land on the line it jokes about, and its characters get labels:** he asked for "Feelings" and "Numbers" with
+  arrows on the stare meme so the contrast reads. Ask what the joke is, start the meme at the first word of that line, and
+  land each label on its spoken word (last scene of `projects/reel-32/mg/panel/index.html`). [r32]
+- **Assets never cover his face:** put them beside the other graphic (photo next to the DM) or in the panel above him.
+  Food and objects are cut out on the ground, no square cards; Codex on flat blue + `projects/reel-32/work/cut_food.py`. [r32]
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
