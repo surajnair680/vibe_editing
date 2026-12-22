@@ -1,0 +1,835 @@
+{
+"project": "reel-37",
+"version": "rough-v1",
+"fps": 30,
+"size": [
+1080,
+1920
+],
+"sources": {
+"length": 66.7,
+"parts": [
+{
+"label": "Part 1",
+"file": "take1.mp4",
+"start": 0,
+"end": 66.7
+}
+]
+},
+"segments": [
+{
+"id": "c01",
+"src_in": 2.433333333333333,
+"src_out": 7.433333333333334,
+"speed": 1.0,
+"text": "I don't like to lift weights. Are there any alternatives? I am just not interested in lifting weights."
+},
+{
+"id": "c02",
+"src_in": 8.133333333333333,
+"src_out": 9.966666666666667,
+"speed": 1.0,
+"text": "Don't worry, काफी अच्छे alternatives हैं।"
+},
+{
+"id": "c03",
+"src_in": 17.266666666666666,
+"src_out": 18.1,
+"speed": 1.0,
+"text": "जैसे कि..."
+},
+{
+"id": "c04",
+"src_in": 20.866666666666667,
+"src_out": 22.266666666666666,
+"speed": 1.0,
+"text": "You can die earlier"
+},
+{
+"id": "c05",
+"src_in": 22.9,
+"src_out": 24.633333333333333,
+"speed": 1.0,
+"text": "because non-lifters die sooner."
+},
+{
+"id": "c06",
+"src_in": 29.533333333333335,
+"src_out": 33.733333333333334,
+"speed": 1.0,
+"text": "You can have low confidence because you look like you're withering away into oblivion."
+},
+{
+"id": "c07",
+"src_in": 34.43333333333333,
+"src_out": 36.666666666666664,
+"speed": 1.0,
+"text": "Another alternative is to have high blood sugar."
+},
+{
+"id": "c08",
+"src_in": 37.96666666666667,
+"src_out": 40.666666666666664,
+"speed": 1.0,
+"text": "Another alternative is to have high blood pressure."
+},
+{
+"id": "c09",
+"src_in": 41.46666666666667,
+"src_out": 42.63333333333333,
+"speed": 1.0,
+"text": "You can be skinny fat."
+},
+{
+"id": "c10",
+"src_in": 43.4,
+"src_out": 44.666666666666664,
+"speed": 1.0,
+"text": "You can have bad sleep."
+},
+{
+"id": "c11",
+"src_in": 45.06666666666667,
+"src_out": 46.333333333333336,
+"speed": 1.0,
+"text": "You can have a slow brain."
+},
+{
+"id": "c12",
+"src_in": 46.86666666666667,
+"src_out": 48.266666666666666,
+"speed": 1.0,
+"text": "You can have weak bones,"
+},
+{
+"id": "c13",
+"src_in": 48.8,
+"src_out": 50.63333333333333,
+"speed": 1.0,
+"text": "and you can fall easily when you are old."
+},
+{
+"id": "c14",
+"src_in": 51.266666666666666,
+"src_out": 53.233333333333334,
+"speed": 1.0,
+"text": "अगर यह सब alternatives तुम्हें अच्छा लगा,"
+},
+{
+"id": "c15",
+"src_in": 57.93333333333333,
+"src_out": 60.166666666666664,
+"speed": 1.0,
+"text": "Please try them and let me know how you feel."
+},
+{
+"id": "c16",
+"src_in": 60.86666666666667,
+"src_out": 62.1,
+"speed": 1.0,
+"text": "See you in the next one."
+}
+],
+"words": [
+{
+"w": "I",
+"s": 2.56,
+"e": 2.62
+},
+{
+"w": "don't",
+"s": 2.64,
+"e": 2.82
+},
+{
+"w": "like",
+"s": 2.86,
+"e": 3.0
+},
+{
+"w": "to",
+"s": 3.06,
+"e": 3.14
+},
+{
+"w": "lift",
+"s": 3.18,
+"e": 3.4
+},
+{
+"w": "weights.",
+"s": 3.48,
+"e": 3.78
+},
+{
+"w": "Are",
+"s": 3.94,
+"e": 4.1
+},
+{
+"w": "there",
+"s": 4.14,
+"e": 4.26
+},
+{
+"w": "any",
+"s": 4.32,
+"e": 4.46
+},
+{
+"w": "alternatives?",
+"s": 4.52,
+"e": 5.18
+},
+{
+"w": "I",
+"s": 5.54,
+"e": 5.58
+},
+{
+"w": "am",
+"s": 5.6,
+"e": 5.7
+},
+{
+"w": "just",
+"s": 5.76,
+"e": 5.92
+},
+{
+"w": "not",
+"s": 5.98,
+"e": 6.12
+},
+{
+"w": "interested",
+"s": 6.16,
+"e": 6.52
+},
+{
+"w": "in",
+"s": 6.54,
+"e": 6.62
+},
+{
+"w": "lifting",
+"s": 6.66,
+"e": 6.94
+},
+{
+"w": "weights.",
+"s": 7.0,
+"e": 7.28
+},
+{
+"w": "Don't",
+"s": 8.22,
+"e": 8.4
+},
+{
+"w": "worry,",
+"s": 8.44,
+"e": 8.6
+},
+{
+"w": "काफी",
+"s": 8.7,
+"e": 8.94
+},
+{
+"w": "अच्छे",
+"s": 9.0,
+"e": 9.14
+},
+{
+"w": "alternatives",
+"s": 9.22,
+"e": 9.74
+},
+{
+"w": "हैं।",
+"s": 9.78,
+"e": 9.98
+},
+{
+"w": "जैसे",
+"s": 17.42,
+"e": 17.7
+},
+{
+"w": "कि...",
+"s": 17.78,
+"e": 17.94
+},
+{
+"w": "You",
+"s": 20.94,
+"e": 21.0
+},
+{
+"w": "can",
+"s": 21.1,
+"e": 21.28
+},
+{
+"w": "die",
+"s": 21.4,
+"e": 21.58
+},
+{
+"w": "earlier",
+"s": 21.66,
+"e": 22.12
+},
+{
+"w": "because",
+"s": 22.98,
+"e": 23.26
+},
+{
+"w": "non-lifters",
+"s": 23.32,
+"e": 23.88
+},
+{
+"w": "die",
+"s": 23.94,
+"e": 24.08
+},
+{
+"w": "sooner.",
+"s": 24.16,
+"e": 24.5
+},
+{
+"w": "You",
+"s": 25.36,
+"e": 25.42
+},
+{
+"w": "can",
+"s": 25.46,
+"e": 25.6
+},
+{
+"w": "have",
+"s": 25.64,
+"e": 25.82
+},
+{
+"w": "low",
+"s": 25.88,
+"e": 26.0
+},
+{
+"w": "confidence",
+"s": 26.06,
+"e": 26.52
+},
+{
+"w": "because",
+"s": 26.58,
+"e": 26.82
+},
+{
+"w": "you",
+"s": 26.86,
+"e": 26.94
+},
+{
+"w": "look",
+"s": 27.02,
+"e": 27.2
+},
+{
+"w": "like",
+"s": 27.26,
+"e": 27.4
+},
+{
+"w": "you're",
+"s": 27.44,
+"e": 27.52
+},
+{
+"w": "withering",
+"s": 27.56,
+"e": 27.9
+},
+{
+"w": "away",
+"s": 27.98,
+"e": 28.14
+},
+{
+"w": "into",
+"s": 28.18,
+"e": 28.42
+},
+{
+"w": "oblivion.",
+"s": 28.48,
+"e": 28.72
+},
+{
+"w": "You",
+"s": 29.62,
+"e": 29.68
+},
+{
+"w": "can",
+"s": 29.74,
+"e": 29.86
+},
+{
+"w": "have",
+"s": 29.92,
+"e": 30.14
+},
+{
+"w": "low",
+"s": 30.2,
+"e": 30.34
+},
+{
+"w": "confidence",
+"s": 30.4,
+"e": 30.88
+},
+{
+"w": "because",
+"s": 30.96,
+"e": 31.32
+},
+{
+"w": "you",
+"s": 31.42,
+"e": 31.58
+},
+{
+"w": "look",
+"s": 31.86,
+"e": 32.04
+},
+{
+"w": "like",
+"s": 32.1,
+"e": 32.259
+},
+{
+"w": "you're",
+"s": 32.299,
+"e": 32.4
+},
+{
+"w": "withering",
+"s": 32.42,
+"e": 32.759
+},
+{
+"w": "away",
+"s": 32.82,
+"e": 32.96
+},
+{
+"w": "into",
+"s": 33.02,
+"e": 33.16
+},
+{
+"w": "oblivion.",
+"s": 33.2,
+"e": 33.66
+},
+{
+"w": "Another",
+"s": 34.52,
+"e": 34.8
+},
+{
+"w": "alternative",
+"s": 34.86,
+"e": 35.36
+},
+{
+"w": "is",
+"s": 35.42,
+"e": 35.5
+},
+{
+"w": "to",
+"s": 35.54,
+"e": 35.62
+},
+{
+"w": "have",
+"s": 35.68,
+"e": 35.84
+},
+{
+"w": "high",
+"s": 35.9,
+"e": 36.06
+},
+{
+"w": "blood",
+"s": 36.1,
+"e": 36.28
+},
+{
+"w": "sugar.",
+"s": 36.32,
+"e": 36.64
+},
+{
+"w": "Another",
+"s": 38.06,
+"e": 38.34
+},
+{
+"w": "alternative",
+"s": 38.4,
+"e": 39.0
+},
+{
+"w": "is",
+"s": 39.08,
+"e": 39.18
+},
+{
+"w": "to",
+"s": 39.22,
+"e": 39.3
+},
+{
+"w": "have",
+"s": 39.34,
+"e": 39.56
+},
+{
+"w": "high",
+"s": 39.64,
+"e": 39.84
+},
+{
+"w": "blood",
+"s": 39.9,
+"e": 40.1
+},
+{
+"w": "pressure.",
+"s": 40.16,
+"e": 40.56
+},
+{
+"w": "You",
+"s": 41.54,
+"e": 41.6
+},
+{
+"w": "can",
+"s": 41.64,
+"e": 41.78
+},
+{
+"w": "be",
+"s": 41.82,
+"e": 41.92
+},
+{
+"w": "skinny",
+"s": 41.98,
+"e": 42.26
+},
+{
+"w": "fat.",
+"s": 42.34,
+"e": 42.56
+},
+{
+"w": "You",
+"s": 43.48,
+"e": 43.54
+},
+{
+"w": "can",
+"s": 43.58,
+"e": 43.7
+},
+{
+"w": "have",
+"s": 43.76,
+"e": 43.9
+},
+{
+"w": "bad",
+"s": 43.98,
+"e": 44.18
+},
+{
+"w": "sleep.",
+"s": 44.26,
+"e": 44.56
+},
+{
+"w": "You",
+"s": 45.16,
+"e": 45.24
+},
+{
+"w": "can",
+"s": 45.26,
+"e": 45.38
+},
+{
+"w": "have",
+"s": 45.42,
+"e": 45.52
+},
+{
+"w": "a",
+"s": 45.56,
+"e": 45.62
+},
+{
+"w": "slow",
+"s": 45.68,
+"e": 45.9
+},
+{
+"w": "brain.",
+"s": 45.94,
+"e": 46.24
+},
+{
+"w": "You",
+"s": 46.94,
+"e": 47.02
+},
+{
+"w": "can",
+"s": 47.04,
+"e": 47.16
+},
+{
+"w": "have",
+"s": 47.22,
+"e": 47.38
+},
+{
+"w": "weak",
+"s": 47.46,
+"e": 47.66
+},
+{
+"w": "bones,",
+"s": 47.72,
+"e": 48.06
+},
+{
+"w": "and",
+"s": 48.9,
+"e": 49.0
+},
+{
+"w": "you",
+"s": 49.02,
+"e": 49.08
+},
+{
+"w": "can",
+"s": 49.12,
+"e": 49.26
+},
+{
+"w": "fall",
+"s": 49.32,
+"e": 49.5
+},
+{
+"w": "easily",
+"s": 49.56,
+"e": 49.86
+},
+{
+"w": "when",
+"s": 49.9,
+"e": 50.02
+},
+{
+"w": "you",
+"s": 50.04,
+"e": 50.08
+},
+{
+"w": "are",
+"s": 50.12,
+"e": 50.2
+},
+{
+"w": "old.",
+"s": 50.26,
+"e": 50.5
+},
+{
+"w": "अगर",
+"s": 51.36,
+"e": 51.52
+},
+{
+"w": "यह",
+"s": 51.54,
+"e": 51.62
+},
+{
+"w": "सब",
+"s": 51.66,
+"e": 51.8
+},
+{
+"w": "alternatives",
+"s": 51.84,
+"e": 52.4
+},
+{
+"w": "तुम्हें",
+"s": 52.44,
+"e": 52.6
+},
+{
+"w": "अच्छा",
+"s": 52.64,
+"e": 52.86
+},
+{
+"w": "लगा,",
+"s": 52.9,
+"e": 53.1
+},
+{
+"w": "please",
+"s": 53.52,
+"e": 53.72
+},
+{
+"w": "try",
+"s": 53.8,
+"e": 54.0
+},
+{
+"w": "them",
+"s": 54.06,
+"e": 54.2
+},
+{
+"w": "and",
+"s": 54.48,
+"e": 54.56
+},
+{
+"w": "let",
+"s": 54.6,
+"e": 54.76
+},
+{
+"w": "me",
+"s": 54.8,
+"e": 54.88
+},
+{
+"w": "know.",
+"s": 54.9,
+"e": 55.1
+},
+{
+"w": "Please",
+"s": 57.98,
+"e": 58.2
+},
+{
+"w": "try",
+"s": 58.26,
+"e": 58.46
+},
+{
+"w": "them",
+"s": 58.52,
+"e": 58.68
+},
+{
+"w": "and",
+"s": 58.78,
+"e": 58.88
+},
+{
+"w": "let",
+"s": 58.92,
+"e": 59.08
+},
+{
+"w": "me",
+"s": 59.12,
+"e": 59.2
+},
+{
+"w": "know",
+"s": 59.24,
+"e": 59.4
+},
+{
+"w": "how",
+"s": 59.54,
+"e": 59.66
+},
+{
+"w": "you",
+"s": 59.7,
+"e": 59.78
+},
+{
+"w": "feel.",
+"s": 59.84,
+"e": 60.1
+},
+{
+"w": "See",
+"s": 61.06,
+"e": 61.18
+},
+{
+"w": "you",
+"s": 61.2,
+"e": 61.26
+},
+{
+"w": "in",
+"s": 61.28,
+"e": 61.34
+},
+{
+"w": "the",
+"s": 61.38,
+"e": 61.44
+},
+{
+"w": "next",
+"s": 61.48,
+"e": 61.68
+},
+{
+"w": "one.",
+"s": 61.74,
+"e": 61.92
+}
+],
+"peaks": {
+"rate": 100,
+"data": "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"
+},
+"tracks": [],
+"media": {
+"preview": null,
+"proxy": null
+}
+}
