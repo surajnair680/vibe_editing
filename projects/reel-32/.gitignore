@@ -12,3 +12,7 @@ work/frames/
 __pycache__/
 .DS_Store
 !out/stills/*.png
+work/*.log
+work/kimi_*
+work/comp/_c_*
+work/comp/stills/
