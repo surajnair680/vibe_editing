@@ -969,6 +969,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   Whole picture, no crop, no frame, plain cut in and out. [r32]
 - **Kimi can build a whole Kallaway panel page from a spec** (scenes, exact times, positions, "read the kit first"):
   4 scenes right first time, about 10 minutes. Spec to copy: `projects/reel-32/kw/SPEC.md`. [r32]
+- **His Kallaway look is the light "white theme" of bulking Day 60 (reel-13), not the dark one:** use `themes/light-tone.css`
+  and `"accent_font": "marker"`, `"caption_accent": "#E0102A"` from the first still. He asked for the switch on reel-32. [r32]
+- **Head pop-out on a light ground shows every matte flaw** (wall hooks, olive rim) that black hides. Zoom in on the hair in
+  about 12 frames; fix with `projects/reel-32/work/hair_matte.py` (dark + neutral colour, thin shapes removed, 25 s). [r32]
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
