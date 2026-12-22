@@ -8,3 +8,5 @@
 - v5 (7 timeline notes, 2026-12-22): his assets on their lines, see BEATS in work/overlays.py. Split layout (asset raw on top
   760 px, him below), hard cuts; orange T-shirt guy full screen from "gaining" so the opening camera move stays; caption and
   Hard Aesthetics logo cropped off the meal photo; Doraemon head (cut from his picture) on a Codex fat statue. Stills sent.
+- v5 render: guy at the table starts earlier, on "more than 1 kg of weight every month" (29.23 to 33.67); DM panel has square
+  corners (reel-32 rule). Stills approved. Low-res preview on the timeline page, all 7 notes marked done.

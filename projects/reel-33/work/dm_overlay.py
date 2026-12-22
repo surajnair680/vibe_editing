@@ -12,7 +12,7 @@ W = 960
 POS = {"low": 1250, "top": 262}          # top edge of the panel, 1080x1920 frame
 _png = cv2.imread(__file__.rsplit("/", 1)[0] + "/dm/bubbles_a.png", cv2.IMREAD_UNCHANGED)
 _png = cv2.cvtColor(_png, cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
-_png[..., :3] *= _png[..., 3:]
+_png[..., :3] *= _png[..., 3:]; _png[..., 3] = 1.0   # square corners (his rule: never round an image)
 ease = lambda x: 1 - (1 - min(max(x, 0), 1)) ** 3
 def compose(frame, t, pos="low"):
     if t < T_IN or t > T_OUT + D_OUT: return frame

@@ -11,6 +11,62 @@
      "end": 3.5,
      "anchor": "edit",
      "detail": "Incoming DM bubble above his head: Bro, I just end up gaining fat when I am bulking. On screen from frame 0, fades out on the cut."
+    },
+    {
+     "id": "a_orange",
+     "label": "Orange T-shirt guy",
+     "start": 1.933,
+     "end": 3.5,
+     "anchor": "edit",
+     "detail": "Full screen, DM on top"
+    },
+    {
+     "id": "a_cj",
+     "label": "GTA hands on head",
+     "start": 4.6,
+     "end": 5.733,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
+    },
+    {
+     "id": "a_shake",
+     "label": "Shake guy",
+     "start": 9.733,
+     "end": 11.933,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
+    },
+    {
+     "id": "a_greek",
+     "label": "Greek god",
+     "start": 13.4,
+     "end": 14.6,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
+    },
+    {
+     "id": "a_doraemon_fat",
+     "label": "Doraemon, fat statue",
+     "start": 14.6,
+     "end": 15.6,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
+    },
+    {
+     "id": "a_meal",
+     "label": "Guy at the table",
+     "start": 29.233,
+     "end": 33.667,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
+    },
+    {
+     "id": "a_kali",
+     "label": "Mukbang clip",
+     "start": 42.333,
+     "end": 46.367,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
     }
    ]
   }

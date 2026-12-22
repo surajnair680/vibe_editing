@@ -12,7 +12,7 @@ def word(txt, near): return ed(min((w for w in W if txt in w["w"]), key=lambda w
 E = lambda i: S[i]["edit_in"]
 BEATS = [("orange", word("gaining", 2.27), E(2)), ("cj", word("बड़ा", 7.3), E(3)), ("shake", word("1000", 19.0), E(5)),
          ("greek", word("Greek", 24.6), word("turned", 25.8)), ("doraemon_fat", word("turned", 25.8), E(6)),
-         ("meal", E(11), E(12)), ("kali", word("आज", 102.3), E(15))]
+         ("meal", word("more", 60.12), E(12)), ("kali", word("आज", 102.3), E(15))]
 IMG = {n: cv2.cvtColor(cv2.imread(f"assets/panels/{n}.png"), cv2.COLOR_BGR2RGB) for n, *_ in BEATS if n != "kali"}
 _k = None
 def kali(t):                                                          # his clip at its own 10 fps
