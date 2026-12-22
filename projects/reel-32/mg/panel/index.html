@@ -23,6 +23,7 @@
     font: 900 76px/1 "Inter"; letter-spacing: -.055em; white-space: nowrap; color: #FFF; }
   .total-value .unit { font-size: 54px; font-weight: 800; letter-spacing: -.04em; }
 
+  .fit { position: absolute; inset: 0; transform: scale(.925); transform-origin: 540px 1230px; }   /* room for the 200 px series band */
   .layer { position: absolute; inset: 0; }
   .stay { position: absolute; left: 230px; top: 405px; width: 620px; height: 108px; }
   .stay-label { position: absolute; left: 0; top: 30px; font: 800 50px/1 "Inter"; letter-spacing: -.04em; }
@@ -56,17 +57,20 @@
 <div class="k-strip-guide"></div>
 
 <section class="k-scene light tone" data-start="0" data-end="4.9">
+  <div class="fit">
   <h1 class="k-title">
     <span class="line">Track your calories</span>
     <span class="line"><span class="accent-in" data-in="0.88" data-anim="soft" data-dur="0.5"><em class="k-underline" data-in="0.88" data-anim="underline" data-dur="0.5">once</em></span></span>
   </h1>
-  <!-- the total stays on screen above the realization clip (kw_build.py puts the clip at y 552, 1.44 to 4.9) -->
+  <!-- the total stays on screen above the realization clip (kw_build.py puts the clip at y 590, 1.44 to 4.9) -->
   <div class="stay" data-keys='[[0,0,350,1.5,1],[1.1,0,350,1.5,1],[1.44,0,0,1,1]]'>
     <div class="stay-label">Total</div><div class="stay-box">1,250<span class="unit"> kcal</span></div>
   </div>
+</div>
 </section>
 
 <section class="k-scene light tone" data-start="4.9" data-end="8.79">
+  <div class="fit">
   <h1 class="k-title"><span class="line">Add 200 to 300</span><span class="line"><em>calories</em></span></h1>
   <div class="bar-block grey-block" id="grey-block"></div>
   <div class="grey-label" data-in="5.32" data-anim="soft" data-dur="0.5">What you<br>eat now</div>
@@ -75,9 +79,11 @@
     <div class="add-line"></div>
     <div class="add-text">+200 to 300</div>
   </div>
+</div>
 </section>
 
 <section class="k-scene light tone" data-start="8.79" data-end="11.43">
+  <div class="fit">
   <h1 class="k-title"><span class="line">Calorie</span><span class="line"><em>dense</em> foods</span></h1>
   <div class="food left">
     <img id="peanut-photo" src="../../assets/food/codex/peanut_butter_cut.png" alt="">
@@ -87,9 +93,11 @@
     <img id="oats-photo" src="../../assets/food/codex/oats_cut.png" alt="">
     <div class="food-label" id="oats-label">Oats</div>
   </div>
+</div>
 </section>
 
 <section class="k-scene light tone" data-start="11.43" data-end="14.80">
+  <div class="fit">
   <h1 class="k-title">
     <span class="line">Weekly average</span>
     <span class="line">goes <span class="accent-in" data-in="14.30" data-anim="soft" data-dur="0.5"><em class="k-underline" data-in="14.30" data-anim="underline" data-dur="0.5">up</em></span></span>
@@ -112,10 +120,12 @@
     <line x1="480" y1="625" x2="540" y2="625" stroke="#E0102A" stroke-width="8" stroke-linecap="round"/>
     <text x="560" y="637" fill="#333" font-size="34" font-weight="600">Weekly average</text>
   </svg>
+</div>
 </section>
 
 <!-- "Your feelings can lie, but numbers won't": the stare, whole, with who is who -->
 <section class="k-scene light tone" data-start="14.80" data-end="18.0">
+  <div class="fit">
   <img src="../../assets/reactions/stare.png" style="position:absolute; left:90px; top:328px; width:900px; height:882px">
   <div class="who" style="left:96px; top:178px">Feelings</div>
   <div class="who" style="left:600px; top:178px; color:#E0102A">Numbers</div>
@@ -129,6 +139,7 @@
       <path d="M700 498 L700 540 L740 522" stroke="#E0102A"/>
     </g>
   </svg>
+</div>
 </section>
 
 <script src="kallaway.js"></script>

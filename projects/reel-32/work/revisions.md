@@ -27,3 +27,7 @@
 - His note at 0:37.8 on v4: Feelings / Numbers and their arrows are static, there from the image's first frame.
 - 2.4 s hold rule (my proposal, waiting for his yes): total only instead of the food log (4.9 s with the clip), Add 200 to 300 runs to 31.1 over the old full-screen shot, foods on screen from their first frame.
 - Stills approved; v5 draft rendered (out/reel-32-v5-draft.mp4) and on the timeline.
+
+## v6 stills (Dec 22)
+- His note: "Put the day 78 band". Series band (reel-31 version, straight edge), DAY 78, whole reel: work/band.py -> assets/img/band_78.png, laid on in assemble.py.
+- Not pushed down 200 px as on other days: that would cut his chin. He stays put; graphics are fitted under the band (panel scenes at 92.5 %, Machinist photo 680 px tall instead of 770, Reddit and DM cards lower, realization clip same size at y 590).

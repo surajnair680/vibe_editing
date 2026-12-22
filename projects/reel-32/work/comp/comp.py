@@ -45,7 +45,7 @@ DMN1, DMN2 = (card_from(f"work/dm/bubbles_{k}.png", 580) for k in ("n1", "n2")) 
 
 # The Machinist photo, whole and uncropped, beside the DM from frame 1 until the Reddit card (v4 note: from the start, not
 # on his face, long enough to register)
-SK_BOX = (622, 120, 770)        # x, y, height in the top half
+SK_BOX = (672, 230, 680)        # x, y, height in the top half
 _sk = Image.open("assets/reactions/skinny.jpg").convert("RGBA")
 _sk.resize((round(_sk.width * SK_BOX[2] / _sk.height), SK_BOX[2]), Image.LANCZOS).save("work/comp/_c_skinny.png"); SKINNY = rgba("work/comp/_c_skinny.png")
 
@@ -66,7 +66,7 @@ def shadow(dst, w, h, x, y, a):                # soft drop shadow under a card
     m = cv2.GaussianBlur(m, (0, 0), 22) * 0.55 * a
     place(dst, np.dstack([np.zeros((*m.shape, 3), np.float32), m]), x - 60, y - 60)
 
-DM_BOTTOM = TOP - 110            # DM cards are bottom-anchored: new bubbles push the old ones up, as in Instagram
+DM_BOTTOM = TOP - 55            # DM cards are bottom-anchored: new bubbles push the old ones up, as in Instagram
 
 def dm(dst, old, new, t, t_change, t_in=None, dur=0.3, fade=1.0, x=None, bottom=None):
     """Bubble arrives at t_change: the new state (bottom-anchored) slides up from where the old one sat; only rows
@@ -84,12 +84,12 @@ def dm(dst, old, new, t, t_change, t_in=None, dur=0.3, fade=1.0, x=None, bottom=
 
 # Reddit card: full view, then zoom onto the quote lines while he reads them, then back out for the TOTAL row
 RH, RW = REDDIT.shape[:2]
-FULL = ((W - RW) / 2, TOP / 2 + 55 - RH / 2, 1.0)
-def focus(box, sc, cy=TOP / 2 + 40):          # view that puts a card box's centre at (W/2, cy) at scale sc
+FULL = ((W - RW) / 2, TOP / 2 + 100 - RH / 2, 1.0)
+def focus(box, sc, cy=TOP / 2 + 100):          # view that puts a card box's centre at (W/2, cy) at scale sc
     x0, y0, x1, y1 = box; return (W / 2 - (x0 + x1) / 2 * sc, cy - (y0 + y1) / 2 * sc, sc)
 qb, tb = HL["quote"][0], HL["turns"][0]
 QUOTE = focus((qb[0], qb[1], max(qb[2], tb[2]), tb[3]), 1.8)
-TOTAL = focus(HL["total"][0], 1.12)
+TOTAL = focus(HL["total"][0], 1.12, TOP / 2 + 280)   # whole post under the 200 px band
 KEYS = [(0, FULL), (9.0, QUOTE), (15.6, TOTAL)]   # each move takes 0.5 s, eased
 def reddit_xy(t):
     v = KEYS[0][1]
