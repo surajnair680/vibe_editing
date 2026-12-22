@@ -881,6 +881,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   the insert at the beginning of its line and let it run on into the next line, without touching the voice cut; chain
   neighbours directly instead of flashing back to him for under half a second. `BEATS` in
   `projects/reel-33/work/overlays.py`. [r33]
+- **The same cadence rule covers motion graphics and the edit itself (said again on reel-35).** "The viewer is not getting
+  the time to see anything"; graphics must also leave "time to see what is happening on the screen" and fit "with whatever
+  I'm saying". So: count the hold from when the graphic has finished animating, give anything with text enough time to
+  read it, start it with the line it illustrates, and use fewer, longer visuals. Write each hold in seconds in the beat
+  sheet and check it before the stills. [r35]
 - **Reaction memes and GIFs go on the plain video, raw [reel-29].** For a quick reaction asset (anime facepalm, a cooking GIF) he said: no cut-out, no circle, no rounded corners, "use them as it is", for "a natural raw feeling and not an overly edited feeling". Lay the asset straight on the normal talking-head frame in empty space clear of the face (top right there), hard cut in and out, GIFs at their own frame rate, looped. Crop off other sites' watermarks. `projects/reel-29/reactions.py`.
 - **Recipe / screenshot cards with Codex dish photos [reel-29].** One card per recipe (1000x1020: Codex photoreal dish photo 1536x1024 cropped to 440 px, title, macro chips with the protein chip in the accent colour, Ingredients and Method columns in Inter Medium 25), switched on each spoken "this" with a 0.38 s slide (new card in from the right, old one out left), him in the circle below. Condense each recipe to 6 ingredients and 5 steps so it reads in a screenshot. Codex photos bring Instagram's "AI info" label (he was told, kept them). `projects/reel-29/recipes.py`.
 - **Meme labels on a still: bubble and arrows [reel-29].** Speech bubble drawn as one shape (body plus tail, no seam) that grows from the tail tip (scale 0.55 to 1 with a fade), arrows that draw along a curve, white pill labels "You" and "Me". Use screen coordinates, not card coordinates. `projects/reel-29/meme.py`.
