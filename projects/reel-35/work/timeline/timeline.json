@@ -1,6 +1,6 @@
 {
 "project": "reel-35",
-"version": "rough-v1",
+"version": "rough-v2",
 "fps": 30,
 "size": [
 1080,
@@ -42,7 +42,7 @@
 {
 "id": "c04",
 "src_in": 46.7667,
-"src_out": 49.8667,
+"src_out": 49.6667,
 "speed": 1.0,
 "text": "If your trainer told you this, then he is a piece of..."
 },

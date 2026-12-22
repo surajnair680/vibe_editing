@@ -4,7 +4,7 @@ F=lambda t: round(t*30)/30
 S=[(19.667,22.667,"60 grams of protein अगर तुमने एक ही meal में खा लिया,"),
 (23.033,24.967,"तो तुमने सारा protein waste कर दिया।"),
 (29.733,34.067,"क्योंकि तुम्हारा body एक meal में सिर्फ 30 grams of protein ही absorb कर सकता है।"),
-(46.767,49.867,"If your trainer told you this, then he is a piece of..."),
+(46.767,49.667,"If your trainer told you this, then he is a piece of..."),
 (70.067,72.8,"ये study में इन्होंने तीन लोगों से workout कराया।"),
 (75.9,79.4,"उन्हें दिया 0 grams, 25 grams and 100 grams of milk protein."),
 (83.133,85.9,"In the end, muscle growth response में कोई difference ही नहीं देखा।"),

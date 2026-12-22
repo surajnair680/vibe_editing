@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "length": 45.3333,
+ "length": 45.1333,
  "segments": [
   {
    "src_in": 19.6667,
@@ -22,7 +22,7 @@
   },
   {
    "src_in": 46.7667,
-   "src_out": 49.8667,
+   "src_out": 49.6667,
    "text": "If your trainer told you this, then he is a piece of...",
    "edit_in": 9.2667
   },
@@ -30,61 +30,61 @@
    "src_in": 70.0667,
    "src_out": 72.8,
    "text": "ये study में इन्होंने तीन लोगों से workout कराया।",
-   "edit_in": 12.3667
+   "edit_in": 12.1667
   },
   {
    "src_in": 75.9,
    "src_out": 79.4,
    "text": "उन्हें दिया 0 grams, 25 grams and 100 grams of milk protein.",
-   "edit_in": 15.1
+   "edit_in": 14.9
   },
   {
    "src_in": 83.1333,
    "src_out": 85.9,
    "text": "In the end, muscle growth response में कोई difference ही नहीं देखा।",
-   "edit_in": 18.6
+   "edit_in": 18.4
   },
   {
    "src_in": 98.3667,
    "src_out": 103.5667,
    "text": "So basically, you can be flexible about how much protein you consume and stop trying to be so meticulous.",
-   "edit_in": 21.3667
+   "edit_in": 21.1667
   },
   {
    "src_in": 109.4667,
    "src_out": 113.4667,
    "text": "For example, मेरे current bulk में मैं lunch में ही 70 grams of protein खा लेता हूँ,",
-   "edit_in": 26.5667
+   "edit_in": 26.3667
   },
   {
    "src_in": 122.9667,
    "src_out": 126.2667,
    "text": "which is the majority of protein I need to consume throughout the day.",
-   "edit_in": 30.5667
+   "edit_in": 30.3667
   },
   {
    "src_in": 132.6333,
    "src_out": 134.8667,
    "text": "And as you can see, this shit works.",
-   "edit_in": 33.8667
+   "edit_in": 33.6667
   },
   {
    "src_in": 143.0,
    "src_out": 147.9667,
    "text": "Total daily protein intake is what matters, not how it is distributed throughout the day.",
-   "edit_in": 36.1
+   "edit_in": 35.9
   },
   {
    "src_in": 152.0,
    "src_out": 155.2,
    "text": "Building an amazing physique is so simple, you don't have to complicate it.",
-   "edit_in": 41.0667
+   "edit_in": 40.8667
   },
   {
    "src_in": 155.7333,
    "src_out": 156.8,
    "text": "See you in the next one.",
-   "edit_in": 44.2667
+   "edit_in": 44.0667
   }
  ]
 }
