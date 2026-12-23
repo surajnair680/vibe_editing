@@ -1695,3 +1695,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   ("If your trainer told you this, then he is a piece of..."). The first graphic said "The 30 gram myth" and "wasted?",
   which gave the joke away: "You just revealed the bluff, then what is the point of the joke?" Until his reveal line,
   every title, label, caption and sound plays the claim as true (no "myth", "false", question marks or crosses).
+- **The opening needs a text hook besides the caption** (reel-35): a caption alone was not clear enough. Offer the
+  position as options on real frames. His layout for "food behind, him on top": caption at the top, food clear in the
+  upper half, hook in two centred lines right above his head, him smaller (62 %) and centred at the bottom.
+  `projects/reel-35/work/hook.py`, `meal()` in `work/comp.py`.
+- **Centring a cut-out exposes edges the screen side used to hide:** check where the camera cut off his arm and any
+  laptop he holds. `meal_matte()` strips the laptop rim and fades the wrist (reel-35).
