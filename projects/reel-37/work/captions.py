@@ -37,7 +37,7 @@ def words():                                            # every spoken word kept
             if g["src_in"] <= (w["s"] + w["e"]) / 2 < g["src_out"]: out.append((g["edit_in"] + (w["s"] - g["src_in"]) / k, g["edit_in"] + (w["e"] - g["src_in"]) / k))
     return out
 # shot starts (edit clock), look: V = white on video, D = dark on the light graphics. x, y = centre; wide = widest line; two = stack in two lines
-SPOTS = [(0, None), (6.833, "wall"), (7.666, "split"), (10.8, "split"), (13.566, "split"), (15.0, "split"), (17.233, "split"), (19.933, "split"), (21.1, "split"), (22.366, "split"), (23.633, "split"), (25.033, "split"), (26.866, "wall")]
+SPOTS = [(0, None), (6.833, "wall"), (7.666, "split"), (10.8, "split"), (13.566, "split"), (15.0, "split"), (17.233, "split"), (19.933, "split"), (21.1, "split"), (22.366, "split"), (23.633, "split"), (25.033, "split"), (26.866, "wall"), (32.066, None)]
 SPOT = {"wall": (540, 385, 76, 960, 0), "split": (540, 1060, 66, 960, 0)}
 CUT = [s for s, _ in SPOTS[1:]]
 def where(t): return next(k for s, k in reversed(SPOTS) if t >= s - 1e-3)

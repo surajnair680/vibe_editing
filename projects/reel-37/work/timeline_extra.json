@@ -115,6 +115,14 @@
      "end": 26.867,
      "anchor": "edit",
      "detail": "Codex picture + the paper, key words of the title highlighted"
+    },
+    {
+     "id": "boom",
+     "label": "Explosion",
+     "start": 32.067,
+     "end": 33.567,
+     "anchor": "edit",
+     "detail": "Explosion meme with its own boom, first flash on the frame after your last word"
     }
    ]
   },
@@ -318,7 +326,7 @@
      "id": "cap24",
      "label": "See you in the next one.",
      "start": 31.26,
-     "end": 32.3,
+     "end": 32.067,
      "anchor": "edit",
      "detail": "Caption"
     }
@@ -364,7 +372,7 @@
      "id": "m4",
      "label": "Drop: Please try them",
      "start": 28.8333,
-     "end": 32.3,
+     "end": 32.067,
      "anchor": "edit",
      "detail": "Life Is Good instrumental, same as Day 80. The gap before each block is a stop: only your voice"
     }
