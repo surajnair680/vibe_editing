@@ -1,0 +1,208 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<title>Reel 32 graphics panel</title>
+<link rel="stylesheet" href="kallaway.css">
+<link rel="stylesheet" href="themes/light-tone.css">
+<style>
+  :root { --red: #E0102A; }
+  html, body { background: #E2E2E1; }   /* light-tone: the Day 60 look (reel-13) */
+  .k-title { font-size: 92px; }
+  .k-title .accent-in { display: inline-block; }
+  .k-underline::after { background: #E0102A; }
+
+  .log-card { left: 110px; top: 460px; width: 860px; height: 690px; }
+  .log-heading { position: absolute; left: 50px; top: 38px; font: 700 52px/1.1 "Inter"; letter-spacing: -.035em; }
+  .log-row { position: absolute; left: 50px; right: 50px; height: 64px; display: flex; align-items: center;
+    justify-content: space-between; font: 600 44px/1 "Inter"; letter-spacing: -.035em; color: #333; }
+  .log-row .amount { min-width: 170px; text-align: right; font-weight: 800; color: #111; }
+  .log-divider { position: absolute; left: 50px; top: 550px; width: 760px; height: 2px; background: #CFCFCF; }
+  .total-label { position: absolute; left: 50px; top: 590px; font: 800 50px/1 "Inter"; letter-spacing: -.04em; }
+  .total-box { position: absolute; left: 380px; top: 560px; width: 430px; height: 108px; background: #E0102A;
+    transform-origin: left center; }
+  .total-value { position: absolute; left: 390px; top: 570px; width: 400px; text-align: right;
+    font: 900 76px/1 "Inter"; letter-spacing: -.055em; white-space: nowrap; color: #FFF; }
+  .total-value .unit { font-size: 54px; font-weight: 800; letter-spacing: -.04em; }
+
+  .fit { position: absolute; inset: 0; transform: scale(.925); transform-origin: 540px 1230px; }   /* room for the 200 px series band */
+  .layer { position: absolute; inset: 0; }
+  .stay { position: absolute; left: 230px; top: 405px; width: 620px; height: 108px; }
+  .stay-label { position: absolute; left: 0; top: 30px; font: 800 50px/1 "Inter"; letter-spacing: -.04em; }
+  .stay-box { position: absolute; right: 0; top: 0; width: 430px; height: 108px; line-height: 104px; padding-right: 20px; box-sizing: border-box;
+    background: #E0102A; color: #fff; text-align: right; font-family: "Inter"; font-weight: 900; font-size: 76px; letter-spacing: -.055em; white-space: nowrap; }
+  .stay-box .unit { font-size: 54px; font-weight: 800; letter-spacing: -.04em; }
+  .who { position: absolute; font: 400 74px/1 "Marker"; color: #111; white-space: nowrap; }
+
+  .bar-block { position: absolute; left: 270px; width: 300px; }
+  .grey-block { top: 750px; height: 400px; background: #2B2B2B; transform-origin: center bottom; }
+  .grey-label { position: absolute; left: 270px; top: 887px; width: 300px; text-align: center;
+    font: 700 44px/1.12 "Inter"; letter-spacing: -.035em; color: #F0F0F0; }
+  .red-block { top: 600px; height: 150px; background: #A80007; }
+  .add-callout { position: absolute; left: 570px; top: 614px; width: 450px; height: 140px; }
+  .add-line { position: absolute; left: 0; top: 61px; width: 42px; height: 2px; background: #555; }
+  .add-text { position: absolute; left: 54px; top: 35px; font: 900 52px/1.02 "Inter"; letter-spacing: -.055em;
+    color: #111; white-space: nowrap; }
+
+  .food { position: absolute; top: 480px; width: 460px; }
+  .food.left { left: 60px; }
+  .food.right { left: 560px; }
+  .food img { display: block; width: 460px; height: 560px; object-fit: contain; object-position: center bottom; }
+  .food-label { position: absolute; top: 590px; width: 460px; text-align: center;
+    font: 700 48px/1.1 "Inter"; letter-spacing: -.035em; color: #888; white-space: nowrap; }
+
+  .chart { left: 90px; top: 480px; width: 900px; height: 650px; }
+  .chart text { font-family: "Inter", sans-serif; }
+</style>
+</head>
+<body>
+<div class="k-strip-guide"></div>
+
+<section class="k-scene light tone" data-start="0" data-end="4.9">
+  <div class="fit">
+  <h1 class="k-title">
+    <span class="line">Track your calories</span>
+    <span class="line"><span class="accent-in" data-in="0.88" data-anim="soft" data-dur="0.5"><em class="k-underline" data-in="0.88" data-anim="underline" data-dur="0.5">once</em></span></span>
+  </h1>
+  <!-- the total stays on screen above the realization clip (kw_build.py puts the clip at y 590, 1.44 to 4.9) -->
+  <div class="stay" data-keys='[[0,0,350,1.5,1],[1.1,0,350,1.5,1],[1.44,0,0,1,1]]'>
+    <div class="stay-label">Total</div><div class="stay-box">1,250<span class="unit"> kcal</span></div>
+  </div>
+</div>
+</section>
+
+<section class="k-scene light tone" data-start="4.9" data-end="8.79">
+  <div class="fit">
+  <h1 class="k-title"><span class="line">Add 200 to 300</span><span class="line"><em>calories</em></span></h1>
+  <div class="bar-block grey-block" id="grey-block"></div>
+  <div class="grey-label" data-in="5.32" data-anim="soft" data-dur="0.5">What you<br>eat now</div>
+  <div class="bar-block red-block" data-keys='[[0,0,-60,1,0],[5.45,0,-60,1,0],[5.85,0,0,1,1],[17,0,0,1,1]]'></div>
+  <div class="add-callout" data-in="5.52" data-anim="soft" data-dur="0.5">
+    <div class="add-line"></div>
+    <div class="add-text">+200 to 300</div>
+  </div>
+</div>
+</section>
+
+<section class="k-scene light tone" data-start="8.79" data-end="11.43">
+  <div class="fit">
+  <h1 class="k-title"><span class="line">Calorie</span><span class="line"><em>dense</em> foods</span></h1>
+  <div class="food left">
+    <img id="peanut-photo" src="../../assets/food/codex/peanut_butter_cut.png" alt="">
+    <div class="food-label" id="peanut-label">Peanut butter</div>
+  </div>
+  <div class="food right">
+    <img id="oats-photo" src="../../assets/food/codex/oats_cut.png" alt="">
+    <div class="food-label" id="oats-label">Oats</div>
+  </div>
+</div>
+</section>
+
+<section class="k-scene light tone" data-start="11.43" data-end="14.80">
+  <div class="fit">
+  <h1 class="k-title">
+    <span class="line">Weekly average</span>
+    <span class="line">goes <span class="accent-in" data-in="14.30" data-anim="soft" data-dur="0.5"><em class="k-underline" data-in="14.30" data-anim="underline" data-dur="0.5">up</em></span></span>
+  </h1>
+  <svg class="k-svg chart" viewBox="0 0 900 650" width="900" height="650" aria-label="Weekly average weight trend">
+    <line x1="55" y1="40" x2="55" y2="500" stroke="#9A9A9A" stroke-width="2"/>
+    <line x1="55" y1="500" x2="860" y2="500" stroke="#9A9A9A" stroke-width="2"/>
+    <g id="daily-dots"></g>
+    <path d="M150 400 L370 330 L590 250 L810 150" fill="none" stroke="#E0102A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" data-in="13.38" data-anim="draw" data-dur="1.02"/>
+    <circle cx="150" cy="400" r="11" fill="#FFF" stroke="#E0102A" stroke-width="4" data-in="13.38" data-anim="soft" data-dur="0.5"/>
+    <circle cx="370" cy="330" r="11" fill="#FFF" stroke="#E0102A" stroke-width="4" data-in="13.68" data-anim="soft" data-dur="0.5"/>
+    <circle cx="590" cy="250" r="11" fill="#FFF" stroke="#E0102A" stroke-width="4" data-in="13.98" data-anim="soft" data-dur="0.5"/>
+    <circle cx="810" cy="150" r="11" fill="#FFF" stroke="#E0102A" stroke-width="4" data-in="14.28" data-anim="soft" data-dur="0.5"/>
+    <text x="150" y="558" fill="#333" font-size="36" font-weight="600" text-anchor="middle">Week 1</text>
+    <text x="370" y="558" fill="#333" font-size="36" font-weight="600" text-anchor="middle">Week 2</text>
+    <text x="590" y="558" fill="#333" font-size="36" font-weight="600" text-anchor="middle">Week 3</text>
+    <text x="810" y="558" fill="#333" font-size="36" font-weight="600" text-anchor="middle">Week 4</text>
+    <circle cx="210" cy="625" r="8" fill="#777"/>
+    <text x="232" y="637" fill="#333" font-size="34" font-weight="600">Daily weight</text>
+    <line x1="480" y1="625" x2="540" y2="625" stroke="#E0102A" stroke-width="8" stroke-linecap="round"/>
+    <text x="560" y="637" fill="#333" font-size="34" font-weight="600">Weekly average</text>
+  </svg>
+</div>
+</section>
+
+<!-- "Your feelings can lie, but numbers won't": the stare, whole, with who is who -->
+<section class="k-scene light tone" data-start="14.80" data-end="18.0">
+  <div class="fit">
+  <img src="../../assets/reactions/stare.png" style="position:absolute; left:90px; top:328px; width:900px; height:882px">
+  <div class="who" style="left:96px; top:178px">Feelings</div>
+  <div class="who" style="left:600px; top:178px; color:#E0102A">Numbers</div>
+  <svg class="k-svg" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute; left:0; top:0">
+    <g fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M236 268 C 226 310, 232 350, 252 398" stroke="#fff" stroke-width="21"/>
+      <path d="M236 268 C 226 310, 232 350, 252 398" stroke="#111"/>
+      <path d="M222 372 L252 398 L266 360" stroke="#111"/>
+      <path d="M770 268 C 772 370, 748 460, 700 540" stroke="#fff" stroke-width="21"/>
+      <path d="M770 268 C 772 370, 748 460, 700 540" stroke="#E0102A"/>
+      <path d="M700 498 L700 540 L740 522" stroke="#E0102A"/>
+    </g>
+  </svg>
+</div>
+</section>
+
+<script src="kallaway.js"></script>
+<script>
+(function () {
+  "use strict";
+  const NS = "http://www.w3.org/2000/svg";
+  let seed = 32032;
+  const random = () => {
+    seed |= 0;
+    seed = seed + 0x6D2B79F5 | 0;
+    let n = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    n = n + Math.imul(n ^ n >>> 7, 61 | n) ^ n;
+    return ((n ^ n >>> 14) >>> 0) / 4294967296;
+  };
+  const xs = [150, 370, 590, 810], ys = [400, 330, 250, 150];
+  const trend = x => {
+    if (x <= xs[0]) return ys[0] + (xs[0] - x) * .25;
+    for (let i = 0; i < xs.length - 1; i++) {
+      if (x <= xs[i + 1]) return ys[i] + (ys[i + 1] - ys[i]) * (x - xs[i]) / (xs[i + 1] - xs[i]);
+    }
+    return ys[3] - (x - xs[3]) * .25;
+  };
+  const dots = document.getElementById("daily-dots");
+  for (let i = 0; i < 28; i++) {
+    const x = 78 + i * (764 / 27);
+    const y = Math.max(65, Math.min(465, trend(x) + (random() - .5) * 88 + Math.sin(i * 1.7) * 14));
+    const dot = document.createElementNS(NS, "circle");
+    dot.setAttribute("cx", x.toFixed(2));
+    dot.setAttribute("cy", y.toFixed(2));
+    dot.setAttribute("r", "7");
+    dot.setAttribute("fill", "#777");
+    dot.setAttribute("data-in", (11.85 + i * (1.25 / 27)).toFixed(4));
+    dot.setAttribute("data-anim", "soft");
+    dot.setAttribute("data-dur", "0.5");
+    dots.appendChild(dot);
+  }
+
+  const baseSeek = window.seek;
+  const grey = document.getElementById("grey-block");
+  const peanut = document.getElementById("peanut-photo");
+  const oats = document.getElementById("oats-photo");
+  const peanutLabel = document.getElementById("peanut-label");
+  const oatsLabel = document.getElementById("oats-label");
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const smooth = v => { const x = clamp(v); return x * x * x * (x * (x * 6 - 15) + 10); };
+  const foodFocus = (t, start) => smooth((t - start) / .35);
+  const labelColour = p => {
+    const c = Math.round(138 - 121 * p);
+    return `rgb(${c},${c},${c})`;
+  };
+  window.seek = function (t) {
+    baseSeek(t);
+    const grow = smooth((t - 4.9) / .55);
+    grey.style.transform = `scaleY(${grow})`;
+    grey.style.opacity = grow > 0 ? 1 : 0;
+    const lp = foodFocus(t, 10.03), rp = foodFocus(t, 10.73);
+    peanut.style.transform = `scale(${1 + .06 * lp - .06 * rp})`;
+    oats.style.transform = `scale(${1 + .06 * rp})`;
+    peanutLabel.style.color = labelColour(lp);
+    oatsLabel.style.color = labelColour(rp);
+  };
+  window.KDUR = 17.7;
+})();
+</script>
+</body></html>
