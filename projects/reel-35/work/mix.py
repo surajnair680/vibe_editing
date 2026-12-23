@@ -4,7 +4,14 @@ cut after "a piece of"; drop 2 (210.822) on 35.900, "Total daily protein intake"
 Voice: assets/voice/voice_iso.mp3 (ElevenLabs clean-up of work/cut/voice.wav, horns removed; never pay for it again).
 python3 work/mix.py      (mix_v7.py = quieter beats, raw voice; mix_v6.py = the vocal version he replaced)"""
 import numpy as np, soundfile as sf, scipy.signal as ss, subprocess
-SR=48000; N=1354*1600; START,DROP,EDIT=175.09,187.161,12.1667; DROP2,EDIT2=210.822,35.9; UNDER=(12.0,10.0); GAP_UP=3.0; SFX_UNDER=6     # his note on v7: beats a bit louder (+4 dB), voice still on top
+SR=48000
+N=1354*1600
+START,DROP,EDIT=175.09,187.161,12.1667
+DROP2,EDIT2=210.822,35.9
+UNDER=(12.0,10.0)
+GAP_UP=3.0
+SFX_UNDER=6
+# his note on v7: beats a bit louder (+4 dB), voice still on top
 SIL=(184.6,186.9)             # inside the song's silence: the join between the two pieces
 CUES=[("swish.wav",4.93,.07,-3),("thud.wav",15.42,.12,0),("thud.wav",16.32,.12,0),("thud.wav",17.12,.12,2),("swish.wav",33.72,.07,-3)]
 def load(p):
