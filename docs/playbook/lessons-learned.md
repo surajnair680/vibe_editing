@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip), [reel-29] reel-29 (Day 74 soya reply to a Reddit post: post card with circle head pop, recipe cards with Codex dish photos, raw reaction memes, Hinglish captions, trap track, series band, 2026-12-17), [r31] reel-31 (Day 76 forearm flex + wrist curl reel: walk-in flex, one take of clean reps, HDR clarity, static quote text, his trap song with the drop on the cut, straight-edge series band, scheduled with HyperProfile, 2026-12-19).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip), [reel-29] reel-29 (Day 74 soya reply to a Reddit post: post card with circle head pop, recipe cards with Codex dish photos, raw reaction memes, Hinglish captions, trap track, series band, 2026-12-17), [r31] reel-31 (Day 76 forearm flex + wrist curl reel: walk-in flex, one take of clean reps, HDR clarity, static quote text, his trap song with the drop on the cut, straight-edge series band, scheduled with HyperProfile, 2026-12-19), [r32] reel-32 (Day 78 "fast metabolism is a myth": code-built Instagram DM, Reddit post with highlights, Kallaway light theme, bouncy trap, scheduled with HyperProfile, 2026-12-20 to 12-23).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -317,6 +317,14 @@ Other docs and when to read them: `docs/README.md`.
 - **He dictates by voice, so read notes phonetically (reel-18).** "Houdini" meant Bodoni (the font), "Fear of work"
   meant the caption "Face of the work". Restate each note in one line and ask about anything ambiguous before building;
   he asked for exactly that ("confirm if you understand the feedback and we are on the same page"). [r18]
+- **When a dictated note makes no sense, stop and ask, one short question [r32].** "2.4 decibels magnitude less increases the substrate
+  stability model" was voice typing; the real note came next ("increase it such that it is clearly audible"). Don't act on the half you
+  can guess. His own words for a level beat a dB figure: "clearly audible" means about +4 dB.
+- **"Can you do X?" gets yes or no in the first word, about exactly X [r32].** He asked to share the reel to his story. I scheduled
+  something else (the video as a separate story) and explained around it: "Are you dumb?". Right answer: "No, Instagram only allows that
+  from the app. I can post the same video as a normal story instead. Want that?" Then wait.
+- **He reviews on the timeline page and says "done" [r32].** Eight notes over three drafts came that way, some with assets attached.
+  After every stills yes, put the low-res draft on the page without being asked.
 - **Podcast clip reels (reel-18):** he sends a YouTube link of someone else's podcast and wants the best parts pitched
   first (a table: source time, speaker, line, why it earns its place, plus what was left out and why). He approved
   the five-part pitch at once. Credit the show in the caption. [r18]
@@ -985,6 +993,12 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (255, 45, 62) instead of #E0102A, with a soft shadow; no outline needed. `caption()` in `projects/reel-32/work/comp/comp.py`. [r32]
 - **Series band when the usual 200 px push-down would cut his chin:** keep him where he is, lay the band over the top 200 px and fit the
   graphics under it (panel scenes scaled to 92.5 % from y 1230). He approved it. `projects/reel-32/work/band.py`. [r32]
+- **Opening camera move as a hook: he speaks within about 0.45 s.** He asked for faster three times (1.25x, 1.5x, then 3x). Speed up the whole
+  silent lead-in to just before the voice onset, not only the visible move: the idle part after it settles is what feels slow. [r33]
+- **An abstract idea needs a side by side comparison, not one drawing.** One flat glass filling up was unclear, and six plate / body /
+  checklist options were "the most stupid thing". His own fix: two glasses, a small surplus that stops at the line, a huge one that leaks.
+  Built from Codex photos of the same glass (empty, full, overflowing: edits of one image stay aligned), liquid level and spill revealed in
+  code, one threshold line across both: `projects/reel-33/work/glasses.py`. When options miss, stop and let him think. [r33]
 - **A hook message (DM, comment) stays on through the reaction shot after it,** not just its own line: gone at 4.6 s was "too early", he
   wanted it over CJ too (0:00 to 0:07). Move it off the face in the new shot, and let it leave on the cut, no fade. [r33]
 - **Progress photos: no years, dates or timeline line under them, "keep it open ended".** Three photos side by side, earliest to latest.
@@ -998,8 +1012,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Head pop-out on a light ground shows every matte flaw** (wall hooks, olive rim) that black hides. Zoom in on the hair in
   about 12 frames; fix with `projects/reel-32/work/hair_matte.py` (dark + neutral colour, thin shapes removed, 25 s). [r32]
 - **A meme must land on the line it jokes about, and its characters get labels:** he asked for "Feelings" and "Numbers" with
-  arrows on the stare meme so the contrast reads. Ask what the joke is, start the meme at the first word of that line, and
-  land each label on its spoken word (last scene of `projects/reel-32/mg/panel/index.html`). [r32]
+  arrows on the stare meme so the contrast reads. Ask what the joke is, start the meme at the first word of that line.
+  **The labels and arrows are static, on screen from the image's first frame:** landing them on their spoken words was tried and he
+  had it removed (v5). Last scene of `projects/reel-32/mg/panel/index.html`. [r32]
 - **Assets never cover his face:** put them beside the other graphic (photo next to the DM) or in the panel above him.
   Food and objects are cut out on the ground, no square cards; Codex on flat blue + `projects/reel-32/work/cut_food.py`. [r32]
 
@@ -1171,6 +1186,16 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Voice up after a music boost [reel-29].** After raising the music to 7 dB under the voice he asked "increase my voice volume" on the final: +4 dB (11 dB over the music) with the music and master gain untouched. A plain +4 dB pushed peaks 3 dB over the ceiling; compress the voice stem alone (ratio 3) and match its average, then alimiter with `latency=1` (without it the limiter shifts audio 3 ms). Measure limiter work on aligned signals (unaligned it falsely showed 25 %). So the balance he ends on for a hard beat: music about 11 dB under the voice. `projects/reel-29/work/mix.py`.
 
 ## 8. Workflow and process
+- **Settle the finishing layers before v1: series band and day, captions on every part, accent colour, music, SFX [r32].** On reel-32
+  each came as its own round (v6 "put the day 78 band", v7 "put captions", v8 "use red throughout", v9 music, v10 voice): five
+  versions that one question would have saved. For a bulking day reel assume band + captions throughout + one red accent, show them in
+  the first stills, and ask only the day number and the track. Now in `new-video-brief.md`.
+- **Sound-only revisions keep the picture:** mux the new mix over the approved draft with `-c:v copy` and check the video stream md5
+  is identical. Seconds instead of a render. [r32]
+- **Kimi instead of Sonnet when he says his weekly limit is low [r32];** he allowed private material to Kimi "for now", for that session.
+  Ask again in a new one.
+- **Start the final render as soon as he moves on to scheduling,** then write the caption while it runs. 40 s at 1080x1920 in four parallel
+  parts took about 2 minutes, 28.6 MB. `projects/reel-32/work/assemble.py`. [r32]
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
   turned into an `edit-like-<creator>` skill. Run `style-to-skill`: tools in `tools/style_study/` measure what a hand
   study measured (re-uploads, another editor's cut, 29 % full screen, median scene 1.42 s) in minutes. Read reels from
@@ -1521,9 +1546,19 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Render times on reel-29 (48.9 s, 1467 frames, 4 workers):** full low-res draft about 9 to 10 min, a 7 s range 2 to 3 min, full 1080x1920 frames about 13 min (graphics frames are the slow ones, so progress looks fast then slows), CRF 14 master plus CRF 26 slow about 2 min. The series band as a last pass straight from the master to CRF 26: 1.3 min. Final 14.2 MiB, one file.
 - **His delivery setting is already in this file: look it up, don't ask [reel-29].** He half-remembered "26 something" from another session; the reel-27 entry had it (CRF 26, preset slow, keyframe every second). Swap the audio in fresh from the mix WAV with `-c:v copy` instead of re-encoding it twice.
 - **Size of a short HDR gym reel [r31]:** 17.9 s at 1080x1920 30 fps with the clarity filter: the first delivery encode was 38 MB (over 30 MiB); crf 20, preset slow, a keyframe every second = 25 to 28.7 MiB. Clarity sharpening adds detail, so expect about 1.5 MiB a second at crf 20.
+- **Bulking day reel caption, his layout [r32]:** "Bulking till I look like an anime villain." / "Day N." / blank line / two short plain
+  paragraphs explaining the video / a column of 13 dots / his keyword list, one per line (Muscle gains, Fat loss, Physique, Bodybuilding,
+  Bulking, Coach, Transformation). The keywords are only for the algorithm, the dots keep them away from the viewer. Read his latest
+  captions with `hp.mjs my-posts --json` first. Example: `projects/reel-32/caption.txt`. He supplies the thumbnail himself.
+- **HyperProfile can't share a reel to a story, no outside tool can [r32].** It can only post the same video as a separate story, with no
+  tap-through. For the real thing he opens the reel, share arrow, "Add to story": send him the link once it is live. Check at noon + 6 min
+  with a scheduled reminder.
 - **HyperProfile scheduling [r31]:** `hp.mjs post` with the final, his own thumbnail as the cover and the approved caption scheduled the reel (Sun 20 Dec 2026 12:00 IST). He asked whether it shows in the Instagram app's scheduled list: it does not. HyperProfile keeps the post on its own Worker and publishes through the Meta API at that time; it shows only on the HyperProfile dashboard. Say this when you confirm a schedule. reel-31 was HyperProfile's first real publish: check it went live (`hp.mjs posts`) and retry with `edit <id> --at now` if it failed.
 
 ## 10. Mistakes made (so they never repeat)
+- Scheduled a public story he hadn't agreed to: he had only asked if it was possible, and it was not the thing he asked about. Cancelled in
+  time. A question is not a go for anything public. [r32]
+- Added four sound effects he never answered on. He kept them, but say so in the same message, as was done here, or ask first. [r32]
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]
 - Straight-line kill of background people cut through his hips. [r03]
 - MediaPipe-only matte gave a lumpy head; first u2net matte lost the hair above the hand. [r03]
@@ -1701,3 +1736,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   `projects/reel-35/work/hook.py`, `meal()` in `work/comp.py`.
 - **Centring a cut-out exposes edges the screen side used to hide:** check where the camera cut off his arm and any
   laptop he holds. `meal_matte()` strips the laptop rim and fades the wrist (reel-35).
+- **Music under his voice is instrumental, and from the song's most interesting part, not its intro** (reel-35: he swapped the
+  vocal version for the instrumental and asked for "the later part where the beat gets more interesting"). Map the whole song first
+  (`projects/reel-35/work/song_map.py`: levels, bass hits, every silence before a drop), then look for two drops whose spacing
+  matches two cuts. A song's own silence under a joke works as the pause before the drop. A few ms of mismatch can be hidden
+  inside a quiet break (`work/mix.py`).
+- **Clean the voice before the first draft with music, and look at the spectrogram for horns** (reel-35): the quiet floor measured
+  fine (-55 dB) but vehicle horns sat under his words, and he heard them. ElevenLabs audio isolation removed them with every word
+  intact (check: spectrogram before / after, and transcribe both).
+- **Louder beats without covering him** (reel-35): voice 12 dB over the music before the drop and 10 dB after, on an instrumental,
+  with the music's 0.9 to 4.5 kHz range dipped only while he talks. Test by transcribing the finished mix: every word must come back.
+  `projects/reel-35/work/mix.py`, `work/mix_check.py`.

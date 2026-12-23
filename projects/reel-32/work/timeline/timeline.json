@@ -1,6 +1,6 @@
 {
 "project": "reel-32 fast metabolism myth",
-"version": "v2-draft",
+"version": "v10-draft",
 "fps": 30,
 "size": [
 1080,
@@ -1377,7 +1377,258 @@
 },
 "tracks": [
 {
-"name": "Graphics",
+"id": "band",
+"label": "Band",
+"items": [
+{
+"id": "band",
+"label": "Bulking series, Day 78",
+"start": 0.0,
+"end": 40.0,
+"anchor": "edit",
+"detail": "Top band, on for the whole reel"
+}
+]
+},
+{
+"id": "caps",
+"label": "Captions",
+"items": [
+{
+"id": "c0",
+"label": "Bro, mujhe lagta hai",
+"start": 0.15,
+"end": 1.11,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c1",
+"label": "I am eating a lot,",
+"start": 1.11,
+"end": 1.95,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c2",
+"label": "but I am not",
+"start": 1.95,
+"end": 2.45,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c3",
+"label": "gaining weight.",
+"start": 2.45,
+"end": 3.11,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c4",
+"label": "I think it's",
+"start": 3.11,
+"end": 3.55,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c5",
+"label": "because of my",
+"start": 3.55,
+"end": 4.21,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c6",
+"label": "fast metabolism.",
+"start": 4.21,
+"end": 5.27,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c7",
+"label": "Ye similar cheez",
+"start": 5.27,
+"end": 5.99,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c8",
+"label": "maine r/fitnessIndia",
+"start": 5.99,
+"end": 7.21,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c9",
+"label": "mein bhi dekha,",
+"start": 7.21,
+"end": 7.92,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c10",
+"label": "where the guy says,",
+"start": 8.27,
+"end": 9.37,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c11",
+"label": "\"For years,",
+"start": 9.37,
+"end": 9.87,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c12",
+"label": "I thought I was",
+"start": 9.87,
+"end": 10.53,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c13",
+"label": "skinny because of",
+"start": 10.53,
+"end": 11.29,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c14",
+"label": "high metabolism.",
+"start": 11.29,
+"end": 12.3,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c15",
+"label": "Turns out",
+"start": 12.53,
+"end": 13.13,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c16",
+"label": "I was just",
+"start": 13.13,
+"end": 13.69,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c17",
+"label": "under eating.\"",
+"start": 13.69,
+"end": 14.31,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c18",
+"label": "And as you can see,",
+"start": 14.31,
+"end": 15.13,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c19",
+"label": "wo sirf",
+"start": 15.13,
+"end": 15.88,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c20",
+"label": "1250 to 1350",
+"start": 16.13,
+"end": 17.49,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c21",
+"label": "calories hi",
+"start": 17.49,
+"end": 18.07,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c22",
+"label": "kha raha tha.",
+"start": 18.07,
+"end": 18.67,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c23",
+"label": "Tumhe lagta hai",
+"start": 18.67,
+"end": 19.49,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c24",
+"label": "tum bahut zyada",
+"start": 19.49,
+"end": 20.15,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c25",
+"label": "kha rahe ho,",
+"start": 20.15,
+"end": 20.75,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c26",
+"label": "par actually",
+"start": 20.75,
+"end": 21.23,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c27",
+"label": "tum bahut kam",
+"start": 21.23,
+"end": 21.93,
+"anchor": "edit",
+"detail": "Opening caption"
+},
+{
+"id": "c28",
+"label": "kha rahe ho.",
+"start": 21.93,
+"end": 22.3,
+"anchor": "edit",
+"detail": "Opening caption"
+}
+]
+},
+{
 "items": [
 {
 "id": "g0",
@@ -1442,6 +1693,130 @@
 "end": 22.3,
 "anchor": "edit",
 "detail": "'You are just not eating enough.' on 'par actually', with Seen"
+},
+{
+"id": "g9",
+"label": "Add 200 to 300 calories",
+"start": 27.2,
+"end": 31.1,
+"anchor": "edit",
+"detail": "Red block lands on 'What you eat now'"
+},
+{
+"id": "g10",
+"label": "Calorie dense foods",
+"start": 31.1,
+"end": 33.73,
+"anchor": "edit",
+"detail": "Codex cut-outs: peanut butter, oats"
+},
+{
+"id": "g11",
+"label": "Weekly average goes up",
+"start": 33.73,
+"end": 37.1,
+"anchor": "edit",
+"detail": "Daily dots, then the red average line"
+},
+{
+"id": "g12",
+"label": "Total 1,250 kcal",
+"start": 22.3,
+"end": 27.2,
+"anchor": "edit",
+"detail": "Big from the first word, moves up above the realization clip"
+}
+],
+"id": "gfx",
+"label": "Graphics"
+},
+{
+"items": [
+{
+"id": "m1",
+"label": "Skinny photo",
+"start": 0.0,
+"end": 6.15,
+"anchor": "edit",
+"detail": "Beside the DM, from the first frame"
+},
+{
+"id": "m2",
+"label": "Realization clip",
+"start": 23.74,
+"end": 27.2,
+"anchor": "edit",
+"detail": "On 'tab hoga doodh ka doodh', runs into the next line"
+},
+{
+"id": "m3",
+"label": "The stare",
+"start": 37.1,
+"end": 40.0,
+"anchor": "edit",
+"detail": "Feelings / Numbers labels static from its first frame"
+}
+],
+"id": "memes",
+"label": "Memes"
+},
+{
+"id": "sfx",
+"label": "SFX",
+"items": [
+{
+"id": "s1",
+"label": "Message received",
+"start": 3.03,
+"end": 3.55,
+"anchor": "edit",
+"detail": "2nd DM arrives"
+},
+{
+"id": "s2",
+"label": "Swish",
+"start": 6.17,
+"end": 6.5,
+"anchor": "edit",
+"detail": "Reddit post comes in"
+},
+{
+"id": "s3",
+"label": "Message sent",
+"start": 20.75,
+"end": 21.2,
+"anchor": "edit",
+"detail": "Your reply"
+},
+{
+"id": "s4",
+"label": "Soft thud",
+"start": 28.05,
+"end": 28.4,
+"anchor": "edit",
+"detail": "Red 200 to 300 block lands"
+}
+]
+},
+{
+"id": "music",
+"label": "Music",
+"items": [
+{
+"id": "mu1",
+"label": "Bouncy trap: build-up",
+"start": 0.0,
+"end": 22.3,
+"anchor": "edit",
+"detail": "About 17 dB under your voice"
+},
+{
+"id": "mu2",
+"label": "Bouncy trap: drop",
+"start": 22.3,
+"end": 40.0,
+"anchor": "edit",
+"detail": "Drop lands on the white theme, about 14 dB under your voice; fades out at the end"
 }
 ]
 }
