@@ -41,7 +41,7 @@ def split_pauses(a, b, gap=0.45, keep_gap=0.25):
         else: i += 1
     out.append((cur, b)); return out
 segs, t = [], 0.0
-MOVE_END, MOVE_SPEED = 1.0, 1.5   # v4 note: 1.5x (v3 was 1.25x)
+MOVE_END, MOVE_SPEED = 1.2, 3.0   # v10 note: 3x and right up to his first word (v4 1.5x, v3 1.25x)
 OPEN_AT = 0.0   # his note: the opening camera move toward his face (0.0 to 1.0 s) is the visual hook, keep it
 for k, (s, e) in enumerate(keep):
     parts = split_pauses(snap(onset(s)), snap(offset(e)))
