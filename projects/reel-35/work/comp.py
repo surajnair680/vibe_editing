@@ -99,6 +99,7 @@ def put(out,rgba,cx,cy,o=1):
     x,y=int(cx-w/2),int(cy-h/2); a=rgba[...,3:]/255*o; r=out[y:y+h,x:x+w]; r[:]=r*(1-a)+rgba[...,:3]*a
 def cover(f,crop):
     x,y,w,h=crop; return cv2.resize(f[y:y+h,x:x+w],(W,H-B),interpolation=cv2.INTER_CUBIC).astype(np.float32)
+HOOK=None     # opening text hook option A to D, see work/hook.py
 STRIP=dict(x0=70,x1=1010,top=1410,s=.70,r=25)
 def split(t,out):
     q=STRIP; sw=q['x1']-q['x0']; f=cv2.resize(him(t),(W,H),interpolation=cv2.INTER_CUBIC); a=matte(t)
@@ -116,10 +117,17 @@ def meal(t):
     f=clip('raw/chicken-option-2.mp4').at(t*.70); out=np.zeros((H,W,3),np.float32); out[B:]=cover(f,MEALCROP)
     k=.74; fw,fh=int(W*k),int(H*k); f=cv2.resize(cv2.resize(him(t),(W,H),interpolation=cv2.INTER_CUBIC),(fw,fh),interpolation=cv2.INTER_AREA).astype(np.float32); a=cv2.resize(matte(t),(fw,fh)).astype(np.float32)/255
     oy=H-fh+60; ox=0; A=np.zeros((H,W),np.float32); L=np.zeros_like(out); L[oy:,ox:ox+fw]=f[:H-oy]; A[oy:,ox:ox+fw]=a[:H-oy]
-    sh=cv2.GaussianBlur(A,(0,0),22)[...,None]*.45; out*=1-sh; return out*(1-A[...,None])+L*A[...,None]
+    sh=cv2.GaussianBlur(A,(0,0),22)[...,None]*.45; out*=1-sh
+    if HOOK:
+        import hook; hook.draw(HOOK,out,behind=True)
+    out=out*(1-A[...,None])+L*A[...,None]
+    if HOOK: hook.draw(HOOK,out,behind=False)
+    return out
 def frame(t):
     s,e,k,o=next(b for b in BEATS if b[0]-1e-4<=t<b[1]-1e-4); dark=False; cy=o.get('cap',CAP_FULL)
-    if k=='MEAL': out=meal(t)
+    if k=='MEAL':
+        out=meal(t)
+        if HOOK: import hook; cy=hook.CAP[HOOK]
     elif k=='SPLIT': out=split(t,panel(t)); dark=True; cy=CAP_SPLIT
     elif k=='FULL': out=np.zeros((H,W,3),np.float32); out[B:]=cover(cv2.resize(him(t),(W,H),interpolation=cv2.INTER_CUBIC),(0,90,1080,1720))
     else:
