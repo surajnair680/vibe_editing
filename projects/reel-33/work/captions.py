@@ -1,10 +1,13 @@
 """Captions, Roman Hinglish, 2 to 5 words, red key word, each word fades in as it is spoken. Clock: the NEW edit clock (work/cut_plan.json).
-None while he reads the DM out loud. where(t) picks the spot per shot: never on his face, beard, mic, physique, or a label.
+where(t) picks the spot per shot: never on his face, beard, mic, physique, or a label.
 LINES: first word index | text; one written word per spoken word (checked), * marks the red words, _ keeps two written words as one."""
 import json, cv2, numpy as np
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-LINES = """11|Because tum ek bahut
+LINES = """0|Bro, I just end up
+5|gaining *fat*
+7|when I am *bulking.*
+11|Because tum ek bahut
 15|bada *galti* kar rahe ho.
 20|Aur yeh same *galti*
 24|maine bhi kiya tha
@@ -105,10 +108,10 @@ def words():                                            # every spoken word kept
             if g["src_in"] <= (w["s"] + w["e"]) / 2 < g["src_out"]: out.append((g["edit_in"] + (w["s"] - g["src_in"]) / k, g["edit_in"] + (w["e"] - g["src_in"]) / k))
     return out
 # shot starts (edit clock), look: V = white on video, D = dark on the light graphics. x, y = centre; wide = widest line; two = stack in two lines
-SPOTS = [(0, None), (3.10, "orange"), (4.133, "cj"), (6.533, "bulk"), (8.933, "split"), (16.467, "chest"), (18.70, "light"), (28.767, "split"), (33.20, "chest"), (33.40, "light"),
+SPOTS = [(0, "open"), (1.40, "orange"), (4.133, "cj"), (6.533, "bulk"), (8.933, "split"), (16.467, "chest"), (18.70, "light"), (28.767, "split"), (33.20, "chest"), (33.40, "light"),
          (38.967, "chest"), (41.867, "split"), (45.90, "light"), (51.567, "machine"), (55.40, "light"), (62.233, "waist"), (73.133, "press"), (77.30, "chest"),
          (78.533, "photo"), (81.80, "light"), (88.467, "flex")]
-SPOT = {"orange": (540, 1480, 72, 960, 0), "split": (540, 760, 72, 960, 0), "cj": (540, 790, 72, 960, 0), "bulk": (215, 330, 52, 330, 1), "chest": (540, 1490, 72, 960, 0), "light": (540, 1282, 54, 900, 0),
+SPOT = {"open": (865, 1530, 72, 460, 1), "orange": (540, 1480, 72, 960, 0), "split": (540, 760, 72, 960, 0), "cj": (540, 790, 72, 960, 0), "bulk": (215, 330, 52, 330, 1), "chest": (540, 1490, 72, 960, 0), "light": (540, 1282, 54, 900, 0),
         "machine": (540, 320, 72, 960, 0), "waist": (862, 505, 52, 400, 1), "press": (600, 1270, 60, 370, 1), "photo": (400, 330, 64, 640, 1), "flex": (540, 1490, 72, 960, 0)}
 CUT = [s for s, _ in SPOTS[1:]]
 def where(t): return next(k for s, k in reversed(SPOTS) if t >= s - 1e-3)

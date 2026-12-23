@@ -49,3 +49,4 @@
 - "yes, render low res and put it on the timeline" (v11). Then, before it went up: soundtrack = the reel-35 instrumental (Life Is Good), beats timed to the edit, pauses
   before his big lines and the beat dropping as he says them (`work/mix.py`: 12 blocks, each starts a song bar on its word, music stops 0.6 to 1.7 s before, voice 10 to 12 dB
   over music). And the bulking series band on top, "this is day 79" (`work/band.py`: memes and photos move down 200 px under it, light graphics shrink to 92.5 %).
+- v11 on the timeline. "no captions in the start?": captions added over the DM read as well, "Bro, I just end up" beside the mic, the rest on the orange guy shot. Stills sent, waiting for his go.
