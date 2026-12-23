@@ -17,3 +17,4 @@
 - 2026-12-23: stills approved, his study line stays, so "41 studies / 1,753 men" is off the screen and goes in the post caption. Soy clip stays.
 - draft-v2: work/mix.py (Life Is Good instrumental, 12 / 10 dB under the voice, no SFX since he has not answered), work/render.py draft (33 s). On the timeline page.
 - Open: his notes on draft-v2, hook pictures (AI or real), sound effects yes/no.
+- draft-v3: his note, no caption on his face. Captions on the wall above his head, him framed lower (work/render.py; v2 = render_v2.py).
