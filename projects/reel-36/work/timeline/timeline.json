@@ -1,6 +1,6 @@
 {
 "project": "reel-36",
-"version": "draft-v3",
+"version": "draft-v4",
 "fps": 30,
 "size": [
 1080,
@@ -915,11 +915,59 @@
 },
 {
 "id": "g7",
-"label": "Only you",
+"label": "Shoulder press",
 "start": 23.9667,
+"end": 24.5667,
+"anchor": "edit",
+"detail": "0.6 s"
+},
+{
+"id": "g8",
+"label": "Dumbbell press",
+"start": 24.5667,
+"end": 25.2333,
+"anchor": "edit",
+"detail": "0.7 s"
+},
+{
+"id": "g9",
+"label": "Preacher curl",
+"start": 25.2333,
+"end": 25.9,
+"anchor": "edit",
+"detail": "0.7 s"
+},
+{
+"id": "g10",
+"label": "Chest supported row",
+"start": 25.9,
+"end": 26.4667,
+"anchor": "edit",
+"detail": "0.6 s"
+},
+{
+"id": "g11",
+"label": "Gym photo",
+"start": 26.4667,
+"end": 27.1333,
+"anchor": "edit",
+"detail": "0.7 s"
+},
+{
+"id": "g12",
+"label": "Shoulder press, close",
+"start": 27.1333,
+"end": 27.9667,
+"anchor": "edit",
+"detail": "0.8 s"
+},
+{
+"id": "g13",
+"label": "Preacher curl squeeze",
+"start": 27.9667,
 "end": 28.6333,
 "anchor": "edit",
-"detail": "4.7 s"
+"detail": "0.7 s"
 }
 ]
 },
@@ -1051,14 +1099,14 @@
 "id": "k16",
 "label": "I mean, you can be the judge",
 "start": 22.7,
-"end": 23.97,
+"end": 23.96,
 "anchor": "edit",
 "detail": "1.3 s"
 },
 {
 "id": "k17",
 "label": "Let's just focus on more important things",
-"start": 23.97,
+"start": 23.96,
 "end": 25.78,
 "anchor": "edit",
 "detail": "1.8 s"

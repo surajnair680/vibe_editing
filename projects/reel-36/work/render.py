@@ -1,4 +1,4 @@
-"""reel-36 renderer. python3 work/render.py draft -> out/reel-36-draft-v3.mp4 (540x960, 4 processes); python3 work/render.py still 0.5 8.3 ..."""
+"""reel-36 renderer. python3 work/render.py draft -> out/reel-36-draft-v4.mp4 (540x960, 4 processes); python3 work/render.py still 0.5 8.3 ..."""
 import sys,os,subprocess; sys.path.insert(0,'work')
 import cv2, numpy as np, band
 from functools import lru_cache
@@ -15,7 +15,7 @@ class Seq:
         if i<s.i or i>s.i+90: s.c.release(); s.c.open(P[id(s)]); s.i=-1
         while s.i<i: ok,s.f=s.c.read(); s.i+=1
         return s.f[...,::-1]
-P={}; HIM=Seq('out/reel-36-rough-v1.mp4'); P[id(HIM)]='out/reel-36-rough-v1.mp4'; SOY=Seq('work/soy/soy.mp4'); P[id(SOY)]='work/soy/soy.mp4'
+P={}; HIM=Seq('out/reel-36-rough-v1.mp4'); P[id(HIM)]='out/reel-36-rough-v1.mp4'; SOY=Seq('work/soy/soy.mp4'); P[id(SOY)]='work/soy/soy.mp4'; GYM=Seq('work/gym/montage.mp4'); P[id(GYM)]='work/gym/montage.mp4'; GC=[719,737,757,777,794,814,839,859]
 def zoom(a,k,cx,cy,w=W,h=H,sx=1.):
     """sub-pixel scale of an image about (cx,cy) in output pixels; sx = base scale source to output"""
     s=sx*k; return cv2.warpAffine(a,np.float32([[s,0,cx*(1-k)],[0,s,cy*(1-k)]]),(w,h),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
@@ -54,8 +54,10 @@ def content(f):
     if f<140:      # hook
         o[:970]=zoom(png(LY+'top.png'),1+.045*t/4.667,540,430,W,970); o[970:]=him(f,430,950)
         over(o,png(LY+f'arrow_{int(round(24*ease((t-.05)/.75))):02d}.png'),300,0); over(o,png(LY+'boxes.png')); cap(o,t,732)
-    elif f<244 or f>=719:
-        a,b,k0=(140,201,1.) if f<201 else (201,244,1.13) if f<244 else (719,827,1.) if f<827 else (827,859,1.06)
+    elif f>=719:   # gym montage to the end, slow push inside each shot
+        i=max(j for j in range(7) if GC[j]<=f); u=(f-GC[i])/(GC[i+1]-GC[i]); o[:1720]=zoom(GYM.at(f-719),1.01+.05*u,540,700,W,1720); cap(o,t,1290)
+    elif f<244:
+        a,b,k0=(140,201,1.) if f<201 else (201,244,1.13)
         o[:]=him(f,100,H,k0+.04*(f-a)/(b-a),850); cap(o,t,250)
     elif f<459:    # study: big and alone, then it glides up and he comes back under it
         o[:]=ground(); g=ease((t-12.3667)/.45); y=450+(110-450)*g+70*(1-out3((t-8.1333)/.35)); st=int(40*min(max((t-8.9)/.9,0),1))
@@ -83,5 +85,5 @@ if __name__=='__main__':
         S.save('out/stills/render_check.png'); sys.exit()
     c=[round(N*i/4) for i in range(5)]; ps=[Process(target=part,args=(i,c[i],c[i+1])) for i in range(4)]; [p.start() for p in ps]; [p.join() for p in ps]; assert all(p.exitcode==0 for p in ps)
     open('work/_l.txt','w').write(''.join(f"file '_p{i}.mp4'\n" for i in range(4)))
-    subprocess.run('ffmpeg -v error -y -f concat -safe 0 -i work/_l.txt -i work/audio/mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -crf 23 -g 15 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart out/reel-36-draft-v3.mp4'.split(),check=True)
+    subprocess.run('ffmpeg -v error -y -f concat -safe 0 -i work/_l.txt -i work/audio/mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -crf 23 -g 15 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart out/reel-36-draft-v4.mp4'.split(),check=True)
     [os.remove(f'work/_p{i}.mp4') for i in range(4)]; os.remove('work/_l.txt')

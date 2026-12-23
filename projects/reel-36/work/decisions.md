@@ -18,3 +18,5 @@
 - draft-v2: work/mix.py (Life Is Good instrumental, 12 / 10 dB under the voice, no SFX since he has not answered), work/render.py draft (33 s). On the timeline page.
 - Open: his notes on draft-v2, hook pictures (AI or real), sound effects yes/no.
 - draft-v3: his note, no caption on his face. Captions on the wall above his head, him framed lower (work/render.py; v2 = render_v2.py).
+- draft-v4 (his ask): gym montage over his voice from 0:23.97 to the end, 7 shots cut on the song's hits (work/gym/make.py), captions low in the frame off face and arms, no gym sound. He then said low-res on the timeline, stills sent along.
+- Raw gym files (not in git): chest_supported_dumbell_row.mp4, VID20261211132126.mp4 (dbpress), VID20261214192625.mp4 (curl), VID20261214183915.mp4 (press). Photo: assets/photos/gym.jpg.

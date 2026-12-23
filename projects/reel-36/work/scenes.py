@@ -7,8 +7,8 @@ _v=cv2.VideoCapture('out/reel-36-rough-v1.mp4')
 PH=[(-1,1.82,'If you eat soy chunks as a man,'),(1.82,3.48,'tumhara female hormone badh jaayega'),(3.48,4.667,'aur tum aurat ban jaoge'),(4.667,6.7,'Ye cheez agar tumhare trainer ne tumhe bola,'),(6.7,8.13,'then your trainer is a piece of...'),
     (8.13,9.40,'There was this study'),(9.40,11.50,'where they made this man consume soy'),(11.50,12.37,'throughout the year.'),(12.37,14.35,'Unka na testosterone kam hua,'),(14.35,15.30,'na estrogen badha'),
     (15.30,16.97,'Mere transformation ke starting se hi'),(16.97,18.5,'main bahut saara soy chunks kha raha hoon'),(18.5,20.37,'mera protein intake fulfill karne ke liye'),
-    (20.37,21.0,'In the end,'),(21.0,22.7,'did I turn into a female?'),(22.7,23.97,'I mean, you can be the judge'),
-    (23.97,25.78,"Let's just focus on more important things"),(25.78,27.567,'like training hard and being consistent'),(27.567,99,'See you in the next one')]
+    (20.37,21.0,'In the end,'),(21.0,22.7,'did I turn into a female?'),(22.7,23.96,'I mean, you can be the judge'),
+    (23.96,25.78,"Let's just focus on more important things"),(25.78,27.567,'like training hard and being consistent'),(27.567,99,'See you in the next one')]
 def fnt(s,b='Black'):
     x=ImageFont.truetype(F,s); x.set_variation_by_name(b); return x
 def him(t): _v.set(cv2.CAP_PROP_POS_MSEC,t*1000); return Image.fromarray(_v.read()[1][...,::-1]).resize((W,H),Image.LANCZOS)
