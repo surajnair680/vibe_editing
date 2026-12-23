@@ -985,6 +985,8 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (255, 45, 62) instead of #E0102A, with a soft shadow; no outline needed. `caption()` in `projects/reel-32/work/comp/comp.py`. [r32]
 - **Series band when the usual 200 px push-down would cut his chin:** keep him where he is, lay the band over the top 200 px and fit the
   graphics under it (panel scenes scaled to 92.5 % from y 1230). He approved it. `projects/reel-32/work/band.py`. [r32]
+- **A hook message (DM, comment) stays on through the reaction shot after it,** not just its own line: gone at 4.6 s was "too early", he
+  wanted it over CJ too (0:00 to 0:07). Move it off the face in the new shot, and let it leave on the cut, no fade. [r33]
 - **Progress photos: no years, dates or timeline line under them, "keep it open ended".** Three photos side by side, earliest to latest.
   The earliest one is `projects/reel-33/assets/img/progress_1.jpg` (also reel-29 `before.jpg`): reuse it, don't ask again. [r33]
 - **Kimi can't run the renderer unless the exact command form is allowed** (`Bash(node /home/user/vibe_editing/tools/seek_render.mjs:*)`,
@@ -1117,6 +1119,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   while talking, 6 dB in pauses (`projects/reel-18/work/mix2.py`), SFX only on cutaway cuts (no repeated whoosh in a
   row) and a swell hit with its peak on the last line; -16.8 LUFS. [r18]
 
+- **Start the voice louder: he asked for +4 dB on two reels (reel-29, reel-32).** On bouncy_trap, voice 13 dB (build-up) and 10 dB
+  (after the drop) over the music was not "clearly audible" enough; v10 went to 17 and 14 dB. Boost only the voice stem (3:1
+  compression, then level-matched), keep the master gain, music and effects as they were. `projects/reel-32/work/mix.py`. [r32]
+- **Build-up too short for the drop to hit the cut: repeat 2 bars early in it** (bouncy_trap: 99 BPM, 4.848 s, waveform match 0.99,
+  60 ms crossfade), so music still starts at 0:00 and the drop lands on the scene change. Same script. [r32]
 - **His own music track: line the drop up with a scene cut (reel-13).** He sent a trap track and said "the beat
   drops at 15 seconds". Skip the intro so the drop lands on the first big change (`MUSIC_SKIP` 1.7 s, drop at edit
   13.0 s, the cut into the three excuses). The build-up plays 8 dB louder than the bed so it carries the hook; after the
@@ -1688,3 +1695,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   ("If your trainer told you this, then he is a piece of..."). The first graphic said "The 30 gram myth" and "wasted?",
   which gave the joke away: "You just revealed the bluff, then what is the point of the joke?" Until his reveal line,
   every title, label, caption and sound plays the claim as true (no "myth", "false", question marks or crosses).
+- **The opening needs a text hook besides the caption** (reel-35): a caption alone was not clear enough. Offer the
+  position as options on real frames. His layout for "food behind, him on top": caption at the top, food clear in the
+  upper half, hook in two centred lines right above his head, him smaller (62 %) and centred at the bottom.
+  `projects/reel-35/work/hook.py`, `meal()` in `work/comp.py`.
+- **Centring a cut-out exposes edges the screen side used to hide:** check where the camera cut off his arm and any
+  laptop he holds. `meal_matte()` strips the laptop rim and fades the wrist (reel-35).
