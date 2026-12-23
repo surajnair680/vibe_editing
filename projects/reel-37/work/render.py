@@ -39,6 +39,6 @@ if __name__ == "__main__":
     v = sys.argv[1]; e = [0, 235, 480, 725, N]
     with mp.get_context("spawn").Pool(4) as P: parts = P.map(part, [(k, e[k], e[k + 1]) for k in range(4)])
     open("work/parts.txt", "w").write("".join(f"file '{os.path.basename(x)}'\n" for x in parts))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", "work/parts.txt", "-i", "work/audio/cut_voice.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", "work/parts.txt", "-i", "work/audio/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
                     "-movflags", "+faststart", f"out/reel-37-{v}-lowres.mp4"], check=True)
     for x in parts + ["work/parts.txt"]: os.remove(x)

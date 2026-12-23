@@ -37,12 +37,84 @@
      "detail": "Instagram chat on top. The red strip 'Top 9 alternatives to lifting weights' stays on from 0:00 to 0:06.8"
     },
     {
-     "id": "conf",
-     "label": "Confidence clip (red jacket)",
+     "id": "die",
+     "label": "Die earlier: Momma 2022",
+     "start": 7.667,
+     "end": 10.8,
+     "anchor": "edit",
+     "detail": "Codex picture + the paper, key words of the title highlighted"
+    },
+    {
+     "id": "conf1",
+     "label": "Low confidence (made-up guy in the gym)",
      "start": 10.8,
      "end": 13.567,
      "anchor": "edit",
-     "detail": "Walk at the camera, then the smirk. No sound from the clip"
+     "detail": "Codex picture, no paper"
+    },
+    {
+     "id": "conf2",
+     "label": "Withering away (dead plant)",
+     "start": 13.567,
+     "end": 15.0,
+     "anchor": "edit",
+     "detail": "Codex picture, no paper"
+    },
+    {
+     "id": "sugar",
+     "label": "Blood sugar: Su 2023",
+     "start": 15.0,
+     "end": 17.233,
+     "anchor": "edit",
+     "detail": "Codex picture + the paper, key words of the title highlighted"
+    },
+    {
+     "id": "pressure",
+     "label": "Blood pressure: Edwards 2023",
+     "start": 17.233,
+     "end": 19.933,
+     "anchor": "edit",
+     "detail": "Codex picture + the paper, key words of the title highlighted"
+    },
+    {
+     "id": "skinnyfat",
+     "label": "Skinny fat: Romero-Corral 2010",
+     "start": 19.933,
+     "end": 21.1,
+     "anchor": "edit",
+     "detail": "Codex picture + the paper, key words of the title highlighted"
+    },
+    {
+     "id": "sleep",
+     "label": "Sleep: Kovacevic 2018",
+     "start": 21.1,
+     "end": 22.367,
+     "anchor": "edit",
+     "detail": "Codex picture + the paper, key words of the title highlighted"
+    },
+    {
+     "id": "brain",
+     "label": "Brain: Landrigan 2020",
+     "start": 22.367,
+     "end": 23.633,
+     "anchor": "edit",
+     "detail": "Codex picture + the paper, key words of the title highlighted"
+    },
+    {
+     "id": "bones",
+     "label": "Bones: Watson 2018",
+     "start": 23.633,
+     "end": 25.033,
+     "anchor": "edit",
+     "detail": "Codex picture + the paper, key words of the title highlighted"
+    },
+    {
+     "id": "fall",
+     "label": "Falls: Sherrington 2019",
+     "start": 25.033,
+     "end": 26.867,
+     "anchor": "edit",
+     "detail": "Codex picture + the paper, key words of the title highlighted"
     }
    ]
   },
@@ -54,9 +126,9 @@
      "id": "cap0",
      "label": "Jaise ki...",
      "start": 6.987,
-     "end": 7.74,
+     "end": 7.666,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap1",
@@ -64,7 +136,7 @@
      "start": 7.74,
      "end": 9.147,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap2",
@@ -72,7 +144,7 @@
      "start": 9.147,
      "end": 10.107,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap3",
@@ -80,7 +152,7 @@
      "start": 10.107,
      "end": 10.8,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap4",
@@ -88,7 +160,7 @@
      "start": 10.887,
      "end": 11.467,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap5",
@@ -96,7 +168,7 @@
      "start": 11.467,
      "end": 12.227,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap6",
@@ -104,7 +176,7 @@
      "start": 12.227,
      "end": 13.566,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap7",
@@ -112,15 +184,15 @@
      "start": 13.566,
      "end": 14.287,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap8",
      "label": "into oblivion.",
      "start": 14.287,
-     "end": 15.087,
+     "end": 15.0,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap9",
@@ -128,15 +200,15 @@
      "start": 15.087,
      "end": 16.107,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap10",
      "label": "to have high blood sugar.",
      "start": 16.107,
-     "end": 17.327,
+     "end": 17.233,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap11",
@@ -144,47 +216,47 @@
      "start": 17.327,
      "end": 18.487,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap12",
      "label": "to have high blood pressure.",
      "start": 18.487,
-     "end": 20.007,
+     "end": 19.933,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap13",
      "label": "You can be skinny fat.",
      "start": 20.007,
-     "end": 21.18,
+     "end": 21.1,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap14",
      "label": "You can have bad sleep.",
      "start": 21.18,
-     "end": 22.46,
+     "end": 22.366,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap15",
      "label": "You can have a slow brain.",
      "start": 22.46,
-     "end": 23.707,
+     "end": 23.633,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap16",
      "label": "You can have weak bones,",
      "start": 23.707,
-     "end": 25.133,
+     "end": 25.033,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap17",
@@ -192,15 +264,15 @@
      "start": 25.133,
      "end": 26.133,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap18",
      "label": "when you are old.",
      "start": 26.133,
-     "end": 26.96,
+     "end": 26.866,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap19",
@@ -208,7 +280,7 @@
      "start": 26.96,
      "end": 28.04,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap20",
@@ -216,7 +288,7 @@
      "start": 28.04,
      "end": 28.88,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap21",
@@ -224,7 +296,7 @@
      "start": 28.88,
      "end": 29.68,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap22",
@@ -232,7 +304,7 @@
      "start": 29.68,
      "end": 30.44,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap23",
@@ -240,7 +312,7 @@
      "start": 30.44,
      "end": 31.26,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
     },
     {
      "id": "cap24",
@@ -248,7 +320,53 @@
      "start": 31.26,
      "end": 32.3,
      "anchor": "edit",
-     "detail": "Caption on the wall above your hair"
+     "detail": "Caption"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Music",
+   "items": [
+    {
+     "id": "m0",
+     "label": "Opening (Day 80 start)",
+     "start": 0,
+     "end": 6.79,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental, same as Day 80. The gap before each block is a stop: only your voice"
+    },
+    {
+     "id": "m1",
+     "label": "Drop: You can die earlier",
+     "start": 7.6667,
+     "end": 12.948,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental, same as Day 80. The gap before each block is a stop: only your voice"
+    },
+    {
+     "id": "m2",
+     "label": "Drop: withering away",
+     "start": 13.5667,
+     "end": 19.271,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental, same as Day 80. The gap before each block is a stop: only your voice"
+    },
+    {
+     "id": "m3",
+     "label": "Drop: skinny fat + fast list",
+     "start": 19.9333,
+     "end": 28.172,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental, same as Day 80. The gap before each block is a stop: only your voice"
+    },
+    {
+     "id": "m4",
+     "label": "Drop: Please try them",
+     "start": 28.8333,
+     "end": 32.3,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental, same as Day 80. The gap before each block is a stop: only your voice"
     }
    ]
   }

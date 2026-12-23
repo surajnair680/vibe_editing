@@ -9,3 +9,6 @@ Timeline page: https://claude.ai/artifact/Gj6bXdmWhuTRABpnTJQ7vz (rough-v1)
 ## Preview v1 (hook style B, captions)
 `node work/hook/chat.cjs` (chat panel frames), then `python3 work/render.py v1` -> `out/reel-37-v1-lowres.mp4`.
 Chat and red strip 0:00 to 0:06.8, no captions there (he reads the screen aloud); captions from "Jaise ki" on (`work/captions.py`).
+
+## v3 and later
+`python3 work/mix.py` (music + voice), then `python3 work/render.py v3`. Study scenes: `work/scenes.py`; pictures: `work/img/gen.sh`, `work/img/conf.sh`.
