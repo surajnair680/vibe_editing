@@ -48,3 +48,4 @@
 ## v10 (Dec 23)
 - His note: voice up "such that it is clearly audible". Voice +4 dB (light compression first), music and effects sample-identical to v9: 17 dB under the voice before the drop, 14 after. -10.2 LUFS, true peak -1.3. Picture unchanged.
 - Final 1080p rendered from v10 (out/reel-32-final.mp4, 28.6 MB, checked). Caption draft in caption.txt. To schedule on HyperProfile for Dec 23 12:00 IST once he sends the thumbnail and OKs the caption.
+- Scheduled on HyperProfile: Wed Dec 23 2026 12:00 IST, id 1f8adc75-5540-45ff-bb01-bfe9fa513266, cover assets/img/cover_day78.jpg, caption.txt. Approved final.
