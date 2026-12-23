@@ -95,6 +95,19 @@
 ]
 },
 {
+"id": "hook",
+"label": "Text hook",
+"items": [
+{
+"id": "h1",
+"label": "You're wasting your PROTEIN",
+"start": 0,
+"end": 4.9333,
+"anchor": "edit"
+}
+]
+},
+{
 "id": "cap",
 "label": "Captions",
 "items": [

@@ -1,6 +1,6 @@
 {
 "project": "reel-35",
-"version": "draft-v4",
+"version": "draft-v5",
 "fps": 30,
 "size": [
 1080,
@@ -1565,6 +1565,19 @@
 "end": 45.1333,
 "anchor": "edit",
 "detail": "on screen 4.3 s"
+}
+]
+},
+{
+"id": "hook",
+"label": "Text hook",
+"items": [
+{
+"id": "h1",
+"label": "You're wasting your PROTEIN",
+"start": 0,
+"end": 4.9333,
+"anchor": "edit"
 }
 ]
 },

@@ -99,7 +99,8 @@ def put(out,rgba,cx,cy,o=1):
     x,y=int(cx-w/2),int(cy-h/2); a=rgba[...,3:]/255*o; r=out[y:y+h,x:x+w]; r[:]=r*(1-a)+rgba[...,:3]*a
 def cover(f,crop):
     x,y,w,h=crop; return cv2.resize(f[y:y+h,x:x+w],(W,H-B),interpolation=cv2.INTER_CUBIC).astype(np.float32)
-HOOK=None     # opening text hook option A to D, see work/hook.py
+HOOK='E'      # opening text hook, see work/hook.py (E = his pick: centred right above his head)
+MEAL=dict(k=.62,drop=112,x=162)   # him in the opening: size, how far the bottom runs off, left edge
 STRIP=dict(x0=70,x1=1010,top=1410,s=.70,r=25)
 def split(t,out):
     q=STRIP; sw=q['x1']-q['x0']; f=cv2.resize(him(t),(W,H),interpolation=cv2.INTER_CUBIC); a=matte(t)
@@ -112,11 +113,18 @@ def split(t,out):
     lay[oy:y1,ox:ox+fw]=f[:y1-oy]; al[oy:y1,ox:ox+fw]=a[:y1-oy]
     al[q['top']:]=0; m=np.maximum(m,al)[...,None]
     return out*(1-m)+lay*m
-MEALCROP=(0,150,1080,1720)
+MEALCROP=(0,200,1080,1720)
+def meal_matte(t):
+    """opening only: strip the laptop lid's bright rim (lower right) and fade the wrist where the camera cut it off"""
+    a=matte(t).copy(); y0,x0=1540,640
+    e=cv2.erode(cv2.copyMakeBorder(a,0,0,0,40,cv2.BORDER_CONSTANT,value=0),cv2.getStructuringElement(2,(27,27)))[:,:W]
+    e=cv2.GaussianBlur(e,(0,0),3).astype(np.float32); w=np.zeros((H,W),np.float32)
+    w[y0:,x0:]=np.minimum(np.clip(np.arange(H-y0)/50,0,1)[:,None],np.clip(np.arange(W-x0)/80,0,1)[None])
+    a=a*(1-w)+np.minimum(e,a)*w; u=np.clip((W-8-np.arange(W))/130,0,1); return (a*(u*u*(3-2*u))[None]).astype(np.uint8)
 def meal(t):
     f=clip('raw/chicken-option-2.mp4').at(t*.70); out=np.zeros((H,W,3),np.float32); out[B:]=cover(f,MEALCROP)
-    k=.74; fw,fh=int(W*k),int(H*k); f=cv2.resize(cv2.resize(him(t),(W,H),interpolation=cv2.INTER_CUBIC),(fw,fh),interpolation=cv2.INTER_AREA).astype(np.float32); a=cv2.resize(matte(t),(fw,fh)).astype(np.float32)/255
-    oy=H-fh+60; ox=0; A=np.zeros((H,W),np.float32); L=np.zeros_like(out); L[oy:,ox:ox+fw]=f[:H-oy]; A[oy:,ox:ox+fw]=a[:H-oy]
+    k=MEAL['k']; fw,fh=int(W*k),int(H*k); f=cv2.resize(cv2.resize(him(t),(W,H),interpolation=cv2.INTER_CUBIC),(fw,fh),interpolation=cv2.INTER_AREA).astype(np.float32); a=cv2.resize(meal_matte(t),(fw,fh),interpolation=cv2.INTER_AREA).astype(np.float32)/255
+    oy=H-fh+MEAL['drop']; ox=MEAL['x']; A=np.zeros((H,W),np.float32); L=np.zeros_like(out); w=min(fw,W-ox); L[oy:,ox:ox+w]=f[:H-oy,:w]; A[oy:,ox:ox+w]=a[:H-oy,:w]
     sh=cv2.GaussianBlur(A,(0,0),22)[...,None]*.45; out*=1-sh
     if HOOK:
         import hook; hook.draw(HOOK,out,behind=True)
