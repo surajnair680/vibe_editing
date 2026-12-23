@@ -59,6 +59,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Titles from a page into After Effects exactly | `projects/reel-20/mg/panel/measure.html` (measures every text node: box, baseline, font, timing) + `projects/reel-20/ae/make_manifest.py` | load web fonts first, install them for AE |
 - **Graphic panel that pushes his footage down (split push), captions placed off his skin per line:** `projects/reel-25/work/body_scene.py` (`frame()`), `projects/reel-25/work/caption_place.py` (MediaPipe skin mask -> `cap_y.json`). [reel-25]
 - **Series band on the whole reel** (slim 200 px paper band, series name left, red day chip right, applied as a last pass): `projects/reel-25/work/band.py`, `apply_band.py`. Series intro card ("DAY / 62"): `series_title()` in `body_scene.py`. [reel-25]
+- **Two real glasses filling, one overflows** (too much vs enough: calories, protein, volume): photo based, code animated, `projects/reel-33/work/glasses.py` [r33]
 - **Instagram DM on screen** (code-built bubbles, sender hidden by a red pen scribble, his reply pops in; no "AI info" label): `projects/reel-32/work/dm/` [r32]
 - **Reddit post with zoom and highlighter lines on his words**, above his talking head: `projects/reel-32/work/comp/comp.py` [r32]
 - **Series band without pushing him down** (when the push would cut his chin): `projects/reel-32/work/band.py`; clean hair for a pop-out on a light ground: `projects/reel-32/work/hair_matte.py` [r32]
