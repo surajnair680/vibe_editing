@@ -1741,3 +1741,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (`projects/reel-35/work/song_map.py`: levels, bass hits, every silence before a drop), then look for two drops whose spacing
   matches two cuts. A song's own silence under a joke works as the pause before the drop. A few ms of mismatch can be hidden
   inside a quiet break (`work/mix.py`).
+- **Clean the voice before the first draft with music, and look at the spectrogram for horns** (reel-35): the quiet floor measured
+  fine (-55 dB) but vehicle horns sat under his words, and he heard them. ElevenLabs audio isolation removed them with every word
+  intact (check: spectrogram before / after, and transcribe both).
+- **Louder beats without covering him** (reel-35): voice 12 dB over the music before the drop and 10 dB after, on an instrumental,
+  with the music's 0.9 to 4.5 kHz range dipped only while he talks. Test by transcribing the finished mix: every word must come back.
+  `projects/reel-35/work/mix.py`, `work/mix_check.py`.
