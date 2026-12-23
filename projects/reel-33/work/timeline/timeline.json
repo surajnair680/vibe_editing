@@ -1,6 +1,6 @@
 {
 "project": "reel-33",
-"version": "v9",
+"version": "v10",
 "fps": 30,
 "size": [
 1080,
@@ -21,13 +21,13 @@
 {
 "id": "c01",
 "src_in": 0.0,
-"src_out": 1.0,
-"speed": 1.5,
+"src_out": 1.2,
+"speed": 3.0,
 "text": ""
 },
 {
 "id": "c02",
-"src_in": 1.0,
+"src_in": 1.2,
 "src_out": 3.8333333333333335,
 "speed": 1.0,
 "text": ""
@@ -2157,184 +2157,184 @@
 {
 "id": "g1",
 "label": "Instagram DM",
-"start": 0.0,
-"end": 7.0,
+"start": 0,
+"end": 6.533,
 "anchor": "edit",
 "detail": "Incoming DM: Bro, I just end up gaining fat when I am bulking. On screen from frame 0 to the end of CJ's shot; sits on his vest there so his face is clear."
 },
 {
 "id": "a_orange",
 "label": "Orange T-shirt guy",
-"start": 1.933,
-"end": 4.6,
+"start": 1.466,
+"end": 4.133,
 "anchor": "edit",
 "detail": "Full screen, DM on top"
 },
 {
 "id": "a_cj",
 "label": "GTA hands on head",
-"start": 4.6,
-"end": 7.0,
+"start": 4.133,
+"end": 6.533,
 "anchor": "edit",
 "detail": "Split: on top, him below"
 },
 {
 "id": "k_bulk",
 "label": "First bulk photo",
-"start": 7.0,
-"end": 9.4,
+"start": 6.533,
+"end": 8.933,
 "anchor": "edit",
 "detail": "Full screen, your photo raw, no filter"
 },
 {
 "id": "a_shake",
 "label": "Shake guy",
-"start": 9.4,
-"end": 12.067,
+"start": 8.933,
+"end": 11.6,
 "anchor": "edit",
 "detail": "Split: on top, him below"
 },
 {
 "id": "a_greek",
 "label": "Greek god",
-"start": 12.067,
-"end": 14.433,
+"start": 11.6,
+"end": 13.966,
 "anchor": "edit",
 "detail": "Split: on top, him below"
 },
 {
 "id": "a_doraemon_fat",
 "label": "Doraemon, fat statue",
-"start": 14.433,
-"end": 16.933,
+"start": 13.966,
+"end": 16.466,
 "anchor": "edit",
 "detail": "Split: on top, him below"
 },
 {
 "id": "k_cal",
 "label": "200 to 300 calories",
-"start": 19.167,
-"end": 22.867,
+"start": 18.7,
+"end": 22.4,
 "anchor": "edit",
 "detail": "Light graphic: 2 bananas + 1 spoon peanut butter, you in the strip below"
 },
 {
 "id": "k_slow",
 "label": "0.5 to 1 kg a month",
-"start": 22.867,
-"end": 29.233,
+"start": 22.4,
+"end": 28.766,
 "anchor": "edit",
 "detail": "Light graphic: weighing scale and the days of a month"
 },
 {
 "id": "a_meal",
 "label": "Guy at the table",
-"start": 29.233,
-"end": 33.667,
+"start": 28.766,
+"end": 33.2,
 "anchor": "edit",
 "detail": "Split: on top with the cloud \"I'm bulking bro\", him below"
 },
 {
 "id": "k_prog",
 "label": "Building muscle is slow",
-"start": 33.867,
-"end": 39.433,
+"start": 33.4,
+"end": 38.966,
 "anchor": "edit",
 "detail": "Light graphic: your 3 photos, earliest to latest, no dates"
 },
 {
 "id": "a_kali",
 "label": "Mukbang clip",
-"start": 42.333,
-"end": 46.367,
+"start": 41.866,
+"end": 45.9,
 "anchor": "edit",
 "detail": "Split: on top, him below"
 },
 {
 "id": "k_need",
 "label": "What muscles need",
-"start": 48.567,
-"end": 52.033,
+"start": 48.1,
+"end": 51.566,
 "anchor": "edit",
 "detail": "Light graphic: glass fills to the line and stops"
 },
 {
 "id": "b_machine",
 "label": "One-arm machine",
-"start": 52.033,
-"end": 55.867,
+"start": 51.566,
+"end": 55.4,
 "anchor": "edit",
 "detail": "Full screen, one continuous rep, HDR on him only"
 },
 {
 "id": "k_fat",
 "label": "The extra turns to fat",
-"start": 55.867,
-"end": 62.7,
+"start": 55.4,
+"end": 62.233,
 "anchor": "edit",
 "detail": "Light graphic: glass overflows into the Fat tub"
 },
 {
 "id": "b_waist",
 "label": "Selfie, tape on waist",
-"start": 62.7,
-"end": 66.367,
+"start": 62.233,
+"end": 65.9,
 "anchor": "edit",
 "detail": "Full screen, tape wraps on \"measure\""
 },
 {
 "id": "b_w2",
 "label": "Week 2",
-"start": 66.367,
-"end": 68.767,
+"start": 65.9,
+"end": 68.3,
 "anchor": "edit",
 "detail": "Waist grows, tape gets longer"
 },
 {
 "id": "b_w3",
 "label": "Week 3",
-"start": 68.767,
-"end": 71.2,
+"start": 68.3,
+"end": 70.733,
 "anchor": "edit",
 "detail": "Waist grows, tape gets longer"
 },
 {
 "id": "b_w4",
 "label": "Week 4",
-"start": 71.2,
-"end": 73.6,
+"start": 70.733,
+"end": 73.133,
 "anchor": "edit",
 "detail": "Waist grows, tape gets longer"
 },
 {
 "id": "b_press",
 "label": "Dumbbell press",
-"start": 73.6,
-"end": 77.767,
+"start": 73.133,
+"end": 77.3,
 "anchor": "edit",
 "detail": "Full screen, one continuous rep, HDR on him only"
 },
 {
 "id": "b_photo",
 "label": "Red tee photo",
-"start": 79.0,
-"end": 82.267,
+"start": 78.533,
+"end": 81.8,
 "anchor": "edit",
 "detail": "Slow push in, HDR on him, light on the face"
 },
 {
 "id": "k_stuck",
 "label": "Weight up, strength stuck",
-"start": 82.267,
-"end": 88.933,
+"start": 81.8,
+"end": 88.466,
 "anchor": "edit",
 "detail": "Light graphic: weight line goes up, strength stays flat, gap is mostly fat"
 },
 {
 "id": "b_flex",
 "label": "Side flex",
-"start": 88.933,
-"end": 92.733,
+"start": 88.466,
+"end": 92.266,
 "anchor": "edit",
 "detail": "Full screen to the end, HDR on him only"
 }

@@ -4,7 +4,7 @@ v3: on screen from frame 0 (v2 rose in over 0.3 s on "Bro");
 exit: 0.2 s fade ending on the cut. Drawn at sub-pixel positions (warpAffine on premultiplied RGBA)."""
 import cv2, numpy as np
 import json as _j
-_cut = _j.load(open(__file__.rsplit("/", 1)[0] + "/cut_plan.json"))["segments"][2]["edit_in"]   # end of the first line
+_cut = _j.load(open(__file__.rsplit("/", 1)[0] + "/cut_plan_v9.json"))["segments"][2]["edit_in"]   # end of the first line
 # v3 note: on screen from the first frame (no entrance); 0.2 s fade ending on the cut (next shot his head is higher)
 T_IN, D_IN, D_OUT = 0.0, 0.0, 0.20
 T_OUT = _cut - D_OUT

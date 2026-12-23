@@ -30,3 +30,6 @@
 - v9 note: "I want the initial text message to stay on the screen a bit longer... even when CJ arrives". DM held 0:00 to 0:07 (was 4.6), on the vest
   over CJ so his face is clear, leaves on the cut with no fade. Opening clip and still sent (`out/reel-33-v9-opening.mp4`), timeline still v8.
 - v9 approved from the opening clip and put on the timeline (only frames 116 to 209 differ from v8). Next: captions stills.
+- v10 (timeline note at 0.2 s: camera hook "even faster so that the viewer is not kept waiting for too long until I start speaking"): opening move at
+  3x over source 0 to 1.2 s (was 1.5x over 0 to 1.0), first word at 0.44 s (was 0.91). Cut 92.27 s, everything after is 14 frames earlier. `overlays.py`,
+  `kw.py` and the panel page stay on the v9 clock (`cut_plan_v9.json`, `SHIFT`). Captions must use `cut_plan.json` (new clock).

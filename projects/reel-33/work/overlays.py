@@ -2,7 +2,9 @@
 visible; hard cuts in and out on the words. Times are source word times mapped through the cut plan."""
 import json, cv2, numpy as np, subprocess, sys
 sys.path.insert(0, "work"); import dm_overlay as dm
-S = json.load(open("work/cut_plan.json"))["segments"]
+# v10: the opening move got 14 frames shorter. Every time in this file (and kw.py, mg/panel) stays on the v9 clock; compose() adds SHIFT.
+SHIFT = 14 / 30
+S = json.load(open("work/cut_plan_v9.json"))["segments"]
 def ed(t):
     for g in S:
         if g["src_in"] <= t < g["src_out"] + 1e-6: return round((g["edit_in"] + (t - g["src_in"]) / g.get("speed", 1.0)) * 30) / 30
@@ -78,6 +80,7 @@ def kallaway(f, n):                                                   # v8: ligh
         _kw["head", k] = float(np.median([kw.head_top(x[..., 0]) for x in A.values()]))
     return kw.compose(_seq(f"work/frames/kw/s{k}.mp4", n - a)[..., ::-1], f, _seq("work/matte/kw_cut_hair.mp4", kw.idx(n))[..., 0], _kw["head", k])
 def compose(f, t):
+    t += SHIFT
     n = round(t * 30)
     if any(a <= n < b for a, b in ((575, 877), (1016, 1183), (1457, 1561), (1676, 1881), (2468, 2668))): return kallaway(f, n)
     for n, a, b in FULL:
