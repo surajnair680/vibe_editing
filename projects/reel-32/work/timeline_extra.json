@@ -383,6 +383,66 @@
    ],
    "id": "memes",
    "label": "Memes"
+  },
+  {
+   "id": "sfx",
+   "label": "SFX",
+   "items": [
+    {
+     "id": "s1",
+     "label": "Message received",
+     "start": 3.03,
+     "end": 3.55,
+     "anchor": "edit",
+     "detail": "2nd DM arrives"
+    },
+    {
+     "id": "s2",
+     "label": "Swish",
+     "start": 6.17,
+     "end": 6.5,
+     "anchor": "edit",
+     "detail": "Reddit post comes in"
+    },
+    {
+     "id": "s3",
+     "label": "Message sent",
+     "start": 20.75,
+     "end": 21.2,
+     "anchor": "edit",
+     "detail": "Your reply"
+    },
+    {
+     "id": "s4",
+     "label": "Soft thud",
+     "start": 28.05,
+     "end": 28.4,
+     "anchor": "edit",
+     "detail": "Red 200 to 300 block lands"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Music",
+   "items": [
+    {
+     "id": "mu1",
+     "label": "Bouncy trap: build-up",
+     "start": 0.0,
+     "end": 22.3,
+     "anchor": "edit",
+     "detail": "About 13 dB under your voice"
+    },
+    {
+     "id": "mu2",
+     "label": "Bouncy trap: drop",
+     "start": 22.3,
+     "end": 40.0,
+     "anchor": "edit",
+     "detail": "Drop lands on the white theme, about 10 dB under your voice; fades out at the end"
+    }
+   ]
   }
  ]
 }

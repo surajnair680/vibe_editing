@@ -40,3 +40,7 @@
 ## v8 stills (Dec 22)
 - His note: "why yellow in the start?" then "use red throughout". Opening key words are now red (255, 45, 62), one step brighter than #E0102A for the dark wall (compared with the exact red and with a white outline). Reddit highlighter stays yellow.
 - Stills approved; v8 draft rendered (out/reel-32-v8-draft.mp4) and on the timeline. Music and SFX still open.
+
+## v9 (Dec 23): sound
+- His pick: "bouncy_trap.mp3 for sound". work/mix.py: drop on 22.30 (two build-up bars repeated, join at 6.68), 13 dB under the voice before the drop, 10 after, -14 LUFS. Four light effects as proposed (he had not answered on them): 3.03, 6.24, 20.75, 28.13.
+- Picture identical to v8 (same video stream).

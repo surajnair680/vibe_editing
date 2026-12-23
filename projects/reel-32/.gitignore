@@ -16,3 +16,5 @@ work/*.log
 work/kimi_*
 work/comp/_c_*
 work/comp/stills/
+
+!assets/sfx/*.wav
