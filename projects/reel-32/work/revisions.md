@@ -50,3 +50,4 @@
 - Final 1080p rendered from v10 (out/reel-32-final.mp4, 28.6 MB, checked). Caption draft in caption.txt. To schedule on HyperProfile for Dec 23 12:00 IST once he sends the thumbnail and OKs the caption.
 - Scheduled on HyperProfile: Wed Dec 23 2026 12:00 IST, id 1f8adc75-5540-45ff-bb01-bfe9fa513266, cover assets/img/cover_day78.jpg, caption.txt. Approved final.
 - He asked to share it on his story too: story (same video) scheduled on HyperProfile for 12:10 IST.
+- Story cancelled: he shares the reel to his story himself in the app (Meta's API can't share a reel to a story).
