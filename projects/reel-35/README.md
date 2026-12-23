@@ -17,4 +17,4 @@ Open question: the "no difference" line vs the likely study (Trommelen 2023, 36 
 
 ## Final
 `sh work/final.sh` (full-size master in work/final/), then x264 crf 26 preset slow, keyframe every second, AAC 256k from work/audio/mix.wav -> `out/reel-35-final.mp4`.
-Cover: `assets/cover.jpg` (his own). Caption: `caption.txt`. Not scheduled: he will ask for it.
+Cover: `assets/cover.jpg` (his own). Caption: `caption.txt`. Scheduled in HyperProfile for Thu 24 Dec 2026, 12:00 IST (id bc24061e-2b4f-4790-afb9-7ed7f18ed211).
