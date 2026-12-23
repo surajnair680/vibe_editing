@@ -14,3 +14,7 @@ Open question: the "no difference" line vs the likely study (Trommelen 2023, 36 
 3. `for k in 0 1 2 3; do OMP_NUM_THREADS=1 python3 work/comp.py mattes $k 4 & done; wait` (about 5 min)
 4. `sh work/draft.sh out/reel-35-draft-v3.mp4 .5` (scale 1 for the full size), then `python3 work/qa.py`
 5. `python3 work/make_extra.py`, then export and build the timeline page
+
+## Final
+`sh work/final.sh` (full-size master in work/final/), then x264 crf 26 preset slow, keyframe every second, AAC 256k from work/audio/mix.wav -> `out/reel-35-final.mp4`.
+Cover: `assets/cover.jpg` (his own). Caption: `caption.txt`. Not scheduled: he will ask for it.
