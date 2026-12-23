@@ -22,7 +22,9 @@ music steps did work he didn't need. Retrospective: https://claude.ai/artifact/2
 6. **Sound effects:** subtle, moderate or bold. [subtle: impacts about 10 dB under the voice, the rest 13 to 16 dB]
 7. **After Effects project:** yes or no. [yes, at the video's own frame rate, preview set to Auto]
 8. **Before/after showcase:** yes or no, and the bottom line. [no; if yes, the reel-20 layout with his line]
-9. **Anything that must stay or must go** (names, brands, a line he wants kept). [none]
+9. **Bulking series reel?** The day number (never guess it) and the track. [series band with that day, captions on every part, one red
+   accent for key words and graphics, all shown in the first stills]
+10. **Anything that must stay or must go** (names, brands, a line he wants kept). [none]
 
 ## How it goes after the brief (tell him this in a few lines)
 1. Scout cheaply: search the captions for the theme, read only the candidate windows, download only the needed
