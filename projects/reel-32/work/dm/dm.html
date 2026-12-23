@@ -108,6 +108,7 @@ html,body{width:390px;height:844px;background:#000;overflow:hidden;
  p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.appendChild(p);})();
 // ?n=1 first message only, ?n=2 both messages, ?n=3 (or reply=1) with his reply
 const q=location.search, n=/reply=1/.test(q)?3:+((q.match(/n=(\d)/)||[])[1]||2);
+if(/narrow/.test(q)) document.querySelectorAll('.in .b').forEach(e=>e.style.maxWidth='168px');
 if(n<3){document.getElementById('reply').classList.add('hide');document.getElementById('seen').textContent='';}
 if(n<2){const rows=document.querySelectorAll('.row.in');const m=rows[1].querySelector('.mini');
   rows[0].replaceChild(m,rows[0].querySelector('.sp'));rows[0].querySelector('.b').classList.remove('top');rows[1].remove();}
