@@ -1088,6 +1088,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **The series band goes on after the shots are framed:** shots with a head at the very top move down 200 px under it, light graphics
   shrink to 92.5 %, normal shots only get covered. `finish()` in `projects/reel-33/work/band.py`. Ask for the band and the day number at the brief: on
   reel-33 they came at version 11 and every caption still had to be checked again. [r33]
+- **No captions while he reads out a DM that is on screen (reel-37, 2026-12-23): "I'm literally reading what is on the screen".** This replaces the reel-33 rule for a chat hook
+  where every spoken line is a message. Captions start with the first line that is not in the chat; cut from the chat to the full shot on that line. He picked "chat on top + red Top N strip"
+  from five hook styles shown on real frames; N is the real count of items he says. Code: `projects/reel-37/work/hook/chat.html` (messages land as he reads them), `work/render.py`. [r37]
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by

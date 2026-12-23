@@ -65,6 +65,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 - **Series band, chosen per shot** (push down, cover, or shrink the graphics): `finish()` in `projects/reel-33/work/band.py` [r33]
 - **Captions with a spot per shot, red box key words, Roman Hinglish:** `projects/reel-33/work/captions.py` [r33]
 - **Instagram DM on screen** (code-built bubbles, sender hidden by a red pen scribble, his reply pops in; no "AI info" label): `projects/reel-32/work/dm/` [r32]
+- **Chat hook: Instagram chat fills the top third, messages land as he reads them, red "Top N" strip under it**: `projects/reel-37/work/hook/chat.html` + `work/render.py` [r37]
 - **Reddit post with zoom and highlighter lines on his words**, above his talking head: `projects/reel-32/work/comp/comp.py` [r32]
 - **Series band without pushing him down** (when the push would cut his chin): `projects/reel-32/work/band.py`; clean hair for a pop-out on a light ground: `projects/reel-32/work/hair_matte.py` [r32]
 - **Opening with food (or any clip) behind him and a text hook above his head**, him cut out, smaller and centred: `projects/reel-35/work/hook.py`, `meal()` and `meal_matte()` in `work/comp.py` [r35]

@@ -571,7 +571,7 @@ Learned on reel-32 (2026-12-23), Day 78 fast metabolism myth:
   `projects/reel-32/work/mix.py`. Labels on a meme are static, there from its first frame.
 
 Learned on reel-33 (2026-12-23), Day 79 gaining fat on a bulk:
-- **Captions run from his first word** (also when a DM on screen shows the same words) **and sit in the middle,**
+- **Captions run from his first word** (except while he reads out a DM that is on screen: no captions there, reel-37) **and sit in the middle,**
   never over his physique or his face (he said the face was fine on reel-33, then had it fixed on reel-36: put them on the wall just above his hair). For a small caption change: render low res and update the timeline directly, no stills.
 - **Music stops 0.6 to 1.7 s before his big lines and the beat drops as he says them** (list `D` in `projects/reel-33/work/mix.py`). Offer it on every talking reel.
 - **Abstract idea on screen: get the logic from him in words first,** then show options of exactly that logic with real photos and objects
