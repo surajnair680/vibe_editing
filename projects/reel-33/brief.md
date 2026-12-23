@@ -50,3 +50,20 @@
 - [ ] stills approved (contact sheet)
 - [ ] draft render approved
 - [ ] final export(s) delivered
+
+## Plan for the lines without assets (v8, PROPOSED 2026-12-22, waiting for his go)
+Look: edit-like-kallawaymarketing, light-tone theme only (white / light grey, never black), Permanent Marker accent, red #E0102A,
+him in the bottom strip with his head popping out. v7 assets stay as they are. Holds are counted from the scene start.
+| time | line | on screen | hold |
+|---|---|---|---|
+| 7.50 | जब मैंने पहली बार bulk किया था | his old bulk photo if he has one, else his face | 1.7 s |
+| 16.93 | gain more of muscle and less of fat? | face | 2.2 s |
+| 19.17 | 200 to 300 calories का surplus is more than enough | "200 to 300 calories" + 2 bananas and 1 spoon peanut butter (about 300) | 3.7 s |
+| 22.87 | rate slow, half kg to 1 kg | weighing scale + month calendar, needle creeps, "0.5 to 1 kg a month" on "Half kg" (25.87) | 6.4 s |
+| 33.87 | Muscle building is a very slow process | his progress photos, else a wall built brick by brick | 5.6 s |
+| 39.43 | not an excuse to act like a child | face | 2.9 s |
+| 46.47 | disciplined enough | face | 2.1 s |
+| 48.57 | उतना ही surplus जितना muscles को जरूरत | glass "Muscles" filled to a red line, pour stops there | 3.5 s |
+| 55.87 | no reason to use that surplus, stored as fat (62.13) | same glass, no training: it overflows into a tub "Fat" | 6.8 s |
+| 77.77 | You have more energy | face | 1.2 s |
+| 82.27 | strength नहीं बढ़ रहा, mostly fat (88.43) | two lines: body weight climbs, strength flat, gap labelled "mostly fat" | 6.7 s |

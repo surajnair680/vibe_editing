@@ -1246,7 +1246,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   **Which level to start at:** the 17 / 14 dB of reel-32 was right for that track, but here 16 / 14 dB came back as "I want the beats to be a
   bit louder". On an instrumental or a hard beat start at 12 / 10 dB (reel-29 also ended near 11); keep 17 / 14 for a busy or melodic track. [r35]
 
-- **Music that stops before his big lines and drops as he says them** (his ask on reel-33, 2026-12-23, first version, his verdict pending): find the
+- **Music that stops before his big lines and drops as he says them** (his ask on reel-33, 2026-12-23; the first version went to final with no change): find the
   song's bar length, start a bar exactly on the big word, and stop the music on a 16th note 0.6 to 1.7 s earlier with a short room tail so it sounds
   meant. Because every block starts on a bar, no crossfades are needed. About 11 drops in 92 s. Transcribe the finished mix to check that
   every word still reads. Code: list `D` in `projects/reel-33/work/mix.py`.
@@ -1632,6 +1632,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Closing a bulking reel** (reel-35): "make the final, wait for the thumbnail, draft the caption, I'll tell you when to schedule" is one
   step: final file, caption in the r32 layout, his thumbnail saved as `assets/cover.jpg`, then stop. Schedule only when he gives the time.
   When a spoken line and the study on screen disagree and he keeps the line, the caption states what the paper really found. [r35]
+
+- **The working cut is compressed; rebuild it for the final** (reel-33): cut the base again from the raw take at crf 8 and the graphics from lossless
+  frames, compare every frame with the approved low-res, then render in 16 parts. 92 s took 5.5 minutes on 4 cores, crf 26 slow = 27.5 MB.
+  Code: `projects/reel-33/work/make_base.py`, `final.sh`, `render_final.py`. Look at the HyperProfile queue (`hp.mjs posts`) before
+  scheduling, so two day reels never share a slot. [r33]
 
 ## 10. Mistakes made (so they never repeat)
 - Scheduled a public story he hadn't agreed to: he had only asked if it was possible, and it was not the thing he asked about. Cancelled in

@@ -1,0 +1,208 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=1080">
+<title>reel-33 graphics panel</title>
+<link rel="stylesheet" href="kallaway.css">
+<link rel="stylesheet" href="themes/light-tone.css">
+<style>
+  :root { --red: #E0102A; --red-box: #E0102A; --red-glow: rgba(224,16,42,.4); }
+  html, body { background: #E2E2E1; }
+  .k-scene.light.tone { background: #E2E2E1; }
+  .k-title { top: 170px; font-size: 92px; line-height: .95; }
+  .k-title em { color: #111; }
+  .k-title .marker-red { color: #E0102A; }
+  .k-underline::after { left: 0; right: 0; height: 7px; background: #E0102A; bottom: -13px; }
+  .panel-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1200px; overflow: hidden; }
+  .food-placeholder { position: absolute; left: 240px; top: 450px; width: 600px; height: 560px; background: #C9CACA; }
+  .food-label { position: absolute; left: 60px; top: 1060px; width: 960px; text-align: center;
+    font: 700 48px/1.15 "Inter", sans-serif; letter-spacing: -.025em; color: #111; white-space: nowrap; }
+  .rate-box { position: absolute; left: 180px; top: 825px; width: 720px; height: 94px; display: flex;
+    align-items: center; justify-content: center; background: #E0102A; color: #fff; transform-origin: left center;
+    font: 900 60px/1 "Inter", sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+  .progress-photo { position: absolute; top: 480px; width: 310px; height: 640px; object-fit: contain;
+    border: 0; border-radius: 0; background: transparent; }
+  .fat-label { position: absolute; left: 680px; top: 1035px; width: 180px; height: 90px; display: flex;
+    align-items: center; justify-content: center; background: #E0102A; color: #fff;
+    font: 900 64px/1 "Inter", sans-serif; letter-spacing: -.035em; }
+  .f-lab { position: absolute; top: 1149px; width: 300px; text-align: center; }
+  .f-lab span { display: inline-block; color: #fff; padding: 5px 20px 8px; font: 900 40px/1.1 "Inter", sans-serif; letter-spacing: -.03em; }
+  .g-lab { position: absolute; text-align: center; font: 800 56px/1.08 "Inter", sans-serif; letter-spacing: -.035em; color: #111; }
+  svg text { font-family: "Inter", sans-serif; }
+</style>
+</head>
+<body>
+<div class="k-strip-guide"></div>
+
+<!-- 1. 19.17 to 22.87 -->
+<section class="k-scene light tone" data-start="19.165" data-end="22.865">
+  <h1 class="k-title">
+    <span class="line" data-in="19.17" data-anim="rise" data-dur=".5">200 to 300</span>
+    <span class="line" data-in="19.27" data-anim="rise" data-dur=".5"><em class="k-underline" data-in="20.33" data-anim="underline" data-dur=".5">calories</em> extra</span>
+  </h1>
+  <img src="food.png" style="position:absolute;left:90px;top:450px;width:900px;height:580px;object-fit:contain" data-in="19.25" data-anim="soft" data-dur=".5" alt="">
+  <div class="food-label" data-in="19.87" data-anim="soft" data-dur=".5">2 bananas + 1 spoon peanut butter</div>
+</section>
+
+<!-- 2. 22.87 to 29.23 -->
+<section class="k-scene light tone" data-start="22.865" data-end="29.232">
+  <h1 class="k-title">
+    <span class="line" data-in="22.87" data-anim="rise" data-dur=".5">Gain weight</span>
+    <span class="line" data-in="25.37" data-anim="rise" data-dur=".5"><em>slowly</em></span>
+  </h1>
+  <svg class="panel-svg" viewBox="0 0 1080 1200" aria-hidden="true">
+    <g data-in="22.87" data-anim="fade" data-dur=".5">
+      <rect x="220" y="440" width="640" height="360" rx="34" fill="#FAFAFA" stroke="#272727" stroke-width="4"/>
+      <path d="M340 670 A200 200 0 0 1 740 670" fill="#fff" stroke="#555" stroke-width="3"/>
+      <g id="scale-ticks" stroke="#777" stroke-width="3" stroke-linecap="round"></g>
+      <path d="M375 670 A165 165 0 0 1 705 670" fill="none" stroke="#DDD" stroke-width="2"/>
+      <g id="scale-needle">
+        <path d="M534 674 L540 505 L546 674 Z" fill="#E0102A"/>
+        <circle cx="540" cy="670" r="16" fill="#E0102A"/>
+        <circle cx="540" cy="670" r="6" fill="#fff"/>
+      </g>
+      <text x="540" y="752" fill="#555" font-size="42" font-weight="700" text-anchor="middle">kg</text>
+    </g>
+    <g data-in="22.87" data-anim="fade" data-dur=".5"><g id="calendar-squares" stroke="#999" stroke-width="2"></g></g>
+  </svg>
+  <div class="rate-box" data-in="25.87" data-anim="wipe" data-dur=".5">0.5 to 1 kg a month</div>
+</section>
+
+<!-- 3. 33.87 to 39.43 -->
+<section class="k-scene light tone" data-start="33.865" data-end="39.432">
+  <h1 class="k-title">
+    <span class="line" data-in="33.87" data-anim="rise" data-dur=".5">Building muscle</span>
+    <span class="line" data-in="33.97" data-anim="rise" data-dur=".5">is <em class="k-underline" data-in="34.97" data-anim="underline" data-dur=".5">slow</em></span>
+  </h1>
+  <img class="progress-photo" src="p1.jpg" style="left:60px" data-keys='[[33.95,0,30,1,0],[34.45,0,0,1,1]]' alt="">
+  <img class="progress-photo" src="p2.jpg" style="left:385px" data-keys='[[34.97,0,30,1,0],[35.47,0,0,1,1]]' alt="">
+  <img class="progress-photo" src="p3.jpg" style="left:710px" data-keys='[[35.87,0,30,1,0],[36.37,0,0,1,1]]' alt="">
+</section>
+
+<!-- 4. 46.37 to 52.03 -->
+<section class="k-scene light tone" data-start="46.365" data-end="52.032">
+  <h1 class="k-title">
+    <span class="line" data-in="46.37" data-anim="rise" data-dur=".5">Eat only what</span>
+    <span class="line" data-in="46.47" data-anim="rise" data-dur=".5">your <em>muscles</em> need</span>
+  </h1>
+  <svg class="panel-svg" viewBox="0 0 1080 1200" aria-hidden="true">
+    <line x1="115" y1="705" x2="915" y2="705" stroke="#E0102A" stroke-width="6" stroke-dasharray="18 13" data-in="46.6" data-anim="fade" data-dur=".4"/>
+  </svg>
+  <div class="g-lab" style="left:423px;width:176px;top:570px;font-size:38px;color:#E0102A" data-in="46.6" data-anim="fade" data-dur=".4">What<br>muscles<br>need</div>
+  <div class="g-lab" style="left:77px;width:400px;top:1146px" data-in="46.6" data-anim="fade" data-dur=".4">Small surplus</div>
+  <div class="g-lab" style="left:550px;width:400px;top:1146px" data-in="46.6" data-anim="fade" data-dur=".4">Huge surplus</div>
+  <!-- the two glasses are drawn by work/glasses.py -->
+</section>
+
+<!-- 5. 55.87 to 62.70 -->
+<section class="k-scene light tone" data-start="55.865" data-end="62.699">
+  <div class="g-lab" style="left:660px;width:230px;top:420px;font-size:46px" data-in="55.95" data-anim="fade" data-dur=".35">Surplus</div>
+  <div class="f-lab" style="left:222px" data-in="55.95" data-anim="fade" data-dur=".35"><span style="background:#a9a9a9">Muscle</span></div>
+  <div class="f-lab" style="left:558px" data-in="55.95" data-anim="fade" data-dur=".35"><span style="background:#a9a9a9">Fat</span></div>
+  <!-- the pipe and the two photos are drawn by work/fork.py -->
+</section>
+<section class="k-scene light tone" data-start="55.865" data-end="59.265" style="background:none">
+  <h1 class="k-title">
+    <span class="line" data-in="55.87" data-anim="rise" data-dur=".45">Train hard?</span>
+    <span class="line" data-in="55.97" data-anim="rise" data-dur=".45">It builds <em>muscle</em></span>
+  </h1>
+</section>
+<section class="k-scene light tone" data-start="59.265" data-end="62.699" style="background:none">
+  <h1 class="k-title">
+    <span class="line" data-in="59.27" data-anim="rise" data-dur=".45">No hard training?</span>
+    <span class="line" data-in="59.37" data-anim="rise" data-dur=".45">It's stored as <em class="marker-red">fat</em></span>
+  </h1>
+</section>
+
+<!-- 6. 82.27 to 88.93 -->
+<section class="k-scene light tone" data-start="82.265" data-end="88.932">
+  <h1 class="k-title">
+    <span class="line" data-in="82.27" data-anim="rise" data-dur=".5">Weight up,</span>
+    <span class="line" data-in="82.37" data-anim="rise" data-dur=".5">strength <em data-in="83.60" data-anim="rise" data-dur=".5">stuck</em></span>
+  </h1>
+  <svg class="panel-svg" viewBox="0 0 1080 1200" aria-hidden="true">
+    <defs>
+      <clipPath id="gap-clip-6"><rect id="gap-rect-6" x="90" y="460" width="0" height="670"/></clipPath>
+    </defs>
+    <line x1="100" y1="480" x2="100" y2="1080" stroke="#999" stroke-width="2"/>
+    <line x1="100" y1="1080" x2="980" y2="1080" stroke="#999" stroke-width="2"/>
+    <g clip-path="url(#gap-clip-6)">
+      <path d="M130 960 C400 900 620 760 930 520 L930 960 Z" fill="#F4B8C0" opacity=".8"/>
+    </g>
+    <path d="M130 960 C400 900 620 760 930 520" fill="none" stroke="#E0102A" stroke-width="9" stroke-linecap="round" data-in="82.6" data-anim="draw" data-dur="1.6"/>
+    <path d="M130 960 L930 960" fill="none" stroke="#333" stroke-width="9" stroke-linecap="round" data-in="82.6" data-anim="draw" data-dur="1.6"/>
+    <g data-in="83.27" data-anim="fade" data-dur=".5" font-size="46" font-weight="700">
+      <text x="600" y="640" fill="#E0102A" text-anchor="end">Body weight</text>
+      <text x="930" y="1026" fill="#333" text-anchor="end">Strength</text>
+    </g>
+    <text x="900" y="880" fill="#111" font-size="68" font-weight="900" text-anchor="end" data-in="85.33" data-anim="fade" data-dur=".4">Mostly fat</text>
+  </svg>
+</section>
+
+<script src="kallaway.js"></script>
+<script>
+(function () {
+  "use strict";
+  const NS = "http://www.w3.org/2000/svg";
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const smooth = v => { const x = clamp(v); return x * x * (3 - 2 * x); };
+  const byId = id => document.getElementById(id);
+
+  const ticks = byId("scale-ticks");
+  for (let i = 0; i <= 12; i++) {
+    const a = (-75 + i * 12.5) * Math.PI / 180;
+    const inner = i % 3 === 0 ? 166 : 176;
+    const outer = 190;
+    const line = document.createElementNS(NS, "line");
+    line.setAttribute("x1", 540 + Math.sin(a) * inner);
+    line.setAttribute("y1", 670 - Math.cos(a) * inner);
+    line.setAttribute("x2", 540 + Math.sin(a) * outer);
+    line.setAttribute("y2", 670 - Math.cos(a) * outer);
+    ticks.appendChild(line);
+  }
+
+  const calendar = byId("calendar-squares");
+  const days = [];
+  for (let i = 0; i < 30; i++) {
+    const col = i % 10, row = Math.floor(i / 10);
+    const rect = document.createElementNS(NS, "rect");
+    rect.setAttribute("x", 216 + col * 66);
+    rect.setAttribute("y", 950 + row * 70);
+    rect.setAttribute("width", 54);
+    rect.setAttribute("height", 54);
+    rect.setAttribute("fill", "#FAFAFA");
+    calendar.appendChild(rect);
+    days.push(rect);
+  }
+
+  function liquidPath(id, y, bottom, width, t, amplitude) {
+    const wave = Math.sin(t * Math.PI * 2 / 1.8) * amplitude;
+    const d = `M${-width} ${y} Q${-width * .75} ${y - wave} ${-width * .5} ${y} T0 ${y} T${width * .5} ${y} T${width} ${y} L${width} ${bottom + 20} L${-width} ${bottom + 20} Z`;
+    byId(id).setAttribute("d", d);
+  }
+
+  function update(t) {
+    const needleP = smooth((t - 23.2) / 4.3);
+    byId("scale-needle").setAttribute("transform", `rotate(${-35 + 25 * needleP} 540 670)`);
+    days.forEach((rect, i) => {
+      const p = smooth((t - (23.2 + i * 4.3 / 30)) / (4.3 / 30));
+      const shade = Math.round(250 - 60 * p);
+      rect.setAttribute("fill", `rgb(${shade},${shade},${shade})`);
+    });
+
+    const gapP = smooth((t - 84.6) / .8);
+    byId("gap-rect-6").setAttribute("width", 900 * gapP);
+  }
+
+  const kitSeek = window.seek;
+  const kitReady = window.ready;
+  window.seek = function (t) {
+    kitSeek(t);
+    update(t);
+  };
+  window.ready = kitReady.then(function () {
+    window.KDUR = 93.0;
+    const q = new URLSearchParams(location.search);
+    window.seek(parseFloat(q.get("t") || "0"));
+  });
+})();
+</script>
+</body></html>
