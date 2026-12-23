@@ -1023,6 +1023,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **One accent colour for the whole reel, captions included.** Reel-32's opening captions had yellow key words (picked for contrast on a
   dark wall) while the rest used red: "why yellow in the start?", "use red throughout". On dark footage brighten the same red a step,
   (255, 45, 62) instead of #E0102A, with a soft shadow; no outline needed. `caption()` in `projects/reel-32/work/comp/comp.py`. [r32]
+- **Red key words on video: white text on a red box, not red letters.** Plain red (even brightened) vanished on a mauve wall, red tee, hair and
+  dark gym shots; on light graphics red letters are fine. Captions as a per-shot spot table (seam of a split, chest, clear wall, bench pad),
+  one written word per spoken word asserted in code, and one still per caption line to check: `projects/reel-33/work/captions.py`, `cap_sheet.py`. [r33]
 - **Series band when the usual 200 px push-down would cut his chin:** keep him where he is, lay the band over the top 200 px and fit the
   graphics under it (panel scenes scaled to 92.5 % from y 1230). He approved it. `projects/reel-32/work/band.py`. [r32]
 - **Opening camera move as a hook: he speaks within about 0.45 s.** He asked for faster three times (1.25x, 1.5x, then 3x). Speed up the whole
