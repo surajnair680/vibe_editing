@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip), [reel-29] reel-29 (Day 74 soya reply to a Reddit post: post card with circle head pop, recipe cards with Codex dish photos, raw reaction memes, Hinglish captions, trap track, series band, 2026-12-17), [r31] reel-31 (Day 76 forearm flex + wrist curl reel: walk-in flex, one take of clean reps, HDR clarity, static quote text, his trap song with the drop on the cut, straight-edge series band, scheduled with HyperProfile, 2026-12-19), [r32] reel-32 (Day 78 "fast metabolism is a myth": code-built Instagram DM, Reddit post with highlights, Kallaway light theme, bouncy trap, scheduled with HyperProfile, 2026-12-20 to 12-23), [r35] reel-35 (Day 80 "30 g of protein per meal" myth: chicken behind him with a text hook, study card with doses, before / after photos, "Life Is Good" instrumental with two drops, scheduled with HyperProfile, 2026-12-21 to 12-23).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r33] reel-33 (Bulking day 79, "I just end up gaining fat when I am bulking", Hinglish talking head, 2026-12-20 to 12-23), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip), [reel-29] reel-29 (Day 74 soya reply to a Reddit post: post card with circle head pop, recipe cards with Codex dish photos, raw reaction memes, Hinglish captions, trap track, series band, 2026-12-17), [r31] reel-31 (Day 76 forearm flex + wrist curl reel: walk-in flex, one take of clean reps, HDR clarity, static quote text, his trap song with the drop on the cut, straight-edge series band, scheduled with HyperProfile, 2026-12-19), [r32] reel-32 (Day 78 "fast metabolism is a myth": code-built Instagram DM, Reddit post with highlights, Kallaway light theme, bouncy trap, scheduled with HyperProfile, 2026-12-20 to 12-23), [r35] reel-35 (Day 80 "30 g of protein per meal" myth: chicken behind him with a text hook, study card with doses, before / after photos, "Life Is Good" instrumental with two drops, scheduled with HyperProfile, 2026-12-21 to 12-23).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -538,6 +538,16 @@ Other docs and when to read them: `docs/README.md`.
   which gave the joke away: "You just revealed the bluff, then what is the point of the joke?" Until his reveal line,
   every title, label, caption and sound plays the claim as true (no "myth", "false", question marks or crosses). [r35]
 
+- **Before he sends assets he wants two short lists** [r33]: which assets his own notes promised ("first list the assets for me and I will keep them in the
+  next chat"), then "a rough planning table of how you will use these clips and photos". Both as plain text in the chat: time, line, asset, what happens.
+- **How to offer a visual for an idea** [r33]. Failed: six flat drawings of my own ideas ("the most stupid thing I've ever seen"). Worked: he explained the
+  logic in words ("it has two options, either go to muscle or go to fat"), I turned exactly that logic into four options, two moments each, made
+  of real photos and objects, and he answered "option 4" at once. So get the logic from him first, repeat it in one line, then draw options of that logic only.
+- **Fat or "bad example" bodies are not his own body** [r33]: "instead of using my fat physique, use the starting asset of the fat person in the orange
+  T-shirt". Bring back a character the viewer has already met. (The week 1 to 4 bellies were his own idea, so ask.)
+- **He answers the schedule question in the same line as the approval** [r33]: "caption is good, ... I schedule for tomorrow 12:00 PM" was the answer to "what date
+  and time?", so I scheduled it and said "you don't need to post it yourself", which avoids a double post.
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
@@ -934,6 +944,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   the two or three words that make the point, then move the card up and grow one bar per dose under it as he says each number. 8.8 s in all,
   approved without a note. Scene 2 of `projects/reel-35/mg/panel/index.html`.
 
+- **Two outcomes from one cause: a pipe with a valve** [r33]. Surplus runs from a funnel, first into the photo on the left, then the valve turns and it
+  runs into the photo on the right; title, label and the grey side switch with it, and the second side holds 2.4 s. Codex photos of the pipe (left and right are edits of one image),
+  liquid moved in code: `projects/reel-33/work/fork.py`. Good for any "do this or that happens" line.
+- **His waist growing week by week** [r33]: his real mirror selfie, then Codex edits of that same photo for weeks 2 to 4, hard cut on each "week", and one
+  yellow tape drawn in code that gets longer. The real photo gets HDR, face at half strength. `selfie()` and `tape()` in `projects/reel-33/work/broll.py`.
+- **Parallax failed on the red tee gym photo** [r33]: halos, a doubled light tube and his face pushed out of frame. A plain slow push was right.
+  Look at the parallax stills before planning it for a gym photo with lights behind him.
+
 ## 6. Text and captions
 - **Captions must appear exactly as each word is spoken (reel-18 v4).** Hand-set item times and Whisper times
   were both off (Whisper early by 0.2 to 0.8 s, and once 0.8 s late across a pause), and he saw "But I'll know"
@@ -1003,7 +1021,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   more, about x 130-950, y 230-1690). v1 and v2 lost the title on the grid. Keep all cover text inside about
   x 190-890, y 400-1380, leave the top right clear for the play icon, and send a grid-tile crop preview with every
   cover. Look and code: `projects/thumb-bulking-day60/thumb.html` (reel-22 light-tone type, `render.cjs`).
-- **Captions in the centre of the screen [reel-29].** Low captions (y 1640, then 1548) got "too much in the bottom" twice; a per-scene layout that dodged elements was overruled with "keep all the captions in the center". Default: y 960, big (78 px Inter Bold), white with a soft shadow; over text (recipe cards, a post paragraph) dark text on a white pill. Ask only if the centre would hide his face. `projects/reel-29/captions.py`.
+- **Captions in the centre of the screen [reel-29].** Low captions (y 1640, then 1548) got "too much in the bottom" twice; a per-scene layout that dodged elements was overruled with "keep all the captions in the center". Default: y 960, big (78 px Inter Bold), white with a soft shadow; over text (recipe cards, a post paragraph) dark text on a white pill. On his talking shots the centre may cover his face: he said so on reel-33 (end of this section), so don't ask any more. `projects/reel-29/captions.py`.
 - **Screenshot content stays clear of captions [reel-29].** Over recipe cards he wanted captions on the card's bottom border (y 1118, 60 px, white pill, between the last recipe line and his hair), "so that the viewer can at least screenshot the recipe".
 - **Hinglish captions, chunking that never makes one-word lines [reel-29].** Roman script from a hand TR table (Scribe gives Devanagari). Split each sentence (punctuation or a 0.28 s pause) into the fewest lines of at most 4 words that fit the width, then the most even widths (small DP in `split()`); the first greedy split gave "I" / "think" / "my" one word at a time. Each word slides in 26 px from the right with an eased 0.18 s fade, drawn at sub-pixel positions. Over text use dark text on a white pill (a halo alone was not enough). `projects/reel-29/captions.py`.
 - **Hook text in short gym reels: upper centre, black boxes, inside the Instagram safe zone** [r31]. He first said "first quadrant", then mid-build "put it in the center on the upper part of the screen, such that my biceps and forearms are visible... according to the safe zone". Text on his body is fine as long as the biceps and forearms stay clear. What he approved: Inter ExtraBold 64 px, one black rounded box per line (pad 26 x 14, radius 14, 8 px gap, alpha 240), top of the block at y 270 of 1920 (before the series band push), white for the quoted setup line, yellow (255, 211, 77) for the punchline. It covered his face for the first 0.8 s of the walk-in and he chose to keep it rather than move or delay it. Code: `projects/reel-31/work/text.py`.
@@ -1061,7 +1079,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 
 - **Captions start on his first word, even when a DM on screen shows the same words, and sit in the middle of the screen; over his face is fine**
   (reel-33, 2026-12-23: "It's fine if it appears on my face, I don't mind"). Keep them between the eyes and the mouth. His physique still stays clear.
-- **For a small caption change he wants the low-res on the timeline directly, no stills** (reel-33). Re-render only the piece that changed.
+- **For a small caption change he wants the low-res on the timeline directly, no stills** (reel-33). Re-render only the piece that changed
+  (`python3 projects/reel-33/work/render_preview.py v12 0` = piece 0 only, the other 11 are reused), then compare with the version before. [r33]
+- **The series band goes on after the shots are framed:** shots with a head at the very top move down 200 px under it, light graphics
+  shrink to 92.5 %, normal shots only get covered. `finish()` in `projects/reel-33/work/band.py`. Ask for the band and the day number at the brief: on
+  reel-33 they came at version 11 and every caption still had to be checked again. [r33]
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
@@ -1250,9 +1272,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   song's bar length, start a bar exactly on the big word, and stop the music on a 16th note 0.6 to 1.7 s earlier with a short room tail so it sounds
   meant. Because every block starts on a bar, no crossfades are needed. About 11 drops in 92 s. Transcribe the finished mix to check that
   every word still reads. Code: list `D` in `projects/reel-33/work/mix.py`.
-- **The series band goes on after the shots are framed:** shots with a head at the very top move down 200 px under it, light graphics
-  shrink to 92.5 %, normal shots only get covered. `finish()` in `projects/reel-33/work/band.py`. Ask for the band and the day number at the brief: on
-  reel-33 they came at version 11 and every caption still had to be checked again.
+
 
 ## 8. Workflow and process
 - **Settle the finishing layers before v1: series band and day, captions on every part, accent colour, music, SFX [r32].** On reel-32
@@ -1529,6 +1549,12 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Two questions would have saved three rounds on reel-35:** "what text hook goes on the opening, and where?" and "is there an instrumental
   of your song?". Both are in `new-video-brief.md` now, together with cleaning the voice before the first draft. [r35]
 
+- **When the opening gets shorter late in the edit, keep the old clock** [r33]: the 3x camera move cut 14 frames after all the graphics were timed.
+  One `SHIFT` in `compose()` moved everything, so no graphic was retimed by hand; only new things (captions, music) use the new clock. Write in RENDER.md which file uses which.
+  `projects/reel-33/work/overlays.py`.
+- **While a low-res render runs, don't stack the next request on it blindly** [r33]: the music and the band arrived during the v11 render, so it was thrown away
+  and made again. If captions are being approved, ask for music, band and day number in that same message.
+
 ## 9. Delivery and quality
 - **Instagram "AI info" label = C2PA tags from Codex images.** Every Codex / ChatGPT image carries OpenAI Content
   Credentials (C2PA: "made with ChatGPT", trainedAlgorithmicMedia), and After Effects copies them into its renders
@@ -1537,6 +1563,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   Check a file: `grep -a -c -i -E 'c2pa|jumb|trainedAlgorithmic' file` (Codex PNG 26 hits, clean video 0). When a beat
   could use Codex for a photoreal scene, tell him up front that it brings the AI label; Adobe Stock or his own footage
   doesn't. [r20]
+  **Check the finished file before warning him** (reel-33): the final and cover had 0 hits, because every frame is drawn in code and encoded by ffmpeg,
+  yet I told him the label might come. He then asked "is it possible for you to change the metadata such that AI flag does not happen?" Say what the check shows,
+  that Instagram may still judge the picture itself, that realistic AI shots of him (the fat bellies) carry the most risk, and offer real footage
+  instead. Never edit a file to hide AI. [r33]
 - File sizes with per-frame grain (1080x1920): reel-03, 22.2 s: crf 14 = 65 MB, crf 20 = 33 MB, crf 22 = 25 MB.
   reel-02 paper grain, 45 s: crf 18 = 435 MB, crf 25 = 57 MB. Grain is the size driver. [r02][r03]
 - crf 20 vs 22 measured 98.6% vs 98.2% SSIM to the master: invisible on a phone. Instagram re-encodes to about 3 to 5 Mbps,
@@ -1807,3 +1837,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   effects he had not answered on, the same as on reel-32; said so in the message both times and he kept them, but ask in the brief. (5) A
   scripted edit put a comment in the middle of a one-line settings row in `mix.py` and commented out `GAP_UP` (the reel-25 and reel-29 mistake
   again): one setting per line. (6) Appended lessons to the end of this file during the video instead of the right section. [r35]
+
+- **reel-33:** (1) Captions, band, day number and music came one by one at version 11 and 12, although the notes from reel-29, reel-31 and reel-32 already say to have
+  them in the first stills. This session had started before some of those notes: re-read the CLAUDE.md lessons before every new step, not only at the start.
+  (2) Left the first 3 seconds without captions because the DM showed the same words; he noticed at once. (3) Placed the talking-shot captions at chest height, although
+  "captions in the centre" was already written down. (4) Warned about the AI label without checking the finished file. (5) Cut out the camera move
+  toward his face as dead time; it was his visual hook. Before trimming a silent start, ask if the movement is meant. [r33]

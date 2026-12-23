@@ -19,12 +19,12 @@ music steps did work he didn't need. Retrospective: https://claude.ai/artifact/2
    [varied entrances, big words rise straight up, never from a corner] And the **text hook** for the opening, plus where it goes.
    [I write 2 or 3 and show positions on a real frame]
 5. **Music:** a track he already likes (Stock link or file), or "send me links to listen". [I send 3 links first;
-   I license and mix only the one he picks] If he sends a song with vocals, ask for the instrumental right away.
+   I license and mix only the one he picks; the beat pauses before his big lines and drops on them] If he sends a song with vocals, ask for the instrumental right away.
 6. **Sound effects:** subtle, moderate or bold. [subtle: impacts about 10 dB under the voice, the rest 13 to 16 dB]
 7. **After Effects project:** yes or no. [no for gym and bulking reels; if yes, at the video's own frame rate, preview set to Auto]
 8. **Before/after showcase:** yes or no, and the bottom line. [no; if yes, the reel-20 layout with his line]
 9. **Bulking series reel?** The day number (never guess it) and the track. [series band with that day, captions on every part, one red
-   accent for key words and graphics, all shown in the first stills]
+   accent for key words and graphics, all shown in the first stills; captions from the first word, in the middle]
 10. **Anything that must stay or must go** (names, brands, a line he wants kept). [none]
 
 ## How it goes after the brief (tell him this in a few lines)
