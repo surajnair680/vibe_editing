@@ -65,6 +65,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 - **Series band, chosen per shot** (push down, cover, or shrink the graphics): `finish()` in `projects/reel-33/work/band.py` [r33]
 - **Captions with a spot per shot, red box key words, Roman Hinglish:** `projects/reel-33/work/captions.py` [r33]
 - **Instagram DM on screen** (code-built bubbles, sender hidden by a red pen scribble, his reply pops in; no "AI info" label): `projects/reel-32/work/dm/` [r32]
+- **Fast gym montage under the last lines** (7 shots cut on the song's hits, one line per shot) **and captions on the split divider with red key words**: `projects/reel-36/work/gym/make.py`, `work/captions.py` [r36]
 - **Chat hook: Instagram chat fills the top third, messages land as he reads them, red "Top N" strip under it**: `projects/reel-37/work/hook/chat.html` + `work/render.py` [r37]
 - **Reddit post with zoom and highlighter lines on his words**, above his talking head: `projects/reel-32/work/comp/comp.py` [r32]
 - **Series band without pushing him down** (when the push would cut his chin): `projects/reel-32/work/band.py`; clean hair for a pop-out on a light ground: `projects/reel-32/work/hair_matte.py` [r32]
@@ -122,4 +123,5 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 `session-handoff` (move to a new chat), `vibe-wrap-up` (end of session lessons), `brand-intake` (his brand files for
 the motion pack), `tools/seek_render.mjs` (render any `window.seek` page), `tools/lemo.sh` (Lemo commands).
 - **HDR on his body only, room untouched, face at half strength:** `body()`, `grade()` in `projects/reel-33/work/broll.py` [r33]
+- **HDR on his skin only, for moving clips (no flicker) and photos:** `projects/reel-36/work/hdr_body.py` [r36]
 - **HDR / clarity look for muscles (reel-31):** `projects/reel-31/work/hdr.py`, per-frame cv2: large-radius local contrast on lightness, mild CLAHE, fine sharpening, +12 % saturation; highlights and shadows protected. Makes veins and muscle lines pop; about 40 s for 17 s at 720p.

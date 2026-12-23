@@ -483,6 +483,8 @@ Other docs and when to read them: `docs/README.md`.
 - **HDR on his body only, but the face gets a little too.** He wants the gym left untouched ("otherwise it just looks overly
   edited"), yet a body mask that skips the face made the face skin look different from his arm. MediaPipe multiclass: body skin
   and clothes at full strength, face, hair and beard at 0.5, soft edge. `body()` / `grade()` in `projects/reel-33/work/broll.py`. [r33]
+- **Same ask again on reel-36, so treat it as his default for physique shots:** "Just on my muscles. And a little bit on my face". Skin 1.0, face and beard .4, clothes .3,
+  room 0, mask averaged over 5 frames of the same shot (no flicker), skin confidence doubled so arms are not patchy: `projects/reel-36/work/hdr_body.py`. Before / after photos: same strength on both. [r36]
 - **HDR look on muscle shots only [reel-27]:** CLAHE on L blended 65 %, unsharp mask (sigma 2.2, 1.7/-0.7) and +8 %
   saturation makes muscle lines and veins pop on phone footage; he wanted it on the physique clips, the curl and the
   shirt-on clip, nowhere else. Start it on the first shot of a run of muscle shots: starting one cut late made the
@@ -1041,6 +1043,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **One accent colour for the whole reel, captions included.** Reel-32's opening captions had yellow key words (picked for contrast on a
   dark wall) while the rest used red: "why yellow in the start?", "use red throughout". On dark footage brighten the same red a step,
   (255, 45, 62) instead of #E0102A, with a soft shadow; no outline needed. `caption()` in `projects/reel-32/work/comp/comp.py`. [r32]
+- **No captions while the big text hook already says the line** (reel-36: "remove the captions because the text hook itself says everything clearly"). Captions start with the first line after the hook. [r36]
+- **Split screens: the caption sits exactly on the divider between the top and bottom halves,** white words with a soft shadow and the key words on a red box, **no black bar** (he had it removed); on light paper put it just under the divider, on the dark side; move tags like BEFORE / AFTER
+  to the top corners so the divider stays free. **Never all-white captions on a bulking reel** (he had to ask again), and in a full-screen gym montage keep them near the
+  middle, not low: shift the clip's crop up so arms stay clear. Code: `projects/reel-36/work/captions.py`, `work/gym/make.py` (montage cut on the song's hits). [r36]
 - **Red key words on video: white text on a red box, not red letters.** Plain red (even brightened) vanished on a mauve wall, red tee, hair and
   dark gym shots; on light graphics red letters are fine. Captions as a per-shot spot table (seam of a split, chest, clear wall, bench pad),
   one written word per spoken word asserted in code, and one still per caption line to check: `projects/reel-33/work/captions.py`, `cap_sheet.py`. [r33]
