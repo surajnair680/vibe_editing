@@ -1,0 +1,591 @@
+{
+"tracks": [
+{
+"id": "gfx",
+"label": "Visuals",
+"items": [
+{
+"id": "g1",
+"label": "Chicken clip, you on top",
+"start": 0,
+"end": 4.9333,
+"anchor": "edit",
+"detail": "on screen 4.9 s"
+},
+{
+"id": "g2",
+"label": "30 gram rule graphic",
+"start": 4.9333,
+"end": 9.2667,
+"anchor": "edit",
+"detail": "on screen 4.3 s"
+},
+{
+"id": "g3",
+"label": "Only you (joke)",
+"start": 9.2667,
+"end": 12.4,
+"anchor": "edit",
+"detail": "on screen 3.1 s"
+},
+{
+"id": "g4",
+"label": "Study + 0 / 25 / 100 g",
+"start": 12.4,
+"end": 21.1667,
+"anchor": "edit",
+"detail": "on screen 8.8 s"
+},
+{
+"id": "g5",
+"label": "Gym mirror clip",
+"start": 21.1667,
+"end": 26.3667,
+"anchor": "edit",
+"detail": "on screen 5.2 s"
+},
+{
+"id": "g6",
+"label": "Only you",
+"start": 26.3667,
+"end": 27.1,
+"anchor": "edit",
+"detail": "on screen 0.7 s"
+},
+{
+"id": "g7",
+"label": "Your lunch",
+"start": 27.1,
+"end": 31.3667,
+"anchor": "edit",
+"detail": "on screen 4.3 s"
+},
+{
+"id": "g8",
+"label": "Only you",
+"start": 31.3667,
+"end": 33.6667,
+"anchor": "edit",
+"detail": "on screen 2.3 s"
+},
+{
+"id": "g9",
+"label": "Before / after photos",
+"start": 33.6667,
+"end": 37.3,
+"anchor": "edit",
+"detail": "on screen 3.6 s"
+},
+{
+"id": "g10",
+"label": "Only you",
+"start": 37.3,
+"end": 40.8667,
+"anchor": "edit",
+"detail": "on screen 3.6 s"
+},
+{
+"id": "g11",
+"label": "Belt squat clip",
+"start": 40.8667,
+"end": 45.1333,
+"anchor": "edit",
+"detail": "on screen 4.3 s"
+}
+]
+},
+{
+"id": "hook",
+"label": "Text hook",
+"items": [
+{
+"id": "h1",
+"label": "You're wasting your PROTEIN",
+"start": 0,
+"end": 4.9333,
+"anchor": "edit"
+}
+]
+},
+{
+"id": "cap",
+"label": "Captions",
+"items": [
+{
+"id": "p1",
+"label": "60 grams of protein",
+"start": 0.073,
+"end": 1.233,
+"anchor": "edit"
+},
+{
+"id": "p2",
+"label": "agar tumne ek hi",
+"start": 1.233,
+"end": 2.173,
+"anchor": "edit"
+},
+{
+"id": "p3",
+"label": "meal mein kha liya,",
+"start": 2.173,
+"end": 3.0,
+"anchor": "edit"
+},
+{
+"id": "p4",
+"label": "toh tumne saara",
+"start": 3.087,
+"end": 3.847,
+"anchor": "edit"
+},
+{
+"id": "p5",
+"label": "protein waste",
+"start": 3.847,
+"end": 4.507,
+"anchor": "edit"
+},
+{
+"id": "p6",
+"label": "kar diya.",
+"start": 4.507,
+"end": 4.9333,
+"anchor": "edit"
+},
+{
+"id": "p7",
+"label": "kyunki tumhara body",
+"start": 4.94,
+"end": 6.06,
+"anchor": "edit"
+},
+{
+"id": "p8",
+"label": "ek meal mein",
+"start": 6.06,
+"end": 6.7,
+"anchor": "edit"
+},
+{
+"id": "p9",
+"label": "sirf 30 grams",
+"start": 6.7,
+"end": 7.62,
+"anchor": "edit"
+},
+{
+"id": "p10",
+"label": "of protein hi",
+"start": 7.62,
+"end": 8.34,
+"anchor": "edit"
+},
+{
+"id": "p11",
+"label": "absorb kar sakta hai.",
+"start": 8.34,
+"end": 9.2667,
+"anchor": "edit"
+},
+{
+"id": "p12",
+"label": "If your trainer",
+"start": 9.38,
+"end": 10.06,
+"anchor": "edit"
+},
+{
+"id": "p13",
+"label": "told you this,",
+"start": 10.06,
+"end": 11.26,
+"anchor": "edit"
+},
+{
+"id": "p14",
+"label": "then he is",
+"start": 11.26,
+"end": 11.62,
+"anchor": "edit"
+},
+{
+"id": "p15",
+"label": "a piece of...",
+"start": 11.62,
+"end": 12.1667,
+"anchor": "edit"
+},
+{
+"id": "p16",
+"label": "ye study mein",
+"start": 12.26,
+"end": 12.92,
+"anchor": "edit"
+},
+{
+"id": "p17",
+"label": "inhone teen logon se",
+"start": 12.92,
+"end": 14.18,
+"anchor": "edit"
+},
+{
+"id": "p18",
+"label": "workout karaya.",
+"start": 14.18,
+"end": 14.9,
+"anchor": "edit"
+},
+{
+"id": "p19",
+"label": "unhe diya",
+"start": 14.96,
+"end": 15.38,
+"anchor": "edit"
+},
+{
+"id": "p20",
+"label": "0 grams,",
+"start": 15.38,
+"end": 16.26,
+"anchor": "edit"
+},
+{
+"id": "p21",
+"label": "25 grams",
+"start": 16.26,
+"end": 16.94,
+"anchor": "edit"
+},
+{
+"id": "p22",
+"label": "and 100 grams",
+"start": 16.94,
+"end": 17.64,
+"anchor": "edit"
+},
+{
+"id": "p23",
+"label": "of milk protein.",
+"start": 17.64,
+"end": 18.4,
+"anchor": "edit"
+},
+{
+"id": "p24",
+"label": "In the end,",
+"start": 18.427,
+"end": 18.947,
+"anchor": "edit"
+},
+{
+"id": "p25",
+"label": "muscle growth response",
+"start": 18.947,
+"end": 19.967,
+"anchor": "edit"
+},
+{
+"id": "p26",
+"label": "mein koi difference",
+"start": 19.967,
+"end": 20.627,
+"anchor": "edit"
+},
+{
+"id": "p27",
+"label": "hi nahi dekha.",
+"start": 20.627,
+"end": 21.1667,
+"anchor": "edit"
+},
+{
+"id": "p28",
+"label": "So basically,",
+"start": 21.22,
+"end": 21.82,
+"anchor": "edit"
+},
+{
+"id": "p29",
+"label": "you can be flexible",
+"start": 21.82,
+"end": 22.72,
+"anchor": "edit"
+},
+{
+"id": "p30",
+"label": "about how much",
+"start": 22.72,
+"end": 23.34,
+"anchor": "edit"
+},
+{
+"id": "p31",
+"label": "protein you consume",
+"start": 23.34,
+"end": 24.36,
+"anchor": "edit"
+},
+{
+"id": "p32",
+"label": "and stop trying",
+"start": 24.36,
+"end": 25.26,
+"anchor": "edit"
+},
+{
+"id": "p33",
+"label": "to be so meticulous.",
+"start": 25.26,
+"end": 26.3667,
+"anchor": "edit"
+},
+{
+"id": "p34",
+"label": "For example,",
+"start": 26.48,
+"end": 27.12,
+"anchor": "edit"
+},
+{
+"id": "p35",
+"label": "mere current bulk mein",
+"start": 27.12,
+"end": 28.1,
+"anchor": "edit"
+},
+{
+"id": "p36",
+"label": "main lunch mein hi",
+"start": 28.1,
+"end": 28.7,
+"anchor": "edit"
+},
+{
+"id": "p37",
+"label": "70 grams of protein",
+"start": 28.7,
+"end": 29.86,
+"anchor": "edit"
+},
+{
+"id": "p38",
+"label": "kha leta hoon,",
+"start": 29.86,
+"end": 30.3667,
+"anchor": "edit"
+},
+{
+"id": "p39",
+"label": "which is the majority",
+"start": 30.5,
+"end": 31.38,
+"anchor": "edit"
+},
+{
+"id": "p40",
+"label": "of protein I need",
+"start": 31.38,
+"end": 32.18,
+"anchor": "edit"
+},
+{
+"id": "p41",
+"label": "to consume",
+"start": 32.18,
+"end": 33.04,
+"anchor": "edit"
+},
+{
+"id": "p42",
+"label": "throughout the day.",
+"start": 33.04,
+"end": 33.6667,
+"anchor": "edit"
+},
+{
+"id": "p43",
+"label": "And as you can see,",
+"start": 33.713,
+"end": 35.053,
+"anchor": "edit"
+},
+{
+"id": "p44",
+"label": "this shit works.",
+"start": 35.053,
+"end": 35.9,
+"anchor": "edit"
+},
+{
+"id": "p45",
+"label": "Total daily",
+"start": 35.94,
+"end": 36.64,
+"anchor": "edit"
+},
+{
+"id": "p46",
+"label": "protein intake",
+"start": 36.64,
+"end": 37.34,
+"anchor": "edit"
+},
+{
+"id": "p47",
+"label": "is what matters,",
+"start": 37.34,
+"end": 38.66,
+"anchor": "edit"
+},
+{
+"id": "p48",
+"label": "not how it is",
+"start": 38.66,
+"end": 39.36,
+"anchor": "edit"
+},
+{
+"id": "p49",
+"label": "distributed",
+"start": 39.36,
+"end": 40.22,
+"anchor": "edit"
+},
+{
+"id": "p50",
+"label": "throughout the day.",
+"start": 40.22,
+"end": 40.8667,
+"anchor": "edit"
+},
+{
+"id": "p51",
+"label": "Building an",
+"start": 40.907,
+"end": 41.307,
+"anchor": "edit"
+},
+{
+"id": "p52",
+"label": "amazing physique",
+"start": 41.307,
+"end": 42.047,
+"anchor": "edit"
+},
+{
+"id": "p53",
+"label": "is so simple,",
+"start": 42.047,
+"end": 42.907,
+"anchor": "edit"
+},
+{
+"id": "p54",
+"label": "you don't have to",
+"start": 42.907,
+"end": 43.427,
+"anchor": "edit"
+},
+{
+"id": "p55",
+"label": "complicate it.",
+"start": 43.427,
+"end": 44.0667,
+"anchor": "edit"
+},
+{
+"id": "p56",
+"label": "See you",
+"start": 44.233,
+"end": 44.473,
+"anchor": "edit"
+},
+{
+"id": "p57",
+"label": "in the next one.",
+"start": 44.473,
+"end": 45.1334,
+"anchor": "edit"
+}
+]
+},
+{
+"id": "sfx",
+"label": "SFX",
+"items": [
+{
+"id": "s1",
+"label": "swish",
+"start": 4.86,
+"end": 5.21,
+"anchor": "edit"
+},
+{
+"id": "s2",
+"label": "soft tap",
+"start": 15.38,
+"end": 15.73,
+"anchor": "edit"
+},
+{
+"id": "s3",
+"label": "soft tap",
+"start": 16.28,
+"end": 16.630000000000003,
+"anchor": "edit"
+},
+{
+"id": "s4",
+"label": "soft tap",
+"start": 17.08,
+"end": 17.43,
+"anchor": "edit"
+},
+{
+"id": "s5",
+"label": "swish",
+"start": 33.65,
+"end": 34.0,
+"anchor": "edit"
+}
+]
+},
+{
+"id": "music",
+"label": "Music",
+"items": [
+{
+"id": "m1",
+"label": "Instrumental, late part",
+"start": 0,
+"end": 8.95,
+"anchor": "edit"
+},
+{
+"id": "m2",
+"label": "Drop 1",
+"start": 12.1667,
+"end": 32.7,
+"anchor": "edit"
+},
+{
+"id": "m3",
+"label": "Quiet break",
+"start": 32.7,
+"end": 35.9,
+"anchor": "edit"
+},
+{
+"id": "m4",
+"label": "Drop 2",
+"start": 35.9,
+"end": 45.1333,
+"anchor": "edit"
+}
+]
+}
+]
+}
