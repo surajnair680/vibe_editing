@@ -1,6 +1,6 @@
 {
 "project": "reel-37",
-"version": "v1",
+"version": "v2",
 "fps": 30,
 "size": [
 1080,
@@ -863,6 +863,14 @@
 "end": 6.833,
 "anchor": "edit",
 "detail": "Instagram chat on top. The red strip 'Top 9 alternatives to lifting weights' stays on from 0:00 to 0:06.8"
+},
+{
+"id": "conf",
+"label": "Confidence clip (red jacket)",
+"start": 10.8,
+"end": 13.567,
+"anchor": "edit",
+"detail": "Walk at the camera, then the smirk. No sound from the clip"
 }
 ]
 },
@@ -898,7 +906,7 @@
 "id": "cap3",
 "label": "die sooner.",
 "start": 10.107,
-"end": 10.887,
+"end": 10.8,
 "anchor": "edit",
 "detail": "Caption on the wall above your hair"
 },
