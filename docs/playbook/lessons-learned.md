@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r33] reel-33 (Bulking day 79, "I just end up gaining fat when I am bulking", Hinglish talking head, 2026-12-20 to 12-23), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip), [reel-29] reel-29 (Day 74 soya reply to a Reddit post: post card with circle head pop, recipe cards with Codex dish photos, raw reaction memes, Hinglish captions, trap track, series band, 2026-12-17), [r31] reel-31 (Day 76 forearm flex + wrist curl reel: walk-in flex, one take of clean reps, HDR clarity, static quote text, his trap song with the drop on the cut, straight-edge series band, scheduled with HyperProfile, 2026-12-19), [r32] reel-32 (Day 78 "fast metabolism is a myth": code-built Instagram DM, Reddit post with highlights, Kallaway light theme, bouncy trap, scheduled with HyperProfile, 2026-12-20 to 12-23), [r35] reel-35 (Day 80 "30 g of protein per meal" myth: chicken behind him with a text hook, study card with doses, before / after photos, "Life Is Good" instrumental with two drops, scheduled with HyperProfile, 2026-12-21 to 12-23).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r33] reel-33 (Bulking day 79, "I just end up gaining fat when I am bulking", Hinglish talking head, 2026-12-20 to 12-23), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip), [reel-29] reel-29 (Day 74 soya reply to a Reddit post: post card with circle head pop, recipe cards with Codex dish photos, raw reaction memes, Hinglish captions, trap track, series band, 2026-12-17), [r31] reel-31 (Day 76 forearm flex + wrist curl reel: walk-in flex, one take of clean reps, HDR clarity, static quote text, his trap song with the drop on the cut, straight-edge series band, scheduled with HyperProfile, 2026-12-19), [r32] reel-32 (Day 78 "fast metabolism is a myth": code-built Instagram DM, Reddit post with highlights, Kallaway light theme, bouncy trap, scheduled with HyperProfile, 2026-12-20 to 12-23), [r35] reel-35 (Day 80 "30 g of protein per meal" myth: chicken behind him with a text hook, study card with doses, before / after photos, "Life Is Good" instrumental with two drops, scheduled with HyperProfile, 2026-12-21 to 12-23), [r36] reel-36 (Day 81 "soy chunks make you female" myth: before / after hook with a soy bowl and arrow, study card, gym montage ending, muscle-only HDR, 7 low-res versions driven by timeline notes, scheduled with HyperProfile, 2026-12-21 to 12-23).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -550,6 +550,15 @@ Other docs and when to read them: `docs/README.md`.
 - **He answers the schedule question in the same line as the approval** [r33]: "caption is good, ... I schedule for tomorrow 12:00 PM" was the answer to "what date
   and time?", so I scheduled it and said "you don't need to post it yourself", which avoids a double post.
 
+- **"See notes" means the notes on the timeline page** (reel-36, three rounds). Read `notes` and `edits` with `db_list`, quote nothing back as a question, apply, send the new
+  low-res and mark the notes done. "Same as the previous beat" means every scene of that kind: fix all of them, not only the two he pinned, and say so. Notes are dictated
+  ("textbook" = text hook). Read the notes again just before finishing: one landed while a version was rendering and went into the same version. [r36]
+- **Once a look is agreed he wants the low-res, not more options** (reel-36: "Render the low res version. No need to show any of the styles"). Check the stills yourself and send only the video. [r36]
+- **He wants the date said back before a schedule:** "not tomorrow, not day after tomorrow, the day after that... tell me the date, that you understand so that I can confirm". Reply with
+  weekday, date, time and India time in the first line, start the final render meanwhile, and schedule only after his yes. [r36]
+- **He leaves some questions unanswered** (sound effects, AI hook pictures: asked five times on reel-36). Put a default with the question once ("no effects unless you say so"), then
+  carry on with it and name it at the end, instead of repeating the same list under every version. [r36]
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
@@ -683,6 +692,12 @@ Other docs and when to read them: `docs/README.md`.
   the middle the picture was up to 115 ms off and OpenCV seeks landed on other frames again. Compose from the approved
   cut re-encoded at constant 30 fps (`work/cut/him.mp4` from `projects/reel-35/work/make_cut.py`), key mattes by edit
   frame, and compare the talking shots with the approved cut at offsets of -4 to +4 frames (`work/qa.py`). [r35]
+
+- **Someone else's photo in a joke: don't use it** (reel-36). He sent a stranger's before / after for the "soy makes you female" hook. Offer at once: his own two selfies, or a made-up
+  person painted by Codex. He took the made-up one without fuss. [r36]
+- **Finding the best moments in long gym clips fast** (reel-36: 4 clips, 348 s): one contact sheet per clip at 1 frame a second with the time burned in, then 5 frames a second around each picked rep.
+  Start each piece at the bottom of the rep and end at the top or the squeeze. Look at bystanders in the crop. His clips are 720p, so a tight crop looks soft in full HD: tell him. [r36]
+- **Read a photo's real size before typing crop numbers** (reel-36): the shown preview was 894 px wide, the file 1080, and the crop cut off his face. [r36]
 
 ## 4. Cut-outs (mattes)
 - **No single model does it all.** Compare on the actual image before committing: [r03]
@@ -954,6 +969,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Parallax failed on the red tee gym photo** [r33]: halos, a doubled light tube and his face pushed out of frame. A plain slow push was right.
   Look at the parallax stills before planning it for a gym photo with lights behind him.
 
+- **Gym montage ending** (reel-36, he asked for "a fast-paced portion that just keeps playing till the end"): 7 shots of 0.57 to 0.83 s over his last lines, every cut on a kick or snare, one full lifting
+  phase per shot sped up about 1.4 to 2.2 times, his strongest face shot last, a 5 % push inside each shot, one short caption line at a time. Quick shots are right here; the 2.4 s rule is for graphics.
+  `projects/reel-36/work/gym/make.py`. [r36]
+- **Hook picture for a "this turns you into that" claim** (reel-36): person before on the left, after on the right, the food in a bowl between them, a red arrow drawing itself from left to right in
+  0.75 s, the claim on the seam, him talking below. Approved from 4 placements shown as stills. `projects/reel-36/work/hook/` (`stills.py`, `soy.py`, `arrow.py`, `build_layers.py`). [r36]
+- **Study scene** (reel-36): the paper alone and big while the highlighter runs, then it glides up, he comes in below, and "Testosterone / Estrogen NO CHANGE" land as he says them.
+  `study_card()` in `projects/reel-36/work/scenes.py`, `content()` in `work/render.py`. [r36]
+
 ## 6. Text and captions
 - **Captions must appear exactly as each word is spoken (reel-18 v4).** Hand-set item times and Whisper times
   were both off (Whisper early by 0.2 to 0.8 s, and once 0.8 s late across a pause), and he saw "But I'll know"
@@ -1043,8 +1066,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **One accent colour for the whole reel, captions included.** Reel-32's opening captions had yellow key words (picked for contrast on a
   dark wall) while the rest used red: "why yellow in the start?", "use red throughout". On dark footage brighten the same red a step,
   (255, 45, 62) instead of #E0102A, with a soft shadow; no outline needed. `caption()` in `projects/reel-32/work/comp/comp.py`. [r32]
+- **Caption checklist for a bulking talking reel: have ALL of it in the first low-res** (reel-36 spent four of its seven versions on captions, one point at a time):
+  (1) none while a big text hook or a DM says the same words, (2) never on his face, arms or physique, (3) split screen: on the divider, (4) full talking shot: on the wall just above his hair,
+  (5) gym shots: just below the middle, about 1300 of 1920, never low, (6) one short line at a time, 58 to 66 px, (7) white with a soft shadow, key words on a red box, no black bar. [r36]
 - **No captions while the big text hook already says the line** (reel-36: "remove the captions because the text hook itself says everything clearly"). Captions start with the first line after the hook. [r36]
-- **Split screens: the caption sits exactly on the divider between the top and bottom halves,** as a black bar with the key words on a red box; move tags like BEFORE / AFTER
+- **Split screens: the caption sits exactly on the divider between the top and bottom halves,** white words with a soft shadow and the key words on a red box, **no black bar** (he had it removed); on light paper put it just under the divider, on the dark side; move tags like BEFORE / AFTER
   to the top corners so the divider stays free. **Never all-white captions on a bulking reel** (he had to ask again), and in a full-screen gym montage keep them near the
   middle, not low: shift the clip's crop up so arms stay clear. Code: `projects/reel-36/work/captions.py`, `work/gym/make.py` (montage cut on the song's hits). [r36]
 - **Red key words on video: white text on a red box, not red letters.** Plain red (even brightened) vanished on a mauve wall, red tee, hair and
@@ -1670,6 +1696,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   with a scheduled reminder.
 - **HyperProfile scheduling [r31]:** `hp.mjs post` with the final, his own thumbnail as the cover and the approved caption scheduled the reel (Sun 20 Dec 2026 12:00 IST). He asked whether it shows in the Instagram app's scheduled list: it does not. HyperProfile keeps the post on its own Worker and publishes through the Meta API at that time; it shows only on the HyperProfile dashboard. Say this when you confirm a schedule. reel-31 was HyperProfile's first real publish: check it went live (`hp.mjs posts`) and retry with `edit <id> --at now` if it failed.
 
+- **Final render recipe [r36]:** base from the raw take in 28 s (`work/make_base.py`), 4 full-size parts plus the join in 79 s (`work/final.sh`), crf 18 with maxrate 12M, a keyframe every second = 24 MB for 28.6 s, one file.
+  The same `render.py` makes both sizes (`FULL=1` swaps the base), so the final can't drift from the approved low-res. Then compare every frame with that low-res (worst match 0.964) and the sound with the mix (0 samples off).
+- **Show the post caption before scheduling, not after [r36].** He said "schedule it" while the caption was still unseen; it was scheduled with my draft and he approved it a message later ("caption is good, keep it").
+  Draft it while the final renders and put it in the same message as the date. He also checks that his thumbnail is used: confirm the cover when you confirm the schedule.
 - **Render the final from full-size parts in parallel** (reel-35): 45 s took about 2 minutes on 4 cores, crf 26 slow = 15 MB.
   Script to copy: `projects/reel-35/work/final.sh`. [r35]
 - **Closing a bulking reel** (reel-35): "make the final, wait for the thumbnail, draft the caption, I'll tell you when to schedule" is one
@@ -1856,3 +1886,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (2) Left the first 3 seconds without captions because the DM showed the same words; he noticed at once. (3) Placed the talking-shot captions at chest height, although
   "captions in the centre" was already written down. (4) Warned about the AI label without checking the finished file. (5) Cut out the camera move
   toward his face as dead time; it was his visual hook. Before trimming a silent start, ask if the movement is meant. [r33]
+
+- **reel-36:** (1) Captions came right one note at a time, although "off the physique", "in the centre" and "red key words" were already written down; the first drafts were all white, then low in the montage. Use the
+  caption checklist in section 6. (2) Put a black bar behind captions on my own idea and he had it removed: match the last approved reel, don't add a new element. (3) Render workers started with fork hung for 7 minutes.
+  (4) Chained the filter, the render and all checks into one command, so nothing could be seen until the end: render first, then run the checks side by side. [r36]

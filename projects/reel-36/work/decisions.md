@@ -1,0 +1,27 @@
+# reel-36 decisions (2026-12-23)
+- Hook: layout A (before/after on top, him below, text on the seam). Text: his own line "Soy chunks will make you female" (default, not changed by him).
+- Hook picture: open. Fictional man (assets/hook/pair.png) until he sends his own selfies. The stranger's photo he sent is not used.
+- 0:15.3 to 0:20.4 "bahut saara soy chunks": his soy video, he is sending it. WAIT for it before building.
+- 0:20.4 to 0:24.0 "did I turn into a female? you can be the judge": his before/after (assets/photos, from reel-35).
+- Open: study name or link, bulking day reel and number, song.
+- Day 81, bulking series band (work/band.py). "same as in day 80" read as: same band look and same song (Life Is Good instrumental, assets/music). Confirm the song with him.
+- Study: PubMed 33383165, Reed et al., Reprod Toxicol 2021, a meta-analysis of clinical studies (many studies, not one man for a year). His line says "this man ... throughout the year": flag once, his call.
+- Abstract read (PubMed 33383165): 41 studies, testosterone measured in 1753 men, estradiol in 1000. "regardless of dose and study duration, neither soy protein nor isoflavone exposure affects TT, FT, E2 or E1 levels in men". Result line is right; "this man, throughout the year" is not what it did. Suggested re-record sent, his call. The post caption states the real numbers.
+- Soy chunks in the hook (his ask): 4 placements sent, work/hook/soy.py. My pick 2 (man + soy = woman). WAIT for his choice.
+- He picked soy option 1 (bowl between them) plus an arrow from left man to right one: work/hook/arrow.py, out/stills/hook_final.png. Sent, WAITING for his approval.
+- AI label question on the hook pictures: parked by him ("we'll talk about it later"). Real selfies and a real bowl photo would avoid it.
+- Study 0:08.1 to 0:15.3 and before/after 0:20.4 to 0:24.0 built as stills: work/scenes.py. Sent, waiting for his OK. "41 studies / 1,753 men" on screen is my addition, his call.
+- Next: his soy video for 0:15.3 to 0:20.4.
+- Soy video: raw/soy.mp4 (his upload, 4096x2160, 15.8 s, not in git). Only the first bowl (0 to 3.5 s) is used, slowed to 0.67 with a tracking crop -> work/soy/soy.mp4. The rest is chickpeas and tofu.
+- Full reel as stills sent (out/stills/full_sheet.png, work/scenes.py). WAIT for his OK, then low-res draft with music on the timeline.
+- 2026-12-23: stills approved, his study line stays, so "41 studies / 1,753 men" is off the screen and goes in the post caption. Soy clip stays.
+- draft-v2: work/mix.py (Life Is Good instrumental, 12 / 10 dB under the voice, no SFX since he has not answered), work/render.py draft (33 s). On the timeline page.
+- Open: his notes on draft-v2, hook pictures (AI or real), sound effects yes/no.
+- draft-v3: his note, no caption on his face. Captions on the wall above his head, him framed lower (work/render.py; v2 = render_v2.py).
+- draft-v4 (his ask): gym montage over his voice from 0:23.97 to the end, 7 shots cut on the song's hits (work/gym/make.py), captions low in the frame off face and arms, no gym sound. He then said low-res on the timeline, stills sent along.
+- Raw gym files (not in git): chest_supported_dumbell_row.mp4, VID20261211132126.mp4 (dbpress), VID20261214192625.mp4 (curl), VID20261214183915.mp4 (press). Photo: assets/photos/gym.jpg.
+- draft-v5, his timeline notes on v4: (0:13.7) "put the caption right where the upper half and lower half have the divider"; (0:16.5) "the same thing"; (0:25.7) "Move the captions a bit higher. it is too much in the lower portion... don't keep it completely white. Have some red thingy that you have done in the previous reel".
+  Done in work/captions.py + work/render.py: black bar on the divider in every split scene, key words on a red box, one short line at a time, montage captions 190 px higher. BEFORE / AFTER tags moved to the top corners to free the divider. v4 kept as render_v4.py, scenes_v4.py, gym/make_v4.py.
+- draft-v6 (his asks): HDR on his muscles only, a little on the face, never the whole video: work/hdr_body.py (skin 1.0, face .4, clothes .3, room 0; both before / after photos at the same .7). Timeline note at 0:00.6 on v5: "remove the captions because the textbook itself says everything clearly" = no captions in the hook (0 to 4.667).
+- draft-v7, his timeline notes on v6 (0:15.9 and 0:21.1): "The black background for the captions is not required". Removed in every split scene: white words with a soft shadow, key word on red. In the study scene the caption sits just under the divider, since white can't be read on the light paper.
+- FINAL (from v7, 2026-12-23): out/reel-36-final.mp4, 1080x1920, 24 MB, -14.0 LUFS. His thumbnail assets/cover.jpg. Scheduled through HyperProfile for Sat 26 Dec 2026 12:00 IST (id c1fab81e-a7d6-4021-9daa-37880caf841a), date confirmed by him. Caption caption.txt was sent to him after scheduling. No sound effects, AI hook pictures kept.
