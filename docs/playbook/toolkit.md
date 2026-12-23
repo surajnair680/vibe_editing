@@ -60,6 +60,10 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 - **Graphic panel that pushes his footage down (split push), captions placed off his skin per line:** `projects/reel-25/work/body_scene.py` (`frame()`), `projects/reel-25/work/caption_place.py` (MediaPipe skin mask -> `cap_y.json`). [reel-25]
 - **Series band on the whole reel** (slim 200 px paper band, series name left, red day chip right, applied as a last pass): `projects/reel-25/work/band.py`, `apply_band.py`. Series intro card ("DAY / 62"): `series_title()` in `body_scene.py`. [reel-25]
 - **Two real glasses filling, one overflows** (too much vs enough: calories, protein, volume): photo based, code animated, `projects/reel-33/work/glasses.py` [r33]
+- **One cause, two outcomes: pipe with a valve that turns** ("train hard and it builds muscle, don't and it's stored as fat"): `projects/reel-33/work/fork.py` [r33]
+- **His waist growing week 1 to 4 with a measuring tape** (his real selfie + Codex edits of it): `selfie()`, `tape()` in `projects/reel-33/work/broll.py` [r33]
+- **Series band, chosen per shot** (push down, cover, or shrink the graphics): `finish()` in `projects/reel-33/work/band.py` [r33]
+- **Captions with a spot per shot, red box key words, Roman Hinglish:** `projects/reel-33/work/captions.py` [r33]
 - **Instagram DM on screen** (code-built bubbles, sender hidden by a red pen scribble, his reply pops in; no "AI info" label): `projects/reel-32/work/dm/` [r32]
 - **Reddit post with zoom and highlighter lines on his words**, above his talking head: `projects/reel-32/work/comp/comp.py` [r32]
 - **Series band without pushing him down** (when the push would cut his chin): `projects/reel-32/work/band.py`; clean hair for a pop-out on a light ground: `projects/reel-32/work/hair_matte.py` [r32]
@@ -101,6 +105,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 - **Fit his own song to the edit:** drops on the biggest cuts, break stretched by whole beats, cuts snapped to the beat grid, ducking keyed from the voice: `projects/reel-25/work/music_v8.py`, `projects/reel-25/work/retime_beats.py`. [reel-25]
 - **Song's build-up too short for the cut:** repeat two matching bars so the drop still lands: `projects/reel-32/work/mix.py` (also the +4 dB voice boost that leaves music and effects untouched) [r32]
 - **Map a whole song and match two drops to two cuts** (every silence before a drop, bass hits per 4 s): `projects/reel-35/work/song_map.py`, mix with the speech range dipped under his voice `work/mix.py`, check `work/mix_check.py` [r35]
+- **Music stops before a big line, beat drops on the word:** list of drops `D` in `projects/reel-33/work/mix.py` (needs a song with a steady bar grid) [r33]
 - **Horns or street noise under his voice:** ElevenLabs `/v1/audio-isolation` on the cut voice, then compare spectrograms and transcripts (lessons section 7) [r35]
 - **His own song, drop on the biggest cut** (start offset = drop time minus cut time, music from 0:00, ducked from the voice, voice-up by compressing the voice stem): `projects/reel-29/work/mix.py`
 
@@ -109,9 +114,11 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 |---|---|
 | He wants to see every track, trim cuts himself, hear trims at once, pin notes at exact moments | `timeline-editor` skill, `tools/timeline/` (one private page per video, made at the rough cut, republished every version) |
 
+- **Cleaner full-size final** (cut rebuilt near lossless from the raw take, 92 s in 5.5 minutes): `projects/reel-33/work/make_base.py`, `final.sh`, `render_final.py` [r33]
 - **Full-size final from parallel parts** (45 s in about 2 minutes on 4 cores): `projects/reel-35/work/final.sh` [r35]
 
 ## Session tools
 `session-handoff` (move to a new chat), `vibe-wrap-up` (end of session lessons), `brand-intake` (his brand files for
 the motion pack), `tools/seek_render.mjs` (render any `window.seek` page), `tools/lemo.sh` (Lemo commands).
+- **HDR on his body only, room untouched, face at half strength:** `body()`, `grade()` in `projects/reel-33/work/broll.py` [r33]
 - **HDR / clarity look for muscles (reel-31):** `projects/reel-31/work/hdr.py`, per-frame cv2: large-radius local contrast on lightness, mild CLAHE, fine sharpening, +12 % saturation; highlights and shadows protected. Makes veins and muscle lines pop; about 40 s for 17 s at 720p.

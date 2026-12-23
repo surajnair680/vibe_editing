@@ -38,6 +38,12 @@ Every scene does one storytelling job. If you can't name the job, cut the scene.
 | 21 | **Full A-roll beat** | Talking head full screen, punched in chest-up. One-word white bold caption at about y 1248 (1193 to 1263). | Hard cut in and out. 0.4 to 5 s. | About 28% of screen time. Used on emotional or transition words ("junk", "immediately", "never"), opinions, and "snap back" lines between sections. Resets the eye and builds trust in the person. (all) |
 | 22 | **CTA lead-magnet card** | Title 'Comment *"Word"*' (keyword in quotes, italic serif) over line 2 in the red box ("To Get The Doc"). Under it: a YouTube thumbnail card + channel row, or a grid of white doc pages, or a Claude skill icon. Light theme in most reels. | Title builds; the card scales in; the camera pushes into the thumbnail then pulls out to the channel row. | The last 5 to 12 s. Shows the exact thing they get, so the comment feels worth it. Final shot: full A-roll with a stacked caption 'Comment / *"word"* / send'. (all) |
 
+## Made for his own reels (light look, real photos, ready to copy)
+- **Two glasses, one overflows** (enough vs too much), a type 9 / 17 mix: `projects/reel-33/work/glasses.py`.
+- **Pipe with a valve that turns** (one cause, two outcomes), a type 16 / 17 mix: `projects/reel-33/work/fork.py`.
+- For an abstract idea ask him for the logic in words first, then draw options of that logic with real photos and objects. Flat drawings were rejected.
+- With his series band on top, shrink the title and graphic to 92.5 %: `finish()` in `projects/reel-33/work/band.py`.
+
 ## Not house style
 - Reel 13 (podcast trailer) was cut by the podcast's editor: monochrome grade, red serif glowing captions, light leaks,
   ghost trails. Use only if the user asks for a "podcast trailer" look.
