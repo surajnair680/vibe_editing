@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip), [reel-29] reel-29 (Day 74 soya reply to a Reddit post: post card with circle head pop, recipe cards with Codex dish photos, raw reaction memes, Hinglish captions, trap track, series band, 2026-12-17), [r31] reel-31 (Day 76 forearm flex + wrist curl reel: walk-in flex, one take of clean reps, HDR clarity, static quote text, his trap song with the drop on the cut, straight-edge series band, scheduled with HyperProfile, 2026-12-19).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip), [reel-29] reel-29 (Day 74 soya reply to a Reddit post: post card with circle head pop, recipe cards with Codex dish photos, raw reaction memes, Hinglish captions, trap track, series band, 2026-12-17), [r31] reel-31 (Day 76 forearm flex + wrist curl reel: walk-in flex, one take of clean reps, HDR clarity, static quote text, his trap song with the drop on the cut, straight-edge series band, scheduled with HyperProfile, 2026-12-19), [r32] reel-32 (Day 78 "fast metabolism is a myth": code-built Instagram DM, Reddit post with highlights, Kallaway light theme, bouncy trap, scheduled with HyperProfile, 2026-12-20 to 12-23).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -317,6 +317,14 @@ Other docs and when to read them: `docs/README.md`.
 - **He dictates by voice, so read notes phonetically (reel-18).** "Houdini" meant Bodoni (the font), "Fear of work"
   meant the caption "Face of the work". Restate each note in one line and ask about anything ambiguous before building;
   he asked for exactly that ("confirm if you understand the feedback and we are on the same page"). [r18]
+- **When a dictated note makes no sense, stop and ask, one short question [r32].** "2.4 decibels magnitude less increases the substrate
+  stability model" was voice typing; the real note came next ("increase it such that it is clearly audible"). Don't act on the half you
+  can guess. His own words for a level beat a dB figure: "clearly audible" means about +4 dB.
+- **"Can you do X?" gets yes or no in the first word, about exactly X [r32].** He asked to share the reel to his story. I scheduled
+  something else (the video as a separate story) and explained around it: "Are you dumb?". Right answer: "No, Instagram only allows that
+  from the app. I can post the same video as a normal story instead. Want that?" Then wait.
+- **He reviews on the timeline page and says "done" [r32].** Eight notes over three drafts came that way, some with assets attached.
+  After every stills yes, put the low-res draft on the page without being asked.
 - **Podcast clip reels (reel-18):** he sends a YouTube link of someone else's podcast and wants the best parts pitched
   first (a table: source time, speaker, line, why it earns its place, plus what was left out and why). He approved
   the five-part pitch at once. Credit the show in the caption. [r18]
@@ -1000,8 +1008,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Head pop-out on a light ground shows every matte flaw** (wall hooks, olive rim) that black hides. Zoom in on the hair in
   about 12 frames; fix with `projects/reel-32/work/hair_matte.py` (dark + neutral colour, thin shapes removed, 25 s). [r32]
 - **A meme must land on the line it jokes about, and its characters get labels:** he asked for "Feelings" and "Numbers" with
-  arrows on the stare meme so the contrast reads. Ask what the joke is, start the meme at the first word of that line, and
-  land each label on its spoken word (last scene of `projects/reel-32/mg/panel/index.html`). [r32]
+  arrows on the stare meme so the contrast reads. Ask what the joke is, start the meme at the first word of that line.
+  **The labels and arrows are static, on screen from the image's first frame:** landing them on their spoken words was tried and he
+  had it removed (v5). Last scene of `projects/reel-32/mg/panel/index.html`. [r32]
 - **Assets never cover his face:** put them beside the other graphic (photo next to the DM) or in the panel above him.
   Food and objects are cut out on the ground, no square cards; Codex on flat blue + `projects/reel-32/work/cut_food.py`. [r32]
 
@@ -1173,6 +1182,16 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Voice up after a music boost [reel-29].** After raising the music to 7 dB under the voice he asked "increase my voice volume" on the final: +4 dB (11 dB over the music) with the music and master gain untouched. A plain +4 dB pushed peaks 3 dB over the ceiling; compress the voice stem alone (ratio 3) and match its average, then alimiter with `latency=1` (without it the limiter shifts audio 3 ms). Measure limiter work on aligned signals (unaligned it falsely showed 25 %). So the balance he ends on for a hard beat: music about 11 dB under the voice. `projects/reel-29/work/mix.py`.
 
 ## 8. Workflow and process
+- **Settle the finishing layers before v1: series band and day, captions on every part, accent colour, music, SFX [r32].** On reel-32
+  each came as its own round (v6 "put the day 78 band", v7 "put captions", v8 "use red throughout", v9 music, v10 voice): five
+  versions that one question would have saved. For a bulking day reel assume band + captions throughout + one red accent, show them in
+  the first stills, and ask only the day number and the track. Now in `new-video-brief.md`.
+- **Sound-only revisions keep the picture:** mux the new mix over the approved draft with `-c:v copy` and check the video stream md5
+  is identical. Seconds instead of a render. [r32]
+- **Kimi instead of Sonnet when he says his weekly limit is low [r32];** he allowed private material to Kimi "for now", for that session.
+  Ask again in a new one.
+- **Start the final render as soon as he moves on to scheduling,** then write the caption while it runs. 40 s at 1080x1920 in four parallel
+  parts took about 2 minutes, 28.6 MB. `projects/reel-32/work/assemble.py`. [r32]
 - **Style skills come from the parent skill, not by hand (style-to-skill, 2026-11-29).** He wants any set of ~20 reels
   turned into an `edit-like-<creator>` skill. Run `style-to-skill`: tools in `tools/style_study/` measure what a hand
   study measured (re-uploads, another editor's cut, 29 % full screen, median scene 1.42 s) in minutes. Read reels from
@@ -1527,9 +1546,15 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   paragraphs explaining the video / a column of 13 dots / his keyword list, one per line (Muscle gains, Fat loss, Physique, Bodybuilding,
   Bulking, Coach, Transformation). The keywords are only for the algorithm, the dots keep them away from the viewer. Read his latest
   captions with `hp.mjs my-posts --json` first. Example: `projects/reel-32/caption.txt`. He supplies the thumbnail himself.
+- **HyperProfile can't share a reel to a story, no outside tool can [r32].** It can only post the same video as a separate story, with no
+  tap-through. For the real thing he opens the reel, share arrow, "Add to story": send him the link once it is live. Check at noon + 6 min
+  with a scheduled reminder.
 - **HyperProfile scheduling [r31]:** `hp.mjs post` with the final, his own thumbnail as the cover and the approved caption scheduled the reel (Sun 20 Dec 2026 12:00 IST). He asked whether it shows in the Instagram app's scheduled list: it does not. HyperProfile keeps the post on its own Worker and publishes through the Meta API at that time; it shows only on the HyperProfile dashboard. Say this when you confirm a schedule. reel-31 was HyperProfile's first real publish: check it went live (`hp.mjs posts`) and retry with `edit <id> --at now` if it failed.
 
 ## 10. Mistakes made (so they never repeat)
+- Scheduled a public story he hadn't agreed to: he had only asked if it was possible, and it was not the thing he asked about. Cancelled in
+  time. A question is not a go for anything public. [r32]
+- Added four sound effects he never answered on. He kept them, but say so in the same message, as was done here, or ask first. [r32]
 - Copied the reference's 0.16 s photo beat literally; the physique deserved 0.7 s. [r03]
 - Straight-line kill of background people cut through his hips. [r03]
 - MediaPipe-only matte gave a lumpy head; first u2net matte lost the hair above the hand. [r03]
