@@ -551,6 +551,19 @@ Learned on reel-33 and reel-35 (2026-12-22), said twice:
   entrance has finished. Start each one with the line it belongs to, let it run on into the next line, and use fewer,
   longer visuals. Put the hold in seconds in the beat sheet.
 
+Learned on reel-35 (2026-12-22), a myth-busting reel:
+- **Never reveal the bluff before the punchline:** until his reveal line, on-screen text states the false claim as true
+  (no "myth", no question marks, no crosses). Read the whole script for setup and payoff before writing any title.
+
+Learned on reel-32 (2026-12-23), Day 78 fast metabolism myth:
+- **"Can you do X?" gets a plain yes or no about exactly X, first, and is never a go for anything public.** He asked to share
+  the reel to his story; I scheduled a different thing and explained around it ("Are you dumb?"). HyperProfile can't share a
+  reel to a story, only the Instagram app can.
+- **Bulking day reels: series band, captions on every part and one red accent are in the first stills.** Ask only the day
+  number and the track. They came one by one here and cost five versions.
+- **Voice clearly on top of the music from the first mix:** about 17 dB over a build-up, 14 dB after the drop.
+  `projects/reel-32/work/mix.py`. Labels on a meme are static, there from its first frame.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.
