@@ -9,7 +9,7 @@ _cut = _j.load(open(__file__.rsplit("/", 1)[0] + "/cut_plan.json"))["segments"][
 T_IN, D_IN, D_OUT = 0.0, 0.0, 0.20
 T_OUT = _cut - D_OUT
 W = 960
-POS = {"low": 1250, "top": 262}          # top edge of the panel, 1080x1920 frame
+POS = {"low": 1250, "top": 262, "chest": 512}          # top edge of the panel, 1080x1920 frame
 _png = cv2.imread(__file__.rsplit("/", 1)[0] + "/dm/bubbles_a.png", cv2.IMREAD_UNCHANGED)
 _png = cv2.cvtColor(_png, cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
 _png[..., :3] *= _png[..., 3:]; _png[..., 3] = 1.0   # square corners (his rule: never round an image)

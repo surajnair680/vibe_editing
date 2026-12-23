@@ -27,3 +27,5 @@
   timeline keep it open ended"), bigger glass, "Fat" label from 59.33 and "Mostly fat" from 85.33 (they were on under 1 s), graph without weeks.
 - v8 approved at the stills, low res rendered and on the timeline. Title lines now fade in top to bottom (line 2 used to pop in first). Blur in the
   strip made at a quarter size, render in 12 even chunks: 128 s down to 79 s. Next: his notes, then captions, music, SFX, full res.
+- v9 note: "I want the initial text message to stay on the screen a bit longer... even when CJ arrives". DM held 0:00 to 0:07 (was 4.6), on the vest
+  over CJ so his face is clear, leaves on the cut with no fade. Opening clip and still sent (`out/reel-33-v9-opening.mp4`), timeline still v8.

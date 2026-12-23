@@ -53,7 +53,7 @@ def waist(t):                                                         # lean sel
     z = 1 + .05 * (t - WAIST) / (PRESS - WAIST)                       # one slow push through the whole beat
     im = cv2.warpAffine(im, np.float32([[z, 0, 540 * (1 - z)], [0, z, 1100 * (1 - z)]]), (1080, 1920), flags=cv2.INTER_CUBIC)
     return im if k == 1 else b.label(im, f"Week {k}")
-dm.T_OUT = CJ - dm.D_OUT                       # the DM stays as long as the orange T-shirt guy
+dm.D_OUT = 1e-3; dm.T_OUT = 7.0 - .5 / 30          # v9 note: the DM stays through the whole CJ shot and leaves on its cut, no fade
 IMG = {n: cv2.cvtColor(cv2.imread(f"assets/panels/{n}.png"), cv2.COLOR_BGR2RGB) for n, *_ in BEATS if n != "kali"}
 _k = None
 def kali(t):                                                          # his clip at its own 10 fps
@@ -87,7 +87,7 @@ def compose(f, t):
             if n == "orange": f = IMG[n]
             else:
                 o = np.empty_like(f); o[:760] = kali(t - a) if n == "kali" else IMG[n]; o[760:] = f[440:1600]; f = o
-    return dm.compose(f, t, "top")
+    return dm.compose(f, t, "top" if t < CJ - 1e-4 else "chest")       # on CJ it sits on his vest, clear of his face
 def _bubble():
     import broll as b; return b.bubble(IMG["meal"])
 IMG["meal"] = _bubble()                        # cloud: "I'm bulking bro"
