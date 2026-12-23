@@ -1747,3 +1747,8 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Louder beats without covering him** (reel-35): voice 12 dB over the music before the drop and 10 dB after, on an instrumental,
   with the music's 0.9 to 4.5 kHz range dipped only while he talks. Test by transcribing the finished mix: every word must come back.
   `projects/reel-35/work/mix.py`, `work/mix_check.py`.
+- **Closing a bulking reel** (reel-35): "make the final, wait for the thumbnail, draft the caption, I'll tell you when to schedule" is one
+  step: final file, caption in the r32 layout, his thumbnail saved as `assets/cover.jpg`, then stop. Schedule only when he gives the time.
+  When a spoken line and the study on screen disagree and he keeps the line, the caption states what the paper really found.
+- **Render the final from full-size parts in parallel** (reel-35): 45 s took about 2 minutes on 4 cores, crf 26 slow = 15 MB.
+  Script to copy: `projects/reel-35/work/final.sh`.
