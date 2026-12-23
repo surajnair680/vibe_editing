@@ -36,3 +36,4 @@
 - v10 note at 0:50 (open): "The visualization that you have used here and the same one that you use in the next parts, I don't really like it. I want
   you to suggest ways so that it is easier for the viewer to understand first, and then I will choose". Six mockups sent, A1 to A3 for 0:48 and
   B1 to B3 for 0:55 (`mg/options/`, `work/stills_options.py`). Waiting for his pick.
+- All six options (A1 to B3) rejected ("most stupid thing"). He is thinking about his own idea: wait for it, build nothing until then.
