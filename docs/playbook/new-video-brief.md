@@ -16,11 +16,12 @@ music steps did work he didn't need. Retrospective: https://claude.ai/artifact/2
 3. **Style reference:** a reel link, or "no reference" [send 2 or 3 options from the toolkit]. And how close:
    "move like it" or "match exactly". [move like it: I read the reference from a frame sheet, no measuring tools]
 4. **Text on screen:** captions, punch words, or both; entrances varied or one consistent move.
-   [varied entrances, big words rise straight up, never from a corner]
+   [varied entrances, big words rise straight up, never from a corner] And the **text hook** for the opening, plus where it goes.
+   [I write 2 or 3 and show positions on a real frame]
 5. **Music:** a track he already likes (Stock link or file), or "send me links to listen". [I send 3 links first;
-   I license and mix only the one he picks]
+   I license and mix only the one he picks] If he sends a song with vocals, ask for the instrumental right away.
 6. **Sound effects:** subtle, moderate or bold. [subtle: impacts about 10 dB under the voice, the rest 13 to 16 dB]
-7. **After Effects project:** yes or no. [yes, at the video's own frame rate, preview set to Auto]
+7. **After Effects project:** yes or no. [no for gym and bulking reels; if yes, at the video's own frame rate, preview set to Auto]
 8. **Before/after showcase:** yes or no, and the bottom line. [no; if yes, the reel-20 layout with his line]
 9. **Bulking series reel?** The day number (never guess it) and the track. [series band with that day, captions on every part, one red
    accent for key words and graphics, all shown in the first stills]
@@ -31,7 +32,7 @@ music steps did work he didn't need. Retrospective: https://claude.ai/artifact/2
    minutes (`yt-dlp --download-sections "*72:00-74:00"`), never the whole video.
 2. Word timing: ElevenLabs Scribe on the chosen minutes (a few cents) when a key is available; on the local Mac with
    no key, say so and use the caption + voice-onset alignment (`projects/reel-21/work/align_words.py`).
-3. Rough cut, then one styled still and a 5 s motion sample, then stills every 2.5 s and a low-res draft, then the
+3. Rough cut, voice cleaned with ElevenLabs isolation (check a spectrogram for horns), then one styled still and a 5 s motion sample, then stills every 2.5 s and a low-res draft, then the
    full render after his go (house rules).
 4. Music from his pick, subtle SFX at the saved levels, final checked frame by frame, After Effects project and
    showcase if he said yes.
