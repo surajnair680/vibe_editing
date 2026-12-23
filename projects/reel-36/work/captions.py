@@ -1,11 +1,10 @@
-"""Captions v5: one short line at a time, * = red key word. styles: video (white, key on a red box), light (ink, key in red letters), seam (black bar, key on red)"""
+"""Captions v5: one short line at a time, * = red key word. No captions in the hook (0 to 4.667): the hook text says it. styles: video (white, key on a red box), light (ink, key in red letters), seam (black bar, key on red)"""
 from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scenes import fnt, INK, RED
 W=1080
-PH=[(-1,1.82,"If you eat *soy* *chunks* as a man,"),(1.82,2.95,"tumhara *female* *hormone*"),(2.95,3.48,"badh jaayega"),(3.48,4.6667,"aur tum *aurat* ban jaoge"),
-(4.6667,5.66,"Ye cheez agar tumhare"),(5.66,6.70,"*trainer* ne tumhe bola,"),(6.70,8.1333,"then your trainer is a *piece* of..."),
+PH=[(4.6667,5.66,"Ye cheez agar tumhare"),(5.66,6.70,"*trainer* ne tumhe bola,"),(6.70,8.1333,"then your trainer is a *piece* of..."),
 (8.1333,9.40,"There was this *study*"),(9.40,10.58,"where they made this man"),(10.58,11.50,"consume *soy*"),(11.50,12.3667,"throughout the *year.*"),
 (12.3667,14.35,"Unka na *testosterone* kam hua,"),(14.35,15.30,"na *estrogen* badha"),
 (15.30,16.34,"Mere *transformation* ke"),(16.34,16.97,"starting se hi"),(16.97,17.66,"main bahut saara"),(17.66,18.46,"*soy* *chunks* kha raha hoon"),(18.46,19.38,"mera *protein* intake"),(19.38,20.3667,"fulfill karne ke liye"),

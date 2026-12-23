@@ -1,4 +1,4 @@
-"""reel-36 renderer. python3 work/render.py draft -> out/reel-36-draft-v5.mp4 (540x960, 4 processes); python3 work/render.py still 0.5 8.3 ..."""
+"""reel-36 renderer. python3 work/render.py draft -> out/reel-36-draft-v6.mp4 (540x960, 4 processes); python3 work/render.py still 0.5 8.3 ..."""
 import sys,os,subprocess; sys.path.insert(0,'work')
 import cv2, numpy as np, band
 from functools import lru_cache
@@ -15,7 +15,7 @@ class Seq:
         if i<s.i or i>s.i+90: s.c.release(); s.c.open(P[id(s)]); s.i=-1
         while s.i<i: ok,s.f=s.c.read(); s.i+=1
         return s.f[...,::-1]
-P={}; HIM=Seq('out/reel-36-rough-v1.mp4'); P[id(HIM)]='out/reel-36-rough-v1.mp4'; SOY=Seq('work/soy/soy.mp4'); P[id(SOY)]='work/soy/soy.mp4'; GYM=Seq('work/gym/montage.mp4'); P[id(GYM)]='work/gym/montage.mp4'; GC=[719,737,757,777,794,814,839,859]
+P={}; HIM=Seq('out/reel-36-rough-v1.mp4'); P[id(HIM)]='out/reel-36-rough-v1.mp4'; SOY=Seq('work/soy/soy.mp4'); P[id(SOY)]='work/soy/soy.mp4'; GYM=Seq('work/gym/montage_hdr.mp4'); P[id(GYM)]='work/gym/montage_hdr.mp4'; GC=[719,737,757,777,794,814,839,859]
 def zoom(a,k,cx,cy,w=W,h=H,sx=1.):
     """sub-pixel scale of an image about (cx,cy) in output pixels; sx = base scale source to output"""
     s=sx*k; return cv2.warpAffine(a,np.float32([[s,0,cx*(1-k)],[0,s,cy*(1-k)]]),(w,h),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
@@ -40,7 +40,7 @@ def row(n):
     im=Image.new('RGBA',(W,110),(0,0,0,0)); d=C.ImageDraw.Draw(im); d.text((60,55),n,font=C.fnt(70),fill=C.INK,anchor='lm'); w=C.fnt(54).getlength('NO CHANGE'); d.rectangle((W-60-w-48,9,W-60,101),fill=C.RED); d.text((W-84,55),'NO CHANGE',font=C.fnt(54),fill='white',anchor='rm'); return np.array(im)
 @lru_cache(None)
 def photo(n,cx,s):
-    p=Image.open(f'assets/photos/{n}.jpg').convert('RGB'); ch=int(s*1010/540); return np.array(p.crop((cx-s//2,p.height-ch,cx+s//2,p.height)))
+    p=Image.open(f'assets/photos/hdr/{n}.png').convert('RGB'); ch=int(s*1010/540); return np.array(p.crop((cx-s//2,p.height-ch,cx+s//2,p.height)))
 @lru_cache(None)
 def labels():
     im=Image.new('RGBA',(W,1010),(0,0,0,0)); d=C.ImageDraw.Draw(im); d.rectangle((537,0,543,1010),fill='white')
@@ -82,5 +82,5 @@ if __name__=='__main__':
         S.save('out/stills/render_check.png'); sys.exit()
     c=[round(N*i/4) for i in range(5)]; ps=[Process(target=part,args=(i,c[i],c[i+1])) for i in range(4)]; [p.start() for p in ps]; [p.join() for p in ps]; assert all(p.exitcode==0 for p in ps)
     open('work/_l.txt','w').write(''.join(f"file '_p{i}.mp4'\n" for i in range(4)))
-    subprocess.run('ffmpeg -v error -y -f concat -safe 0 -i work/_l.txt -i work/audio/mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -crf 23 -g 15 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart out/reel-36-draft-v5.mp4'.split(),check=True)
+    subprocess.run('ffmpeg -v error -y -f concat -safe 0 -i work/_l.txt -i work/audio/mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -crf 23 -g 15 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart out/reel-36-draft-v6.mp4'.split(),check=True)
     [os.remove(f'work/_p{i}.mp4') for i in range(4)]; os.remove('work/_l.txt')
