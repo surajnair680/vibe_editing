@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+/* reel-37 hook B (his pick): Instagram chat + red text hook, seek(t), 1080x726 panel. DM is code (no AI image). */
+@font-face{font-family:IV;src:url(../../assets/fonts/Inter-Variable.ttf);font-weight:100 900}
+@font-face{font-family:PM;src:url(../../assets/fonts/PermanentMarker-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:726px;overflow:hidden;background:#000;font-family:IV;color:#fff;position:relative}
+body>*{position:absolute}.v{left:0;width:1080px;height:1920px}
+.cap{left:0;width:1080px;text-align:center;font-weight:700;font-size:62px;letter-spacing:-1px;text-shadow:0 3px 16px #000c,0 0 4px #000a}
+.hk{left:0;width:1080px;text-align:center;font-weight:900;letter-spacing:-3px;line-height:1.02;text-shadow:0 5px 26px #000d,0 0 6px #0008}
+.r{color:#ff2d3e}.pm{font-family:PM;font-weight:400;letter-spacing:0}
+.th{display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.big .b{font-size:46px!important}.b{background:#38383b;color:#f5f5f5;border-radius:40px;padding:18px 28px;font-size:40px;line-height:1.24;letter-spacing:-.4px;font-weight:400}
+.me{align-self:flex-end;margin-top:14px;background:linear-gradient(170deg,#8a3df5,#5b55f6 55%,#3a6ff6);color:#fff}
+.row{display:flex;align-items:flex-end;gap:16px}.av{width:66px;height:66px;flex:none;position:relative;border-radius:50%;background:#777}
+.av svg{position:absolute;left:-15px;top:-14px;width:96px;height:98px;transform:rotate(-14deg)}
+.li .b:not(.me){background:#efefef;color:#0f0f0f}
+</style></head><body><script>
+let seed=7;const R=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+function scrib(){seed=7;let d='';const P=(x0,y0,x1,y1,n,a)=>{d+=`M${x0+R()*2} ${y0+R()*2}`;for(let i=1;i<=n;i++){const t=i/n,s=i%2?1:-1,x=x0+(x1-x0)*t+s*a*(.85+R()*.3),y=y0+(y1-y0)*t+(R()-.5)*2.2;d+=` Q${x0+(x1-x0)*(t-.5/n)+s*a*.2} ${y-(y1-y0)/n*.5+(R()-.5)*2} ${x} ${y}`}};P(20,5,22,37,8,14);P(6,24,35,15,6,12);
+ return `<svg viewBox="0 0 42 42"><path d="${d}" fill="none" stroke="#ff2a2a" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+const head=`<div style="left:0;top:120px;width:1080px;height:120px;border-bottom:2px solid #262626;display:flex;align-items:center;padding:0 40px;gap:26px"><svg width="26" height="44" viewBox="0 0 13 22"><path d="M11 2 2 11l9 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="av" style="width:74px;height:74px">${scrib()}</div><div style="margin-left:14px"><div style="width:270px;height:26px;border-radius:13px;background:#8e8e8e;filter:blur(7px)"></div><div style="width:170px;height:20px;border-radius:10px;background:#666;filter:blur(7px);margin-top:12px"></div></div></div>`;
+
+// messages land as he starts reading them (edit clock); a new one glides up and pushes the older ones under the header
+const M=[[-9,"I don't like to lift weights"],[1.47,"Are there any alternatives?"],[3.05,"I am just not interested in lifting weights 😩"],[5.0,"Don't worry, kaafi acche alternatives hain",1]],D=.3,BOT=590;
+document.body.innerHTML=`<div class="big" id="c" style="inset:0">`+M.map((m,i)=>`<div class="b${m[2]?' me':''}" id="m${i}" style="position:absolute;margin:0;${m[2]?'right:34px':'left:116px'};white-space:nowrap">${m[1]}</div>`).join('')+`<div class="av" id="av" style="position:absolute;left:34px">${scrib()}</div></div>`
+ +`<div style="left:0;top:0;width:1080px;height:240px;background:#000"></div>`+head+`<div style="left:0;top:614px;width:1080px;height:112px;background:#e0102a;text-align:center;font-weight:900;font-size:50px;line-height:112px;letter-spacing:-1px">TOP 9 ALTERNATIVES TO LIFTING WEIGHTS</div>`;
+window.seek=t=>{const e=M.map(m=>{const x=Math.min(Math.max((t-m[0])/D,0),1);return 1-(1-x)**3});
+ let y=BOT,av=0,aw=0;for(let i=M.length-1;i>=0;i--){const el=document.getElementById('m'+i),h=el.offsetHeight,g=i&&M[i][2]?16:8;
+  el.style.top=(y-h+(1-e[i])*(h+30))+'px';el.style.opacity=e[i];
+  if(!M[i][2]&&aw<1){const w=(1-aw)*e[i];av+=w*(y-66);aw+=w}
+  y-=(h+g)*e[i]}
+ document.getElementById('av').style.top=av/aw+'px'};
+</script></body></html>

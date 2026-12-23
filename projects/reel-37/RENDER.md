@@ -5,3 +5,7 @@ Timeline page: https://claude.ai/artifact/Gj6bXdmWhuTRABpnTJQ7vz (rough-v1)
    pad to 66.7187 s = `full_iso.wav`, gain -2.28 dB (to -16 LUFS) + limiter 0.84 = `voice_norm.wav`.
 2. From this folder: `python3 work/plan_cut.py` then `python3 work/make_cut.py` -> `out/reel-37-rough-cut.mp4` (32.3 s).
 3. Timeline: export_timeline.py, make_proxy.py, build_page.py (see the timeline-editor skill).
+
+## Preview v1 (hook style B, captions)
+`node work/hook/chat.cjs` (chat panel frames), then `python3 work/render.py v1` -> `out/reel-37-v1-lowres.mp4`.
+Chat and red strip 0:00 to 0:06.8, no captions there (he reads the screen aloud); captions from "Jaise ki" on (`work/captions.py`).
