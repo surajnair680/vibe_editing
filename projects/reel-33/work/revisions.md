@@ -40,3 +40,6 @@
 - v11 in progress, his idea for the first part: two glasses, small surplus stops at "What muscles need", huge surplus leaks. On screen 45.90 to 51.57
   (5.67 s, was 3.5), finished at about 49.1 and holds 2.4 s. Code photos `assets/glass/` (Codex), `work/glasses.py`, own matte clip `work/matte/g/`
   (`hair_matte.py` with arguments), strip follows his head. Section clip sent. The training part (0:55, still the old glass) waits for his explanation.
+- Two glasses approved ("this is good"). His brief for the training part (0:55): the surplus has two ways to go; train hard = muscle, don't = stored as fat.
+  Four options as stills, two moments each (`work/fork_options.py`, `mg/options/fork.html`, photos `assets/fork/`, Codex): 1 pipe with a valve into two glass bodies,
+  2 two big glass bodies, 3 two doors, 4 pipe into his own photos. Waiting for his pick. For the build: move the funnel a little lower, it touches the title.
