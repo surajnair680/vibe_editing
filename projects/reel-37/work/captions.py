@@ -37,8 +37,8 @@ def words():                                            # every spoken word kept
             if g["src_in"] <= (w["s"] + w["e"]) / 2 < g["src_out"]: out.append((g["edit_in"] + (w["s"] - g["src_in"]) / k, g["edit_in"] + (w["e"] - g["src_in"]) / k))
     return out
 # shot starts (edit clock), look: V = white on video, D = dark on the light graphics. x, y = centre; wide = widest line; two = stack in two lines
-SPOTS = [(0, None), (6.833, "wall"), (10.8, "clip"), (13.566, "wall")]
-SPOT = {"wall": (540, 385, 76, 960, 0), "clip": (540, 1310, 80, 960, 0)}
+SPOTS = [(0, None), (6.833, "wall"), (7.666, "split"), (10.8, "wall"), (15.0, "split"), (17.233, "split"), (19.933, "split"), (21.1, "split"), (22.366, "split"), (23.633, "split"), (25.033, "split"), (26.866, "wall")]
+SPOT = {"wall": (540, 385, 76, 960, 0), "split": (540, 1060, 66, 960, 0)}
 CUT = [s for s, _ in SPOTS[1:]]
 def where(t): return next(k for s, k in reversed(SPOTS) if t >= s - 1e-3)
 def build():
@@ -50,7 +50,7 @@ def build():
         if c: s = [max(x, c) for x in s]
         out.append(dict(s=s, e=W[b - 1][1] + .45, w=[x.strip("*") for x in T], hot=[x.startswith("*") for x in T]))
     for p, q in zip(out, out[1:]): p["e"] = min(p["e"], q["s"][0]) if q["s"][0] - p["e"] > .3 else q["s"][0]
-    for c in out: c["e"] = next((k for k in CUT if c["s"][0] < k < c["e"] and k > 8), c["e"])   # a line never hangs over a picture change
+    for c in out: c["e"] = next((k for k in CUT if c["s"][0] < k < c["e"] and k > 7), c["e"])   # a line never hangs over a picture change
     return out
 CAPS = build()
 FONT = "assets/fonts/Inter-Bold.otf"

@@ -5,8 +5,9 @@ import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 BASE = "out/reel-37-rough-cut.mp4"; HOOK = 205; DY = 420; N = 969
 # confidence clip (raw/confidence.mp4, 29.97 fps, frame for frame): edit frame, first source frame, frames, crop centre x at start / end, zoom, crop top
-CLIP = [(324, 340, 52, 875, 940, 1.0, 0), (376, 476, 31, 915, 865, 1.09, 14)]
+CLIP = []   # he took the confident model out (wrong way round): was [(324, 340, 52, 875, 940, 1.0, 0), (376, 476, 31, 915, 865, 1.09, 14)]
 def load_clip():
+    if not CLIP: return {}
     c = cv2.VideoCapture("raw/confidence.mp4"); need = {a + k: (e + k, k / (n - 1), x0, x1, z, y) for e, a, n, x0, x1, z, y in CLIP for k in range(n)}; out = {}
     for j in range(max(need) + 1):
         ok, f = c.read(); assert ok, j
@@ -14,8 +15,11 @@ def load_clip():
         i, u, x0, x1, z, y = need[j]; h = 1080 / z; w = h * 9 / 16; x = x0 + (x1 - x0) * u - w / 2; s = 1920 / h
         out[i] = cv2.warpAffine(f, np.float32([[s, 0, -x * s], [0, s, -y * s]]), (1080, 1920), flags=cv2.INTER_CUBIC)[..., ::-1]
     return out
+import scenes as SC
 def compose(f, i, C, chat, clip):                              # f rgb any size -> 1080x1920 rgb
     f = cv2.resize(f, (1080, 1920), interpolation=cv2.INTER_CUBIC)
+    s = SC.scene(f, i / 30)
+    if s is not None: f = s
     if i in clip: f = clip[i].copy()
     if i < HOOK:
         g = np.empty_like(f); g[DY:] = f[:1920 - DY]; k = max(x for x in chat if x <= i); g[:726] = chat[k]; f = g
