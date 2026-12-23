@@ -235,8 +235,9 @@ named `<project>-final.mp4`.
   Kokoro-onnx (AI voice) is still installed only when a brief needs it.
 - **Media and git:** this is a cloud session that gets wiped. Never modify original footage. Raw footage and rendered
   video are not committed (see `.gitignore`); GitHub blocks files over 100 MiB. Paid audio (isolated voice, music,
-  SFX as .mp3) is committed so it is never paid for twice. Final videos reach the user through SendUserFile, which
-  accepts at most 30 MiB per file (uploads from the user are also capped at 30 MB). Everything needed to rebuild the
+  SFX as .mp3) is committed so it is never paid for twice. Final videos reach the user through SendUserFile.
+  **Its limit is 300 MB now (he said so on 2026-12-23; a 31 MiB final went through in one piece), so send the full-quality file and
+  split only above that;** read every "30 MiB" below as this new limit. Uploads from the user may still be capped at 30 MB. Everything needed to rebuild the
   edit is committed and pushed. Delivery of a final bigger than 30 MiB:
   1. Encode with a keyframe every second (`-g 30 -keyint_min 30 -sc_threshold 0`). Per-frame paper grain or noise
      makes files huge (reel-02: 45 s at crf 18 = 435 MB, about 17 parts). If the file needs more than about 3 parts,
