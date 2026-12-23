@@ -9,3 +9,6 @@
 - Abstract read (PubMed 33383165): 41 studies, testosterone measured in 1753 men, estradiol in 1000. "regardless of dose and study duration, neither soy protein nor isoflavone exposure affects TT, FT, E2 or E1 levels in men". Result line is right; "this man, throughout the year" is not what it did. Suggested re-record sent, his call. The post caption states the real numbers.
 - Soy chunks in the hook (his ask): 4 placements sent, work/hook/soy.py. My pick 2 (man + soy = woman). WAIT for his choice.
 - He picked soy option 1 (bowl between them) plus an arrow from left man to right one: work/hook/arrow.py, out/stills/hook_final.png. Sent, WAITING for his approval.
+- AI label question on the hook pictures: parked by him ("we'll talk about it later"). Real selfies and a real bowl photo would avoid it.
+- Study 0:08.1 to 0:15.3 and before/after 0:20.4 to 0:24.0 built as stills: work/scenes.py. Sent, waiting for his OK. "41 studies / 1,753 men" on screen is my addition, his call.
+- Next: his soy video for 0:15.3 to 0:20.4.
