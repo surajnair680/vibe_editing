@@ -1044,7 +1044,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   dark wall) while the rest used red: "why yellow in the start?", "use red throughout". On dark footage brighten the same red a step,
   (255, 45, 62) instead of #E0102A, with a soft shadow; no outline needed. `caption()` in `projects/reel-32/work/comp/comp.py`. [r32]
 - **No captions while the big text hook already says the line** (reel-36: "remove the captions because the text hook itself says everything clearly"). Captions start with the first line after the hook. [r36]
-- **Split screens: the caption sits exactly on the divider between the top and bottom halves,** as a black bar with the key words on a red box; move tags like BEFORE / AFTER
+- **Split screens: the caption sits exactly on the divider between the top and bottom halves,** white words with a soft shadow and the key words on a red box, **no black bar** (he had it removed); on light paper put it just under the divider, on the dark side; move tags like BEFORE / AFTER
   to the top corners so the divider stays free. **Never all-white captions on a bulking reel** (he had to ask again), and in a full-screen gym montage keep them near the
   middle, not low: shift the clip's crop up so arms stay clear. Code: `projects/reel-36/work/captions.py`, `work/gym/make.py` (montage cut on the song's hits). [r36]
 - **Red key words on video: white text on a red box, not red letters.** Plain red (even brightened) vanished on a mauve wall, red tee, hair and
