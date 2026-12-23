@@ -1,0 +1,16 @@
+/* Theme "light-tone" (the user's bulking-series look, reel-13, 2026-11-29; picked in the style picker):
+   Kallaway light grey ground + fading manga screentone, near-black text, Kallaway red accent, Permanent Marker for
+   every accent word (title accents, labels, tags), white rounded image frames with a soft shadow.
+   Use: <link rel="stylesheet" href="themes/light-tone.css"> after kallaway.css, and give every scene the classes
+   "k-scene light tone". compose.py: "accent_font": "marker", "caption_accent": "#E0102A". */
+@font-face { font-family: "Marker"; src: url("../fonts/PermanentMarker-Regular.ttf") format("truetype"); }
+.k-scene.light.tone { background: #E2E2E1; color: #111; }
+.k-scene.tone::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(rgba(17,17,17,.11) 3px, transparent 3.2px) 0 0 / 18px 18px;
+  -webkit-mask: linear-gradient(160deg, #000 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.6) 100%);
+  mask: linear-gradient(160deg, #000 0%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.6) 100%); }
+.tone .k-title em, .tone .k-serif, .tone .ktag, .tone .qtag, .tone .k-redbox em, .tone .k-underline.marker, .tone .k-doc .hd {
+  font-family: "Marker", "ISerif", cursive !important; font-style: normal !important; font-weight: 400 !important; }
+.tone .k-title em { font-size: 1.1em !important; letter-spacing: 0.01em !important; }
+.light .k-pill { background: #111; color: #fff; border: 1px solid #111; }
+.tone .media { border: 3px solid #fff; box-shadow: 0 14px 40px rgba(0,0,0,.18); }
