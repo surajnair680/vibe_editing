@@ -46,3 +46,6 @@
 - He picked option 4 ("option 4 Also do captions"). `work/fork.py`: funnel lower, the valve turns at 58.6, Fat side holds 2.4 s. Captions for the whole reel
   (`work/captions.py`), Roman Hinglish as spoken, none while he reads the DM. Sent: 17 s clip (45.0 to 62.3) and all caption stills. Waiting for his go for v11.
 - His note on the clip: the Fat side of the pipe shows the orange T-shirt guy from the opening, not his own bulk photo (`FAT` in `work/fork.py`).
+- "yes, render low res and put it on the timeline" (v11). Then, before it went up: soundtrack = the reel-35 instrumental (Life Is Good), beats timed to the edit, pauses
+  before his big lines and the beat dropping as he says them (`work/mix.py`: 12 blocks, each starts a song bar on its word, music stops 0.6 to 1.7 s before, voice 10 to 12 dB
+  over music). And the bulking series band on top, "this is day 79" (`work/band.py`: memes and photos move down 200 px under it, light graphics shrink to 92.5 %).

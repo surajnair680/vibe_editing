@@ -91,8 +91,8 @@ def kallaway(f, n):                                                   # v8: ligh
         return kw.compose(fork.draw(_seq("work/frames/kw/s4.mp4", n - a)[..., ::-1], (n - a) / 30), f, _seq("work/matte/kw_cut_hair.mp4", kw.idx(n))[..., 0], _kw["head", k])
     return kw.compose(_seq(f"work/frames/kw/s{k}.mp4", n - a)[..., ::-1], f, _seq("work/matte/kw_cut_hair.mp4", kw.idx(n))[..., 0], _kw["head", k])
 def compose(f, t):                                      # v11: everything, then the captions on top (new clock)
-    import captions
-    return captions.draw(picture(f, t), t)
+    import captions, band                                  # v11: series band, DAY 79
+    return band.finish(captions.draw(picture(f, t), t), captions.where(t))
 def picture(f, t):
     t += SHIFT
     n = round(t * 30)

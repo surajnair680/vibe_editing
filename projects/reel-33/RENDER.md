@@ -10,3 +10,6 @@ Raw: `raw/take1.mp4` (VID20261220171119.mp4, 3:10, 720x1280 rotated, 30 fps nomi
 Timeline page: https://claude.ai/artifact/WaSKA8xGGC8U8uXRPoy9tr (tools/timeline, media in work/timeline/media.json)
 
 Two-glass scene (v11): cut new-clock frames 1377 to 1547 of the rough cut, `vibe/matte.py --scale 0.5`, then `python3 work/hair_matte.py work/matte/g/cut.mp4 work/matte/g/alpha.mp4 work/matte/g/hair.mp4 0,165`. One section only: `python3 work/render_range.py A B out.mp4` (55 s for 8.7 s).
+
+Sound (v11): `python3 work/mix.py` writes `work/audio/mix.wav` from `work/audio/cut_voice.wav` and `assets/music/life-is-good-instrumental.mp3`. Drops and stops are the list `D` (new edit clock).
+Whole reel in low res with that mix: `python3 work/render_preview.py v11` (about 4 minutes).

@@ -5,6 +5,14 @@
    "label": "Graphics",
    "items": [
     {
+     "id": "band",
+     "label": "Bulking series, DAY 79",
+     "start": 0,
+     "end": 92.266,
+     "anchor": "edit",
+     "detail": "Band on top for the whole reel, same as Day 80"
+    },
+    {
      "id": "g1",
      "label": "Instagram DM",
      "start": 0,
@@ -187,6 +195,116 @@
      "end": 92.266,
      "anchor": "edit",
      "detail": "Full screen to the end, HDR on him only"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Music",
+   "items": [
+    {
+     "id": "m0",
+     "label": "Opening",
+     "start": 0,
+     "end": 2.96,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m1",
+     "label": "Drop: bada galti",
+     "start": 4.133,
+     "end": 13.43,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m2",
+     "label": "Drop: Doraemon",
+     "start": 14.55,
+     "end": 17.93,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m3",
+     "label": "Drop: 200 to 300 calories",
+     "start": 18.7,
+     "end": 31.38,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m4",
+     "label": "Drop: too much",
+     "start": 32.57,
+     "end": 41.02,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m5",
+     "label": "Drop: aaj toh main",
+     "start": 41.867,
+     "end": 45.67,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m6",
+     "label": "Drop: disciplined",
+     "start": 46.83,
+     "end": 51.48,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m7",
+     "label": "Drop: training hard",
+     "start": 52.63,
+     "end": 61.08,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m8",
+     "label": "Hit: fat",
+     "start": 61.68,
+     "end": 62.53,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m9",
+     "label": "Quiet bar",
+     "start": 62.53,
+     "end": 64.17,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m10",
+     "label": "Drop: measure",
+     "start": 64.22,
+     "end": 74.36,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m11",
+     "label": "Drop: strength up",
+     "start": 75.0,
+     "end": 87.25,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
+    },
+    {
+     "id": "m12",
+     "label": "Last drop: so keep bulking",
+     "start": 88.467,
+     "end": 92.266,
+     "anchor": "edit",
+     "detail": "Life Is Good instrumental (same as Day 80). The gap before each block is a stop: only his voice"
     }
    ]
   }

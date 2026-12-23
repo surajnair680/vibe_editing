@@ -18,5 +18,5 @@ if __name__ == "__main__":
     K = 12; e = [round(N * i / K) for i in range(K + 1)]
     with Pool(4, maxtasksperchild=1) as p: p.starmap(chunk, [(k, e[k], e[k + 1]) for k in range(K)], chunksize=1)
     open("work/frames/l.txt", "w").write("".join(f"file 'p{k}.mp4'\n" for k in range(K)))
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", "work/frames/l.txt", "-i", "work/audio/cut_voice.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", f"out/reel-33-{v}-preview.mp4"], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", "work/frames/l.txt", "-i", "work/audio/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"out/reel-33-{v}-preview.mp4"], check=True)
     print("frames", N)
