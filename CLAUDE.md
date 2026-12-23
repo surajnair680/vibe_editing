@@ -554,6 +554,11 @@ Learned on reel-33 and reel-35 (2026-12-22), said twice:
 Learned on reel-35 (2026-12-22), a myth-busting reel:
 - **Never reveal the bluff before the punchline:** until his reveal line, on-screen text states the false claim as true
   (no "myth", no question marks, no crosses). Read the whole script for setup and payoff before writing any title.
+- **The opening gets a text hook, not only a caption:** offer the position on real frames. Food behind him: caption on top, hook centred
+  right above his head, him smaller and centred. `projects/reel-35/work/hook.py`.
+- **Clean his voice (ElevenLabs isolation) before the first draft with music;** he heard vehicle horns that the noise floor did not show.
+  Check on a spectrogram. **Music is an instrumental, from the song's most interesting part, drops on the big cuts**
+  (`projects/reel-35/work/song_map.py`, `mix.py`).
 
 Learned on reel-32 (2026-12-23), Day 78 fast metabolism myth:
 - **"Can you do X?" gets a plain yes or no about exactly X, first, and is never a go for anything public.** He asked to share
@@ -561,7 +566,8 @@ Learned on reel-32 (2026-12-23), Day 78 fast metabolism myth:
   reel to a story, only the Instagram app can.
 - **Bulking day reels: series band, captions on every part and one red accent are in the first stills.** Ask only the day
   number and the track. They came one by one here and cost five versions.
-- **Voice clearly on top of the music from the first mix:** about 17 dB over a build-up, 14 dB after the drop.
+- **Voice clearly on top of the music from the first mix:** about 17 dB over a build-up, 14 dB after the drop on a busy track; on an
+  instrumental or hard beat 12 and 10 dB (reel-35 asked for louder beats).
   `projects/reel-32/work/mix.py`. Labels on a meme are static, there from its first frame.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
