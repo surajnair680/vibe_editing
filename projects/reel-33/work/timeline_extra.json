@@ -102,11 +102,11 @@
     },
     {
      "id": "k_need",
-     "label": "What muscles need",
-     "start": 48.1,
+     "label": "Two glasses",
+     "start": 45.9,
      "end": 51.566,
      "anchor": "edit",
-     "detail": "Light graphic: glass fills to the line and stops"
+     "detail": "Small surplus stops at what muscles need, huge surplus leaks"
     },
     {
      "id": "b_machine",
@@ -118,11 +118,11 @@
     },
     {
      "id": "k_fat",
-     "label": "The extra turns to fat",
+     "label": "Pipe: muscle or fat",
      "start": 55.4,
      "end": 62.233,
      "anchor": "edit",
-     "detail": "Light graphic: glass overflows into the Fat tub"
+     "detail": "Train hard: the surplus runs into your lean photo. No hard training: the valve turns, it runs into the bulk photo"
     },
     {
      "id": "b_waist",

@@ -23,6 +23,8 @@
   .fat-label { position: absolute; left: 680px; top: 1035px; width: 180px; height: 90px; display: flex;
     align-items: center; justify-content: center; background: #E0102A; color: #fff;
     font: 900 64px/1 "Inter", sans-serif; letter-spacing: -.035em; }
+  .f-lab { position: absolute; top: 1149px; width: 300px; text-align: center; }
+  .f-lab span { display: inline-block; color: #fff; padding: 5px 20px 8px; font: 900 40px/1.1 "Inter", sans-serif; letter-spacing: -.03em; }
   .g-lab { position: absolute; text-align: center; font: 800 56px/1.08 "Inter", sans-serif; letter-spacing: -.035em; color: #111; }
   svg text { font-family: "Inter", sans-serif; }
 </style>
@@ -92,40 +94,22 @@
 
 <!-- 5. 55.87 to 62.70 -->
 <section class="k-scene light tone" data-start="55.865" data-end="62.699">
-  <h1 class="k-title" style="font-size:84px">
-    <span class="line" data-in="55.87" data-anim="rise" data-dur=".5">No hard training?</span>
-    <span class="line" data-in="59.33" data-anim="rise" data-dur=".5">The extra turns to <em class="marker-red">fat</em></span>
+  <div class="g-lab" style="left:660px;width:230px;top:420px;font-size:46px" data-in="55.95" data-anim="fade" data-dur=".35">Surplus</div>
+  <div class="f-lab" style="left:222px" data-in="55.95" data-anim="fade" data-dur=".35"><span style="background:#a9a9a9">Muscle</span></div>
+  <div class="f-lab" style="left:558px" data-in="55.95" data-anim="fade" data-dur=".35"><span style="background:#a9a9a9">Fat</span></div>
+  <!-- the pipe and the two photos are drawn by work/fork.py -->
+</section>
+<section class="k-scene light tone" data-start="55.865" data-end="59.265" style="background:none">
+  <h1 class="k-title">
+    <span class="line" data-in="55.87" data-anim="rise" data-dur=".45">Train hard?</span>
+    <span class="line" data-in="55.97" data-anim="rise" data-dur=".45">It builds <em>muscle</em></span>
   </h1>
-  <svg class="panel-svg" viewBox="0 0 1080 1200" aria-hidden="true">
-    <defs>
-      <clipPath id="glass-clip-5">
-        <path d="M-190 0 L-168 588 Q-166 620 -134 620 H134 Q166 620 168 588 L190 0 Z"/>
-      </clipPath>
-      <clipPath id="tub-clip-5">
-        <path d="M560 950 L580 1138 Q584 1170 620 1170 H920 Q956 1170 960 1138 L980 950 Z"/>
-      </clipPath>
-    </defs>
-    <g transform="translate(270 550)">
-      <path d="M-190 0 L-168 588 Q-166 620 -134 620 H134 Q166 620 168 588 L190 0 Z" fill="#fff" opacity=".38"/>
-      <g clip-path="url(#glass-clip-5)">
-        <path id="liquid-5" fill="#E9A23B" d=""/>
-      </g>
-      <line id="stream-5" x1="0" y1="-110" x2="0" y2="173.6" stroke="#E9A23B" stroke-width="16" stroke-linecap="round" opacity="0"/>
-      <path d="M-190 0 L-168 588 Q-166 620 -134 620 H134 Q166 620 168 588 L190 0 Z" fill="none" stroke="#272727" stroke-width="4"/>
-      <path d="M-154 42 L-139 528" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".72"/>
-      <line x1="-200" y1="173.6" x2="200" y2="173.6" stroke="#E0102A" stroke-width="4" stroke-dasharray="12 10"/>
-    </g>
-    <text x="270" y="1010" fill="#111" font-size="42" font-weight="700" text-anchor="middle">Muscles</text>
-    <path id="spill-5" d="M456 552 C540 556 590 720 612 1160" fill="none" stroke="#E9A23B" stroke-width="15" stroke-linecap="round" pathLength="100"/>
-    <path d="M560 950 L580 1138 Q584 1170 620 1170 H920 Q956 1170 960 1138 L980 950 Z" fill="#fff" opacity=".48"/>
-    <g clip-path="url(#tub-clip-5)">
-      <path id="tub-liquid-5" fill="#F2D27A" d=""/>
-    </g>
-    <path d="M560 950 L580 1138 Q584 1170 620 1170 H920 Q956 1170 960 1138 L980 950 Z" fill="none" stroke="#272727" stroke-width="4"/>
-    <path d="M574 950 Q770 930 966 950" fill="none" stroke="#272727" stroke-width="3"/>
-    <path d="M598 990 L610 1110" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".65"/>
-  </svg>
-  <div class="fat-label" data-in="59.33" data-anim="soft" data-dur=".5">Fat</div>
+</section>
+<section class="k-scene light tone" data-start="59.265" data-end="62.699" style="background:none">
+  <h1 class="k-title">
+    <span class="line" data-in="59.27" data-anim="rise" data-dur=".45">No hard training?</span>
+    <span class="line" data-in="59.37" data-anim="rise" data-dur=".45">It's stored as <em class="marker-red">fat</em></span>
+  </h1>
 </section>
 
 <!-- 6. 82.27 to 88.93 -->
@@ -203,21 +187,6 @@
       const shade = Math.round(250 - 60 * p);
       rect.setAttribute("fill", `rgb(${shade},${shade},${shade})`);
     });
-
-    const p5 = smooth((t - 57.77) / 1.23);
-    const y5 = 173.6 * (1 - p5);
-    liquidPath("liquid-5", y5, 620, 220, t, 5);
-    const stream5 = byId("stream-5");
-    stream5.setAttribute("y2", y5);
-    stream5.setAttribute("opacity", t >= 57.77 && t < 62 ? 1 : 0);
-    const head5 = 100 * clamp((t - 59) / .35), tail5 = 100 * clamp((t - 62.05) / .35);      // spill falls, then runs dry
-    byId("spill-5").setAttribute("stroke-dasharray", `0 ${tail5} ${Math.max(0, head5 - tail5)} 200`);
-    byId("spill-5").setAttribute("opacity", head5 > tail5 ? 1 : 0);
-
-    const tubP = smooth((t - 59.5) / 2.7);
-    const tubY = 1170 - 220 * tubP;
-    const tubWave = Math.sin(t * Math.PI * 2 / 1.8) * 4;
-    byId("tub-liquid-5").setAttribute("d", `M540 ${tubY} Q660 ${tubY - tubWave} 770 ${tubY} T1000 ${tubY} L1000 1190 L540 1190 Z`);
 
     const gapP = smooth((t - 84.6) / .8);
     byId("gap-rect-6").setAttribute("width", 900 * gapP);

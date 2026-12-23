@@ -86,8 +86,14 @@ def kallaway(f, n):                                                   # v8: ligh
     if k == 3:                                                        # v11: two glasses, small surplus / huge surplus
         import glasses
         return kw.compose(glasses.draw(_seq("work/frames/kw/s3.mp4", n - a)[..., ::-1], (n - a) / 30), f, _seq(kw.GLASS[2], n - a)[..., 0], float(_kw["head", 3][n - a]))
+    if k == 4:                                                        # v11: one surplus, two ways to go
+        import fork
+        return kw.compose(fork.draw(_seq("work/frames/kw/s4.mp4", n - a)[..., ::-1], (n - a) / 30), f, _seq("work/matte/kw_cut_hair.mp4", kw.idx(n))[..., 0], _kw["head", k])
     return kw.compose(_seq(f"work/frames/kw/s{k}.mp4", n - a)[..., ::-1], f, _seq("work/matte/kw_cut_hair.mp4", kw.idx(n))[..., 0], _kw["head", k])
-def compose(f, t):
+def compose(f, t):                                      # v11: everything, then the captions on top (new clock)
+    import captions
+    return captions.draw(picture(f, t), t)
+def picture(f, t):
     t += SHIFT
     n = round(t * 30)
     if any(a <= n < b for a, b in ((575, 877), (1016, 1183), (1391, 1561), (1676, 1881), (2468, 2668))): return kallaway(f, n)

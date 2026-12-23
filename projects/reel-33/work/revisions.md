@@ -43,3 +43,5 @@
 - Two glasses approved ("this is good"). His brief for the training part (0:55): the surplus has two ways to go; train hard = muscle, don't = stored as fat.
   Four options as stills, two moments each (`work/fork_options.py`, `mg/options/fork.html`, photos `assets/fork/`, Codex): 1 pipe with a valve into two glass bodies,
   2 two big glass bodies, 3 two doors, 4 pipe into his own photos. Waiting for his pick. For the build: move the funnel a little lower, it touches the title.
+- He picked option 4 ("option 4 Also do captions"). `work/fork.py`: funnel lower, the valve turns at 58.6, Fat side holds 2.4 s. Captions for the whole reel
+  (`work/captions.py`), Roman Hinglish as spoken, none while he reads the DM. Sent: 17 s clip (45.0 to 62.3) and all caption stills. Waiting for his go for v11.
