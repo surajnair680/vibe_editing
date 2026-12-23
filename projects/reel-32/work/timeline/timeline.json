@@ -1,6 +1,6 @@
 {
 "project": "reel-32 fast metabolism myth",
-"version": "v9-draft",
+"version": "v10-draft",
 "fps": 30,
 "size": [
 1080,
@@ -1808,7 +1808,7 @@
 "start": 0.0,
 "end": 22.3,
 "anchor": "edit",
-"detail": "About 13 dB under your voice"
+"detail": "About 17 dB under your voice"
 },
 {
 "id": "mu2",
@@ -1816,7 +1816,7 @@
 "start": 22.3,
 "end": 40.0,
 "anchor": "edit",
-"detail": "Drop lands on the white theme, about 10 dB under your voice; fades out at the end"
+"detail": "Drop lands on the white theme, about 14 dB under your voice; fades out at the end"
 }
 ]
 }

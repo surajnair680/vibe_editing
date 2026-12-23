@@ -44,3 +44,6 @@
 ## v9 (Dec 23): sound
 - His pick: "bouncy_trap.mp3 for sound". work/mix.py: drop on 22.30 (two build-up bars repeated, join at 6.68), 13 dB under the voice before the drop, 10 after, -14 LUFS. Four light effects as proposed (he had not answered on them): 3.03, 6.24, 20.75, 28.13.
 - Picture identical to v8 (same video stream).
+
+## v10 (Dec 23)
+- His note: voice up "such that it is clearly audible". Voice +4 dB (light compression first), music and effects sample-identical to v9: 17 dB under the voice before the drop, 14 after. -10.2 LUFS, true peak -1.3. Picture unchanged.
