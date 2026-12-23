@@ -1041,6 +1041,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **One accent colour for the whole reel, captions included.** Reel-32's opening captions had yellow key words (picked for contrast on a
   dark wall) while the rest used red: "why yellow in the start?", "use red throughout". On dark footage brighten the same red a step,
   (255, 45, 62) instead of #E0102A, with a soft shadow; no outline needed. `caption()` in `projects/reel-32/work/comp/comp.py`. [r32]
+- **Split screens: the caption sits exactly on the divider between the top and bottom halves,** as a black bar with the key words on a red box; move tags like BEFORE / AFTER
+  to the top corners so the divider stays free. **Never all-white captions on a bulking reel** (he had to ask again), and in a full-screen gym montage keep them near the
+  middle, not low: shift the clip's crop up so arms stay clear. Code: `projects/reel-36/work/captions.py`, `work/gym/make.py` (montage cut on the song's hits). [r36]
 - **Red key words on video: white text on a red box, not red letters.** Plain red (even brightened) vanished on a mauve wall, red tee, hair and
   dark gym shots; on light graphics red letters are fine. Captions as a per-shot spot table (seam of a split, chest, clear wall, bench pad),
   one written word per spoken word asserted in code, and one still per caption line to check: `projects/reel-33/work/captions.py`, `cap_sheet.py`. [r33]
