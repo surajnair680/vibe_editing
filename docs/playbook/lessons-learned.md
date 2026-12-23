@@ -977,6 +977,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Study scene** (reel-36): the paper alone and big while the highlighter runs, then it glides up, he comes in below, and "Testosterone / Estrogen NO CHANGE" land as he says them.
   `study_card()` in `projects/reel-36/work/scenes.py`, `content()` in `work/render.py`. [r36]
 
+- **"Top N" joke list as split scenes (reel-37):** a Codex picture of the bad outcome + the real paper with a yellow marker on its title words on top, him below, caption on the
+  divider. Under the bulking band put the divider at 960 (not 1060), or his mouth falls into Instagram's caption zone. `projects/reel-37/work/scenes.py`. Keep people in the pictures invented (Codex), never a stranger's clip as the joke. [r37]
+
 ## 6. Text and captions
 - **Captions must appear exactly as each word is spoken (reel-18 v4).** Hand-set item times and Whisper times
   were both off (Whisper early by 0.2 to 0.8 s, and once 0.8 s late across a pause), and he saw "But I'll know"
@@ -1312,6 +1315,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   meant. Because every block starts on a bar, no crossfades are needed. About 11 drops in 92 s. Transcribe the finished mix to check that
   every word still reads. Code: list `D` in `projects/reel-33/work/mix.py`.
 
+
+- **"Same soundtrack as Day 80, beats and drop and pause at the right time" (reel-37):** same start point and two big drops of the Life Is Good instrumental, music stops 0.6 to 0.9 s before
+  a big line and drops on its cut, 12 / 10 dB under the voice. `projects/reel-37/work/mix.py`. [r37]
+- **A meme's sound can be far off its picture:** the explosion clip's boom came about 6 s after the flash. Find both and put them on the same frame ("no latency"), starting on the frame
+  after his last word has rung out, music off, 1.5 s only ("the entire clip does not have to be used"). `load_boom()` in `projects/reel-37/work/render.py`. [r37]
 
 ## 8. Workflow and process
 - **Settle the finishing layers before v1: series band and day, captions on every part, accent colour, music, SFX [r32].** On reel-32

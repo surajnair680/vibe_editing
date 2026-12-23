@@ -111,6 +111,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 - **Map a whole song and match two drops to two cuts** (every silence before a drop, bass hits per 4 s): `projects/reel-35/work/song_map.py`, mix with the speech range dipped under his voice `work/mix.py`, check `work/mix_check.py` [r35]
 - **Music stops before a big line, beat drops on the word:** list of drops `D` in `projects/reel-33/work/mix.py` (needs a song with a steady bar grid) [r33]
 - **Horns or street noise under his voice:** ElevenLabs `/v1/audio-isolation` on the cut voice, then compare spectrograms and transcripts (lessons section 7) [r35]
+- **Joke list with real papers (picture + marked paper on top, him below), music stops and drops, explosion ending:** `projects/reel-37/work/scenes.py`, `mix.py`, `render.py`; one-command full-size final with skin HDR and series band `work/final.py` [r37]
 - **His own song, drop on the biggest cut** (start offset = drop time minus cut time, music from 0:00, ducked from the voice, voice-up by compressing the voice stem): `projects/reel-29/work/mix.py`
 
 ## Seeing and reviewing the edit
