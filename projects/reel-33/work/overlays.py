@@ -14,6 +14,7 @@ def word(txt, near): return ed(min((w for w in W if txt in w["w"]), key=lambda w
 E = lambda i: S[i]["edit_in"]
 # v6 note: "appear and disappear too quickly" -> about 2.4 s minimum each; hold over the next line rather than cut away
 CJ = word("बड़ा", 7.3); GOD = word("So", 23.24); DORA = word("I", 25.6)
+import os; KWD = os.environ.get("KWD", "work/frames/kw")     # the final reads its graphics from near-lossless files
 BEATS = [("orange", word("gaining", 2.27), CJ), ("cj", CJ, 7.0), ("shake", 9.4, GOD),
          ("greek", GOD, DORA), ("doraemon_fat", DORA, word("gain", 32.26)),
          ("meal", word("more", 60.12), E(12)), ("kali", word("आज", 102.3), E(15))]
@@ -85,11 +86,11 @@ def kallaway(f, n):                                                   # v8: ligh
         _kw["head", k] = float(np.median([kw.head_top(x[..., 0]) for x in A.values()]))
     if k == 3:                                                        # v11: two glasses, small surplus / huge surplus
         import glasses
-        return kw.compose(glasses.draw(_seq("work/frames/kw/s3.mp4", n - a)[..., ::-1], (n - a) / 30), f, _seq(kw.GLASS[2], n - a)[..., 0], float(_kw["head", 3][n - a]))
+        return kw.compose(glasses.draw(_seq(f"{KWD}/s3.mp4", n - a)[..., ::-1], (n - a) / 30), f, _seq(kw.GLASS[2], n - a)[..., 0], float(_kw["head", 3][n - a]))
     if k == 4:                                                        # v11: one surplus, two ways to go
         import fork
-        return kw.compose(fork.draw(_seq("work/frames/kw/s4.mp4", n - a)[..., ::-1], (n - a) / 30), f, _seq("work/matte/kw_cut_hair.mp4", kw.idx(n))[..., 0], _kw["head", k])
-    return kw.compose(_seq(f"work/frames/kw/s{k}.mp4", n - a)[..., ::-1], f, _seq("work/matte/kw_cut_hair.mp4", kw.idx(n))[..., 0], _kw["head", k])
+        return kw.compose(fork.draw(_seq(f"{KWD}/s4.mp4", n - a)[..., ::-1], (n - a) / 30), f, _seq("work/matte/kw_cut_hair.mp4", kw.idx(n))[..., 0], _kw["head", k])
+    return kw.compose(_seq(f"{KWD}/s{k}.mp4", n - a)[..., ::-1], f, _seq("work/matte/kw_cut_hair.mp4", kw.idx(n))[..., 0], _kw["head", k])
 def compose(f, t):                                      # v11: everything, then the captions on top (new clock)
     import captions, band                                  # v11: series band, DAY 79
     return band.finish(captions.draw(picture(f, t), t), captions.where(t))

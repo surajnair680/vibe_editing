@@ -52,3 +52,5 @@
 - v11 on the timeline. "no captions in the start?": captions added over the DM read as well, "Bro, I just end up" beside the mic, the rest on the orange guy shot. Stills sent, waiting for his go.
 - v12 (his words): "The captions, can be in the middle. It's fine if it appears on my face, I don't mind. directly render the low resolution version, and update the timeline.
   You don't have to send me the stills". Opening captions (0:00 to 0:04) dead centre, y 1060. Only that piece was rendered again (`render_preview.py v12 0`). On the timeline.
+- v12 approved: "yes, render the full quality version. wait for the thumbnail. Then draft the caption using previous reel as reference for the template." Full-size final from
+  near-lossless parts (`make_base.py`, `final.sh`, `render_final.py`). His thumbnail saved as `assets/cover.jpg`. Post caption drafted in `caption.txt` (r32 / r35 layout). Not scheduled: he gives the time.
