@@ -4,8 +4,11 @@ import cv2, numpy as np, band
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W,H=1080,1920; B=band.BAND; F='../reel-35/mg/panel/fonts/Inter-Variable.ttf'; RED=(224,16,42); INK=(17,17,17)
 _v=cv2.VideoCapture('out/reel-36-rough-v1.mp4')
-PH=[(8.13,9.40,'There was this study'),(9.40,11.50,'where they made this man consume soy'),(11.50,12.37,'throughout the year.'),(12.37,14.35,'Unka na testosterone kam hua,'),(14.35,15.30,'na estrogen badha'),
-    (20.37,21.0,'In the end,'),(21.0,22.7,'did I turn into a female?'),(22.7,23.97,'I mean, you can be the judge')]
+PH=[(-1,1.82,'If you eat soy chunks as a man,'),(1.82,3.48,'tumhara female hormone badh jaayega'),(3.48,4.667,'aur tum aurat ban jaoge'),(4.667,6.7,'Ye cheez agar tumhare trainer ne tumhe bola,'),(6.7,8.13,'then your trainer is a piece of...'),
+    (8.13,9.40,'There was this study'),(9.40,11.50,'where they made this man consume soy'),(11.50,12.37,'throughout the year.'),(12.37,14.35,'Unka na testosterone kam hua,'),(14.35,15.30,'na estrogen badha'),
+    (15.30,16.97,'Mere transformation ke starting se hi'),(16.97,18.5,'main bahut saara soy chunks kha raha hoon'),(18.5,20.37,'mera protein intake fulfill karne ke liye'),
+    (20.37,21.0,'In the end,'),(21.0,22.7,'did I turn into a female?'),(22.7,23.97,'I mean, you can be the judge'),
+    (23.97,25.78,"Let's just focus on more important things"),(25.78,27.567,'like training hard and being consistent'),(27.567,99,'See you in the next one')]
 def fnt(s,b='Black'):
     x=ImageFont.truetype(F,s); x.set_variation_by_name(b); return x
 def him(t): _v.set(cv2.CAP_PROP_POS_MSEC,t*1000); return Image.fromarray(_v.read()[1][...,::-1]).resize((W,H),Image.LANCZOS)
@@ -51,10 +54,22 @@ def before_after(t):
     for x,n,c in ((270,'BEFORE',(0,0,0)),(810,'AFTER',RED)):
         w=fnt(50).getlength(n)/2+24; d.rectangle((x-w,h-72,x+w,h),fill=c); d.text((x,h-36),n,font=fnt(50),fill='white',anchor='mm')
     cap(im,t,1085); return im
+_h={}
+def hook(t):
+    if not _h:
+        sys.path.insert(0,'work/hook'); import arrow as A; im=A.base(); A.put(im,A.bowl,400,540,640); A.arrow(im,(392,215),(545,20),(712,222)); _h.update(im=im,A=A)
+    im=_h['im'].copy(); im.paste(him(t).crop((0,430,W,1380)),(0,970)); _h['A'].boxes(im,_h['A'].L,845,92); cap(im,t,732,s=60); return im
+_s=cv2.VideoCapture('work/soy/soy.mp4')
+def soy(t):
+    im=Image.new('RGBA',(W,H),(16,16,18,255)); _s.set(cv2.CAP_PROP_POS_FRAMES,min(int(round((t-15.3)*30)),int(_s.get(7))-1)); im.paste(Image.fromarray(_s.read()[1][...,::-1]),(0,0))
+    im.paste(him(t).crop((0,430,W,1150)),(0,1010)); cap(im,t,1085,s=60); return im
+def talk(t):
+    im=Image.new('RGBA',(W,H),(16,16,18,255)); im.paste(him(t).crop((0,200,W,H)),(0,0)); cap(im,t,655,s=60); return im
 def frame(t):
-    im=study(t) if t<15.3 else before_after(t); o=band.BG.copy(); o[B:]=np.array(im.convert('RGB'))[:H-B]; return Image.fromarray(o)
+    im=(hook if t<4.667 else talk if t<8.133 else study if t<15.3 else soy if t<20.367 else before_after if t<23.967 else talk)(t)
+    o=band.BG.copy(); o[B:]=np.array(im.convert('RGB'))[:H-B]; return Image.fromarray(o)
 if __name__=='__main__':
-    ts=(8.6,10.8,12.1,13.8,15.0,20.7,21.9,23.5); S=Image.new('RGB',(4*560+20,2*1040),(30,30,32)); d=ImageDraw.Draw(S)
+    ts=[i*2.5 for i in range(12)]; ts[-1]=27.9; ts=sorted(ts+[16.0]); S=Image.new('RGB',(6*380+20,3*720),(30,30,32)); d=ImageDraw.Draw(S)
     for i,t in enumerate(ts):
-        f=frame(t); f.save(f'out/stills/s_{t}.png'); x,y=20+i%4*560,i//4*1040+66; S.paste(f.resize((540,960),Image.LANCZOS),(x,y)); d.text((x+270,y-32),f'0:{t:04.1f}',font=fnt(42),fill='white',anchor='mm')
-    S.save('out/stills/study_ba.png')
+        f=frame(t); f.save(f'out/stills/s_{t}.png'); x,y=20+i%6*380,i//6*720+60; S.paste(f.resize((360,640),Image.LANCZOS),(x,y)); d.text((x+180,y-28),f'0:{t:04.1f}',font=fnt(36),fill='white',anchor='mm')
+    S.save('out/stills/full_sheet.png')

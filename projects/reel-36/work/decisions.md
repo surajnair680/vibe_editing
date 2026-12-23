@@ -12,3 +12,5 @@
 - AI label question on the hook pictures: parked by him ("we'll talk about it later"). Real selfies and a real bowl photo would avoid it.
 - Study 0:08.1 to 0:15.3 and before/after 0:20.4 to 0:24.0 built as stills: work/scenes.py. Sent, waiting for his OK. "41 studies / 1,753 men" on screen is my addition, his call.
 - Next: his soy video for 0:15.3 to 0:20.4.
+- Soy video: raw/soy.mp4 (his upload, 4096x2160, 15.8 s, not in git). Only the first bowl (0 to 3.5 s) is used, slowed to 0.67 with a tracking crop -> work/soy/soy.mp4. The rest is chickpeas and tofu.
+- Full reel as stills sent (out/stills/full_sheet.png, work/scenes.py). WAIT for his OK, then low-res draft with music on the timeline.
