@@ -1,5 +1,5 @@
 """0:55 to 1:02 (his pick, option 4): one surplus, two ways to go. The shake runs through a real glass pipe into his lean photo
-("Train hard?"), then the valve turns and it runs into his first-bulk photo ("No hard training?"). u = seconds into the scene.
+("Train hard?"), then the valve turns and it runs into the orange T-shirt guy ("No hard training?"). u = seconds into the scene.
 Two photos of the same pipe (assets/fork/pipe_left|right.jpg, pixel aligned) give an empty pipe, a fill per arm and the lever."""
 import cv2, numpy as np
 import fork_options as fo
@@ -40,10 +40,10 @@ def pipe(u):
     c = np.cos(np.pi * e((u - FLIP + .05) / .4)); side = -1 if c > 0 else 1; c = max(abs(c), .04); src, m = LEV[side]
     M = np.float32([[c, 0, HX * (1 - c)], [0, 1, 0]]); f = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(1, 1, 1)); a = cv2.warpAffine(m, M, (W, H))[..., None]
     return r * (1 - a) + f * a
-def pic(n, top):
-    a = cv2.imread(f"assets/img/{n}.jpg"); h = int(a.shape[1] * QH / QW)
+def pic(n, top, x=0, w=1080):
+    a = cv2.imread(n if "/" in n else f"assets/img/{n}.jpg"); a = a[:, x:x + w]; h = int(w * QH / QW)
     return cv2.resize(a[top:top + h], (QW, QH), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32)
-LEAN, FAT = pic("selfie_lean", 60), pic("first_bulk", 0)
+LEAN, FAT = pic("selfie_lean", 60), pic("assets/panels/orange.png", 480, 200, 700)      # his note: the orange T-shirt guy, not his own bulk photo
 def label(o, box, rgb, k):                                # the grey label turns to its colour when the shake lands (white text stays)
     y0, y1, x0, x1 = box; p = o[y0:y1, x0:x1]; g = np.float32([169, 169, 169])
     t = np.clip((p.mean(2, keepdims=True) - 169) / (255 - 169), 0, 1); m = np.zeros(p.shape[:2] + (1,), np.float32)

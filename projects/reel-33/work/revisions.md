@@ -45,3 +45,4 @@
   2 two big glass bodies, 3 two doors, 4 pipe into his own photos. Waiting for his pick. For the build: move the funnel a little lower, it touches the title.
 - He picked option 4 ("option 4 Also do captions"). `work/fork.py`: funnel lower, the valve turns at 58.6, Fat side holds 2.4 s. Captions for the whole reel
   (`work/captions.py`), Roman Hinglish as spoken, none while he reads the DM. Sent: 17 s clip (45.0 to 62.3) and all caption stills. Waiting for his go for v11.
+- His note on the clip: the Fat side of the pipe shows the orange T-shirt guy from the opening, not his own bulk photo (`FAT` in `work/fork.py`).
