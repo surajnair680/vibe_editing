@@ -33,3 +33,6 @@
 - v10 (timeline note at 0.2 s: camera hook "even faster so that the viewer is not kept waiting for too long until I start speaking"): opening move at
   3x over source 0 to 1.2 s (was 1.5x over 0 to 1.0), first word at 0.44 s (was 0.91). Cut 92.27 s, everything after is 14 frames earlier. `overlays.py`,
   `kw.py` and the panel page stay on the v9 clock (`cut_plan_v9.json`, `SHIFT`). Captions must use `cut_plan.json` (new clock).
+- v10 note at 0:50 (open): "The visualization that you have used here and the same one that you use in the next parts, I don't really like it. I want
+  you to suggest ways so that it is easier for the viewer to understand first, and then I will choose". Six mockups sent, A1 to A3 for 0:48 and
+  B1 to B3 for 0:55 (`mg/options/`, `work/stills_options.py`). Waiting for his pick.
