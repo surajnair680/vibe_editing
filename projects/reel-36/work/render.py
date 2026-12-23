@@ -15,7 +15,8 @@ class Seq:
         if i<s.i or i>s.i+90: s.c.release(); s.c.open(P[id(s)]); s.i=-1
         while s.i<i: ok,s.f=s.c.read(); s.i+=1
         return s.f[...,::-1]
-P={}; HIM=Seq('out/reel-36-rough-v1.mp4'); P[id(HIM)]='out/reel-36-rough-v1.mp4'; SOY=Seq('work/soy/soy.mp4'); P[id(SOY)]='work/soy/soy.mp4'; GYM=Seq('work/gym/montage_hdr.mp4'); P[id(GYM)]='work/gym/montage_hdr.mp4'; GC=[719,737,757,777,794,814,839,859]
+BASE='work/final/base.mp4' if os.environ.get('FULL') else 'out/reel-36-rough-v1.mp4'   # FULL=1 for work/final.py
+P={}; HIM=Seq(BASE); P[id(HIM)]=BASE; SOY=Seq('work/soy/soy.mp4'); P[id(SOY)]='work/soy/soy.mp4'; GYM=Seq('work/gym/montage_hdr.mp4'); P[id(GYM)]='work/gym/montage_hdr.mp4'; GC=[719,737,757,777,794,814,839,859]
 def zoom(a,k,cx,cy,w=W,h=H,sx=1.):
     """sub-pixel scale of an image about (cx,cy) in output pixels; sx = base scale source to output"""
     s=sx*k; return cv2.warpAffine(a,np.float32([[s,0,cx*(1-k)],[0,s,cy*(1-k)]]),(w,h),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)

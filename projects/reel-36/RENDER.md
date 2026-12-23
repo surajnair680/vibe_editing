@@ -10,3 +10,6 @@ draft-v2: raw/soy.mp4 (ask for 6805983-uhd_4096_2160_25fps.mp4) -> work/soy/soy.
 `ffmpeg -t 3.5 -i raw/soy.mp4 -vf "crop=2310:2160:'max(0,700-206*t)':0,scale=1080:1010:flags=lanczos,setpts=PTS*1.5,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1" -an -crf 12 work/soy/soy.mp4`,
 `python3 work/hook/stills.py`, `work/hook/build_layers.py`, `work/mix.py`, `work/render.py draft`, `work/make_extra.py`, then the timeline steps.
 Final: rebuild the base from the raw take at full size first, the draft reads the 540p cut.
+
+## Final
+`python3 work/gym/make.py`, `python3 work/hdr_body.py`, `python3 work/make_base.py` (full-size base from raw/take1.mp4), then `sh work/final.sh` -> out/reel-36-final.mp4 (about 2 minutes in all). Low-res: `python3 work/render.py draft`.
