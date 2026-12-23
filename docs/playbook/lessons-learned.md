@@ -1117,6 +1117,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   while talking, 6 dB in pauses (`projects/reel-18/work/mix2.py`), SFX only on cutaway cuts (no repeated whoosh in a
   row) and a swell hit with its peak on the last line; -16.8 LUFS. [r18]
 
+- **Start the voice louder: he asked for +4 dB on two reels (reel-29, reel-32).** On bouncy_trap, voice 13 dB (build-up) and 10 dB
+  (after the drop) over the music was not "clearly audible" enough; v10 went to 17 and 14 dB. Boost only the voice stem (3:1
+  compression, then level-matched), keep the master gain, music and effects as they were. `projects/reel-32/work/mix.py`. [r32]
+- **Build-up too short for the drop to hit the cut: repeat 2 bars early in it** (bouncy_trap: 99 BPM, 4.848 s, waveform match 0.99,
+  60 ms crossfade), so music still starts at 0:00 and the drop lands on the scene change. Same script. [r32]
 - **His own music track: line the drop up with a scene cut (reel-13).** He sent a trap track and said "the beat
   drops at 15 seconds". Skip the intro so the drop lands on the first big change (`MUSIC_SKIP` 1.7 s, drop at edit
   13.0 s, the cut into the three excuses). The build-up plays 8 dB louder than the bed so it carries the hook; after the
