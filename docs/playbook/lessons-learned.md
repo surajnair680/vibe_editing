@@ -985,6 +985,8 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (255, 45, 62) instead of #E0102A, with a soft shadow; no outline needed. `caption()` in `projects/reel-32/work/comp/comp.py`. [r32]
 - **Series band when the usual 200 px push-down would cut his chin:** keep him where he is, lay the band over the top 200 px and fit the
   graphics under it (panel scenes scaled to 92.5 % from y 1230). He approved it. `projects/reel-32/work/band.py`. [r32]
+- **Opening camera move as a hook: he speaks within about 0.45 s.** He asked for faster three times (1.25x, 1.5x, then 3x). Speed up the whole
+  silent lead-in to just before the voice onset, not only the visible move: the idle part after it settles is what feels slow. [r33]
 - **A hook message (DM, comment) stays on through the reaction shot after it,** not just its own line: gone at 4.6 s was "too early", he
   wanted it over CJ too (0:00 to 0:07). Move it off the face in the new shot, and let it leave on the cut, no fade. [r33]
 - **Progress photos: no years, dates or timeline line under them, "keep it open ended".** Three photos side by side, earliest to latest.
