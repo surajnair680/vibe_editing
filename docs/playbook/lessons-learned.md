@@ -995,8 +995,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   graphics under it (panel scenes scaled to 92.5 % from y 1230). He approved it. `projects/reel-32/work/band.py`. [r32]
 - **Opening camera move as a hook: he speaks within about 0.45 s.** He asked for faster three times (1.25x, 1.5x, then 3x). Speed up the whole
   silent lead-in to just before the voice onset, not only the visible move: the idle part after it settles is what feels slow. [r33]
-- **No drawn metaphors for food, muscle or fat.** A glass filling and overflowing into a "Fat" tub was rejected ("easier for the viewer to
-  understand"). Use real food, his real body or real clips, and show 2 to 3 mocked-up options per beat for him to pick from. [r33]
+- **An abstract idea needs a side by side comparison, not one drawing.** One flat glass filling up was unclear, and six plate / body /
+  checklist options were "the most stupid thing". His own fix: two glasses, a small surplus that stops at the line, a huge one that leaks.
+  Built from Codex photos of the same glass (empty, full, overflowing: edits of one image stay aligned), liquid level and spill revealed in
+  code, one threshold line across both: `projects/reel-33/work/glasses.py`. When options miss, stop and let him think. [r33]
 - **A hook message (DM, comment) stays on through the reaction shot after it,** not just its own line: gone at 4.6 s was "too early", he
   wanted it over CJ too (0:00 to 0:07). Move it off the face in the new shot, and let it leave on the cut, no fade. [r33]
 - **Progress photos: no years, dates or timeline line under them, "keep it open ended".** Three photos side by side, earliest to latest.
