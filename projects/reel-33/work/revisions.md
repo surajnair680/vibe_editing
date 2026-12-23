@@ -37,3 +37,6 @@
   you to suggest ways so that it is easier for the viewer to understand first, and then I will choose". Six mockups sent, A1 to A3 for 0:48 and
   B1 to B3 for 0:55 (`mg/options/`, `work/stills_options.py`). Waiting for his pick.
 - All six options (A1 to B3) rejected ("most stupid thing"). He is thinking about his own idea: wait for it, build nothing until then.
+- v11 in progress, his idea for the first part: two glasses, small surplus stops at "What muscles need", huge surplus leaks. On screen 45.90 to 51.57
+  (5.67 s, was 3.5), finished at about 49.1 and holds 2.4 s. Code photos `assets/glass/` (Codex), `work/glasses.py`, own matte clip `work/matte/g/`
+  (`hair_matte.py` with arguments), strip follows his head. Section clip sent. The training part (0:55, still the old glass) waits for his explanation.

@@ -2,8 +2,9 @@
 compose.py: strip x 70-1010, top 1410, scale 0.7, pop-out 60, limit 95). RANGES are edit frames; matte clips hold them back to back."""
 import cv2, numpy as np
 W, H = 1080, 1920
+GLASS = (1391, 1561, "work/matte/g/hair.mp4")      # v11: the two-glass scene starts earlier and has its own matte clip
 RANGES = [(575, 877), (1016, 1183), (1457, 1561), (1676, 1881), (2468, 2668)]          # end exclusive
-SCENES = [(575, 686), (686, 877), (1016, 1183), (1457, 1561), (1676, 1881), (2468, 2668)]
+SCENES = [(575, 686), (686, 877), (1016, 1183), (1391, 1561), (1676, 1881), (2468, 2668)]
 X0, X1, TOP, R = 70, 1010, 1410, 25; SW = X1 - X0; FW = int(SW * .7); SH = int(1920 * FW / 1080); FX = (SW - FW) // 2
 def idx(n):                                            # edit frame -> frame in the matte clips
     k = 0

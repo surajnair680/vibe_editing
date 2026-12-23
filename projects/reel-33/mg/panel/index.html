@@ -23,6 +23,7 @@
   .fat-label { position: absolute; left: 680px; top: 1035px; width: 180px; height: 90px; display: flex;
     align-items: center; justify-content: center; background: #E0102A; color: #fff;
     font: 900 64px/1 "Inter", sans-serif; letter-spacing: -.035em; }
+  .g-lab { position: absolute; text-align: center; font: 800 56px/1.08 "Inter", sans-serif; letter-spacing: -.035em; color: #111; }
   svg text { font-family: "Inter", sans-serif; }
 </style>
 </head>
@@ -74,35 +75,19 @@
   <img class="progress-photo" src="p3.jpg" style="left:710px" data-keys='[[35.87,0,30,1,0],[36.37,0,0,1,1]]' alt="">
 </section>
 
-<!-- 4. 48.57 to 52.03 -->
-<section class="k-scene light tone" data-start="48.565" data-end="52.032">
+<!-- 4. 46.37 to 52.03 -->
+<section class="k-scene light tone" data-start="46.365" data-end="52.032">
   <h1 class="k-title">
-    <span class="line" data-in="48.57" data-anim="rise" data-dur=".5">Eat only what</span>
-    <span class="line" data-in="48.67" data-anim="rise" data-dur=".5">your <em>muscles</em> need</span>
+    <span class="line" data-in="46.37" data-anim="rise" data-dur=".5">Eat only what</span>
+    <span class="line" data-in="46.47" data-anim="rise" data-dur=".5">your <em>muscles</em> need</span>
   </h1>
   <svg class="panel-svg" viewBox="0 0 1080 1200" aria-hidden="true">
-    <defs>
-      <clipPath id="glass-clip-4">
-        <path d="M-190 0 L-168 588 Q-166 620 -134 620 H134 Q166 620 168 588 L190 0 Z"/>
-      </clipPath>
-    </defs>
-    <g transform="translate(390 550)">
-      <path d="M-190 0 L-168 588 Q-166 620 -134 620 H134 Q166 620 168 588 L190 0 Z" fill="#fff" opacity=".38"/>
-      <g clip-path="url(#glass-clip-4)">
-        <path id="liquid-4" fill="#E9A23B" d=""/>
-      </g>
-      <line id="stream-4" x1="0" y1="-110" x2="0" y2="620" stroke="#E9A23B" stroke-width="12" stroke-linecap="round" opacity="0"/>
-      <path d="M-190 0 L-168 588 Q-166 620 -134 620 H134 Q166 620 168 588 L190 0 Z" fill="none" stroke="#272727" stroke-width="4"/>
-      <path d="M-154 42 L-139 528" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".72"/>
-      <path d="M154 42 L140 300" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-      <g data-in="48.75" data-anim="fade" data-dur=".5">
-        <line x1="-200" y1="173.6" x2="200" y2="173.6" stroke="#E0102A" stroke-width="4" stroke-dasharray="12 10"/>
-      </g>
-    </g>
-    <g data-in="48.75" data-anim="fade" data-dur=".5">
-      <text x="630" y="714" fill="#111" font-size="42" font-weight="700" textLength="380" lengthAdjust="spacingAndGlyphs">What muscles need</text>
-    </g>
+    <line x1="115" y1="705" x2="915" y2="705" stroke="#E0102A" stroke-width="6" stroke-dasharray="18 13" data-in="46.6" data-anim="fade" data-dur=".4"/>
   </svg>
+  <div class="g-lab" style="left:423px;width:176px;top:570px;font-size:38px;color:#E0102A" data-in="46.6" data-anim="fade" data-dur=".4">What<br>muscles<br>need</div>
+  <div class="g-lab" style="left:77px;width:400px;top:1146px" data-in="46.6" data-anim="fade" data-dur=".4">Small surplus</div>
+  <div class="g-lab" style="left:550px;width:400px;top:1146px" data-in="46.6" data-anim="fade" data-dur=".4">Huge surplus</div>
+  <!-- the two glasses are drawn by work/glasses.py -->
 </section>
 
 <!-- 5. 55.87 to 62.70 -->
@@ -218,13 +203,6 @@
       const shade = Math.round(250 - 60 * p);
       rect.setAttribute("fill", `rgb(${shade},${shade},${shade})`);
     });
-
-    const p4 = smooth((t - 48.7) / 2.5);
-    const y4 = 620 - (620 - 173.6) * p4;
-    liquidPath("liquid-4", y4, 620, 220, t, 5);
-    const stream4 = byId("stream-4");
-    stream4.setAttribute("y2", y4);
-    stream4.setAttribute("opacity", t >= 48.7 && t < 51.2 ? 1 : 0);
 
     const p5 = smooth((t - 57.77) / 1.23);
     const y5 = 173.6 * (1 - p5);

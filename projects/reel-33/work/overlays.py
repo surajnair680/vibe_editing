@@ -75,14 +75,22 @@ def _seq(path, i):                                                    # frame i 
 def kallaway(f, n):                                                   # v8: light graphic scene k with him in the strip
     import kw
     k, (a, b) = next((k, r) for k, r in enumerate(kw.SCENES) if r[0] <= n < r[1])
+    if k == 3 and ("head", 3) not in _kw:                             # he leans in and out here: follow his head, smoothed, never across the jump cut
+        A = kw.grab(kw.GLASS[2], set(range(b - a))); h = np.float32([kw.head_top(A[i][..., 0]) for i in range(b - a)]); s = h.copy()
+        for x, y in ((0, 165), (165, b - a)):
+            p = np.pad(h[x:y], 24, mode="edge"); g = np.exp(-(np.arange(-24, 25) / 9.0) ** 2 / 2); s[x:y] = np.convolve(p, g / g.sum(), "valid")
+        _kw["head", 3] = s
     if ("head", k) not in _kw:
-        A = kw.grab("work/matte/kw_cut_hair.mp4", {kw.idx(int(m)) for m in np.linspace(a, b - 1, 7)})
+        A = kw.grab(*((kw.GLASS[2], {int(m) - a for m in np.linspace(a, b - 1, 7)}) if k == 3 else ("work/matte/kw_cut_hair.mp4", {kw.idx(int(m)) for m in np.linspace(a, b - 1, 7)})))
         _kw["head", k] = float(np.median([kw.head_top(x[..., 0]) for x in A.values()]))
+    if k == 3:                                                        # v11: two glasses, small surplus / huge surplus
+        import glasses
+        return kw.compose(glasses.draw(_seq("work/frames/kw/s3.mp4", n - a)[..., ::-1], (n - a) / 30), f, _seq(kw.GLASS[2], n - a)[..., 0], float(_kw["head", 3][n - a]))
     return kw.compose(_seq(f"work/frames/kw/s{k}.mp4", n - a)[..., ::-1], f, _seq("work/matte/kw_cut_hair.mp4", kw.idx(n))[..., 0], _kw["head", k])
 def compose(f, t):
     t += SHIFT
     n = round(t * 30)
-    if any(a <= n < b for a, b in ((575, 877), (1016, 1183), (1457, 1561), (1676, 1881), (2468, 2668))): return kallaway(f, n)
+    if any(a <= n < b for a, b in ((575, 877), (1016, 1183), (1391, 1561), (1676, 1881), (2468, 2668))): return kallaway(f, n)
     for n, a, b in FULL:
         if a - 1e-4 <= t < b - 1e-4: return waist(t) if n == "waist" else first_bulk(t - a) if n == "first_bulk" else clip(n, round((t - a) * 30))
     for n, a, b in BEATS:

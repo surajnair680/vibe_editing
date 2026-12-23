@@ -8,3 +8,5 @@ Raw: `raw/take1.mp4` (VID20261220171119.mp4, 3:10, 720x1280 rotated, 30 fps nomi
 6. Light graphics (v8): `sh work/render_panel.sh` (30 s) makes `work/frames/kw/`; him in the strip needs `work/matte/kw_cut_hair.mp4` (`work/hair_matte.py`), geometry in `work/kw.py`
 6b. Low res: `python3 work/render_preview.py v8` (80 s). `work/render.py` is the older v4 full render: switch it to `overlays.compose` for the final
 Timeline page: https://claude.ai/artifact/WaSKA8xGGC8U8uXRPoy9tr (tools/timeline, media in work/timeline/media.json)
+
+Two-glass scene (v11): cut new-clock frames 1377 to 1547 of the rough cut, `vibe/matte.py --scale 0.5`, then `python3 work/hair_matte.py work/matte/g/cut.mp4 work/matte/g/alpha.mp4 work/matte/g/hair.mp4 0,165`. One section only: `python3 work/render_range.py A B out.mp4` (55 s for 8.7 s).

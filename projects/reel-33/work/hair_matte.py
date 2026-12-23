@@ -1,10 +1,13 @@
 """Clean hair matte for the head pop-out on a LIGHT ground: the person matte also caught the wall hooks and an olive rim.
 Keeps dark pixels only, removes thin shapes (hooks, wires) by opening, fills holes, smooths over 3 frames.
 work/matte/kw_cut_alpha.mp4 + work/kw_cut.mp4 -> work/matte/kw_cut_hair.mp4   (use with popout_dark 400)"""
-import cv2, numpy as np, subprocess
+import cv2, numpy as np, subprocess, sys
+# python3 work/hair_matte.py [cut alpha out "0,165"] for another clip (v11: work/matte/g/)
+I, AL, OUT = sys.argv[1:4] if len(sys.argv) > 4 else ("work/matte/kw_cut.mp4", "work/matte/kw_cut_alpha.mp4", "work/matte/kw_cut_hair.mp4")
 OPEN, LUM, OLIVE = 41, 72, 16
 W, H = 1080, 1920
 CUTS = [0, 107, 198, 278, 302, 462, 469, 568, 573, 673, 772, 778, 898, 974]   # jump cuts and range starts, frames in kw_cut
+if len(sys.argv) > 4: CUTS = [int(c) for c in sys.argv[4].split(",")]
 el = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
 def clean(f, a):
     a = cv2.resize(a, (W, H))
@@ -25,7 +28,7 @@ def clean(f, a):
     out[y0:y1] = s * (1 - w) + a[y0:y1] * w; out[:y0] = 0
     return out.astype(np.float32)
 def frames():
-    v, m = cv2.VideoCapture("work/matte/kw_cut.mp4"), cv2.VideoCapture("work/matte/kw_cut_alpha.mp4")
+    v, m = cv2.VideoCapture(I), cv2.VideoCapture(AL)
     while True:
         ok, f = v.read(); ok2, a = m.read()
         if not (ok and ok2): return
@@ -34,7 +37,7 @@ def job(x): cv2.setNumThreads(1); return clean(*x).astype(np.uint8)
 if __name__ == "__main__":
     from multiprocessing import Pool
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "gray", "-s", "540x960", "-r", "30", "-i", "-",
-        "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-pix_fmt", "yuv420p", "work/matte/kw_cut_hair.mp4"], stdin=subprocess.PIPE)
+        "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
     from threading import Semaphore
     sem = Semaphore(24)                                                       # at most 24 full frames in memory (map() loaded them all: out of memory)
     def feed():
