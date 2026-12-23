@@ -579,6 +579,14 @@ Learned on reel-33 (2026-12-23), Day 79 gaining fat on a bulk:
 - **A silent camera move at the start is his hook:** never trim it, speed it up so he speaks within about 0.45 s.
 - **AI label:** check the finished file for tags before warning him; never edit a file to hide AI.
 
+Learned on reel-36 (2026-12-23), Day 81 soy chunks myth:
+- **Captions right in the first low-res** (four of seven versions went on them): none under a big text hook, never on his face, arms or physique, on the divider in a
+  split, on the wall above his hair in a full talking shot, just below the middle in gym shots, one short line at a time, key words on a red box, no black bar.
+  `projects/reel-36/work/captions.py`.
+- **HDR on his muscles only is the default for physique shots:** skin full, face 40 %, room untouched. `projects/reel-36/work/hdr_body.py`.
+- **"See notes" = the timeline page's notes.** Fix every scene of that kind, read them again before finishing, mark them done.
+- **Scheduling: say the weekday, date and India time back, show the post caption and the cover, then schedule on his yes.** Never use a stranger's photo as the joke.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.

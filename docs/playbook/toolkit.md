@@ -65,6 +65,8 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 - **Series band, chosen per shot** (push down, cover, or shrink the graphics): `finish()` in `projects/reel-33/work/band.py` [r33]
 - **Captions with a spot per shot, red box key words, Roman Hinglish:** `projects/reel-33/work/captions.py` [r33]
 - **Instagram DM on screen** (code-built bubbles, sender hidden by a red pen scribble, his reply pops in; no "AI info" label): `projects/reel-32/work/dm/` [r32]
+- **Claim hook "this turns you into that"**: before / after person, the food between them, a self-drawing arrow, claim on the seam: `projects/reel-36/work/hook/` [r36]
+- **Study card that glides up, then result rows land on his words** ("NO CHANGE"): `projects/reel-36/work/scenes.py`, `work/render.py` [r36]
 - **Fast gym montage under the last lines** (7 shots cut on the song's hits, one line per shot) **and captions on the split divider with red key words**: `projects/reel-36/work/gym/make.py`, `work/captions.py` [r36]
 - **Chat hook: Instagram chat fills the top third, messages land as he reads them, red "Top N" strip under it**: `projects/reel-37/work/hook/chat.html` + `work/render.py` [r37]
 - **Reddit post with zoom and highlighter lines on his words**, above his talking head: `projects/reel-32/work/comp/comp.py` [r32]
