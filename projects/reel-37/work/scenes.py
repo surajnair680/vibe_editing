@@ -1,9 +1,9 @@
-"""reel-37 study scenes: Codex picture + the real paper on top (0 to 1060), him below, caption on the divider.
+"""reel-37 study scenes: Codex picture + the real paper on top (0 to 960; 1060 before the band), him below, caption on the divider.
 The marker sweeps over the words of the paper's own title. Boxes were read off the header sheet (disp px), tile = its place there."""
 import numpy as np, cv2
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFilter
-SEAM = 1060; HIM = 425; K = 1.06                                       # him: his frame from y 425 down (hair starts about 490)
+SEAM = 960; HIM = 455; K = 1.06                                       # him: his frame from y 425 down (hair starts about 490)
 # name: edit in, out, study file, sheet column, row, crop y0, y1, marker: line top, line bottom, first word, last word
 S = {
  "die":       (7.6667, 10.8,    "01-die-earlier-momma-2022",           0, 0,   36, 242, [(107, 134, 3, 7), (138, 165, 0, 0)]),

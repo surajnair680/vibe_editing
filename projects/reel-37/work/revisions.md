@@ -8,3 +8,4 @@
 - Confidence line (0:10.8 to 0:15.0): he sent a meme clip of a real stranger; not used (a real person's body as the joke). Replaced with an invented skinny man in two Codex pictures: shrinking in the gym, then slumped next to a dead plant (`work/img/conf.sh`).
 - v3 low res: stills approved ("yes"), Day 80 instrumental with 4 stops and drops (`work/mix.py`), no SFX.
 - v4 low res: explosion meme at the very end, 1.5 s ("keep it short"), first flash on frame 962 (0:32.067) right after "one." rings out, its own boom moved from 6.9 s onto that frame ("no latency"), music stops there. `load_boom()` in `work/render.py`, `BOOM` in `work/mix.py`.
+- FINAL (from v4, 2026-12-23): bulking band DAY 82 (`work/band.py`), HDR on skin only (as Day 81), divider raised from 1060 to 960 so his whole face shows under the band. `python3 work/make_base.py; python3 work/final.py`. Cover `assets/cover.jpg` (his), post caption `caption.txt`. Slot he asked for: Sun 27 Dec 2026 12:00 IST.
