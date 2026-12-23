@@ -1736,3 +1736,8 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   `projects/reel-35/work/hook.py`, `meal()` in `work/comp.py`.
 - **Centring a cut-out exposes edges the screen side used to hide:** check where the camera cut off his arm and any
   laptop he holds. `meal_matte()` strips the laptop rim and fades the wrist (reel-35).
+- **Music under his voice is instrumental, and from the song's most interesting part, not its intro** (reel-35: he swapped the
+  vocal version for the instrumental and asked for "the later part where the beat gets more interesting"). Map the whole song first
+  (`projects/reel-35/work/song_map.py`: levels, bass hits, every silence before a drop), then look for two drops whose spacing
+  matches two cuts. A song's own silence under a joke works as the pause before the drop. A few ms of mismatch can be hidden
+  inside a quiet break (`work/mix.py`).
