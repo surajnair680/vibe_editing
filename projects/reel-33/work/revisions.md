@@ -50,3 +50,5 @@
   before his big lines and the beat dropping as he says them (`work/mix.py`: 12 blocks, each starts a song bar on its word, music stops 0.6 to 1.7 s before, voice 10 to 12 dB
   over music). And the bulking series band on top, "this is day 79" (`work/band.py`: memes and photos move down 200 px under it, light graphics shrink to 92.5 %).
 - v11 on the timeline. "no captions in the start?": captions added over the DM read as well, "Bro, I just end up" beside the mic, the rest on the orange guy shot. Stills sent, waiting for his go.
+- v12 (his words): "The captions, can be in the middle. It's fine if it appears on my face, I don't mind. directly render the low resolution version, and update the timeline.
+  You don't have to send me the stills". Opening captions (0:00 to 0:04) dead centre, y 1060. Only that piece was rendered again (`render_preview.py v12 0`). On the timeline.

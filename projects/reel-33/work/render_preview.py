@@ -16,7 +16,7 @@ if __name__ == "__main__":
     v = sys.argv[1]; os.makedirs("work/frames", exist_ok=True)
     N = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", SRC], capture_output=True, text=True).stdout.strip(",\n"))
     K = 12; e = [round(N * i / K) for i in range(K + 1)]
-    with Pool(4, maxtasksperchild=1) as p: p.starmap(chunk, [(k, e[k], e[k + 1]) for k in range(K)], chunksize=1)
+    with Pool(4, maxtasksperchild=1) as p: p.starmap(chunk, [(k, e[k], e[k + 1]) for k in range(K) if len(sys.argv) < 3 or str(k) in sys.argv[2].split(",")], chunksize=1)   # v12 0,3 = only those pieces, the rest is reused
     open("work/frames/l.txt", "w").write("".join(f"file 'p{k}.mp4'\n" for k in range(K)))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-i", "work/frames/l.txt", "-i", "work/audio/mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"out/reel-33-{v}-preview.mp4"], check=True)
     print("frames", N)
