@@ -528,7 +528,7 @@ Learned on reel-28 (2026-12-16), Day 73 belt squat with a Berserk poster behind 
   Small one-off jobs (captions, an IG render) skip the reel-name claim until the repo is needed.
 
 Learned on reel-29 (2026-12-17), Day 74 soya reply to a Reddit post:
-- **Captions in the centre of the screen,** big (66 to 80 px); move them only off his physique (his face is fine, reel-33) and content
+- **Captions in the centre of the screen,** big (66 to 80 px); move them only off his face (reel-36 corrected reel-33), his physique and content
   meant to be screenshotted (recipes: on the card's bottom border). Low captions cost three rounds.
 - **Reaction memes and GIFs go on raw:** no cut-out, circle or rounded corners, plain cut in and out, watermark
   cropped (`projects/reel-29/reactions.py`). One still per option before building a meme idea.
@@ -571,8 +571,8 @@ Learned on reel-32 (2026-12-23), Day 78 fast metabolism myth:
   `projects/reel-32/work/mix.py`. Labels on a meme are static, there from its first frame.
 
 Learned on reel-33 (2026-12-23), Day 79 gaining fat on a bulk:
-- **Captions run from his first word** (also when a DM on screen shows the same words) **and sit in the middle; over his face is fine,**
-  never over his physique. For a small caption change: render low res and update the timeline directly, no stills.
+- **Captions run from his first word** (also when a DM on screen shows the same words) **and sit in the middle,**
+  never over his physique or his face (he said the face was fine on reel-33, then had it fixed on reel-36: put them on the wall just above his hair). For a small caption change: render low res and update the timeline directly, no stills.
 - **Music stops 0.6 to 1.7 s before his big lines and the beat drops as he says them** (list `D` in `projects/reel-33/work/mix.py`). Offer it on every talking reel.
 - **Abstract idea on screen: get the logic from him in words first,** then show options of exactly that logic with real photos and objects
   (two glasses, pipe with a valve: `work/glasses.py`, `work/fork.py`). Six drawings of my own ideas were "the most stupid thing".

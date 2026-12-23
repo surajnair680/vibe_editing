@@ -1079,6 +1079,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 
 - **Captions start on his first word, even when a DM on screen shows the same words, and sit in the middle of the screen; over his face is fine**
   (reel-33, 2026-12-23: "It's fine if it appears on my face, I don't mind"). Keep them between the eyes and the mouth. His physique still stays clear.
+  **Newer note, this one wins (reel-36, 2026-12-23): "captions appear on my face some places fix it".** Default: never on his face. On a full talking shot frame
+  him about 100 px lower and put the caption on the wall just above his hair; in a split put it in the strip above his head, just under the seam. Code: `cap()` calls in `projects/reel-36/work/render.py`. [r36]
+- **Parallel render workers must be started with `spawn`, not fork,** when the script opens videos with OpenCV at import: forked workers share the open files and
+  hang with no output (reel-36 lost 7 minutes; with spawn the 28 s draft took 33 s). [r36]
 - **For a small caption change he wants the low-res on the timeline directly, no stills** (reel-33). Re-render only the piece that changed
   (`python3 projects/reel-33/work/render_preview.py v12 0` = piece 0 only, the other 11 are reused), then compare with the version before. [r33]
 - **The series band goes on after the shots are framed:** shots with a head at the very top move down 200 px under it, light graphics
