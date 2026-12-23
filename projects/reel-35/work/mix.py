@@ -1,9 +1,10 @@
 """reel-35 sound: voice + his instrumental (Life Is Good, second half) + 5 soft effects -> work/audio/mix.wav (48 kHz, 45.133 s).
 Song 2:55 to 3:41. Its own 3 s silence (184.0 to 187.16) sits under the trainer joke; drop 1 (187.161) lands on edit 12.167, the
 cut after "a piece of"; drop 2 (210.822) on 35.900, "Total daily protein intake" (72 ms added inside the quiet break before it).
-python3 work/mix.py      (mix_v6.py = the vocal version he replaced)"""
+Voice: assets/voice/voice_iso.mp3 (ElevenLabs clean-up of work/cut/voice.wav, horns removed; never pay for it again).
+python3 work/mix.py      (mix_v7.py = quieter beats, raw voice; mix_v6.py = the vocal version he replaced)"""
 import numpy as np, soundfile as sf, scipy.signal as ss, subprocess
-SR=48000; N=1354*1600; START,DROP,EDIT=175.09,187.161,12.1667; DROP2,EDIT2=210.822,35.9; UNDER=(16.0,14.0); GAP_UP=3.0; SFX_UNDER=6
+SR=48000; N=1354*1600; START,DROP,EDIT=175.09,187.161,12.1667; DROP2,EDIT2=210.822,35.9; UNDER=(12.0,10.0); GAP_UP=3.0; SFX_UNDER=6     # his note on v7: beats a bit louder (+4 dB), voice still on top
 SIL=(184.6,186.9)             # inside the song's silence: the join between the two pieces
 CUES=[("swish.wav",4.93,.07,-3),("thud.wav",15.42,.12,0),("thud.wav",16.32,.12,0),("thud.wav",17.12,.12,2),("swish.wav",33.72,.07,-3)]
 def load(p):
@@ -11,7 +12,7 @@ def load(p):
     return np.frombuffer(r,np.float32).reshape(-1,2).astype(np.float64)
 rms=lambda x:20*np.log10(np.sqrt(np.mean(x**2))+1e-12)
 def fit(x): return np.pad(x[:N],((0,max(0,N-len(x))),(0,0)))
-subprocess.run(["ffmpeg","-v","error","-y","-i","work/cut/voice.wav","-af","highpass=f=70,acompressor=threshold=0.08:ratio=3:attack=4:release=90:knee=4:makeup=1","-ac","2","-c:a","pcm_f32le","work/audio/_vc.wav"],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i","assets/voice/voice_iso.mp3","-af","atrim=start=0.002,asetpts=PTS-STARTPTS,highpass=f=70,acompressor=threshold=0.08:ratio=3:attack=4:release=90:knee=4:makeup=1","-ac","2","-c:a","pcm_f32le","work/audio/_vc.wav"],check=True)
 v=fit(load("work/audio/_vc.wav")); s=load("assets/music/life-is-good-instrumental.mp3"); S=lambda t:round(t*SR); m=np.zeros((N,2))
 p1=s[S(START):S(SIL[0])]; m[:len(p1)]=p1                                   # opening, its first hit on frame 0
 i2=S(EDIT-(DROP-SIL[1])); J=S(209.6); X=S(.15); ex=S(EDIT2-EDIT)-S(DROP2-DROP)    # extra samples hidden in the break
@@ -21,6 +22,8 @@ ve=np.sqrt(np.convolve(v.mean(1)**2,np.ones(2400)/2400,"same")); act=20*np.log10
 hold=np.convolve(act.astype(float),np.ones(12000),"same")>0; D=round(EDIT*SR); g=np.zeros(N); T=np.arange(N)/SR
 mu=np.sqrt(np.convolve(m.mean(1)**2,np.ones(9600)/9600,'same')); on=act&(20*np.log10(mu+1e-9)>-24)      # levels measured where the beat plays
 for sl,u in ((slice(0,D),UNDER[0]),(slice(D,N),UNDER[1])): g[sl]=vr-u-rms(m[sl][on[sl]])
+talk=ss.sosfiltfilt(ss.butter(2,5/(SR/2),output="sos"),hold.astype(float)).clip(0,1)[:,None]      # while he talks, dip the music's speech range only
+band=ss.sosfiltfilt(ss.butter(1,[900,4500],"band",fs=SR,output="sos"),m,axis=0); CARVE=.45; m=m-band*CARVE*talk
 g=g+ss.sosfiltfilt(ss.butter(2,4/(SR/2),output="sos"),np.where(hold,0.,GAP_UP))
 f=np.ones(N); f[:240]=np.linspace(0,1,240); n=round(.6*SR); f[-n:]=np.linspace(1,0,n)**1.5
 m=m*(10**(g/20)*f)[:,None]
