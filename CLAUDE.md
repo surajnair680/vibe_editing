@@ -540,6 +540,20 @@ Learned on reel-29 (2026-12-17), Day 74 soya reply to a Reddit post:
 Learned on reel-31 (2026-12-19), a forearm flex + wrist curl reel:
 - **Rep footage is one continuous take of 2 or 3 clean reps, cut bottom to bottom,** never several short rep pieces
   ("just abrupt cuts"). Skip setup and the drop at the end; show a walk-in to camera before a flex, keep flexes short.
+- **Bulking series band: straight edge, no rounded corners** (`projects/reel-31/work/band.py`), and ask the day number
+  at the start; never guess it from dates (guessed 75, it was 76). Short gym reels: static text, no animation.
+- **Gym reel hook text: upper centre, one black box per line, inside the Instagram safe zone,** biceps and forearms
+  clear (`projects/reel-31/work/text.py`). **HyperProfile posts never show in Instagram's own scheduled list;** say so
+  when confirming a schedule and check the post went live after its time.
+
+Learned on reel-33 and reel-35 (2026-12-22), said twice:
+- **Assets and motion graphics must stay long enough to be seen:** at least about 2.4 s, longer with text, counted after the
+  entrance has finished. Start each one with the line it belongs to, let it run on into the next line, and use fewer,
+  longer visuals. Put the hold in seconds in the beat sheet.
+
+Learned on reel-35 (2026-12-22), a myth-busting reel:
+- **Never reveal the bluff before the punchline:** until his reveal line, on-screen text states the false claim as true
+  (no "myth", no question marks, no crosses). Read the whole script for setup and payoff before writing any title.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short

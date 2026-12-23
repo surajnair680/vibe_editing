@@ -1,0 +1,74 @@
+{
+ "tracks": [
+  {
+   "id": "gfx",
+   "label": "Graphics",
+   "items": [
+    {
+     "id": "g1",
+     "label": "Instagram DM",
+     "start": 0.0,
+     "end": 4.6,
+     "anchor": "edit",
+     "detail": "Incoming DM bubble above his head: Bro, I just end up gaining fat when I am bulking. On screen from frame 0, stays until the GTA guy comes in."
+    },
+    {
+     "id": "a_orange",
+     "label": "Orange T-shirt guy",
+     "start": 1.933,
+     "end": 4.6,
+     "anchor": "edit",
+     "detail": "Full screen, DM on top"
+    },
+    {
+     "id": "a_cj",
+     "label": "GTA hands on head",
+     "start": 4.6,
+     "end": 7.5,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
+    },
+    {
+     "id": "a_shake",
+     "label": "Shake guy",
+     "start": 9.167,
+     "end": 12.067,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
+    },
+    {
+     "id": "a_greek",
+     "label": "Greek god",
+     "start": 12.067,
+     "end": 14.433,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
+    },
+    {
+     "id": "a_doraemon_fat",
+     "label": "Doraemon, fat statue",
+     "start": 14.433,
+     "end": 16.933,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
+    },
+    {
+     "id": "a_meal",
+     "label": "Guy at the table",
+     "start": 29.233,
+     "end": 33.667,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
+    },
+    {
+     "id": "a_kali",
+     "label": "Mukbang clip",
+     "start": 42.333,
+     "end": 46.367,
+     "anchor": "edit",
+     "detail": "Split: on top, him below"
+    }
+   ]
+  }
+ ]
+}
