@@ -1,6 +1,6 @@
 {
 "project": "reel-35",
-"version": "draft-v6",
+"version": "draft-v7",
 "fps": 30,
 "size": [
 1080,
@@ -2033,15 +2033,29 @@
 "items": [
 {
 "id": "m1",
-"label": "Life Is Good, build-up",
+"label": "Instrumental, late part",
 "start": 0,
-"end": 11.66,
+"end": 8.95,
 "anchor": "edit"
 },
 {
 "id": "m2",
-"label": "Life Is Good, beat drop",
+"label": "Drop 1",
 "start": 12.1667,
+"end": 32.7,
+"anchor": "edit"
+},
+{
+"id": "m3",
+"label": "Quiet break",
+"start": 32.7,
+"end": 35.9,
+"anchor": "edit"
+},
+{
+"id": "m4",
+"label": "Drop 2",
+"start": 35.9,
 "end": 45.1333,
 "anchor": "edit"
 }
