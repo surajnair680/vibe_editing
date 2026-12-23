@@ -1,4 +1,4 @@
-"""reel-36 renderer. python3 work/render.py draft -> out/reel-36-draft-v6.mp4 (540x960, 4 processes); python3 work/render.py still 0.5 8.3 ..."""
+"""reel-36 renderer. python3 work/render.py draft -> out/reel-36-draft-v7.mp4 (540x960, 4 processes); python3 work/render.py still 0.5 8.3 ..."""
 import sys,os,subprocess; sys.path.insert(0,'work')
 import cv2, numpy as np, band
 from functools import lru_cache
@@ -63,12 +63,12 @@ def content(f):
         else:
             for i,(n,t0) in enumerate((('Testosterone',12.98),('Estrogen',14.54))):
                 if t>=t0: e=out3((t-t0)/.35); r=cv2.warpAffine(row(n),np.float32([[1,0,90*(1-e)],[0,1,0]]),(W,110)); over(o,r,0,535+i*112,e)
-            y=int(round(850+870*(1-out3((t-12.3667)/.4)))); h=him(f,395,H-850); o[y:]=h[:H-y]; cap(o,t,y,'seam',58)
-    elif f<611: o[:1010]=SOY.at(f-459); o[1010:]=him(f,385,910); cap(o,t,1010,'seam',62)
+            y=int(round(850+870*(1-out3((t-12.3667)/.4)))); h=him(f,440,H-850); o[y:]=h[:H-y]; cap(o,t,y+46,s=60)
+    elif f<611: o[:1010]=SOY.at(f-459); o[1010:]=him(f,385,910); cap(o,t,1010,s=64)
     else:          # before / after
         k=1+.04*(f-611)/108
         for n,x,cx,s in (('before',0,430,860),('after',540,590,855)): o[:1010,x:x+540]=zoom(photo(n,cx,s),k,270,420,540,1010,540/s)
-        over(o,labels()); o[1010:]=him(f,385,910); cap(o,t,1010,'seam',62)
+        over(o,labels()); o[1010:]=him(f,385,910); cap(o,t,1010,s=64)
     return o
 def frame(f): r=band.BG.copy(); r[B:]=content(f)[:H-B]; return r
 def part(i,a,b):
@@ -82,5 +82,5 @@ if __name__=='__main__':
         S.save('out/stills/render_check.png'); sys.exit()
     c=[round(N*i/4) for i in range(5)]; ps=[Process(target=part,args=(i,c[i],c[i+1])) for i in range(4)]; [p.start() for p in ps]; [p.join() for p in ps]; assert all(p.exitcode==0 for p in ps)
     open('work/_l.txt','w').write(''.join(f"file '_p{i}.mp4'\n" for i in range(4)))
-    subprocess.run('ffmpeg -v error -y -f concat -safe 0 -i work/_l.txt -i work/audio/mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -crf 23 -g 15 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart out/reel-36-draft-v6.mp4'.split(),check=True)
+    subprocess.run('ffmpeg -v error -y -f concat -safe 0 -i work/_l.txt -i work/audio/mix.wav -map 0:v -map 1:a -c:v libx264 -preset medium -crf 23 -g 15 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart out/reel-36-draft-v7.mp4'.split(),check=True)
     [os.remove(f'work/_p{i}.mp4') for i in range(4)]; os.remove('work/_l.txt')
