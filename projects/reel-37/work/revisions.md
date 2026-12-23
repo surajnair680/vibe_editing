@@ -5,3 +5,4 @@
 - v2 low res: his confidence clip (raw/confidence.mp4, Jason Lewis at Gucci FW 1995) over "You can have low confidence because you look like", 0:10.8 to 0:13.57: walk (source frames 340 to 391) then smirk (476 to 506), muted. Cut back to him on "withering away".
 - v3 stills (not rendered yet): he took the confident model out (he needs the opposite, a LOW confidence asset, and will send it for 0:10.8 to 0:15.0). The 8 other points get a split: Codex picture of
   an overweight, unfit person suffering that problem + the real paper with a yellow marker on top, him below, caption on the divider. Weak grip (Leong) and feel low (Gordon) not used. `work/scenes.py`, `work/img/gen.sh`.
+- Confidence line (0:10.8 to 0:15.0): he sent a meme clip of a real stranger; not used (a real person's body as the joke). Replaced with an invented skinny man in two Codex pictures: shrinking in the gym, then slumped next to a dead plant (`work/img/conf.sh`).

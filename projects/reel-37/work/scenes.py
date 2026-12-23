@@ -7,6 +7,8 @@ SEAM = 1060; HIM = 425; K = 1.06                                       # him: hi
 # name: edit in, out, study file, sheet column, row, crop y0, y1, marker: line top, line bottom, first word, last word
 S = {
  "die":       (7.6667, 10.8,    "01-die-earlier-momma-2022",           0, 0,   36, 242, [(107, 134, 3, 7), (138, 165, 0, 0)]),
+ "conf1":     (10.8,   13.5667, None),                                # invented man, no paper: no study is about confidence
+ "conf2":     (13.5667, 15.0,  None),
  "sugar":     (15.0,   17.2333, "03-high-blood-sugar-su-2023",         1, 0,   36, 212, [(107, 134, 3, 8), (138, 165, 0, 0)]),
  "pressure":  (17.2333, 19.9333, "04-high-blood-pressure-edwards-2023", 0, 1,  566, 834, [(645, 676, 3, 5)]),
  "skinnyfat": (19.9333, 21.1,   "05-skinny-fat-romero-corral-2010",    1, 1,  582, 778, [(648, 674, 0, 2)]),
@@ -45,6 +47,7 @@ def scene(f, t):                                                       # f = his
     a, b = S[n][:2]; u = (t - a) / (b - a); im, dx, dy = pic(n); z = (1 + .04 * u) / 1.05
     x = (im.shape[1] * z - 1080) / 2 + dx; y = np.clip(dy, 0, im.shape[0] * z - SEAM)
     top = cv2.warpAffine(im, np.float32([[z, 0, -x], [0, z, -y]]), (1080, SEAM), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    c = card(n, np.clip((t - a - .1) / .55, 0, 1)); h = c.shape[0]
-    top = (top * (1 - shade(h))).astype(np.uint8); top[SEAM - 74 - h:SEAM - 74, 50:50 + W] = c
+    if S[n][2]:
+     c = card(n, np.clip((t - a - .1) / .55, 0, 1)); h = c.shape[0]
+     top = (top * (1 - shade(h))).astype(np.uint8); top[SEAM - 74 - h:SEAM - 74, 50:50 + W] = c
     out = np.empty((1920, 1080, 3), np.uint8); out[:SEAM] = top; out[SEAM:] = f[HIM:HIM + 1920 - SEAM]; return out
