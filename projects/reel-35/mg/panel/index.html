@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>reel-35 panel</title>
+<link rel="stylesheet" href="kallaway.css"><link rel="stylesheet" href="themes/light-tone.css">
+<style>
+.lab{position:absolute;text-align:center;font:800 54px/1 "Inter";letter-spacing:-.035em}
+.mk{position:absolute;text-align:center;font:400 62px/1 "Marker"}
+.blk{position:absolute;width:132px;height:300px;top:0;background:#E0102A}
+.bar{position:absolute;width:210px;background:#E0102A;transform-origin:bottom}
+img{position:absolute;display:block}
+</style><script src="kallaway.js"></script></head><body>
+<!-- 1. the 30 gram claim, played straight (never call it a myth before the joke), 4.93 to 9.27 -->
+<section class="k-scene light tone" data-start="4.9333" data-end="9.2667">
+ <div class="k-title" style="top:262px;font-size:104px" data-in="4.72" data-anim="rise">The 30 gram <em>rule</em></div>
+ <div class="lab" style="left:0;width:1080px;top:470px;font-size:58px" data-in="4.78" data-anim="soft">60 g of protein in one meal</div>
+ <div class="layer" id="blocks" style="top:600px" data-in="4.84" data-anim="soft"></div>
+ <div class="lab" style="left:80px;width:440px;top:940px;font-size:72px" data-in="6.0" data-anim="soft">30 g<br><span style="font-size:52px">absorbed</span></div>
+ <div class="lab" style="left:560px;width:440px;top:940px;font-size:72px;color:#6d6d6b" data-in="6.35" data-anim="soft">30 g<br><span style="font-size:52px">wasted</span></div>
+</section>
+<!-- 2. the study and its three doses, 12.4 to 21.17 -->
+<section class="k-scene light tone" data-start="12.4" data-end="21.1667">
+ <div class="layer" data-keys="[[12.4,0,250,1,1],[14.5,0,250,1,1],[15.25,0,0,1,1]]">
+  <div class="layer" data-in="12.2" data-anim="soft" data-dur="0.45">
+   <img src="study.png" style="left:30px;top:236px;width:1020px;box-shadow:0 14px 40px rgba(0,0,0,.18)">
+   <div id="hl" style="position:absolute;left:556px;top:352px;width:248px;height:52px;background:rgba(224,16,42,.30);mix-blend-mode:multiply;transform-origin:left" data-in="13.0" data-anim="wipe" data-dur="0.7"></div>
+  </div></div>
+ <div class="lab" style="left:0;width:1080px;top:728px;font-size:50px" data-in="14.95" data-anim="soft">Milk protein after training</div>
+ <div class="bar" style="left:115px;top:1112px;height:8px" data-in="15.3" data-anim="soft"></div>
+ <div class="bar" style="left:435px;top:1045px;height:75px" data-in="16.2" data-anim="soft"></div>
+ <div class="bar" style="left:755px;top:820px;height:300px" data-in="17.0" data-anim="soft"></div>
+ <div class="lab" style="left:115px;width:210px;top:1140px;font-size:66px" data-in="15.3" data-anim="soft">0 g</div>
+ <div class="lab" style="left:435px;width:210px;top:1140px;font-size:66px" data-in="16.2" data-anim="soft">25 g</div>
+ <div class="lab" style="left:755px;width:210px;top:1140px;font-size:66px" data-in="17.0" data-anim="soft">100 g</div>
+</section>
+<!-- 3. before and after, 33.67 to 37.3 -->
+<section class="k-scene light tone" data-start="33.6" data-end="37.3">
+ <div class="layer" data-in="33.55" data-anim="soft" data-dur="0.4"><div class="mk" style="left:17px;width:450px;top:232px">Before</div><img src="before.jpg" style="left:17px;top:312px;height:870px"></div>
+ <div class="layer" data-in="33.95" data-anim="soft" data-dur="0.5"><div class="mk" style="left:483px;width:579px;top:232px;color:#E0102A">After</div><img src="after.jpg" style="left:483px;top:312px;height:870px"></div>
+</section>
+<script>
+document.getElementById('blocks').innerHTML=[0,1,2,3,4,5].map(i=>`<div class="blk" style="left:${80+i*158}px;background:#c4c4c1"></div><div class="blk" style="left:${80+i*158}px" ${i>2?`data-keys="[[0,0,0,1,1],[6.2,0,0,1,1],[6.8,0,0,1,0]]"`:''}></div>`).join('');
+</script></body></html>
