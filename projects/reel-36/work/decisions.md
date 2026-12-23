@@ -4,3 +4,5 @@
 - 0:15.3 to 0:20.4 "bahut saara soy chunks": his soy video, he is sending it. WAIT for it before building.
 - 0:20.4 to 0:24.0 "did I turn into a female? you can be the judge": his before/after (assets/photos, from reel-35).
 - Open: study name or link, bulking day reel and number, song.
+- Day 81, bulking series band (work/band.py). "same as in day 80" read as: same band look and same song (Life Is Good instrumental, assets/music). Confirm the song with him.
+- Study: PubMed 33383165, Reed et al., Reprod Toxicol 2021, a meta-analysis of clinical studies (many studies, not one man for a year). His line says "this man ... throughout the year": flag once, his call.
