@@ -1,6 +1,6 @@
 {
 "project": "reel-35",
-"version": "draft-v5",
+"version": "draft-v6",
 "fps": 30,
 "size": [
 1080,
@@ -1982,6 +1982,67 @@
 "label": "in the next one.",
 "start": 44.473,
 "end": 45.1334,
+"anchor": "edit"
+}
+]
+},
+{
+"id": "sfx",
+"label": "SFX",
+"items": [
+{
+"id": "s1",
+"label": "swish",
+"start": 4.86,
+"end": 5.21,
+"anchor": "edit"
+},
+{
+"id": "s2",
+"label": "soft tap",
+"start": 15.38,
+"end": 15.73,
+"anchor": "edit"
+},
+{
+"id": "s3",
+"label": "soft tap",
+"start": 16.28,
+"end": 16.630000000000003,
+"anchor": "edit"
+},
+{
+"id": "s4",
+"label": "soft tap",
+"start": 17.08,
+"end": 17.43,
+"anchor": "edit"
+},
+{
+"id": "s5",
+"label": "swish",
+"start": 33.65,
+"end": 34.0,
+"anchor": "edit"
+}
+]
+},
+{
+"id": "music",
+"label": "Music",
+"items": [
+{
+"id": "m1",
+"label": "Life Is Good, build-up",
+"start": 0,
+"end": 11.66,
+"anchor": "edit"
+},
+{
+"id": "m2",
+"label": "Life Is Good, beat drop",
+"start": 12.1667,
+"end": 45.1333,
 "anchor": "edit"
 }
 ]

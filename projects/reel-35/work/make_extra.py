@@ -5,4 +5,6 @@ G=[(0,4.9333,'Chicken clip, you on top'),(4.9333,9.2667,'30 gram rule graphic'),
 P=json.load(open('work/phrases.json'))
 json.dump({"tracks":[{"id":"gfx","label":"Visuals","items":[dict(id=f'g{i+1}',label=l,start=a,end=b,anchor='edit',detail=f'on screen {b-a:.1f} s') for i,(a,b,l) in enumerate(G)]},
 {"id":"hook","label":"Text hook","items":[dict(id="h1",label="You're wasting your PROTEIN",start=0,end=4.9333,anchor="edit")]},
-{"id":"cap","label":"Captions","items":[dict(id=f'p{i+1}',label=p['t'],start=p['s'],end=p['off'],anchor='edit') for i,p in enumerate(P)]}]},open('work/timeline_extra.json','w'),indent=0,ensure_ascii=False)
+{"id":"cap","label":"Captions","items":[dict(id=f'p{i+1}',label=p['t'],start=p['s'],end=p['off'],anchor='edit') for i,p in enumerate(P)]},
+{"id":"sfx","label":"SFX","items":[dict(id=f"s{i+1}",label=l,start=t,end=t+.35,anchor="edit") for i,(l,t) in enumerate((("swish",4.86),("soft tap",15.38),("soft tap",16.28),("soft tap",17.08),("swish",33.65)))]},
+{"id":"music","label":"Music","items":[dict(id="m1",label="Life Is Good, build-up",start=0,end=11.66,anchor="edit"),dict(id="m2",label="Life Is Good, beat drop",start=12.1667,end=45.1333,anchor="edit")]}]},open('work/timeline_extra.json','w'),indent=0,ensure_ascii=False)
