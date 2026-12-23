@@ -1,0 +1,254 @@
+{
+ "tracks": [
+  {
+   "id": "gfx",
+   "label": "Visuals",
+   "items": [
+    {
+     "id": "g1",
+     "label": "Hook: before / after, soy bowl, arrow",
+     "start": 0,
+     "end": 4.6667,
+     "anchor": "edit",
+     "detail": "4.7 s"
+    },
+    {
+     "id": "g2",
+     "label": "Only you (joke)",
+     "start": 4.6667,
+     "end": 8.1333,
+     "anchor": "edit",
+     "detail": "3.5 s"
+    },
+    {
+     "id": "g3",
+     "label": "Study, full screen",
+     "start": 8.1333,
+     "end": 12.3667,
+     "anchor": "edit",
+     "detail": "4.2 s"
+    },
+    {
+     "id": "g4",
+     "label": "Study + no change, you below",
+     "start": 12.3667,
+     "end": 15.3,
+     "anchor": "edit",
+     "detail": "2.9 s"
+    },
+    {
+     "id": "g5",
+     "label": "Your soy video, you below",
+     "start": 15.3,
+     "end": 20.3667,
+     "anchor": "edit",
+     "detail": "5.1 s"
+    },
+    {
+     "id": "g6",
+     "label": "Before / after photos",
+     "start": 20.3667,
+     "end": 23.9667,
+     "anchor": "edit",
+     "detail": "3.6 s"
+    },
+    {
+     "id": "g7",
+     "label": "Only you",
+     "start": 23.9667,
+     "end": 28.6333,
+     "anchor": "edit",
+     "detail": "4.7 s"
+    }
+   ]
+  },
+  {
+   "id": "cap",
+   "label": "Captions",
+   "items": [
+    {
+     "id": "k1",
+     "label": "If you eat soy chunks as a man,",
+     "start": 0,
+     "end": 1.82,
+     "anchor": "edit",
+     "detail": "1.8 s"
+    },
+    {
+     "id": "k2",
+     "label": "tumhara female hormone badh jaayega",
+     "start": 1.82,
+     "end": 3.48,
+     "anchor": "edit",
+     "detail": "1.7 s"
+    },
+    {
+     "id": "k3",
+     "label": "aur tum aurat ban jaoge",
+     "start": 3.48,
+     "end": 4.667,
+     "anchor": "edit",
+     "detail": "1.2 s"
+    },
+    {
+     "id": "k4",
+     "label": "Ye cheez agar tumhare trainer ne tumhe bola,",
+     "start": 4.667,
+     "end": 6.7,
+     "anchor": "edit",
+     "detail": "2.0 s"
+    },
+    {
+     "id": "k5",
+     "label": "then your trainer is a piece of...",
+     "start": 6.7,
+     "end": 8.13,
+     "anchor": "edit",
+     "detail": "1.4 s"
+    },
+    {
+     "id": "k6",
+     "label": "There was this study",
+     "start": 8.13,
+     "end": 9.4,
+     "anchor": "edit",
+     "detail": "1.3 s"
+    },
+    {
+     "id": "k7",
+     "label": "where they made this man consume soy",
+     "start": 9.4,
+     "end": 11.5,
+     "anchor": "edit",
+     "detail": "2.1 s"
+    },
+    {
+     "id": "k8",
+     "label": "throughout the year.",
+     "start": 11.5,
+     "end": 12.37,
+     "anchor": "edit",
+     "detail": "0.9 s"
+    },
+    {
+     "id": "k9",
+     "label": "Unka na testosterone kam hua,",
+     "start": 12.37,
+     "end": 14.35,
+     "anchor": "edit",
+     "detail": "2.0 s"
+    },
+    {
+     "id": "k10",
+     "label": "na estrogen badha",
+     "start": 14.35,
+     "end": 15.3,
+     "anchor": "edit",
+     "detail": "1.0 s"
+    },
+    {
+     "id": "k11",
+     "label": "Mere transformation ke starting se hi",
+     "start": 15.3,
+     "end": 16.97,
+     "anchor": "edit",
+     "detail": "1.7 s"
+    },
+    {
+     "id": "k12",
+     "label": "main bahut saara soy chunks kha raha hoon",
+     "start": 16.97,
+     "end": 18.5,
+     "anchor": "edit",
+     "detail": "1.5 s"
+    },
+    {
+     "id": "k13",
+     "label": "mera protein intake fulfill karne ke liye",
+     "start": 18.5,
+     "end": 20.37,
+     "anchor": "edit",
+     "detail": "1.9 s"
+    },
+    {
+     "id": "k14",
+     "label": "In the end,",
+     "start": 20.37,
+     "end": 21.0,
+     "anchor": "edit",
+     "detail": "0.6 s"
+    },
+    {
+     "id": "k15",
+     "label": "did I turn into a female?",
+     "start": 21.0,
+     "end": 22.7,
+     "anchor": "edit",
+     "detail": "1.7 s"
+    },
+    {
+     "id": "k16",
+     "label": "I mean, you can be the judge",
+     "start": 22.7,
+     "end": 23.97,
+     "anchor": "edit",
+     "detail": "1.3 s"
+    },
+    {
+     "id": "k17",
+     "label": "Let's just focus on more important things",
+     "start": 23.97,
+     "end": 25.78,
+     "anchor": "edit",
+     "detail": "1.8 s"
+    },
+    {
+     "id": "k18",
+     "label": "like training hard and being consistent",
+     "start": 25.78,
+     "end": 27.567,
+     "anchor": "edit",
+     "detail": "1.8 s"
+    },
+    {
+     "id": "k19",
+     "label": "See you in the next one",
+     "start": 27.567,
+     "end": 28.6333,
+     "anchor": "edit",
+     "detail": "1.1 s"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Music",
+   "items": [
+    {
+     "id": "m1",
+     "label": "Life Is Good instrumental, opening",
+     "start": 0,
+     "end": 5.96,
+     "anchor": "edit",
+     "detail": "6.0 s"
+    },
+    {
+     "id": "m2",
+     "label": "Drop 1 on the study",
+     "start": 8.1333,
+     "end": 19.95,
+     "anchor": "edit",
+     "detail": "11.8 s"
+    },
+    {
+     "id": "m3",
+     "label": "Drop 2 on before / after",
+     "start": 20.3667,
+     "end": 28.6333,
+     "anchor": "edit",
+     "detail": "8.3 s"
+    }
+   ]
+  }
+ ]
+}

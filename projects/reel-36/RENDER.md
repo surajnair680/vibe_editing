@@ -6,3 +6,7 @@ Raw: 1:54 phone take, 720x1280, 30 fps (`raw/take1.mp4`, not in git: ask for VID
 3. Timeline: export_timeline (`--voice work/audio/voice_norm.wav`), make_proxy, build_page, then `python3 work/wrap_page.py`.
    Page: https://claude.ai/artifact/F47Q8ARUBQA6SznbDoG7wc (slug 71cf1daa-1e30-4f7d-8d93-16f1c3bc7bef)
 Versions: rough-v1 = 28.63 s, cut and trim only.
+draft-v2: raw/soy.mp4 (ask for 6805983-uhd_4096_2160_25fps.mp4) -> work/soy/soy.mp4 with
+`ffmpeg -t 3.5 -i raw/soy.mp4 -vf "crop=2310:2160:'max(0,700-206*t)':0,scale=1080:1010:flags=lanczos,setpts=PTS*1.5,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1" -an -crf 12 work/soy/soy.mp4`,
+`python3 work/hook/stills.py`, `work/hook/build_layers.py`, `work/mix.py`, `work/render.py draft`, `work/make_extra.py`, then the timeline steps.
+Final: rebuild the base from the raw take at full size first, the draft reads the 540p cut.

@@ -14,3 +14,6 @@
 - Next: his soy video for 0:15.3 to 0:20.4.
 - Soy video: raw/soy.mp4 (his upload, 4096x2160, 15.8 s, not in git). Only the first bowl (0 to 3.5 s) is used, slowed to 0.67 with a tracking crop -> work/soy/soy.mp4. The rest is chickpeas and tofu.
 - Full reel as stills sent (out/stills/full_sheet.png, work/scenes.py). WAIT for his OK, then low-res draft with music on the timeline.
+- 2026-12-23: stills approved, his study line stays, so "41 studies / 1,753 men" is off the screen and goes in the post caption. Soy clip stays.
+- draft-v2: work/mix.py (Life Is Good instrumental, 12 / 10 dB under the voice, no SFX since he has not answered), work/render.py draft (33 s). On the timeline page.
+- Open: his notes on draft-v2, hook pictures (AI or real), sound effects yes/no.
