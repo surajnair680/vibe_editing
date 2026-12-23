@@ -1059,6 +1059,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   `projects/reel-35/work/hook.py`, `meal()` in `work/comp.py`.
   Four positions shown as stills got one clear dictated answer. Reel-35 opened with the caption only and the hook cost its own round. [r35]
 
+- **Captions start on his first word, even when a DM on screen shows the same words, and sit in the middle of the screen; over his face is fine**
+  (reel-33, 2026-12-23: "It's fine if it appears on my face, I don't mind"). Keep them between the eyes and the mouth. His physique still stays clear.
+- **For a small caption change he wants the low-res on the timeline directly, no stills** (reel-33). Re-render only the piece that changed.
+
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
   cross-correlation against audio decoded from the start. [r02]
