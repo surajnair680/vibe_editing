@@ -1242,6 +1242,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   **Which level to start at:** the 17 / 14 dB of reel-32 was right for that track, but here 16 / 14 dB came back as "I want the beats to be a
   bit louder". On an instrumental or a hard beat start at 12 / 10 dB (reel-29 also ended near 11); keep 17 / 14 for a busy or melodic track. [r35]
 
+- **Music that stops before his big lines and drops as he says them** (his ask on reel-33, 2026-12-23, first version, his verdict pending): find the
+  song's bar length, start a bar exactly on the big word, and stop the music on a 16th note 0.6 to 1.7 s earlier with a short room tail so it sounds
+  meant. Because every block starts on a bar, no crossfades are needed. About 11 drops in 92 s. Transcribe the finished mix to check that
+  every word still reads. Code: list `D` in `projects/reel-33/work/mix.py`.
+- **The series band goes on after the shots are framed:** shots with a head at the very top move down 200 px under it, light graphics
+  shrink to 92.5 %, normal shots only get covered. `finish()` in `projects/reel-33/work/band.py`. Ask for the band and the day number at the brief: on
+  reel-33 they came at version 11 and every caption still had to be checked again.
+
 ## 8. Workflow and process
 - **Settle the finishing layers before v1: series band and day, captions on every part, accent colour, music, SFX [r32].** On reel-32
   each came as its own round (v6 "put the day 78 band", v7 "put captions", v8 "use red throughout", v9 music, v10 voice): five
