@@ -2,7 +2,7 @@
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 CUTS=[719,737,757,777,794,814,839,859]
-SHOTS=[("press",74.9,75.95,215,165,500),("dbpress",38.65,39.95,0,85,640),("curl",36.0,37.1,612,0,452),("row",76.45,77.4,262,225,455),("PHOTO",0,0,94,229,984),("press",80.95,82.45,250,130,466),("curl",32.5,33.55,672,0,410)]
+SHOTS=[("press",74.9,75.95,215,222,500),("dbpress",38.65,39.95,0,85,640),("curl",36.0,37.1,612,0,452),("row",76.45,77.4,262,250,455),("PHOTO",0,0,94,229,984),("press",80.95,82.45,250,215,466),("curl",32.5,33.55,672,28,410)]
 def go(i):
     n,a,b,x,y,w=SHOTS[i]; k=CUTS[i+1]-CUTS[i]; h=int(w*1720/1080)//2*2; o=f"work/gym/s{i}.mp4"
     src=["-loop","1","-framerate","30","-i","assets/photos/gym.jpg"] if n=="PHOTO" else ["-ss",str(a),"-t",str(b-a+.3),"-i",f"raw/{n}.mp4"]
