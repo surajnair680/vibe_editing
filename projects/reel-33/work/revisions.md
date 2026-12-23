@@ -29,3 +29,4 @@
   strip made at a quarter size, render in 12 even chunks: 128 s down to 79 s. Next: his notes, then captions, music, SFX, full res.
 - v9 note: "I want the initial text message to stay on the screen a bit longer... even when CJ arrives". DM held 0:00 to 0:07 (was 4.6), on the vest
   over CJ so his face is clear, leaves on the cut with no fade. Opening clip and still sent (`out/reel-33-v9-opening.mp4`), timeline still v8.
+- v9 approved from the opening clip and put on the timeline (only frames 116 to 209 differ from v8). Next: captions stills.
