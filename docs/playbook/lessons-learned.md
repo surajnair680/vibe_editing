@@ -3,7 +3,7 @@
 Read this whole file before starting any new video, and again before the stills step. Every entry came from a real
 edit and cost a revision, a re-render or a question once. Newest videos at the bottom of each section. Tags say where
 each lesson came from: [r01] reel-01, [r02] reel-02, [r03] reel-03, [vlog] the mini vlog style study (2026-10-30),
-[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r33] reel-33 (Bulking day 79, "I just end up gaining fat when I am bulking", Hinglish talking head, 2026-12-20 to 12-23), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip), [reel-29] reel-29 (Day 74 soya reply to a Reddit post: post card with circle head pop, recipe cards with Codex dish photos, raw reaction memes, Hinglish captions, trap track, series band, 2026-12-17), [r31] reel-31 (Day 76 forearm flex + wrist curl reel: walk-in flex, one take of clean reps, HDR clarity, static quote text, his trap song with the drop on the cut, straight-edge series band, scheduled with HyperProfile, 2026-12-19), [r32] reel-32 (Day 78 "fast metabolism is a myth": code-built Instagram DM, Reddit post with highlights, Kallaway light theme, bouncy trap, scheduled with HyperProfile, 2026-12-20 to 12-23), [r35] reel-35 (Day 80 "30 g of protein per meal" myth: chicken behind him with a text hook, study card with doses, before / after photos, "Life Is Good" instrumental with two drops, scheduled with HyperProfile, 2026-12-21 to 12-23), [r36] reel-36 (Day 81 "soy chunks make you female" myth: before / after hook with a soy bowl and arrow, study card, gym montage ending, muscle-only HDR, 7 low-res versions driven by timeline notes, scheduled with HyperProfile, 2026-12-21 to 12-23).
+[codex] the Codex CLI setup session (2026-11-01), [r04] reel-04 (cinematic work-session edit, 2026-11-01), [r05] reel-05 (Automance logo intro, 2026-11-04), [openverse] the Openverse sound library setup (2026-11-06), [r06] reel-06 (YouTube Shorts music swap of a finished reel, 2026-11-06), [r07] reel-07 (meme template caption swap, 2026-11-11), [lemo] the Lemo-Opuscar setup (2026-11-13), [r08] reel-08 (Comeback Day 1, a test intro as a Lemo Urban Sketch animation, 2026-11-13), [r09] reel-09 (bicep curl "Current vs Correct" form explainer, 2026-11-14), [voxel] the voxel reels setup (2026-11-14), [reanimate] the reanimate skill setup (2026-11-15), [r33] reel-33 (Bulking day 79, "I just end up gaining fat when I am bulking", Hinglish talking head, 2026-12-20 to 12-23), [r10] reel-10 (home pull-up and ring dip reel, 2026-11-16), [r11] reel-11 (sarcastic reply to an "inspiring" English-speaking clip, 2026-11-18), [r12] reel-12 ("Ghar ka khaana" sarcastic reply reel, 2026-11-19), [r13] reel-13 (Bulking series ep 0, "bulk until I look like an anime villain", Kallaway look, 2026-11-23 to 12-01), [r14] reel-14 ("Successful people are not normal" reaction reel, 2026-11-23), [parallax] the Vox photo parallax lesson (2026-11-24), [toolkit] the toolkit menu (2026-11-24), [r18] reel-18 ("But I'll know" Hormozi podcast clip reel, first local Mac session, 2026-11-27), [style] the style-to-skill parent skill (2026-11-29), [r20] reel-20 (Simon Sinek "Start with why" TEDx clip in the cordia style, first full cordia edit, local Mac, 2026-11-29), [reel-23] reel-23 (trial-reel remake of his viral Hyrox grandma reaction reel, 2026-12-02), [r25] reel-25 (bulking series day 62, hook 1 + body, split push graphics, top series band, GRAILED soundtrack, 2026-12-04 to 12-10), [r28] reel-28 (Day 73 belt squat gym clip: Berserk poster behind him and the machine, cut to an anime guitar remix, 2026-12-16; the same session also captioned a Day 63 clip), [reel-29] reel-29 (Day 74 soya reply to a Reddit post: post card with circle head pop, recipe cards with Codex dish photos, raw reaction memes, Hinglish captions, trap track, series band, 2026-12-17), [r31] reel-31 (Day 76 forearm flex + wrist curl reel: walk-in flex, one take of clean reps, HDR clarity, static quote text, his trap song with the drop on the cut, straight-edge series band, scheduled with HyperProfile, 2026-12-19), [r32] reel-32 (Day 78 "fast metabolism is a myth": code-built Instagram DM, Reddit post with highlights, Kallaway light theme, bouncy trap, scheduled with HyperProfile, 2026-12-20 to 12-23), [r35] reel-35 (Day 80 "30 g of protein per meal" myth: chicken behind him with a text hook, study card with doses, before / after photos, "Life Is Good" instrumental with two drops, scheduled with HyperProfile, 2026-12-21 to 12-23), [r37] reel-37 (Day 82 "Top 9 alternatives to lifting weights" joke list: chat hook, real papers, Codex pictures, explosion ending, 2026-12-21 to 12-24), [r36] reel-36 (Day 81 "soy chunks make you female" myth: before / after hook with a soy bowl and arrow, study card, gym montage ending, muscle-only HDR, 7 low-res versions driven by timeline notes, scheduled with HyperProfile, 2026-12-21 to 12-23).
 
 How this file grows: see "Learning loop" in CLAUDE.md. Add to it during every video, not only at the end.
 Other docs and when to read them: `docs/README.md`.
@@ -559,6 +559,10 @@ Other docs and when to read them: `docs/README.md`.
 - **He leaves some questions unanswered** (sound effects, AI hook pictures: asked five times on reel-36). Put a default with the question once ("no effects unless you say so"), then
   carry on with it and name it at the end, instead of repeating the same list under every version. [r36]
 
+- **He answers one thing at a time, so don't resend the question list (reel-37).** I sent the same open questions (cut, hook, day number, song, effects) in about seven messages; he answered only what
+  he cared about at that moment. What worked: say the defaults once ("I'll do this unless you tell me otherwise"), carry on, and show the next thing to look at. [r37]
+- **He owns his mistakes and changes course fast (reel-37):** "I made a blatant mistake. I was supposed to use an asset that shows low confidence." Drop the old version, no defending it. [r37]
+
 ## 2. Remaking a reference edit shot for shot [r03]
 - **Measure the reference frame by frame.** `select='gt(scene,0.12)'` gives a first cut list; busy parts need sheets of
   every frame (`-ss a -t b`, `drawtext=%{pts}`), because shots can be 1 to 2 frames long (reel-03's reference: about
@@ -698,6 +702,11 @@ Other docs and when to read them: `docs/README.md`.
 - **Finding the best moments in long gym clips fast** (reel-36: 4 clips, 348 s): one contact sheet per clip at 1 frame a second with the time burned in, then 5 frames a second around each picked rep.
   Start each piece at the bottom of the rep and end at the top or the squeeze. Look at bystanders in the crop. His clips are 720p, so a tight crop looks soft in full HD: tell him. [r36]
 - **Read a photo's real size before typing crop numbers** (reel-36): the shown preview was 894 px wide, the file 1080, and the crop cut off his face. [r36]
+
+- **An asset that shows the opposite of the line: say so before building (reel-37).** He sent a very confident model for the "low confidence" line. I built v2 with it without a word and it was thrown away.
+  One sentence first: "He looks confident and the line says low confidence. Do you want the contrast, or someone who looks unsure?" [r37]
+- **Screenshots of studies: match each one to a spoken line before using it (reel-37).** Of 10 abstracts one point was never said (weak grip) and one paper was about something else (depression, not
+  confidence). Send him the table line / time / paper / what it really found, and never highlight words that claim more than the paper does. [r37]
 
 ## 4. Cut-outs (mattes)
 - **No single model does it all.** Compare on the actual image before committing: [r03]
@@ -976,6 +985,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   0.75 s, the claim on the seam, him talking below. Approved from 4 placements shown as stills. `projects/reel-36/work/hook/` (`stills.py`, `soy.py`, `arrow.py`, `build_layers.py`). [r36]
 - **Study scene** (reel-36): the paper alone and big while the highlighter runs, then it glides up, he comes in below, and "Testosterone / Estrogen NO CHANGE" land as he says them.
   `study_card()` in `projects/reel-36/work/scenes.py`, `content()` in `work/render.py`. [r36]
+
+- **"Top N" joke list as split scenes (reel-37):** a Codex picture of the bad outcome + the real paper with a yellow marker on its title words on top, him below, caption on the
+  divider. Under the bulking band put the divider at 960 (not 1060), or his mouth falls into Instagram's caption zone. `projects/reel-37/work/scenes.py`. Keep people in the pictures invented (Codex), never a stranger's clip as the joke. [r37]
+
+- **Marker on a paper's title: snap to whole words (reel-37).** Boxes typed by hand started in the middle of words. Give the line's top and bottom plus first and last word number; `mark()` finds the
+  words from the gaps in the ink. The marker runs .1 to .65 s after the cut, so scenes of only 1.2 to 1.4 s still read. `projects/reel-37/work/scenes.py`. [r37]
+- **Codex pictures behind a paper card:** keep the point of the picture in the top 60 % of the frame (the skinny fat belly was hidden and had to be made again). If Codex says it could not save, the
+  file is in `~/.codex/generated_images/`. Prompts: `projects/reel-37/work/img/gen.sh`. [r37]
 
 ## 6. Text and captions
 - **Captions must appear exactly as each word is spoken (reel-18 v4).** Hand-set item times and Whisper times
@@ -1313,6 +1330,14 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   every word still reads. Code: list `D` in `projects/reel-33/work/mix.py`.
 
 
+- **"Same soundtrack as Day 80, beats and drop and pause at the right time" (reel-37):** same start point and two big drops of the Life Is Good instrumental, music stops 0.6 to 0.9 s before
+  a big line and drops on its cut, 12 / 10 dB under the voice. `projects/reel-37/work/mix.py`. [r37]
+- **A meme's sound can be far off its picture:** the explosion clip's boom came about 6 s after the flash. Find both and put them on the same frame ("no latency"), starting on the frame
+  after his last word has rung out, music off, 1.5 s only ("the entire clip does not have to be used"). `load_boom()` in `projects/reel-37/work/render.py`. [r37]
+
+- **Check a meme clip's own sound before searching for one (reel-37).** An Openverse search for "explosion" hung for minutes while the clip already had a good boom, just later in the file. Print the
+  loudness of the whole clip first. The boom sits 3 dB over his voice, and the mix level is set without it so his voice stays as approved. `BOOM` in `projects/reel-37/work/mix.py`. [r37]
+
 ## 8. Workflow and process
 - **Settle the finishing layers before v1: series band and day, captions on every part, accent colour, music, SFX [r32].** On reel-32
   each came as its own round (v6 "put the day 78 band", v7 "put captions", v8 "use red throughout", v9 music, v10 voice): five
@@ -1594,6 +1619,12 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **While a low-res render runs, don't stack the next request on it blindly** [r33]: the music and the band arrived during the v11 render, so it was thrown away
   and made again. If captions are being approved, ask for music, band and day number in that same message.
 
+- **Treat a talking reel as a bulking day reel until he says no (reel-37).** The day number was asked again and again and came only with "final". The band then moved everything down 200 px and the split
+  scenes had to be laid out again. Build the low res with the band from the start (chip "DAY ?") so nothing moves later, and the HDR too, so the final holds no surprise. [r37]
+- **Full-size final in one command, about 2.5 minutes for 33.6 s (reel-37):** `work/make_base.py` (20 s) then `work/final.py` (skin HDR, scenes, captions, band, four workers). `final.py still t1 t2` gives
+  exact full-size stills of the final in 20 s: check every scene type there before the render. The 720x1280 low res takes 18 s. [r37]
+- **After a stopped command, look before doing it again (reel-37).** He stopped a merge half way; a read-only check showed that nothing had changed, and the merge went into the next yes / no question. [r37]
+
 ## 9. Delivery and quality
 - **Instagram "AI info" label = C2PA tags from Codex images.** Every Codex / ChatGPT image carries OpenAI Content
   Credentials (C2PA: "made with ChatGPT", trainedAlgorithmicMedia), and After Effects copies them into its renders
@@ -1710,6 +1741,10 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   frames, compare every frame with the approved low-res, then render in 16 parts. 92 s took 5.5 minutes on 4 cores, crf 26 slow = 27.5 MB.
   Code: `projects/reel-33/work/make_base.py`, `final.sh`, `render_final.py`. Look at the HyperProfile queue (`hp.mjs posts`) before
   scheduling, so two day reels never share a slot. [r33]
+
+- **Files up to 300 MB can be sent now (he said so on 2026-12-23).** The 31 MB final went through in one piece; no smaller copy, no parts. 33.6 s at crf 18 = 32.7 MB. HyperProfile took the same file. [r37]
+- **One closing question works (reel-37):** final video, then weekday + date + India time, his cover, the full caption and the AI label note, ending in one yes / no question. "yes proceed" covered it all.
+  Caption approved at the first try: the r32 layout, "This list is a joke, but the studies are real", one paper with its true numbers, then what to do this week. `projects/reel-37/caption.txt`. [r37]
 
 ## 10. Mistakes made (so they never repeat)
 - Scheduled a public story he hadn't agreed to: he had only asked if it was possible, and it was not the thing he asked about. Cancelled in
@@ -1890,3 +1925,6 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **reel-36:** (1) Captions came right one note at a time, although "off the physique", "in the centre" and "red key words" were already written down; the first drafts were all white, then low in the montage. Use the
   caption checklist in section 6. (2) Put a black bar behind captions on my own idea and he had it removed: match the last approved reel, don't add a new element. (3) Render workers started with fork hung for 7 minutes.
   (4) Chained the filter, the render and all checks into one command, so nothing could be seen until the end: render first, then run the checks side by side. [r36]
+
+- **reel-37:** (1) Built v2 with a confident model on the "low confidence" line instead of questioning it. (2) Put captions under the chat he was reading out; he had it removed. (3) Sent the same question list about
+  seven times. (4) Left the band out until the final although this file already said it always comes late. (5) Hand-typed marker boxes cut words in half. [r37]

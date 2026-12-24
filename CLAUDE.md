@@ -235,8 +235,9 @@ named `<project>-final.mp4`.
   Kokoro-onnx (AI voice) is still installed only when a brief needs it.
 - **Media and git:** this is a cloud session that gets wiped. Never modify original footage. Raw footage and rendered
   video are not committed (see `.gitignore`); GitHub blocks files over 100 MiB. Paid audio (isolated voice, music,
-  SFX as .mp3) is committed so it is never paid for twice. Final videos reach the user through SendUserFile, which
-  accepts at most 30 MiB per file (uploads from the user are also capped at 30 MB). Everything needed to rebuild the
+  SFX as .mp3) is committed so it is never paid for twice. Final videos reach the user through SendUserFile.
+  **Its limit is 300 MB now (he said so on 2026-12-23; a 31 MiB final went through in one piece), so send the full-quality file and
+  split only above that;** read every "30 MiB" below as this new limit. Uploads from the user may still be capped at 30 MB. Everything needed to rebuild the
   edit is committed and pushed. Delivery of a final bigger than 30 MiB:
   1. Encode with a keyframe every second (`-g 30 -keyint_min 30 -sc_threshold 0`). Per-frame paper grain or noise
      makes files huge (reel-02: 45 s at crf 18 = 435 MB, about 17 parts). If the file needs more than about 3 parts,
@@ -586,6 +587,13 @@ Learned on reel-36 (2026-12-23), Day 81 soy chunks myth:
 - **HDR on his muscles only is the default for physique shots:** skin full, face 40 %, room untouched. `projects/reel-36/work/hdr_body.py`.
 - **"See notes" = the timeline page's notes.** Fix every scene of that kind, read them again before finishing, mark them done.
 - **Scheduling: say the weekday, date and India time back, show the post caption and the cover, then schedule on his yes.** Never use a stranger's photo as the joke.
+
+Learned on reel-37 (2026-12-24), Day 82 "Top 9 alternatives to lifting weights":
+- **An asset that shows the opposite of the line: say so in one sentence before building.** A confident model on "low confidence" cost a whole version.
+- **Say the defaults once, then carry on; never resend a question list.** He answers one thing at a time.
+- **Assume a talking reel is a bulking day reel:** series band (chip "DAY ?") and skin HDR in the first low res, so the final moves nothing. Under the band a split's divider sits at y 960, not 1060.
+- **No captions while he reads a chat that is on screen.** Meme endings: first flash on the frame after his last word, its own sound moved onto that frame, about 1.5 s.
+- **"Same soundtrack as Day 80" = same song, start point, drops and stops before the big lines:** copy `projects/reel-37/work/mix.py`. Full final in one command: `work/final.py`.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
