@@ -588,6 +588,13 @@ Learned on reel-36 (2026-12-23), Day 81 soy chunks myth:
 - **"See notes" = the timeline page's notes.** Fix every scene of that kind, read them again before finishing, mark them done.
 - **Scheduling: say the weekday, date and India time back, show the post caption and the cover, then schedule on his yes.** Never use a stranger's photo as the joke.
 
+Learned on reel-37 (2026-12-24), Day 82 "Top 9 alternatives to lifting weights":
+- **An asset that shows the opposite of the line: say so in one sentence before building.** A confident model on "low confidence" cost a whole version.
+- **Say the defaults once, then carry on; never resend a question list.** He answers one thing at a time.
+- **Assume a talking reel is a bulking day reel:** series band (chip "DAY ?") and skin HDR in the first low res, so the final moves nothing. Under the band a split's divider sits at y 960, not 1060.
+- **No captions while he reads a chat that is on screen.** Meme endings: first flash on the frame after his last word, its own sound moved onto that frame, about 1.5 s.
+- **"Same soundtrack as Day 80" = same song, start point, drops and stops before the big lines:** copy `projects/reel-37/work/mix.py`. Full final in one command: `work/final.py`.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.
