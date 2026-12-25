@@ -1,6 +1,6 @@
 """Timeline page data for reel-38: python3 work/plan_timeline.py  -> cut_plan.json, parts.json, timeline_extra.json, timeline/proxy.mp4 (cropped like the edit, silent)"""
 import sys, json, subprocess, cv2, numpy as np; sys.path.insert(0, 'work'); from build import SHOTS; from build_v1 import C, FPS
-POSE = ['Rear triceps', 'V taper', 'Most muscular (DROP)', 'Side chest', 'Side triceps', 'Arm flex, arms forward', 'Most muscular, facing camera']
+POSE = ['Rear triceps', 'Turn, arm comes forward', 'Most muscular (DROP)', 'Side chest', 'Side triceps', 'Arm flex, arms forward', 'Most muscular, facing camera']
 nf = {}
 for c in 'AB':
     v = cv2.VideoCapture(f'raw/{c}.mp4'); t = 0

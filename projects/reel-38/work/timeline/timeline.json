@@ -1,6 +1,6 @@
 {
 "project": "reel-38",
-"version": "v3",
+"version": "v4",
 "fps": 30,
 "size": [
 1080,
@@ -33,10 +33,10 @@
 },
 {
 "id": "c02",
-"src_in": 107.6,
-"src_out": 109.4667,
+"src_in": 109.06,
+"src_out": 110.9267,
 "speed": 1.0,
-"text": "V taper (clip B, 42.00 s)"
+"text": "Turn, arm comes forward (clip B, 43.46 s)"
 },
 {
 "id": "c03",
