@@ -1,0 +1,231 @@
+{
+"project": "reel-38",
+"version": "v3",
+"fps": 30,
+"size": [
+1080,
+1920
+],
+"sources": {
+"length": 121.2,
+"parts": [
+{
+"label": "Part 1",
+"file": "A.mp4",
+"start": 0.0,
+"end": 65.6
+},
+{
+"label": "Part 2",
+"file": "B.mp4",
+"start": 65.6,
+"end": 121.2
+}
+]
+},
+"segments": [
+{
+"id": "c01",
+"src_in": 42.42,
+"src_out": 44.8533,
+"speed": 1.0,
+"text": "Rear triceps (clip A, 42.42 s)"
+},
+{
+"id": "c02",
+"src_in": 107.6,
+"src_out": 109.4667,
+"speed": 1.0,
+"text": "V taper (clip B, 42.00 s)"
+},
+{
+"id": "c03",
+"src_in": 33.6,
+"src_out": 36.6,
+"speed": 1.0,
+"text": "Most muscular (DROP) (clip A, 33.60 s)"
+},
+{
+"id": "c04",
+"src_in": 12.35,
+"src_out": 14.7833,
+"speed": 1.0,
+"text": "Side chest (clip A, 12.35 s)"
+},
+{
+"id": "c05",
+"src_in": 58.6,
+"src_out": 61.0,
+"speed": 1.0,
+"text": "Side triceps (clip A, 58.60 s)"
+},
+{
+"id": "c06",
+"src_in": 99.12,
+"src_out": 100.9533,
+"speed": 1.0,
+"text": "Arm flex, arms forward (clip B, 33.52 s)"
+},
+{
+"id": "c07",
+"src_in": 82.9,
+"src_out": 84.7,
+"speed": 1.0,
+"text": "Most muscular, facing camera (clip B, 17.30 s)"
+}
+],
+"words": [],
+"peaks": null,
+"tracks": [
+{
+"id": "grade",
+"label": "HDR",
+"items": [
+{
+"id": "g1",
+"label": "HDR on muscles",
+"start": 0,
+"end": 15.767,
+"anchor": "edit",
+"detail": "arms full strength, face 40 %, shirt 30 %, gym untouched"
+}
+]
+},
+{
+"id": "music",
+"label": "Music",
+"items": [
+{
+"id": "m1",
+"label": "Killshot, build-up (song 0:53.6)",
+"start": 0,
+"end": 4.3,
+"anchor": "edit",
+"detail": "bass cuts out at about 2.7 s"
+},
+{
+"id": "m2",
+"label": "DROP, first chorus (song 0:57.9)",
+"start": 4.3,
+"end": 15.767,
+"anchor": "edit",
+"detail": "ends on a beat at song 1:09.4, so it loops"
+}
+]
+},
+{
+"id": "beats",
+"label": "Beats",
+"items": [
+{
+"id": "b0",
+"label": "beat",
+"start": 0.015,
+"end": 0.135,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b1",
+"label": "beat",
+"start": 1.227,
+"end": 1.347,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b2",
+"label": "beat",
+"start": 2.44,
+"end": 2.56,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b3",
+"label": "beat",
+"start": 3.652,
+"end": 3.772,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b4",
+"label": "beat",
+"start": 4.865,
+"end": 4.985,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b5",
+"label": "beat",
+"start": 6.077,
+"end": 6.197,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b6",
+"label": "beat",
+"start": 7.29,
+"end": 7.41,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b7",
+"label": "beat",
+"start": 8.502,
+"end": 8.622,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b8",
+"label": "beat",
+"start": 9.715,
+"end": 9.835,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b9",
+"label": "beat",
+"start": 10.927,
+"end": 11.047,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b10",
+"label": "beat",
+"start": 12.14,
+"end": 12.26,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b11",
+"label": "beat",
+"start": 13.352,
+"end": 13.472,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+},
+{
+"id": "b12",
+"label": "beat",
+"start": 14.565,
+"end": 14.685,
+"anchor": "edit",
+"detail": "strong beat; cuts look best here"
+}
+]
+}
+],
+"media": {
+"preview": null,
+"proxy": null
+}
+}

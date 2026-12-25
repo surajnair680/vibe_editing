@@ -1,0 +1,48 @@
+{
+ "fps": 30,
+ "length": 15.766666666666667,
+ "segments": [
+  {
+   "src_in": 42.42,
+   "src_out": 44.8533,
+   "text": "Rear triceps (clip A, 42.42 s)",
+   "edit_in": 0.0
+  },
+  {
+   "src_in": 107.6,
+   "src_out": 109.4667,
+   "text": "V taper (clip B, 42.00 s)",
+   "edit_in": 2.4333
+  },
+  {
+   "src_in": 33.6,
+   "src_out": 36.6,
+   "text": "Most muscular (DROP) (clip A, 33.60 s)",
+   "edit_in": 4.3
+  },
+  {
+   "src_in": 12.35,
+   "src_out": 14.7833,
+   "text": "Side chest (clip A, 12.35 s)",
+   "edit_in": 7.3
+  },
+  {
+   "src_in": 58.6,
+   "src_out": 61.0,
+   "text": "Side triceps (clip A, 58.60 s)",
+   "edit_in": 9.7333
+  },
+  {
+   "src_in": 99.12,
+   "src_out": 100.9533,
+   "text": "Arm flex, arms forward (clip B, 33.52 s)",
+   "edit_in": 12.1333
+  },
+  {
+   "src_in": 82.9,
+   "src_out": 84.7,
+   "text": "Most muscular, facing camera (clip B, 17.30 s)",
+   "edit_in": 13.9667
+  }
+ ]
+}
