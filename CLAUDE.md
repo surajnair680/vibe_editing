@@ -595,6 +595,10 @@ Learned on reel-37 (2026-12-24), Day 82 "Top 9 alternatives to lifting weights":
 - **No captions while he reads a chat that is on screen.** Meme endings: first flash on the frame after his last word, its own sound moved onto that frame, about 1.5 s.
 - **"Same soundtrack as Day 80" = same song, start point, drops and stops before the big lines:** copy `projects/reel-37/work/mix.py`. Full final in one command: `work/final.py`.
 
+Learned on reel-38 (2026-12-25), a posing edit to his song:
+- **Do only what he asked for.** Cuts, song and HDR means exactly that: no black and white, flashes, slow motion, split screens or added sounds, even if he says "amazing edit". Offer extras in one line.
+- **Posing clips are cropped tight to his physique** (hair to thighs): no tripod, phone or machine in frame. `projects/reel-38/work/build.py`.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.
