@@ -1,15 +1,15 @@
 # reel-38: posing edit to "Killshot"
-Two gym posing clips (A = VID20261225195432, B = VID20261225195741, both 1280x720) cut to his song, 15.77 s, 9:16, 30 fps. No text, no series band (ask).
-Song used: 53.63 to 69.41 s (99 BPM). Bass drops out at 56.3, slams back at 57.92 = edit 4.30. Ends on a snap, so it loops.
+v2 (his notes on v1): "just some cuts and the HDR filter", no special edits, crop so only his physique shows, no tripod, phone or machine.
+Song 53.63 to 69.41 s (99 BPM), drop at edit 4.30. Song only, no added sounds, normal speed. Shots, crops and times: `SHOTS` in `work/build.py`.
 
-| Edit | Source | Pose | Why there |
-|---|---|---|---|
-| 0.00 | A 41.95 | rear triceps, black and white | build |
-| 2.43 | A 32.72, slow motion | arms closing in, room darkens, 2 black frames | bass is out |
-| 4.30 | A 33.44 | most muscular, colour hits | DROP |
-| 7.30 | A 8.62 | side chest | bar |
-| 9.73 | A 53.42 / B 33.05 | split: double biceps, then arm flex at 10.93 | "killshot" |
-| 12.13 | B 41.12 | V taper | bar |
-| 13.97 | A 38.55, slow motion | most muscular, stare | last line |
+| Edit | Source | Pose |
+|---|---|---|
+| 0.00 | A 42.30 | rear triceps |
+| 2.43 | B 41.70 | V taper |
+| 4.30 (drop) | A 33.60 | most muscular |
+| 7.30 | A 12.35 | side chest |
+| 9.73 | A 58.60 | side triceps |
+| 12.13 | A 53.72 | biceps |
+| 13.97 | A 37.50 | most muscular, stare |
 
-HDR: skin 1.0, face .4, clothes .3, room untouched. SFX: riser-01 (CC0, Rizzard, Freesound 561207) into the drop, low-hit (from reel-02) on it.
+HDR: skin 1.0, face .4, clothes .3, room untouched. v1 (effects, rejected): `work/build_v1.py`, `work/mix_v1.py`.
