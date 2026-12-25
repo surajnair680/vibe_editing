@@ -485,6 +485,10 @@ Other docs and when to read them: `docs/README.md`.
   and clothes at full strength, face, hair and beard at 0.5, soft edge. `body()` / `grade()` in `projects/reel-33/work/broll.py`. [r33]
 - **Same ask again on reel-36, so treat it as his default for physique shots:** "Just on my muscles. And a little bit on my face". Skin 1.0, face and beard .4, clothes .3,
   room 0, mask averaged over 5 frames of the same shot (no flicker), skin confidence doubled so arms are not patchy: `projects/reel-36/work/hdr_body.py`. Before / after photos: same strength on both. [r36]
+- **Posing / flexing clips: only what he asked for [reel-38].** He asked for the best poses, his song and HDR; v1 added black and white, flashes, slow motion, a split screen and SFX and
+  he rejected it: "I did not ask for the special edits... I just want some cuts and the HDR filter". "Make an amazing edit" is not a go for effects: plain cuts on the beat at normal speed, offer effects in one line.
+  Crop tight from the hair to the thighs so only his physique shows: no tripod, phone, rack or machine at the edge (measure them on a pixel grid first, start the crop just past them, pick the moments
+  where he stands clear). `SHOTS` in `projects/reel-38/work/build.py`. [r38]
 - **HDR look on muscle shots only [reel-27]:** CLAHE on L blended 65 %, unsharp mask (sigma 2.2, 1.7/-0.7) and +8 %
   saturation makes muscle lines and veins pop on phone footage; he wanted it on the physique clips, the curl and the
   shirt-on clip, nowhere else. Start it on the first shot of a run of muscle shots: starting one cut late made the
