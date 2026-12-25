@@ -1,0 +1,8 @@
+raw/
+out/
+work/cache/
+*.mp4
+*.mov
+*.wav
+*.npy
+__pycache__/
