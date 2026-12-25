@@ -492,6 +492,8 @@ Other docs and when to read them: `docs/README.md`.
   **Then v2 was too tight:** "Some places my body has been cut out. It's okay if the tripod comes in the camera sometimes... my physique should be completely visible." The full body beats a clean background:
   measure his left and right extent over the whole shot (`work/extents.py`), crop just outside it, check every frame (`work/check_edges.py`; people in the mirror can give false alarms, so look at those). A double biceps
   is about 610 px wide in a 1280x720 clip and cannot fit 9:16 (405 px) without bars: use a pose that fits, and tell him. [r38]
+  Start a posing shot on the movement that brings the muscle into view (his timeline note: "I turn around and my arm gets exposed, that is the part where this part should start"), not on the held pose.
+  Approved final: v4, 15.8 s, 7 shots of 1.8 to 3 s, cuts on the song's snaps, most muscular on the drop. 22 MB at crf 17, 1 min 45 s to render. [r38]
 - **HDR look on muscle shots only [reel-27]:** CLAHE on L blended 65 %, unsharp mask (sigma 2.2, 1.7/-0.7) and +8 %
   saturation makes muscle lines and veins pop on phone footage; he wanted it on the physique clips, the curl and the
   shirt-on clip, nowhere else. Start it on the first shot of a run of muscle shots: starting one cut late made the
