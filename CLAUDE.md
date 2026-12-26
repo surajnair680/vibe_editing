@@ -599,6 +599,8 @@ Learned on reel-38 (2026-12-25), a posing edit to his song:
 - **Do only what he asked for.** Cuts, song and HDR means exactly that: no black and white, flashes, slow motion, split screens or added sounds, even if he says "amazing edit". Offer extras in one line.
 - **Posing clips: crop close, but his whole physique (both arms, elbows, hands) stays in frame, always.** That beats hiding the tripod or machine: he is fine with those showing sometimes.
   Measure his body's width over every frame of the shot first. `projects/reel-38/work/extents.py`, `check_edges.py`, `build.py`.
+- **Start each pose on the movement that brings the muscle into view,** not on the held pose. Put the timeline page up with the first low-res, music-only clips too (`work/plan_timeline.py`), and ask for the
+  1080p / 4K originals at once when his uploads are 720p.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short

@@ -129,4 +129,4 @@ the motion pack), `tools/seek_render.mjs` (render any `window.seek` page), `tool
 - **HDR on his body only, room untouched, face at half strength:** `body()`, `grade()` in `projects/reel-33/work/broll.py` [r33]
 - **HDR on his skin only, for moving clips (no flicker) and photos:** `projects/reel-36/work/hdr_body.py` [r36]
 - **HDR / clarity look for muscles (reel-31):** `projects/reel-31/work/hdr.py`, per-frame cv2: large-radius local contrast on lightness, mild CLAHE, fine sharpening, +12 % saturation; highlights and shadows protected. Makes veins and muscle lines pop; about 40 s for 17 s at 720p.
-- **Posing clips to his song: plain cuts on the beat, tight crops, skin HDR** (16 s draft in 50 s): `projects/reel-38/work/build.py` [r38]
+- **Posing clips to his song: plain cuts on the beat, tight crops, skin HDR** (16 s draft in 50 s): `projects/reel-38/work/build.py`; timeline page for an edit with no voice: `work/plan_timeline.py` [r38]
