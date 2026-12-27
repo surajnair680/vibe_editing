@@ -12,12 +12,12 @@ def pic():
 def pcm(f,af='anull'): return np.frombuffer(sh(f'ffmpeg -v error -i {f} -af "{af}" -ac 1 -ar 16000 -f f32le -').stdout,np.float32)
 def snd():
     a=pcm(p); o=pcm('work/audio/mix.wav'); n=len(a); e=lambda x,h:np.sqrt(np.convolve(x**2,np.ones(h)/h,'same'))[::80]
-    ea=e(a,320); eo=e(o,320); r=[]
-    for t in(3,10,18,27,34):  # the sound at output time t must match the original at t*speed
-        k=np.arange(int(t*200),int((t+2.5)*200)); k=k[k<len(ea)]; best=max(range(-40,41),key=lambda L:np.corrcoef(ea[k],np.interp(k*sp+L*sp,np.arange(len(eo)),eo))[0,1]); r.append(best*5)
+    ea=e(a,320); eo=e(o,320); r=[]; m=[]
+    for t in np.arange(0,n/16000-2.6,2.5):  # the sound at output time t must match the original at t*speed
+        k=np.arange(int(t*200),int((t+2.5)*200)); k=k[k<len(ea)]; best=max(range(-40,41),key=lambda L:np.corrcoef(ea[k],np.interp(k*sp+L*sp,np.arange(len(eo)),eo))[0,1]); r.append(best*5); m.append(np.corrcoef(ea[k],np.interp(k*sp+best*sp,np.arange(len(eo)),eo))[0,1])
     sp_=lambda x:np.abs(np.fft.rfft(x[:len(x)//4096*4096].reshape(-1,4096)*np.hanning(4096),axis=1)).mean(0); f=np.geomspace(80,4000,2000); fr=np.fft.rfftfreq(4096,1/16000); A,B=[np.log(np.interp(f,fr,sp_(x))) for x in(a,o)]; L=max(range(-120,121),key=lambda L:np.corrcoef(A[120:-120],np.roll(B,L)[120:-120])[0,1])
-    return f'sound {n/16000:.3f} s | lag at 5 places (ms) {r} | pitch change {100*(np.exp(L*np.log(50)/1999)-1):+.1f} %'
+    return f'sound {n/16000:.3f} s | whole length in 2.5 s pieces: lag {min(r)} to {max(r)} ms, worst match with the original mix {min(m):.3f} | pitch change {100*(np.exp(L*np.log(50)/1999)-1):+.1f} %'
 def loud(): return ' '.join(sh(f'ffmpeg -hide_banner -nostats -i {p} -af ebur128=peak=true -f null -').stderr.decode().split('Summary:')[1].split())
-def sheet(): sh(f'ffmpeg -v error -y -i {p} -vf "fps=1/1.5,scale=300:-1,tile=9x3" -frames:v 1 {S}final.png'); return 'sheet'
+def sheet(): sh(f'ffmpeg -v error -y -i {p} -vf "fps=1/1.5,scale=300:-1,tile=9x3" -frames:v 1 {S}final_{sys.argv[3]}.png'); return 'sheet'
 with ThreadPoolExecutor(4) as e:
     for f in [e.submit(x) for x in(pic,snd,loud,sheet)]: print(f.result())

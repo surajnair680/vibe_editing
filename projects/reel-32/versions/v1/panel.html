@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Day 78</title></head><body><script src="../work/data.js"></script><script src="../work/lib.js"></script><script>
+// V1: places close to the original (graphics on top, him below), red
+const lab=(i,k,o)=>{const x=$(i).firstChild;x.style.color=k>.5?'#111':'#777';x.style.backgroundImage='linear-gradient(var(--a),var(--a))';x.style.backgroundRepeat='no-repeat';x.style.backgroundPosition='0 100%';x.style.backgroundSize=`${100*k}% 9px`};
+window.C={v:'v1',a:'#E0102A',ad:'#E0102A',al:'#FF2D3E',on:'#fff',seed:7,capY:[963,1212],cap:t=>t<22.3,
+photo:{x:46,y:224,h:712},dm:{bg:'#1B1B1D',b:'#3A3A3E',fg:'#F4F4F4',r:'#E0102A',rf:'#fff',seen:'#9a9a9a',scr:'#ff2f3f'},dm1:{x:474,b:936,w:566,fs:39},dm2:{x:70,b:850,w:940,fs:43},
+post:{x:30,y:240,w:1020},pull:{x:20,y:540,w:1040},ptot:{x:190,y:530,w:760},mark:'box',wipe:'v',enter:[0,-60],
+title:{y:216,fs:98,two:1},ring:'under2',ringw:10,kcal:{x:250,y:456,w:580,h:116,from:[0,170,1.3],html:'<div style="width:100%;height:100%;background:#fff;border:9px solid var(--a);color:#111;display:flex;align-items:center;justify-content:center;gap:38px;font-weight:900;font-size:72px;letter-spacing:-.055em"><span style="font-size:46px;letter-spacing:-.03em;font-weight:800">Total</span><span style="color:var(--a)">1,250<span style="font-size:50px;font-weight:800"> kcal</span></span></div>'},meme:{x:20,y:604,w:1040},
+add:{type:'stack',x:150,y:480,w:330,h:650,fs:54},food:{fs:50,pb:{x:90,y:450,w:430,h:640},oa:{x:560,y:450,w:430,h:640},l:[{x:90,y:1100,w:430},{x:560,y:1100,w:430}]},tag:(i,k,o)=>lab(i,k),
+graph:{type:'area',x:110,y:480,w:870,h:510},feel:{fs:66,x:190,y:372,w:700,l1:{x:180,y:226},l2:{x:600,y:226},arrows:[['M330 326 L330 392 M304 366 L330 394 L356 366','#111'],['M740 326 C745 400 715 470 670 520 M672 476 L666 524 L712 508','#E0102A']]},
+css:'.t1{color:#111}.t2{color:var(--a)}'};
+</script><script src="../work/page.js"></script></body></html>

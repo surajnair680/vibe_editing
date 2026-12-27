@@ -28,9 +28,28 @@ def side(p,W2):                                 # the phone frame ends at his sl
     h,w=p.shape[:2]; x=(W2-w)//2; q=cv2.resize(p,(w//4,h//4),interpolation=cv2.INTER_AREA); n=(W2-w)//8+2; q=cv2.copyMakeBorder(q,0,0,n,n,cv2.BORDER_REFLECT)
     q=cv2.resize(cv2.GaussianBlur(q,(0,0),9,borderType=cv2.BORDER_REPLICATE),(q.shape[1]*4,q.shape[0]*4),interpolation=cv2.INTER_CUBIC); q=q[:,(q.shape[1]-W2)//2:][:,:W2]; q=cv2.resize(q,(W2,h)); d=np.abs(np.arange(W2)-W2/2)-w/2
     return q*(1-.35*np.clip(d/(W2/2-w/2),0,1))[None,:,None]
-HIM={'v2':him_v2}[V]
-def finish(out,gp):
-    g=cv2.imread(gp,-1).astype(np.float32); out=over(out,g[...,:3],g[...,3:]/255)
+def strip(f,out,y0,y1,s):                        # him across the full width between two rows, everything the phone filmed down to its bottom edge
+    f=f.astype(np.float32); w,h=round(W*s),round(H*s); g=cv2.resize(f,(w,h),interpolation=cv2.INTER_AREA)[h-(y1-y0):]; x=(W-w)//2; r=side(g,W); r[:,x:x+w]=over(r[:,x:x+w],g,feather(w,1,14)); out[y0:y1]=r; return out
+def window(f,al,out,top,s,limit):                # rounded window at the bottom, hair pops out over its top edge (matte), as in the original
+    f=f.astype(np.float32); n=H-top; w,h=round(W*s),round(H*s); g=cv2.resize(f,(w,h),interpolation=cv2.INTER_AREA); x=70+(940-w)//2; p=g[h-n:]; r=side(p,940); r[:,x-70:x-70+w]=over(r[:,x-70:x-70+w],p,feather(w,1,14)); m=RMB[:n]; out[top:,70:1010]=over(out[top:,70:1010],r,m)
+    if al is not None:
+        a=cv2.resize(al,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]/255; k=top-limit; out[k:top,x:x+w]=over(out[k:top,x:x+w],g[h-n-limit:h-n],a[h-n-limit:h-n])
+    return out
+RMB=rmask(940,900,25)
+def dark(f): 
+    s=cv2.resize(f.astype(np.float32),(W//8,H//8),interpolation=cv2.INTER_AREA); return cv2.resize(cv2.GaussianBlur(s,(0,0),6),(W,H))*.32
+def him_v1(f,al,t):
+    if t<T0: return strip(f,dark(f),1046,H,.667)
+    return window(f,al,paper.copy(),1346,.5,74)
+def him_v3(f,al,t): return window(f,al,paper.copy(),1376 if t>=T0 else 1330,.46 if t>=T0 else .447,64)
+def him_v4(f,al,t): return strip(f,np.zeros((H,W,3),np.float32),200,H,.896)
+def him_v5(f,al,t): return np.zeros((H,W,3),np.float32)
+def front_v5(out,f):                              # him in an upright box over the picture: the box is the phone's own frame, so nothing of him is cut
+    g=cv2.resize(f.astype(np.float32),(540,960),interpolation=cv2.INTER_AREA)[-655:]; y,x=1250,270; sh=np.zeros((H//4,W//4),np.float32); sh[(y+14)//4:(y+669)//4,x//4:(x+540)//4]=.5; sh=cv2.resize(cv2.GaussianBlur(sh,(0,0),8),(W,H))[...,None]; out=out*(1-sh); out[y:y+655,x:x+540]=g; return out
+HIM={'v1':him_v1,'v2':him_v2,'v3':him_v3,'v4':him_v4,'v5':him_v5}[V]
+def finish(out,gp,f=None):
+    g=cv2.imread(gp,-1).astype(np.float32); out=over(out,g[...,:3],g[...,3:]/255) if g.shape[2]==4 else g
+    if V=='v5': out=front_v5(out,f)
     b=band.astype(np.float32); n=b.shape[0]; out[:n]=over(out[:n],b[...,:3],b[...,3:]/255); return (np.clip(out,0,255)+.5).astype(np.uint8)
 class Seq:                                     # frames of a constant 30 fps file, read in order from the start (never seeked)
     def __init__(s,p): s.c=cv2.VideoCapture(p); s.i=-1; s.f=None
@@ -48,12 +67,12 @@ if __name__=='__main__':
     if sys.argv[2]=='stills':
         ts=sorted(float(x) for x in sys.argv[3].split(',')); g=S+f'g_{V}_st'; shutil.rmtree(g,ignore_errors=True)
         subprocess.run(['node','versions/work/render_g.cjs',V,g,str(SPEED),','.join(map(str,ts))],check=True); os.makedirs(f'versions/out/{V}_stills',exist_ok=True)
-        for t,f,al in frames(ts): cv2.imwrite(f'versions/out/{V}_stills/t{t:05.2f}.png',finish(HIM(f,al,t),f'{g}/t{t:05.2f}.png'))
+        for t,f,al in frames(ts): cv2.imwrite(f'versions/out/{V}_stills/t{t:05.2f}.png',finish(HIM(f,al,t),f'{g}/t{t:05.2f}.png',f))
     else:
         g=S+f'g_{V}'; shutil.rmtree(g,ignore_errors=True); subprocess.run(['node','versions/work/render_g.cjs',V,g,str(SPEED)],check=True); N=round(1200/SPEED); out=sys.argv[3]
-        cv2.setNumThreads(1); rb=f'rubberband=tempo={SPEED}:pitch=1:formant=preserved:pitchq=quality' if SPEED!=1 else 'anull'
+        cv2.setNumThreads(1); rb=f'rubberband=tempo={SPEED}:pitch=1:formant=preserved:pitchq=quality:channels=together' if SPEED!=1 else 'anull'
         enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-i','work/audio/mix.wav','-map','0:v','-map','1:a','-af',rb+(',volume=1.2dB,alimiter=limit=0.76:level=0:latency=1' if SPEED!=1 else '')+',apad','-t',f'{N/30:.4f}','-c:v','libx264','-preset','medium','-crf','14','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-g','30','-c:a','aac','-b:a','256k','-movflags','+faststart',out],stdin=subprocess.PIPE)
-        one=lambda a: finish(HIM(a[1][1],a[1][2],a[1][0]),f'{g}/{a[0]:04d}.png').tobytes()
+        one=lambda a: finish(HIM(a[1][1],a[1][2],a[1][0]),f'{g}/{a[0]:04d}.png',a[1][1]).tobytes()
         with ThreadPoolExecutor(4) as ex:
             q=[]
             for it in enumerate(frames(i/30*SPEED for i in range(N))):
