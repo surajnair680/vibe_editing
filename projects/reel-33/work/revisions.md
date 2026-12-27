@@ -60,3 +60,5 @@
   V2 first (`79_V2_1.10x`, orange, him on top), then his yes, then V1, V3, V4, V5. Build: `versions/work/v2.py` (scenes), `kit.py`, `caps.py`, `liquid.py`; `bake.py` (whole gym clips), `stills.py`, `check_crop.py`, `render.py`, `verify.py`.
   Needs `work/final/base.mp4` and `work/audio/mix.wav` from the original build. Press clip = gym3, because the phone cut his arm off in gym2.
 - V2 sent (`79_V2_1.10x.mp4`, 83.87 s, 1080x1920). Checked: words, day bar on all 2516 frames, crops, voice pitch, loudness, end. Waiting for his yes before V1, V3, V4, V5.
+- V2 approved: "yes, make V1, V3, V4 and V5". One engine for the four (`versions/work/vx.py`), one small file each (`v1.py`, `v3.py`, `v4.py`, `v5.py`) with its places, colour, looks and clips. New Codex pictures in
+  `versions/gen/v1, v3, v4, v5` (`make_pics.py`): food, both statues, two glasses, pipe. V5: him in a yellow-lined window (not cut out: the phone cuts his shoulder at the picture edge), light opening, pictures full screen.

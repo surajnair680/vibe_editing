@@ -14,9 +14,13 @@ class Glass:
         yy, xx = s.yy, s.xx; fall = .12 + np.clip((yy - crown) / (bot - crown), 0, 1) * .5 + .05 * np.sin(xx / 23); pool = .6 + np.hypot((xx - cx) / puddle, (yy - bot - 60) / 165) * .6
         s.arr = np.where(yy < front, np.clip((front + 10 - yy) / 160, 0, 1) * .3, np.where((yy > bot - 30) & ((np.abs(xx - cx) > half + 12) | (yy > bot + 40)), np.maximum(fall, pool), fall)).astype(np.float32)
         s.T0, s.V = .40, (bot - s.need) / .8; s.Ts, s.Tr = s.T0 + .8, s.T0 + (bot - front) / s.V; s.Te = s.Tr + 1.3
+    def spread(s):                                                   # puddle grows outward from under the glass, no straight edges
+        d = s.yy - s.bot; pool = .6 + np.hypot((s.xx - s.cx) / 420, (d - 60) / 165) * .6; out = np.clip((np.abs(s.xx - s.cx) - s.half + 6) / 24, 0, 1) * (d > -60); k = np.maximum(out, np.clip(d / 30, 0, 1)); f = np.minimum(s.arr, .67); s.arr = np.where(s.yy < s.front, s.arr, f + (np.maximum(f, pool) - f) * k).astype(np.float32)
     def body(s, L):
         o = s.E.copy()
         if L >= s.bot - 1: return o
+        if getattr(s, "synth", None):                                # a neck above the liquid: the surface is drawn as a soft ellipse instead of taken from the full photo
+            e = np.clip(1 - np.abs((s.xx - s.cx) / (s.half - 12)), 0, 1); ry = 13 * np.sqrt(np.clip(1 - ((s.xx - s.cx) / (s.half - 10)) ** 2, 0, 1)); o = np.where((s.yy > L)[..., None], s.F, s.E); m = np.clip((ry - np.abs(s.yy - L)) / 2, 0, 1)[..., None] * (ry > 1)[..., None]; return o * (1 - m) + np.minimum(s.col * 1.10, 1.05) * m
         L = int(round(L)); u, d = s.up, s.dn; o[L + d:] = s.F[L + d:]; st = s.F[s.front - u:s.front + d]; r = np.arange(L - u, L + d)
         m = (np.clip((r - (L - u)) / 10, 0, 1) * np.clip((L + d - r) / 10, 0, 1) ** .5)[:, None, None]; b = np.where(r[:, None, None] > L, s.F[L - u:L + d], s.E[L - u:L + d]); x0, x1 = s.cx - s.half + 6, s.cx + s.half - 6
         o[L - u:L + d] = b; o[L - u:L + d, x0:x1] = b[:, x0:x1] * (1 - m) + st[:, x0:x1] * m; return o
