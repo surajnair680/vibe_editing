@@ -1959,3 +1959,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 
 - **reel-37:** (1) Built v2 with a confident model on the "low confidence" line instead of questioning it. (2) Put captions under the chat he was reading out; he had it removed. (3) Sent the same question list about
   seven times. (4) Left the band out until the final although this file already said it always comes late. (5) Hand-typed marker boxes cut words in half. [r37]
+
+- **reel-36 trial versions (2026-12-27):** (1) A headline at the very top of the video is cut by the Instagram grid (it hides 240 px at the top and bottom). Make the cover with the headline moved to the
+  middle: `projects/reel-36/versions/work/covers.py`. (2) Mirroring a picture to fill a gap can copy shoes or lamps: look at the full cover at full size. (3) Several trial reels: schedule one, confirm `posts`
+  says "trial reel (manual)", then the rest, and compare saved captions with the text files. (4) One script for many versions of a reel: `versions/work/multi.py`, `gyms.py` (crop check built in). [r36]

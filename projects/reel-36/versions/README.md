@@ -1,0 +1,14 @@
+# Day 81, 5 fresh-visual versions (his brief, 2026-12-27; replaces trials/, use nothing from there)
+Same script, voice cuts, captions, fonts and day bar as the original; new pictures, places and colours. Speeds: V1 1.00 red, V2 1.10 orange (him on top), V3 0.95 blue (pictures bigger), V4 1.15 green (him bigger, cards), V5 0.90 dark yellow (pictures behind him).
+- Codex in the original: man/woman pair, bowl of dry chunks. Code: arrow, headline boxes, marker, NO CHANGE rows, labels. Stock clip from him: cooked soy bowl. Real: study screenshot, before/after, gym clips.
+- Build V2: `python3 versions/work/gym_v2.py`, soy panel (crop 2380:2160 mirrored, 60 fps, see decisions below), `python3 versions/work/v2.py full`, `python3 versions/work/check.py versions/out/81_V2_1.10x.mp4 1.10`.
+- soy.mp4: raw/soy.mp4, `crop=2380:2160:'max(0,665-206*t)':0,hflip,scale=1080:980,setpts=PTS*1.5,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:vsbmc=1`, 317 frames.
+- Status: all 5 final. Scheduled 2026-12-27 in HyperProfile as trial reels (manual), 20:00 India time: V2 2026-12-28 (4586e909), V4 2026-12-30 (ab13e9ae), V3 2027-01-01 (445b4285), V5 2027-01-03 (74fe1db6), V1 2027-01-05 (ef6e58cd).
+  Do not schedule them again. Captions and covers: `covers/`. V1 to V3 covers are the frame at 1.6 s; V4 and V5 use `work/covers.py` (headline moved to the middle for the grid).
+- Rebuild V1/V3/V4/V5: `python3 versions/work/gyms.py check` (crop check), `gyms.py v1 v3 v4 v5` (gym panels), `work/matte.py` (V5 cut-out), then `versions/work/multi.py vN full GAIN`
+  with GAIN none for v1, 0.6 v3, 1.2 v4, 1.0 v5 (dB back to -14 LUFS after the speed change). Stills: `multi.py vN still 0.02 3 ...`. Check: `check.py FILE SPEED`.
+  Needs `versions/work/soy_a.mp4` (1080x930, bowl tracked) and `soy_b.mp4` (1000x584, full height), both made from raw/soy.mp4 at 1.9x slower, 60 fps interpolated, 298 frames:
+  crop a = `2520:2160:'clip(18.213*T^3-177.059*T^2+78.966*T+797.312,0,1576)':0`, crop b = `3704:2160:0:0`.
+- V4 captions sit on the wall above his hair (on the shirt they covered his hand and arm). V1 full-screen gym captions at y 1505, size 56, clear of his forearm.
+- **HIS RULE for all 5 versions (V2 note: "some of the training clips are not properly cropped"):** no photo or clip may cut him, a person, hands or the bowl. Before every render run `python3 versions/work/check_crop.py gym_vN` (skin + face + hair kept must be about 98 % or more) and look at the first, middle and last frame of every clip. Upright clips: 540x980 side by side or full height. Dumbbell press: use 39.62 to 40.89 only (the phone cuts his arm before that). Curl: full 720 height, x 350 to 1142. Soy bowl: track it (crop 2520 wide, cubic in gym README), source 0 to 2.7 s. Before / after: whole photo height.
+- soy.mp4 is now `crop=2520:2160:'clip(18.213*T^3-177.059*T^2+78.966*T+797.312,0,1576)':0,hflip,scale=1080:980,setpts=1.9*`, 60 fps, 298 frames (this replaces the line above).
