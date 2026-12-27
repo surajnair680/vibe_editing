@@ -588,6 +588,11 @@ Learned on reel-36 (2026-12-23), Day 81 soy chunks myth:
 - **"See notes" = the timeline page's notes.** Fix every scene of that kind, read them again before finishing, mark them done.
 - **Scheduling: say the weekday, date and India time back, show the post caption and the cover, then schedule on his yes.** Never use a stranger's photo as the joke.
 
+Learned on reel-36 versions (2026-12-27), fresh-visual re-cuts of a posted reel:
+- **No photo or clip may cut him off (head, arms, hands), in any version.** He caught cropped training clips in a wide panel and said it must not happen again. Upright phone clips never go into a
+  wide or square box: stand two side by side (540 px each) or give them the full height. Run `projects/reel-36/versions/work/check_crop.py` before every render (it finds his body in the full raw frame
+  and measures what the crop keeps) and look at the first, middle and last frame of every clip. Same for people's hands and bowls in made pictures.
+
 Learned on reel-37 (2026-12-24), Day 82 "Top 9 alternatives to lifting weights":
 - **An asset that shows the opposite of the line: say so in one sentence before building.** A confident model on "low confidence" cost a whole version.
 - **Say the defaults once, then carry on; never resend a question list.** He answers one thing at a time.

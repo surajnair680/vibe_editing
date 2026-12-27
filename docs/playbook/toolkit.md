@@ -131,3 +131,5 @@ the motion pack), `tools/seek_render.mjs` (render any `window.seek` page), `tool
 - **HDR / clarity look for muscles (reel-31):** `projects/reel-31/work/hdr.py`, per-frame cv2: large-radius local contrast on lightness, mild CLAHE, fine sharpening, +12 % saturation; highlights and shadows protected. Makes veins and muscle lines pop; about 40 s for 17 s at 720p.
 - **Posing clips to his song: plain cuts on the beat, tight crops, skin HDR** (16 s draft in 50 s): `projects/reel-38/work/build.py`; timeline page for an edit with no voice: `work/plan_timeline.py` [r38]
 - **Low-res, dark or grainy clips made cleaner and sharper** (motion-aligned denoise, Real-ESRGAN AI upscale, warm grade with glow; 3.5 s a frame): `projects/reel-39/work/build.py`, `work/sr.py`, comparison sheet `work/before_after.py` [r39]
+
+**Any clip or photo of him in a panel, card or split:** `projects/reel-36/versions/work/check_crop.py` checks that the crop keeps his whole body (run before each render).
