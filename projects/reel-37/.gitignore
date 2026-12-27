@@ -1,2 +1,6 @@
 work/hook/frames/
 work/final/
+versions/out/
+versions/assets/v*/*.png
+versions/work/hook/
+__pycache__/

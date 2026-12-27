@@ -31,3 +31,7 @@ kw/done
 work/gen/food/log.txt
 kw/kimi_index.html
 work/final/
+versions/out/
+versions/work/r_*/
+versions/work/clips/
+versions/work/orig_words.json
