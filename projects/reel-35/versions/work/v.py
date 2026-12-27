@@ -14,7 +14,22 @@ V2=dict(speed=1.10,panel='versions/panel/v2.html',plate='versions/assets/codex/v
   lunch=[dict(at=4.2,sp=.5,box=(70,898,462,820)),dict(at=.0,sp=.5,box=(548,898,462,820))],
   # whole squats only, played one after the other: raw start and end of each (his whole head is in the picture)
   squat=[dict(reps=[(61.58,62.84),(46.74,47.87)],box=(70,898,462,820)),dict(reps=[(51.5,52.2),(56.6,57.72),(61.58,62.3)],box=(548,898,462,820))])   # right card runs half a squat behind the left one
-VS=dict(V2=V2)
+LU=lambda *b: [dict(at=a,sp=.5,box=x) for a,x in b]
+D,A2,C2=(61.58,62.84),(46.74,47.87),(56.6,57.72); BIG=(118,330,844,1500); TALL=(90,320,900,1600)
+V1=dict(speed=1.00,panel='versions/panel/v1.html',plate='versions/assets/codex/v1_plate.png',light=(224,16,42,255),dark=(255,82,96,255),meal='meal_v1',
+  him=dict(x0=110,x1=970,top=1400,bot=1980,k=.88,hair=62,r=28),cap_top=1278,alone=True,cap_clip=268,
+  pose=dict(at=20.45,box=(40,330,1000,1500),w=720),lunch=LU((3.9,BIG)),squat=[dict(reps=[D,A2],box=BIG)])
+V3=dict(speed=0.95,panel='versions/panel/v3.html',plate='versions/assets/codex/v3_plate.png',light=(29,95,224,255),dark=(110,176,255,255),meal='meal_v3',framed=True,
+  him=dict(x0=320,x1=760,top=1452,bot=1800,k=.5,hair=48,r=26),cap_top=1335,
+  pose=dict(at=20.45,box=(20,228,1040,1040),w=1080),lunch=LU((4.2,(18,262,510,907)),(.0,(552,262,510,907))),squat=[dict(reps=[C2,D],box=(18,262,510,907)),dict(reps=[(47.15,47.87),D,(56.6,57.0)],box=(552,262,510,907))])
+V4=dict(speed=1.15,panel='versions/panel/v4.html',plate='versions/assets/codex/v4_plate.png',light=(18,131,59,255),dark=(84,224,124,255),meal='meal_v4',
+  him=dict(x0=40,x1=1040,top=944,bot=2000,k=1.0,hair=60,r=34),cap_top=808,
+  pose=dict(at=20.45,box=(50,212,980,551),w=1920),lunch=LU((4.2,(54,214,304,540)),(.0,(388,214,304,540)),(1.7,(722,214,304,540))),
+  squat=[dict(reps=[D,A2],box=(54,214,304,540)),dict(reps=[(51.5,52.2),C2,(61.58,62.3)],box=(388,214,304,540)),dict(reps=[C2,D],box=(722,214,304,540))])
+V5=dict(speed=0.90,panel='versions/panel/v5.html',plate='versions/assets/codex/v5_plate.png',light=(160,108,0,255),dark=(255,204,51,255),meal='meal_v5',
+  him=dict(top=1300,k=.85,cut=True),cap_top=1236,alone=True,cap_clip=262,bleed=True,
+  pose=dict(at=20.45,box=(0,320,1080,1600),w=729),lunch=LU((4.0,TALL)),squat=[dict(reps=[C2,D],box=TALL)])
+VS=dict(V1=V1,V2=V2,V3=V3,V4=V4,V5=V5)
 def his(t): return min(NF-1,int(t*30+1e-6))      # original frame number shown at edit time t: never rounds across a cut
 def himf(t): return cv2.resize(C.him(his(t)/30),(W,H),interpolation=cv2.INTER_CUBIC)
 _e=cv2.getStructuringElement(2,(61,61))
@@ -37,6 +52,8 @@ def shadow(out,m,k,s=20,dy=12):
     if key not in _m: _m[key]=np.roll(cv2.GaussianBlur(m,(0,0),s),dy,0)[...,None]*.28
     out*=1-_m[key]
 def him_card(t,out,q):
+    if q.get('cut'):
+        k=q['k']; p=paste(out,himf(t),alpha(t),(W-W*k)/2,q['top']-.225*H*k,k); sh=cv2.GaussianBlur(p[...,3],(0,0),24)[...,None]/255*.3; out*=1-sh; out[:]=out*(1-p[...,3:]/255)+p[...,:3]; return
     k=q['k']; x=(W-W*k)/2; y=q['top']-q['hair']-.225*H*k; m=mask(q['x0'],q['top'],q['x1'],q['bot'],q['r'])
     shadow(out,m,('him',q['top']))
     a=alpha(t); f=himf(t)
@@ -93,6 +110,48 @@ def meal_v2(t,v):
     f=himf(t); a=alpha(t); k=.66; p=paste(bg,f,a,W/2-540*k-6,362-.225*H*k,k); p[E:]=0
     sh=cv2.GaussianBlur(p[...,3],(0,0),30)[...,None]/255*.38; sh[E:]*=.6; bg*=1-sh; bg=bg*(1-p[...,3:]/255)+p[...,:3]
     M=np.float32([[z,0,540*(1-z)],[0,z,E*(1-z)]]); return cv2.warpAffine(bg,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+def head(name,lines,shadow=True):
+    """headline from (parts, baseline y, left x or None for centred)"""
+    k=('head',name)
+    if k not in _h:
+        im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im)
+        for parts,y,x in lines: HK.line(d,parts,y,x)
+        if shadow:
+            a=np.array(im.split()[3].filter(ImageFilter.GaussianBlur(14))).astype(np.float32)*2.1; sh=Image.new('RGBA',(W,H),(0,0,0,0)); sh.putalpha(Image.fromarray(np.clip(a,0,205).astype(np.uint8))); sh.alpha_composite(im); im=sh
+        _h[k]=np.array(im).astype(np.float32)
+    return _h[k]
+def over(out,h): a=h[...,3:]/255; return out*(1-a)+h[...,:3]*a
+def push(img,z,cx,cy): return cv2.warpAffine(img,np.float32([[z,0,cx*(1-z)],[0,z,cy*(1-z)]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+def plate_on(v,base,ell,k,cx,cy,pad,fe):
+    """the plate (ellipse x0,x1,y0,y1 in the Codex picture) at scale k, centred on cx,cy, over a clean piece of the same table"""
+    q=cv2.imread(v['plate'])[:,:,::-1]; x0,x1,y0,y1=ell; m=np.zeros(q.shape[:2],np.uint8); cv2.ellipse(m,((x0+x1)//2,(y0+y1)//2),((x1-x0)//2+pad,(y1-y0)//2+pad),0,0,360,255,-1)
+    m=cv2.GaussianBlur(m,(0,0),fe).astype(np.float32)/255; M=np.float32([[k,0,cx-k*(x0+x1)/2],[0,k,cy-k*(y0+y1)/2]])
+    I=cv2.warpAffine(q,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).astype(np.float32); m=cv2.warpAffine(m,M,(W,H))[...,None]; return base*(1-m)+I*m
+def front(bg,t,k,x,drop,sh=.45):
+    """him in front, cut out. His arm leaves the raw picture on the right, so that edge sits on the screen edge (never a faded arm)"""
+    p=paste(bg,himf(t),alpha(t),x,H-H*k+drop,k); s_=cv2.GaussianBlur(p[...,3],(0,0),22)[...,None]/255*sh; bg=bg*(1-s_); return bg*(1-p[...,3:]/255)+p[...,:3]
+INK=(17,17,17,255)
+def meal_v1(t,v):
+    if 'v1' not in _p:
+        q=cv2.imread(v['plate'])[:,:,::-1]; b=cv2.resize(q[1040:],(W,int(632*W/941)),interpolation=cv2.INTER_CUBIC); b=np.vstack([b[::-1],b,b[::-1]])[:H].astype(np.float32); _p['v1']=plate_on(v,b,(47,883,126,971),.74,540,668,22,9)
+    out=push(_p['v1'],1+.045*t/4.9333,540,668)
+    out=front(out,t,.72,303,390,.30); return over(out,head('v1',[([("You're wasting",HK.I(100),INK)],1092,None),([('your ',HK.I(100),INK),('PROTEIN',HK.M(122),(224,16,42,255))],1206,None)],False)),True,270
+def meal_v3(t,v):
+    if 'v3' not in _p: _p['v3']=cv2.resize(cv2.imread(v['plate'])[:,:,::-1],(W,int(1672*W/941)),interpolation=cv2.INTER_CUBIC).astype(np.float32); _p['v3']=np.vstack([_p['v3'],_p['v3'][-1:]])[:H]
+    out=push(_p['v3'],1+.02*t/4.9333,540,970); him_card(t,out,v['him'])
+    return over(out,head('v3',[([("You're wasting",HK.I(122),HK.WH)],450,None),([('your ',HK.I(122),HK.WH),('PROTEIN',HK.M(148),(120,200,255,255))],590,None)])),False,282
+def meal_v4(t,v):
+    if 'v4' not in _p:
+        q=cv2.resize(cv2.imread(v['plate'])[:,:,::-1],(W,608),interpolation=cv2.INTER_AREA).astype(np.float32); b=np.zeros((H,W,3),np.float32); y0=165; b[y0:y0+608]=q; e=cv2.GaussianBlur(q[-60:],(0,0),25).mean((0,1)); b[y0+608:]=e*.8
+        w=np.clip((np.arange(H)-(y0+530))/78,0,1)[:,None,None]; g=b.copy(); b=g*(1-w)+e*.8*w; _p['v4']=b
+    out=push(_p['v4'],1+.03*t/4.9333,790,500); him_card(t,out,v['him'])
+    return over(out,head('v4',[([("You're",HK.I(98),HK.WH)],350,46),([('wasting',HK.I(98),HK.WH)],456,46),([('your',HK.I(98),HK.WH)],562,46),([('PROTEIN',HK.M(104),(96,232,136,255))],682,40)])),False,808
+def meal_v5(t,v):
+    if 'v5' not in _p:
+        q=cv2.imread(v['plate'])[:,:,::-1].astype(np.float32); l=q[:,2:10].mean(1); r=q[:,-10:-2].mean(1); u=np.linspace(0,1,W)[None,:,None]; b=l[:,None]*(1-u)+r[:,None]*u; b=cv2.GaussianBlur(cv2.resize(b,(W,H)),(0,0),20); b+=np.random.default_rng(1).normal(0,2.2,b.shape[:2])[...,None]
+        _p['v5']=plate_on(v,b.astype(np.float32),(36,894,470,1220),.78,540,898,14,6)
+    out=push(_p['v5'],1+.045*t/4.9333,540,898); out=front(out,t,.72,303,394,.4)
+    return over(out,head('v5',[([("You're wasting",HK.I(108),INK)],418,None),([('your ',HK.I(108),INK)],536,170),([('PROTEIN',HK.M(128),(255,255,255,255))],538,452)],False)),False,270
 def caption(p,dark,v):
     k=(p,dark,v['name'])
     if k not in _h: _h[k]=recolor(C.caption(p,dark),dark,v)
@@ -103,21 +162,43 @@ def recolor(im,dark,v):
     im=im.copy(); red=np.array((224,16,42) if dark else (255,82,96),np.float32); ink=np.array((17,17,17) if dark else (255,255,255),np.float32); new=np.array((v['light'] if dark else v['dark'])[:3],np.float32)
     c=im[...,:3]; w=np.clip((c[...,0]-c[...,1])/(red[0]-red[1]),0,1)[...,None]; im[...,:3]=np.clip(c+w*(new-red),0,255); return im
 BEATS=C.BEATS
+EXT=__import__('json').load(open('versions/work/pose_extent.json')) if os.path.exists('versions/work/pose_extent.json') else []
+def pose_src(v,r):
+    """crop of the posing clip around him; follows him slowly when the box is narrow"""
+    p=v['pose']
+    if 'src' in p: return p['src']
+    w=p['w']; T=[e[0] for e in EXT]; X=np.array([(e[1]+e[2])/2 for e in EXT]); X=np.convolve(np.pad(X,3,'edge'),np.ones(7)/7,'valid'); x=np.interp(r,T,X)-w/2 if w<1500 else 0
+    if 1000<w<1500: x=X.mean()-w/2
+    return (float(np.clip(x,0,1920-w)),0,w,1080)
+def cliparea(out,f,src,box,r,fr):
+    if isinstance(src[0],float): f=cv2.warpAffine(f,np.float32([[1,0,-src[0]],[0,1,0]]),(int(src[2]),f.shape[0]),flags=cv2.INTER_LINEAR); src=(0,0,int(src[2]),src[3])
+    clipbox(out,f,src,box,r,fr)
+def side_fill(out,f,y):      # soft blurred copy of the clip beside the whole upright picture, so nothing has to be cut
+    g=cv2.resize(cv2.GaussianBlur(cv2.resize(f,(108,192)),(0,0),5),(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)*.75; out[y:]=g[y:]
 def frame(t,v,i=None):
-    s,e,k,o=next(b for b in BEATS if b[0]-1e-4<=t<b[1]-1e-4); dark=True; cy=v['cap_top']; f=None
+    s,e,k,o=next(b for b in BEATS if b[0]-1e-4<=t<b[1]-1e-4); dark=True; cy=v['cap_top']
     if k=='MEAL':
-        out=meal_v2(t,v); h=headline(v['hook'],902,1022); a=h[...,3:]/255; out=out*(1-a)+h[...,:3]*a; dark=False; cy=290
-    elif k=='FULL': out=np.zeros((H,W,3),np.float32); out[B:]=C.cover(himf(t),(0,90,1080,1720)); dark=False; cy=C.CAP_FULL
+        if v['name']=='V2':
+            out=meal_v2(t,v); h=headline(v['hook'],902,1022); a=h[...,3:]/255; out=out*(1-a)+h[...,:3]*a; dark=False; cy=290
+        else: out,dark,cy=globals()[v['meal']](t,v)
+    elif k=='FULL':
+        dark=False; cy=C.CAP_FULL
+        if v.get('framed'):       # smaller: his whole picture in a frame on the page
+            out=panel(v,t,i); clipbox(out,himf(t).astype(np.uint8),(0,0,1080,1728),(75,330,930,1488),30,np.array(v['light'][:3],np.float32)); dark=True; cy=265
+        else: out=np.zeros((H,W,3),np.float32); out[B:]=C.cover(himf(t),(0,90,1080,1720))
     else:
         out=panel(v,t,i)
         if k=='CLIP':
-            g=out.copy(); u=ease(t,s); fr=np.array(v['light'][:3],np.float32)
-            if 'broll-1218' in o['f']: p=v['pose']; clipbox(out,pose(t,s,v),p['src'],p['box'],28,fr)
-            elif 'chicken' in o['f']:
-                for j,p in enumerate(v['lunch']): clipbox(out,rd('versions/work/tmp/lunch60.mp4',j,p['at']+(t-s)*p['sp']),(0,0,720,1280),p['box'],28,fr)
+            fr=None if v.get('bleed') else np.array(v['light'][:3],np.float32); R=0 if v.get('bleed') else 28
+            if 'broll-1218' in o['f']: p=v['pose']; cliparea(out,pose(t,s,v),pose_src(v,p['at']+t-s),p['box'],R,fr)
             else:
-                for j,p in enumerate(v['squat']): clipbox(out,squat_at(j,rep_t(p['reps'],(t-s)/(e-s))),(0,0,720,1280),p['box'],28,fr)
-        him_card(t,out,v['him'])
+                L_=v['lunch'] if 'chicken' in o['f'] else v['squat']
+                for j,p in enumerate(L_):
+                    f=rd('versions/work/tmp/lunch60.mp4',j,min(6.36,p['at']+(t-s)*p['sp'])) if 'chicken' in o['f'] else squat_at(j,rep_t(p['reps'],(t-s)/(e-s)))
+                    if v.get('bleed'): side_fill(out,f,p['box'][1])
+                    clipbox(out,f,(0,0,720,1280),p['box'],R,fr)
+            if v.get('alone'): cy=v['cap_clip']
+        if not (k=='CLIP' and v.get('alone')): him_card(t,out,v['him'])
     p=next((p for p in C.PH if p['s']-.02<=t<p['off']-1e-4),None)
     if p:
         u=min(1,(t-p['s']+.05)/.16); u=1-(1-u)**3; c=C.caption(p['t'],dark) if any(x in p['t'] for x in KEEP) else caption(p['t'],dark,v); C.put(out,c,W/2,cy+(1-u)*10,u)
