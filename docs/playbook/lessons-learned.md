@@ -1960,6 +1960,13 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **reel-37:** (1) Built v2 with a confident model on the "low confidence" line instead of questioning it. (2) Put captions under the chat he was reading out; he had it removed. (3) Sent the same question list about
   seven times. (4) Left the band out until the final although this file already said it always comes late. (5) Hand-typed marker boxes cut words in half. [r37]
 
+- **reel-33 trial versions (2026-12-27), five fresh looks of one reel:** (1) One engine plus one small table per version (places, colour, shapes, pictures, clips): `projects/reel-33/versions/work/vx.py` + `v1.py`, `v3.py`, `v4.py`, `v5.py`. Render at `t = frame / 30 * speed`, so every graphic is drawn at its exact time at any speed.
+  (2) Filling the sides of a talking shot: never mirror it (his head and hand appeared twice). Stretch only the outer wall strip, softly (`kit.py` `him`). Same for photos: continue the edge colours (`ext` in `vx.py`).
+  (3) Before choosing his size in a small box, find the biggest scale where his whole head AND beard fit over the entire scene (`fit_s`); a fixed scale cut the beard in some frames.
+  (4) Parallel Codex runs copied each other's newest picture: each run may only copy from its own session folder (`make_pics.py`), and look at every picture after.
+  (5) Rubberband makes the mix about 2.6 dB quieter: measure and match the loudness to the approved mix afterwards (`render.py`).
+  (6) White words on a coloured box: the box must arrive with the word, or the word is invisible on white paper. Check a still at each word's first moment, not only when everything has landed.
+  (7) A joke statue must not look like a holy figure: ask Codex for "an ordinary man, short hair, no jewellery".
 - **reel-36 trial versions (2026-12-27):** (1) A headline at the very top of the video is cut by the Instagram grid (it hides 240 px at the top and bottom). Make the cover with the headline moved to the
   middle: `projects/reel-36/versions/work/covers.py`. (2) Mirroring a picture to fill a gap can copy shoes or lamps: look at the full cover at full size. (3) Several trial reels: schedule one, confirm `posts`
   says "trial reel (manual)", then the rest, and compare saved captions with the text files. (4) One script for many versions of a reel: `versions/work/multi.py`, `gyms.py` (crop check built in). [r36]
