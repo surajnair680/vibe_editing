@@ -19,6 +19,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | AI clips (Veo, Sora, Kling, Flow) or a faceless video | `vibe-ai-footage` |
 | Promo, launch, course, ad with variants | `vibe-launch-ads`, `launch-video` |
 | Many versions from one template, every format | `vibe-bulk-videos` |
+| Fresh looks of one posted talking reel (trial reels): new pictures, places, colour, speed | `projects/reel-33/versions/work/` (`vx.py` engine, `v1.py` to `v5.py` tables, `render.py`, `verify.py`, `check_crop.py`) |
 | Music-led, audiogram, lyric, beat-synced | `vibe-audio-videos` |
 | Copy a reference edit shot for shot | lessons section 2 (reel-03 method) + `reanimate` for single animations |
 | Clip reel from someone else's podcast or YouTube video (link) | `yt-dlp` download + reel-18 cut recipe (`projects/reel-18/work/cuts.py`, `make_audio.py`, `make_video.py`): envelope cut points, frame-snapped, 9:16 crop per camera |
@@ -121,6 +122,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | He wants to see every track, trim cuts himself, hear trims at once, pin notes at exact moments | `timeline-editor` skill, `tools/timeline/` (one private page per video, made at the rough cut, republished every version) |
 
 - **Cleaner full-size final** (cut rebuilt near lossless from the raw take, 92 s in 5.5 minutes): `projects/reel-33/work/make_base.py`, `final.sh`, `render_final.py` [r33]
+- **Several new looks of one finished reel, each at its own speed with normal voice pitch**, with crop, word and scene-change checks: `projects/reel-35/versions/` (README there) [r35]
 - **Full-size final from parallel parts** (45 s in about 2 minutes on 4 cores): `projects/reel-35/work/final.sh` [r35]
 
 ## Session tools
