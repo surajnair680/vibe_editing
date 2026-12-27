@@ -35,9 +35,9 @@ def headline():
     return np.array(im)
 # ---- hook panel: new Codex pair + new bowl + dashed arrow
 @lru_cache(None)
-def pair():
-    p=cv2.imread(A+'assets/pair.png')[...,::-1]; p=cv2.copyMakeBorder(p,30,0,0,0,cv2.BORDER_REPLICATE); o=np.zeros((PH,W,3),np.uint8)
-    for x,cx in ((0,312),(540,1262)): o[:,x:x+540]=cv2.resize(p[:871,cx-240:cx+240],(540,PH),interpolation=cv2.INTER_CUBIC)
+def pair():      # whole hands and arms stay in the picture
+    p=cv2.imread(A+'assets/pair.png')[...,::-1]; p=cv2.copyMakeBorder(p,60,0,0,0,cv2.BORDER_REPLICATE); o=np.zeros((PH,W,3),np.uint8)
+    for x,cx in ((0,14),(540,939)): o[:,x:x+540]=cv2.resize(p[:,cx:cx+597],(540,PH),interpolation=cv2.INTER_CUBIC)
     o[:,536:544]=ACC; return o
 @lru_cache(None)
 def bowl():
@@ -82,14 +82,14 @@ def p_study(t):
 def p_soy(t): return SOY.at(int((t-15.3)*60)).copy()
 # ---- his real before / after
 @lru_cache(None)
-def ph(n,cx,w,top): a=np.array(Image.open(f'assets/photos/hdr/{n}.png').convert('RGB')); x=int(cx-w*1.53/2); return a[top:top+1500,x:x+int(w*1.53)].copy()
+def ph(n,cx,w,top): a=np.array(Image.open(f'assets/photos/hdr/{n}.png').convert('RGB')); x=int(cx-w*1.64/2); return a[top:top+1607,x:x+int(w*1.64)].copy()   # the whole photo height
 @lru_cache(None)
 def tag(n,bg,fg): w=int(fnt(36).getlength(n)+40); im=Image.new('RGBA',(w,56),(0,0,0,0)); d=ImageDraw.Draw(im); pill(d,(0,0,w-1,55),bg+(255,),28); d.text((w/2,28),n,font=fnt(36),fill=fg,anchor='mm'); return np.array(im)
 def p_ba(t):
-    k=1+.03*(t-20.367)/3.6; o=np.zeros((PH,W,3),np.uint8); o[:,:500]=R.zoom(ph('before',430,500,60),k,250,420,500,PH,1/1.53); o[:,500:]=R.zoom(ph('after',594,580,15),k,290,420,580,PH,1/1.53); o[:,496:504]=ACC
+    k=1+.012*(t-20.367)/3.6; o=np.zeros((PH,W,3),np.uint8); o[:,:500]=R.zoom(ph('before',430,500,57),k,250,420,500,PH,1/1.64); o[:,500:]=R.zoom(ph('after',594,580,15),k,290,420,580,PH,1/1.64); o[:,496:504]=ACC
     over(o,tag('BEFORE',INK,(255,255,255)),12,16); a=tag('AFTER',ACC,INK); over(o,a,W-12-a.shape[1],16); return o
 GC=R.GC
-def p_gym(f): i=max(j for j in range(7) if GC[j]<=f); return R.zoom(GYM.at(f-719),1.0+.04*(f-GC[i])/(GC[i+1]-GC[i]),540,400,W,PH)
+def p_gym(f): return GYM.at(f-719).copy()   # no push-in: the clips stay whole
 def wipe(a,b,p):
     """new picture wipes in from the left behind an orange edge"""
     x=int((W+12)*p); a[:,:min(x,W)]=b[:,:min(x,W)]; a[:,max(0,min(x,W)-12):min(x,W)]=ACC if x<W+12 else a[:,max(0,min(x,W)-12):min(x,W)]; return a
