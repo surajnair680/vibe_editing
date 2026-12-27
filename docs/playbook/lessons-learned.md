@@ -1985,3 +1985,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   near the card, make that picture smaller or higher (`PICX` in `projects/reel-37/versions/work/ver.py`). (2) Trial versions each run at their own speed (1.00, 1.10, 0.95, 1.15, 0.90): build the speed in before the low-res,
   so the previews already play as the finals will. (3) Finish every fix before scheduling; one check of the finished file covers format, every frame, sound, spoken words and caption times: `versions/work/final_check.py`.
   (4) Covers: a headline at the very top is lost in the grid, so move it nearer the middle on the cover only (`covers.py`). [r37]
+
+- **reel-35 trial versions, scheduling day (2026-12-27):** (1) "Whole head" includes the beard: contact sheets hid a beard cut 30 px by the screen edge. Measure hair top and beard bottom over the whole take
+  (`projects/reel-35/versions/work/verify_body.py`, `verify_report.py`) before the first render, not after sending. (2) Look at every cover twice, full and cropped to y 240 to 1680: the grid cut his beard on three, and a
+  mirrored background put a second plate at the edges. [r35]
