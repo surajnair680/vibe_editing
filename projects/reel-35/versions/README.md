@@ -10,4 +10,7 @@ Build one version (raw clips needed, see ../README.md for the base files and cut
 Made with Codex in the original: nothing. New Codex pictures: `assets/codex/v2_plate.png` (prompt beside it).
 Whole-body moments: posing clip 20.45 to 25.7 s. Squat clip: only 46.74-47.87, 51.02-52.2, 56.6-57.72, 61.58-62.84 (the phone cuts his head off whenever he stands up).
 
-Status: V2 sent for his yes.
+All in one go: `sh versions/work/all.sh V1:1.00 V3:0.95 V4:1.15 V5:0.90`; look at every scene change with `python3 versions/work/look.py 80_V1_1.00x out.jpg`.
+Plates: `assets/codex/v1..v5_plate.png` with their prompts. All five files have no AI tags inside.
+
+Status (2026-12-27): all five sent. Nothing posted or scheduled. The headline sits near the top in V3, V4 and V5, so the Instagram grid needs covers (see reel-36 `versions/work/covers.py`).

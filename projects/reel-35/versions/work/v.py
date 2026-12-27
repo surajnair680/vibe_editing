@@ -23,7 +23,7 @@ V3=dict(speed=0.95,panel='versions/panel/v3.html',plate='versions/assets/codex/v
   him=dict(x0=320,x1=760,top=1452,bot=1800,k=.5,hair=48,r=26),cap_top=1335,
   pose=dict(at=20.45,box=(20,228,1040,1040),w=1080),lunch=LU((4.2,(18,262,510,907)),(.0,(552,262,510,907))),squat=[dict(reps=[C2,D],box=(18,262,510,907)),dict(reps=[(47.15,47.87),D,(56.6,57.0)],box=(552,262,510,907))])
 V4=dict(speed=1.15,panel='versions/panel/v4.html',plate='versions/assets/codex/v4_plate.png',light=(18,131,59,255),dark=(84,224,124,255),meal='meal_v4',
-  him=dict(x0=40,x1=1040,top=944,bot=2000,k=1.0,hair=60,r=34),cap_top=808,
+  him=dict(x0=40,x1=1040,top=974,bot=2030,k=1.0,hair=60,r=34),cap_top=808,
   pose=dict(at=20.45,box=(50,212,980,551),w=1920),lunch=LU((4.2,(54,214,304,540)),(.0,(388,214,304,540)),(1.7,(722,214,304,540))),
   squat=[dict(reps=[D,A2],box=(54,214,304,540)),dict(reps=[(51.5,52.2),C2,(61.58,62.3)],box=(388,214,304,540)),dict(reps=[C2,D],box=(722,214,304,540))])
 V5=dict(speed=0.90,panel='versions/panel/v5.html',plate='versions/assets/codex/v5_plate.png',light=(160,108,0,255),dark=(255,204,51,255),meal='meal_v5',
@@ -184,7 +184,7 @@ def frame(t,v,i=None):
     elif k=='FULL':
         dark=False; cy=C.CAP_FULL
         if v.get('framed'):       # smaller: his whole picture in a frame on the page
-            out=panel(v,t,i); clipbox(out,himf(t).astype(np.uint8),(0,0,1080,1728),(75,330,930,1488),30,np.array(v['light'][:3],np.float32)); dark=True; cy=265
+            out=panel(v,23.0,None if i is None else int(23.0/v['speed']*30)); clipbox(out,himf(t).astype(np.uint8),(0,0,1080,1728),(75,330,930,1488),30,np.array(v['light'][:3],np.float32)); dark=True; cy=265
         else: out=np.zeros((H,W,3),np.float32); out[B:]=C.cover(himf(t),(0,90,1080,1720))
     else:
         out=panel(v,t,i)
