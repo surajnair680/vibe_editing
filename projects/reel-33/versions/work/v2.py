@@ -114,7 +114,7 @@ def graph(o, t, s0):                                                 # body weig
         for i in range(N):
             p = e3((t - (82.13 + i * .17)) / .45); g = es((t - 84.13 - i * .06) / .4); x = 118 + i * 98
             if p <= 0: continue
-            y = 1575 - (1575 - q(i / (N - 1))) * p; d.rectangle([*P(x, y), *P(x + 66, 1573)], fill=A + (255,)); yb = 1575 - 40
+            y = min(1572, 1575 - (1575 - q(i / (N - 1))) * p); d.rectangle([*P(x, y), *P(x + 66, 1573)], fill=A + (255,)); yb = 1575 - 40
             if g > 0 and y < yb - 2: c = tuple(int(v * (1 - g) + r * g) for v, r in zip(A, RED)); d.rectangle([*P(x, y), *P(x + 66, yb)], fill=c + (255,))
         X = [151 + i * 98 for i in range(N)]; k = np.clip((t - 82.13) / 1.6, 0, 1) * (N - 1)
         if k > 0: xe = 151 + k * 98; d.line([P(151, 1555), P(xe, 1555)], fill=INK + (255,), width=9 * S); [d.ellipse([*P(x - 13, 1542), *P(x + 13, 1568)], fill=(255, 255, 255, 255), outline=INK + (255,), width=6 * S) for x in X if x <= xe + 1]
@@ -145,7 +145,7 @@ def floating(o, im, u, d, w0, w1, y0, x="c", bg=.5):                 # whole upr
     a = cv2.warpAffine(im, np.float32([[s, 0, X], [0, s, Y]]), (W, H), flags=cv2.INTER_AREA); m = cv2.warpAffine(np.ones(im.shape[:2], np.float32), np.float32([[s, 0, X], [0, s, Y]]), (W, H))[..., None]; o[:] = (o * (1 - m) + a * m).astype(np.uint8)
 def picture(f, n, t):
     s0, k = shot(t); o = paper(); fr = n - round(s0 * 30)
-    if k == "open": top(o, f, n, 1380, 1.); put(o, dm(), 60, 1420)
+    if k == "open": top(o, f, n, 1396, 1.); put(o, dm(), 60, 1436)
     elif k in ("orange", "cj"): top(o, f, n, 880, .52); put(o, dm(), 60, 895); p = pic(k); put(o, p, 0, 1060)
     elif k in ("shake", "greek", "dora", "meal"): top(o, f, n, 1000, .58); put(o, pic(k), 0, 1000)
     elif k == "kali": import overlays as v; top(o, f, n, 1000, .58); put(o, kali(t - s0), 0, 1000)
@@ -176,7 +176,7 @@ CROPS = [("orange man", "assets/img/golden_ratio_belly.jpg", [0], (2, 2, 556, 54
          ("machine left", "versions/work/clips/machine_a.mp4", [0, 28, 57, 86, 114], (0, 0, 1080, 1920)), ("machine right", "versions/work/clips/machine_b.mp4", [0, 28, 57, 86, 114], (0, 0, 1080, 1920)), ("dumbbell press", "versions/work/clips/press3.mp4", [0, 31, 62, 93, 124], (0, 90, 720, 1237)),
          ("red T-shirt photo", "assets/img/red_tee_cable.jpg", [0], (0, 0, 1080, 2414)), ("last clip", "versions/work/clips/flex.mp4", [0, 28, 57, 86, 113], (0, 120, 1080, 1840))] + \
         [(f"waist week {k}", "assets/img/selfie_lean.jpg" if k == 1 else f"work/gen/waist_{k}.png", [0], (0, 23, 1080, 1622) if k == 1 else (0, 23, 1024, 1537)) for k in (1, 2, 3, 4)]
-HIM = {"open": (1180, 1.), "orange": (680, .52), "cj": (680, .52), "chest": (1720, 1.), "machine": (765, .56), "progress": (500, .42), "pipe": (500, .42), **{k: (800, .58) for k in ("shake", "greek", "dora", "meal", "kali")}, **{k: (600, .5) for k in ("food", "scale", "glasses", "graph")}}
+HIM = {"open": (1196, 1.), "orange": (680, .52), "cj": (680, .52), "chest": (1720, 1.), "machine": (765, .56), "progress": (500, .42), "pipe": (500, .42), **{k: (800, .58) for k in ("shake", "greek", "dora", "meal", "kali")}, **{k: (600, .5) for k in ("food", "scale", "glasses", "graph")}}
 def him_rows(n):
     s0, k = shot(n / 30)
     if k in HIM: h, s = HIM[k]; s = S_(k, s0, h, s); top, bot, _ = span(seg(n)); y = min(max(0., top - 26 / s), max(0., 1920 - h / s)); yield y, y + h / s

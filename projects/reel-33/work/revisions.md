@@ -59,3 +59,4 @@
 - **5 trial reel versions** (his prompt, 2026-12-27, replaces the earlier plans): same script, cuts, fonts, captions and picture ideas; new pictures, places, colour and speed. All in `versions/`, the original edit is untouched.
   V2 first (`79_V2_1.10x`, orange, him on top), then his yes, then V1, V3, V4, V5. Build: `versions/work/v2.py` (scenes), `kit.py`, `caps.py`, `liquid.py`; `bake.py` (whole gym clips), `stills.py`, `check_crop.py`, `render.py`, `verify.py`.
   Needs `work/final/base.mp4` and `work/audio/mix.wav` from the original build. Press clip = gym3, because the phone cut his arm off in gym2.
+- V2 sent (`79_V2_1.10x.mp4`, 83.87 s, 1080x1920). Checked: words, day bar on all 2516 frames, crops, voice pitch, loudness, end. Waiting for his yes before V1, V3, V4, V5.

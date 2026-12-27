@@ -8,7 +8,7 @@ def words():
         w = f"versions/work/r_{v}/{k}.json"; src = {"new": F, "orig": "work/audio/mix.wav"}[k]; w = w if k == "new" else "versions/work/orig_words.json"
         import os
         if k == "new" or not os.path.exists(w): r = run("python3", "../../tools/transcribe_elevenlabs.py", src, "-o", w); assert os.path.exists(w), r.stderr[-400:]
-        j = json.load(open(w)); j = j["words"] if isinstance(j, dict) else j; out[k] = [(re.sub(r"\W", "", (x.get("word") or x.get("text"))).lower(), x["start"]) for x in j if re.sub(r"\W", "", (x.get("word") or x.get("text")))]
+        j = json.load(open(w)); j = j["words"] if isinstance(j, dict) else j; out[k] = [(re.sub(r"\W", "", (x.get("w") or x.get("word") or x.get("text") or "")).lower(), x.get("start", x.get("s", x.get("t0")))) for x in j if re.sub(r"\W", "", (x.get("w") or x.get("word") or x.get("text") or ""))]
     for k in ("orig", "new"): tr(k)
     a, b = out["orig"], out["new"]; sm = difflib.SequenceMatcher(None, [x[0] for x in a], [x[0] for x in b], autojunk=False); L = [f"words original {len(a)}, new {len(b)}, same in the same order {100 * sm.ratio():.1f} %"]
     d = [b[m.b + i][1] * M.SPEED - a[m.a + i][1] for m in sm.get_matching_blocks() for i in range(m.size)]; L.append(f"word times x speed against the original: middle {np.median(d) * 1000:.0f} ms, 95 % within {np.percentile(np.abs(d), 95) * 1000:.0f} ms, last word {d[-1] * 1000:.0f} ms")
