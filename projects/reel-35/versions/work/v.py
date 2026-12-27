@@ -9,7 +9,7 @@ W,H,B=1080,1920,200; NF=1354; END=NF/30
 V2=dict(speed=1.10,panel='versions/panel/v2.html',plate='versions/assets/codex/v2_plate.png',
   light=(214,74,6,255),dark=(255,138,48,255),hook=(255,140,40,255),
   # him: rounded card at the top, hair out of its top edge. x0,x1,top,bottom, k=size of him
-  him=dict(x0=140,x1=940,top=318,bot=782,k=.76,hair=56,r=28),cap_top=838,
+  him=dict(x0=152,x1=928,top=318,bot=782,k=.72,hair=54,r=28),cap_top=838,
   pose=dict(at=20.45,box=(40,898,1000,800),src=(556,0,1350,1080)),
   lunch=[dict(at=4.2,sp=.5,box=(70,898,462,820)),dict(at=.0,sp=.5,box=(548,898,462,820))],
   # whole squats only, played one after the other: raw start and end of each (his whole head is in the picture)
@@ -17,7 +17,7 @@ V2=dict(speed=1.10,panel='versions/panel/v2.html',plate='versions/assets/codex/v
 LU=lambda *b: [dict(at=a,sp=.5,box=x) for a,x in b]
 D,A2,C2=(61.58,62.84),(46.74,47.87),(56.6,57.72); BIG=(118,330,844,1500); TALL=(90,320,900,1600)
 V1=dict(speed=1.00,panel='versions/panel/v1.html',plate='versions/assets/codex/v1_plate.png',light=(224,16,42,255),dark=(255,82,96,255),meal='meal_v1',
-  him=dict(x0=110,x1=970,top=1400,bot=1980,k=.88,hair=62,r=28),cap_top=1278,alone=True,cap_clip=268,
+  him=dict(x0=126,x1=954,top=1396,bot=1980,k=.78,hair=58,r=28),cap_top=1278,alone=True,cap_clip=268,
   pose=dict(at=20.45,box=(40,330,1000,1500),w=720),lunch=LU((3.9,BIG)),squat=[dict(reps=[D,A2],box=BIG)])
 V3=dict(speed=0.95,panel='versions/panel/v3.html',plate='versions/assets/codex/v3_plate.png',light=(29,95,224,255),dark=(110,176,255,255),meal='meal_v3',framed=True,
   him=dict(x0=320,x1=760,top=1452,bot=1800,k=.5,hair=48,r=26),cap_top=1335,

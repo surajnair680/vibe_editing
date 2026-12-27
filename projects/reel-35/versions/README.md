@@ -13,4 +13,7 @@ Whole-body moments: posing clip 20.45 to 25.7 s. Squat clip: only 46.74-47.87, 5
 All in one go: `sh versions/work/all.sh V1:1.00 V3:0.95 V4:1.15 V5:0.90`; look at every scene change with `python3 versions/work/look.py 80_V1_1.00x out.jpg`.
 Plates: `assets/codex/v1..v5_plate.png` with their prompts. All five files have no AI tags inside.
 
-Status (2026-12-27): all five sent. Nothing posted or scheduled. The headline sits near the top in V3, V4 and V5, so the Instagram grid needs covers (see reel-36 `versions/work/covers.py`).
+Head check: `verify_body.py 0..3 4` side by side, then `verify_report.py` (beard, hair and squat distances). Covers: `covers.py V1 1.6`. Phone speaker level: `mono.py`.
+
+Status (2026-12-27): all five sent and scheduled in HyperProfile as trial reels (manual), 17:00 IST, captions in `captions/`, covers in `covers/`:
+V2 28 Dec (id 6a83b296), V4 30 Dec (fda4cbe8), V3 1 Jan (eb532a22), V5 3 Jan (75935daa), V1 5 Jan (0f2d420b).
