@@ -1963,3 +1963,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **reel-36 trial versions (2026-12-27):** (1) A headline at the very top of the video is cut by the Instagram grid (it hides 240 px at the top and bottom). Make the cover with the headline moved to the
   middle: `projects/reel-36/versions/work/covers.py`. (2) Mirroring a picture to fill a gap can copy shoes or lamps: look at the full cover at full size. (3) Several trial reels: schedule one, confirm `posts`
   says "trial reel (manual)", then the rest, and compare saved captions with the text files. (4) One script for many versions of a reel: `versions/work/multi.py`, `gyms.py` (crop check built in). [r36]
+
+- **reel-35 trial versions (2026-12-27), five looks of one posted reel:** (1) One settings block per version plus one script: `projects/reel-35/versions/work/v.py`, all renders in a row with `all.sh`.
+  (2) Look at both sides of every scene change in the finished file (`versions/work/look.py`): it showed a study card and a "Before" label peeking out for one frame, which the number checks missed.
+  (3) A cut-out of him never fades out at the arm: put the raw picture's edge on the screen edge. (4) Measure his highest hair over the whole take before placing a caption above him (he raises his head).
+  (5) Belt squat clip `broll-1216`: the phone cuts his head off when he stands; whole-body moments are listed in `versions/README.md`. (6) After rubberband speed changes give every stem its level back (it came
+  out 3 dB quieter). (7) A graph that builds up keeps its last number on screen to the end of the line, not under a second. [r35]
