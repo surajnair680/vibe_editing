@@ -3,7 +3,8 @@ Same script, voice cuts, captions, fonts and day bar as the original; new pictur
 - Codex in the original: man/woman pair, bowl of dry chunks. Code: arrow, headline boxes, marker, NO CHANGE rows, labels. Stock clip from him: cooked soy bowl. Real: study screenshot, before/after, gym clips.
 - Build V2: `python3 versions/work/gym_v2.py`, soy panel (crop 2380:2160 mirrored, 60 fps, see decisions below), `python3 versions/work/v2.py full`, `python3 versions/work/check.py versions/out/81_V2_1.10x.mp4 1.10`.
 - soy.mp4: raw/soy.mp4, `crop=2380:2160:'max(0,665-206*t)':0,hflip,scale=1080:980,setpts=PTS*1.5,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:vsbmc=1`, 317 frames.
-- Status: V2 approved. V1, V3, V4, V5 rendered, checked and sent 2026-12-27, waiting for his notes. Nothing posted.
+- Status: all 5 final. Scheduled 2026-12-27 in HyperProfile as trial reels (manual), 20:00 India time: V2 2026-12-28 (4586e909), V4 2026-12-30 (ab13e9ae), V3 2027-01-01 (445b4285), V5 2027-01-03 (74fe1db6), V1 2027-01-05 (ef6e58cd).
+  Do not schedule them again. Captions and covers: `covers/`. V1 to V3 covers are the frame at 1.6 s; V4 and V5 use `work/covers.py` (headline moved to the middle for the grid).
 - Rebuild V1/V3/V4/V5: `python3 versions/work/gyms.py check` (crop check), `gyms.py v1 v3 v4 v5` (gym panels), `work/matte.py` (V5 cut-out), then `versions/work/multi.py vN full GAIN`
   with GAIN none for v1, 0.6 v3, 1.2 v4, 1.0 v5 (dB back to -14 LUFS after the speed change). Stills: `multi.py vN still 0.02 3 ...`. Check: `check.py FILE SPEED`.
   Needs `versions/work/soy_a.mp4` (1080x930, bowl tracked) and `soy_b.mp4` (1000x584, full height), both made from raw/soy.mp4 at 1.9x slower, 60 fps interpolated, 298 frames:
