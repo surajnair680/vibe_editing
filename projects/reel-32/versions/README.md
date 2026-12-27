@@ -8,3 +8,5 @@ Needs `out/reel-32-rough.mp4`, `work/matte/kw_cut_hair_ext.mp4`, `work/audio/mix
 
 V2 has its own page (`v2/panel.html`). V1, V3, V4, V5 share `work/page.js`; each `vN/panel.html` holds only places, sizes, colours and shapes. Him: `him_v1..v5` in `work/build.py`. `work/resound.py` replaces the sound under a finished picture. `work/stills.sh vN` makes a scene overview.
 Status 2026-12-27: V2 approved; V1, V3, V4, V5 sent, waiting for his answer. Nothing posted.
+
+2026-12-27, final: sides next to him are plain edge colour now (never mirrored), loudness matched. Scheduled as manual trial reels at 17:00 India time: V2 Dec 29, V4 Dec 31, V3 Jan 2, V5 Jan 4, V1 Jan 6. Captions and covers: `post/`, covers made by `work/covers.py`, all renders: `work/final.sh`.

@@ -2,7 +2,7 @@
 python3 versions/work/build.py v2 stills 0,2.5,...   |   python3 versions/work/build.py v2 final versions/out/78_V2_1.10x.mp4"""
 import sys,subprocess,os,cv2,numpy as np,shutil
 from concurrent.futures import ThreadPoolExecutor
-W,H=1080,1920; V=sys.argv[1]; SPEED={'v1':1.,'v2':1.1,'v3':.95,'v4':1.15,'v5':.9}[V]; T0=22.30
+W,H=1080,1920; V=sys.argv[1]; SPEED={'v1':1.,'v2':1.1,'v3':.95,'v4':1.15,'v5':.9}[V]; T0=22.30; GAIN={'v2':1.7,'v3':1.2,'v4':2.0,'v5':2.0}.get(V,0)
 S='/tmp/claude-0/s/893417604034/scratchpad/'
 band=cv2.imread('assets/img/band_78.png',-1); paper=cv2.imread('versions/assets/paper.png').astype(np.float32)
 def over(dst,src,a): return dst*(1-a)+src*a
@@ -24,10 +24,14 @@ def him_v2(f,al,t):
     fill=side(g[h-580:],940); k=feather(w,h,14); x=(940-w)//2
     fill[:,x:x+w]=over(fill[:,x:x+w],g[h-580:],k); out[top:y1,70:1010]=over(out[top:y1,70:1010],fill,RM)
     y0=205; n=top-y0; ga=a[h-580-n:h-580]; out[y0:top,70+x:70+x+w]=over(out[y0:top,70+x:70+x+w],g[h-580-n:h-580],ga); return out
-def side(p,W2):                                 # the phone frame ends at his sleeve: carry its own edge colours on as a blur, so there is no hard line
-    h,w=p.shape[:2]; x=(W2-w)//2; q=cv2.resize(p,(w//4,h//4),interpolation=cv2.INTER_AREA); n=(W2-w)//8+2; q=cv2.copyMakeBorder(q,0,0,n,n,cv2.BORDER_REFLECT)
-    q=cv2.resize(cv2.GaussianBlur(q,(0,0),9,borderType=cv2.BORDER_REPLICATE),(q.shape[1]*4,q.shape[0]*4),interpolation=cv2.INTER_CUBIC); q=q[:,(q.shape[1]-W2)//2:][:,:W2]; q=cv2.resize(q,(W2,h)); d=np.abs(np.arange(W2)-W2/2)-w/2
-    return q*(1-.35*np.clip(d/(W2/2-w/2),0,1))[None,:,None]
+def side(p,W2):                                 # the phone frame ends at his sleeve: carry on only the colours of its outer edge, softly, getting plainer and darker outwards. Never mirrored (his head would show twice)
+    h,w=p.shape[:2]; x=(W2-w)//2; r=np.empty((h,W2,3),np.float32); r[:]=0; n=W2-w-x
+    for a,m,flip in((p[:,:10],x+16,True),(p[:,-10:],n+16,False)):
+        c=a.mean(1,keepdims=True); near=cv2.GaussianBlur(c,(1,61),12,borderType=cv2.BORDER_REPLICATE).reshape(h,1,3); far=cv2.GaussianBlur(c,(1,601),130,borderType=cv2.BORDER_REPLICATE).reshape(h,1,3)
+        d=np.clip(np.arange(m)/m,0,1)[None,:,None]; k=1-(1-d)**2; g=(near*(1-k)+far*k)*(1-.45*d)
+        if flip: r[:,:m]=g[:,::-1]
+        else: r[:,-m:]=g
+    return r
 def strip(f,out,y0,y1,s):                        # him across the full width between two rows, everything the phone filmed down to its bottom edge
     f=f.astype(np.float32); w,h=round(W*s),round(H*s); g=cv2.resize(f,(w,h),interpolation=cv2.INTER_AREA)[h-(y1-y0):]; x=(W-w)//2; r=side(g,W); r[:,x:x+w]=over(r[:,x:x+w],g,feather(w,1,14)); out[y0:y1]=r; return out
 def window(f,al,out,top,s,limit):                # rounded window at the bottom, hair pops out over its top edge (matte), as in the original
@@ -71,7 +75,7 @@ if __name__=='__main__':
     else:
         g=S+f'g_{V}'; shutil.rmtree(g,ignore_errors=True); subprocess.run(['node','versions/work/render_g.cjs',V,g,str(SPEED)],check=True); N=round(1200/SPEED); out=sys.argv[3]
         cv2.setNumThreads(1); rb=f'rubberband=tempo={SPEED}:pitch=1:formant=preserved:pitchq=quality:channels=together' if SPEED!=1 else 'anull'
-        enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-i','work/audio/mix.wav','-map','0:v','-map','1:a','-af',rb+(',volume=1.2dB,alimiter=limit=0.76:level=0:latency=1' if SPEED!=1 else '')+',apad','-t',f'{N/30:.4f}','-c:v','libx264','-preset','medium','-crf','14','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-g','30','-c:a','aac','-b:a','256k','-movflags','+faststart',out],stdin=subprocess.PIPE)
+        enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-i','work/audio/mix.wav','-map','0:v','-map','1:a','-af',rb+(f',volume={GAIN}dB,alimiter=limit=0.76:level=0:latency=1' if SPEED!=1 else '')+',apad','-t',f'{N/30:.4f}','-c:v','libx264','-preset','medium','-crf','14','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-g','30','-c:a','aac','-b:a','256k','-movflags','+faststart',out],stdin=subprocess.PIPE)
         one=lambda a: finish(HIM(a[1][1],a[1][2],a[1][0]),f'{g}/{a[0]:04d}.png',a[1][1]).tobytes()
         with ThreadPoolExecutor(4) as ex:
             q=[]
