@@ -1967,6 +1967,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   (5) Rubberband makes the mix about 2.6 dB quieter: measure and match the loudness to the approved mix afterwards (`render.py`).
   (6) White words on a coloured box: the box must arrive with the word, or the word is invisible on white paper. Check a still at each word's first moment, not only when everything has landed.
   (7) A joke statue must not look like a holy figure: ask Codex for "an ordinary man, short hair, no jewellery".
+  (8) Covers: in the grid crop (y 240 to 1680) a split frame with him below cuts his face at the eyes. Take a cover where his whole face is inside that crop. [r33]
 - **reel-36 trial versions (2026-12-27):** (1) A headline at the very top of the video is cut by the Instagram grid (it hides 240 px at the top and bottom). Make the cover with the headline moved to the
   middle: `projects/reel-36/versions/work/covers.py`. (2) Mirroring a picture to fill a gap can copy shoes or lamps: look at the full cover at full size. (3) Several trial reels: schedule one, confirm `posts`
   says "trial reel (manual)", then the rest, and compare saved captions with the text files. (4) One script for many versions of a reel: `versions/work/multi.py`, `gyms.py` (crop check built in). [r36]
