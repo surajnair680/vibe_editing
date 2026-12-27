@@ -18,6 +18,9 @@ V = {
  "v4": dict(hook=(.60, 1720), hs=(.60, 1720), fs=(.86, 1720), pic=(20, 352, 520), np=(30, 60, 610), pap=(50, 24, 980), cap=(840, 560, 62, 430, 1), npcap=(885, 420, 60, 370, 1), wall=(540, 350, 76, 960, 0), mark=("box", (24, 90, 235)), frame=("polaroid", (250, 249, 245), 20), inn="right", boom=700),
  "v5": dict(hook=(.58, 884), hs=(.5625, 1720), fs=(.88, 1720), pic=(110, 130, 860), np=(60, 130, 960), pap=(50, -885, 980), cap=(540, 66, 66, 960, 0), wall=(540, 310, 76, 960, 0), mark=("fill", (255, 176, 206)), frame=("line", (255, 210, 31), 10), inn="zoom", boom=200),
 }
+SPEED = {"v1": 1., "v2": 1.1, "v3": .95, "v4": 1.15, "v5": .9}                 # his speeds (same as Day 81)
+PICX = {("v1", "bones"): (55, 0, 970), ("v5", "fall"): (160, 130, 760)}        # smaller here, so the study card covers nobody's hand
+def place(v, n): return PICX.get((v, n)) or (V[v]["pic"] if SC.S[n][2] else V[v]["np"])
 ease = lambda x: 1 - (1 - float(np.clip(x, 0, 1))) ** 3
 @lru_cache(None)
 def wall(): return cv2.imread("versions/assets/wall.jpg")[..., ::-1]
@@ -55,7 +58,7 @@ def move(v, u): return {"up": (0, 90 * (1 - u)), "left": (-160 * (1 - u), 0), "d
 def papxy(v, n):                                                       # y below 0 = the paper's bottom edge sits there
     x, y, w = V[v]["pap"]; return x, (y if y >= 0 else -y - SC.paper(n)[0].shape[0]), w
 def rects(v, n):                                                       # where picture and paper end up (page coords), for the check
-    L = V[v]; k = L["pic"] if SC.S[n][2] else L["np"]; q = picture(v, n, k[2]); R = [(k[0], k[1], k[0] + q.shape[1], k[1] + q.shape[0])]
+    L = V[v]; k = place(v, n); q = picture(v, n, k[2]); R = [(k[0], k[1], k[0] + q.shape[1], k[1] + q.shape[0])]
     if SC.S[n][2]: x, y, w = papxy(v, n); R.append((x, y, x + w, y + SC.paper(n)[0].shape[0]))
     return R
 @lru_cache(None)
@@ -69,8 +72,8 @@ def boom():
     return o
 def setcap(v):
     L = V[v]; C.SPOT.update(wall=L["wall"], split=L["cap"], np=L.get("npcap", L["cap"])); C.SPOTS[:] = [(s, "np" if k == "split" and 10.79 < s < 14.9 else k) for s, k in C.SPOTS]; C.layout.cache_clear()
-def compose(v, f, i):                                                  # f = his full 1080x1920 frame rgb (None in the meme) -> finished 1080x1920 frame
-    t = i / 30; L = V[v]
+def compose(v, f, i, t=None):                                                  # f = his full 1080x1920 frame rgb (None in the meme) -> finished 1080x1920 frame
+    t = i / 30 if t is None else t; L = V[v]
     if i >= BOOM:                                                      # sideways clip: whole, full width; its own blurred copy fills the rest
         b = boom()[i]; p = cv2.GaussianBlur(cv2.resize(cv2.resize(b, (108, 172), interpolation=cv2.INTER_AREA), (1080, H), interpolation=cv2.INTER_CUBIC), (0, 0), 30); y = L["boom"]
         e = np.clip(np.minimum(np.arange(608), 607 - np.arange(608)) / 60, 0, 1)[:, None, None]; q = cv2.resize(b, (1080, 608), interpolation=cv2.INTER_AREA); p[y:y + 608] = (q * e + p[y:y + 608] * (1 - e) + .5).astype(np.uint8)
@@ -80,7 +83,7 @@ def compose(v, f, i):                                                  # f = his
             if bot < H: p[bot:] = 0
             K = hooks(v); k = K[max(x for x in K if x <= i)]; a = k[..., 3:].astype(np.float32) / 255; p = (p * (1 - a) + k[..., :3] * a + .5).astype(np.uint8)
         if n:
-            a, b = SC.S[n][:2]; q = ease((t - a + 1 / 30) / .28); dx, dy = move(v, q); k = L["pic"] if SC.S[n][2] else L["np"]; al = 1. if v == "v1" else q
+            a, b = SC.S[n][:2]; q = ease((t - a + 1 / 30) / .28); dx, dy = move(v, q); k = place(v, n); al = 1. if v == "v1" else q
             lay(p, picture(v, n, k[2]), k[0] + (0 if v == "v1" else dx), k[1] + (0 if v == "v1" else dy), .93 + .07 * q if L["inn"] == "zoom" else 1, al)
             if SC.S[n][2]: x, y, w = papxy(v, n); r = ease((t - a - .03) / .28); dx, dy = move(v, r); lay(p, paper(v, n, float(np.clip((t - a - .25) / .5, 0, 1))), x + dx, y + dy, .93 + .07 * r if L["inn"] == "zoom" else 1, r)
     o = np.zeros((1920, 1080, 3), np.uint8); o[:H] = p; return B.apply(C.draw(o, t))
@@ -95,9 +98,12 @@ def frames(lo, hi):
 def still(a):
     v, t = a; cv2.setNumThreads(1); setcap(v); i = round(t * 30); i, f = next(frames(i, i + 1)); os.makedirs("versions/out/st", exist_ok=True); o = compose(v, f, i); cv2.imwrite(f"versions/out/st/{v}_{t:05.2f}.png", o[..., ::-1]); return o
 def part(a):
-    v, j, low = a; cv2.setNumThreads(1); setcap(v); lo, hi = round(N * j / 4), round(N * (j + 1) / 4); W = (540, 960) if low else (1080, 1920); o = f"versions/out/{v}_p{j}.mp4"
+    v, j, low = a; cv2.setNumThreads(1); setcap(v); sp = SPEED[v]; M = round(N / sp); lo, hi = round(M * j / 4), round(M * (j + 1) / 4); src = lambda q: min(int(q * sp + 1e-6), N - 1); W = (540, 960) if low else (1080, 1920); o = f"versions/out/{v}_p{j}.mp4"
     P = subprocess.Popen(f"ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W[0]}x{W[1]} -r 30 -i - -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -preset {'veryfast -crf 24' if low else 'veryfast -crf 12'} -threads 1 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv {o}".split(), stdin=subprocess.PIPE); n = 0
-    for i, f in frames(lo, hi): x = compose(v, f, i); P.stdin.write((cv2.resize(x, W, interpolation=cv2.INTER_AREA) if low else x).tobytes()); n += 1
+    g = frames(src(lo), src(hi - 1) + 1); i, f = next(g)
+    for q in range(lo, hi):
+        while i < src(q): i, f = next(g)
+        x = compose(v, f, i, q * sp / 30); P.stdin.write((cv2.resize(x, W, interpolation=cv2.INTER_AREA) if low else x).tobytes()); n += 1
     P.stdin.close(); assert P.wait() == 0 and n == hi - lo; return o
 if __name__ == "__main__":
     m, A = sys.argv[1], sys.argv[2:]
@@ -110,6 +116,9 @@ if __name__ == "__main__":
                 for q, (t, r) in enumerate(zip(T, R)): x, y = q % k * 366, q // k * 700; S.paste(Image.fromarray(r).resize((360, 640), Image.LANCZOS), (x + 3, y + 50)); d.text((x + 10, y + 8), f"{v[1]}  {t:.1f} s", font=ft, fill="black")
                 S.save(f"versions/out/sheet_{v}.png")
         if m == "render":
-            v = A[0]; low = "low" in A; Q = P.map(part, [(v, j, low) for j in range(4)], chunksize=1); l = f"versions/out/{v}.txt"; open(l, "w").write("".join(f"file '{os.path.basename(x)}'\n" for x in Q)); o = f"versions/out/reel-37-{v}{'-lowres' if low else ''}.mp4"
+            v = A[0]; low = "low" in A; Q = P.map(part, [(v, j, low) for j in range(4)], chunksize=1); l = f"versions/out/{v}.txt"; open(l, "w").write("".join(f"file '{os.path.basename(x)}'\n" for x in Q)); o = f"versions/out/82_{v.upper()}_{SPEED[v]:.2f}x{'-lowres' if low else ''}.mp4"
             enc = "-c:v copy" if low else "-c:v libx264 -preset medium -crf 18 -maxrate 12M -bufsize 24M -g 30 -keyint_min 30 -sc_threshold 0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv"
-            subprocess.run(f"ffmpeg -y -v error -f concat -safe 0 -i {l} -i work/audio/mix.wav -map 0:v -map 1:a {enc} -c:a aac -b:a 256k -movflags +faststart {o}".split(), check=True); [os.remove(x) for x in Q + [l]]; print(o)
+            sp = SPEED[v]; M = round(N / sp); rb = f"rubberband=tempo={sp}:pitchq=quality," if sp != 1 else ""; tail = f"apad,atrim=end_sample={M * 1600}"; w = f"versions/out/{v}.wav"
+            def loud(af): e = subprocess.run(["ffmpeg", "-hide_banner", "-i", "work/audio/mix.wav", "-af", af + ",ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr.split("Summary:")[1]; return float(e.split("I:")[1].split()[0]), float(e.split("Peak:")[1].split()[0])
+            I, pk = loud(rb + tail); g = min(-13.9 - I, -1 - pk); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "work/audio/mix.wav", "-af", f"{rb}volume={g if sp != 1 else 0:.2f}dB,{tail}", "-ar", "48000", w], check=True)   # same loudness as the posted reel
+            subprocess.run(f"ffmpeg -y -v error -f concat -safe 0 -i {l} -i {w} -map 0:v -map 1:a {enc} -c:a aac -b:a 256k -movflags +faststart {o}".split(), check=True); [os.remove(x) for x in Q + [l, w]]; print(o, M, "frames", round(I, 1), "LUFS before gain")
