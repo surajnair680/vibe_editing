@@ -593,6 +593,10 @@ Learned on reel-36 versions (2026-12-27), fresh-visual re-cuts of a posted reel:
   wide or square box: stand two side by side (540 px each) or give them the full height. Run `projects/reel-36/versions/work/check_crop.py` before every render (it finds his body in the full raw frame
   and measures what the crop keeps) and look at the first, middle and last frame of every clip. Same for people's hands and bowls in made pictures.
 
+Learned on reel-33 versions (2026-12-27), five fresh looks of one reel:
+- **One engine, one small table per version** (places, colour, shapes, pictures, speed): `projects/reel-33/versions/work/vx.py`. Never mirror a talking shot to fill its sides (his head showed twice): stretch the wall.
+  Find the biggest scale where his whole head and beard fit over the entire scene (`fit_s` in `kit.py`), and match the loudness again after a speed change.
+
 Learned on reel-37 (2026-12-24), Day 82 "Top 9 alternatives to lifting weights":
 - **An asset that shows the opposite of the line: say so in one sentence before building.** A confident model on "low confidence" cost a whole version.
 - **Say the defaults once, then carry on; never resend a question list.** He answers one thing at a time.
