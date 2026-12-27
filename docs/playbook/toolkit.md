@@ -122,6 +122,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | He wants to see every track, trim cuts himself, hear trims at once, pin notes at exact moments | `timeline-editor` skill, `tools/timeline/` (one private page per video, made at the rough cut, republished every version) |
 
 - **Cleaner full-size final** (cut rebuilt near lossless from the raw take, 92 s in 5.5 minutes): `projects/reel-33/work/make_base.py`, `final.sh`, `render_final.py` [r33]
+- **Several new looks of one finished reel, each at its own speed with normal voice pitch**, with crop, word and scene-change checks: `projects/reel-35/versions/` (README there) [r35]
 - **Full-size final from parallel parts** (45 s in about 2 minutes on 4 cores): `projects/reel-35/work/final.sh` [r35]
 
 ## Session tools
