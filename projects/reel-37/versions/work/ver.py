@@ -19,7 +19,7 @@ V = {
  "v5": dict(hook=(.58, 884), hs=(.5625, 1720), fs=(.88, 1720), pic=(110, 130, 860), np=(60, 130, 960), pap=(50, -885, 980), cap=(540, 66, 66, 960, 0), wall=(540, 310, 76, 960, 0), mark=("fill", (255, 176, 206)), frame=("line", (255, 210, 31), 10), inn="zoom", boom=200),
 }
 SPEED = {"v1": 1., "v2": 1.1, "v3": .95, "v4": 1.15, "v5": .9}                 # his speeds (same as Day 81)
-PICX = {("v1", "bones"): (55, 0, 970), ("v5", "fall"): (160, 130, 760)}        # smaller here, so the study card covers nobody's hand
+PICX = {("v1", "bones"): (100, 8, 880), ("v5", "fall"): (160, 130, 760)}        # smaller here, so the study card covers nobody's hand
 def place(v, n): return PICX.get((v, n)) or (V[v]["pic"] if SC.S[n][2] else V[v]["np"])
 ease = lambda x: 1 - (1 - float(np.clip(x, 0, 1))) ** 3
 @lru_cache(None)
@@ -118,7 +118,7 @@ if __name__ == "__main__":
         if m == "render":
             v = A[0]; low = "low" in A; Q = P.map(part, [(v, j, low) for j in range(4)], chunksize=1); l = f"versions/out/{v}.txt"; open(l, "w").write("".join(f"file '{os.path.basename(x)}'\n" for x in Q)); o = f"versions/out/82_{v.upper()}_{SPEED[v]:.2f}x{'-lowres' if low else ''}.mp4"
             enc = "-c:v copy" if low else "-c:v libx264 -preset medium -crf 18 -maxrate 12M -bufsize 24M -g 30 -keyint_min 30 -sc_threshold 0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv"
-            sp = SPEED[v]; M = round(N / sp); rb = f"rubberband=tempo={sp}:pitchq=quality," if sp != 1 else ""; tail = f"apad,atrim=end_sample={M * 1600}"; w = f"versions/out/{v}.wav"
+            sp = SPEED[v]; M = round(N / sp); rb = f"rubberband=tempo={sp}:pitchq=quality:channels=together," if sp != 1 else ""; tail = f"apad,atrim=end_sample={M * 1600}"; w = f"versions/out/{v}.wav"
             def loud(af): e = subprocess.run(["ffmpeg", "-hide_banner", "-i", "work/audio/mix.wav", "-af", af + ",ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr.split("Summary:")[1]; return float(e.split("I:")[1].split()[0]), float(e.split("Peak:")[1].split()[0])
             I, pk = loud(rb + tail); g = min(-13.9 - I, -1 - pk); subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "work/audio/mix.wav", "-af", f"{rb}volume={g if sp != 1 else 0:.2f}dB,{tail}", "-ar", "48000", w], check=True)   # same loudness as the posted reel
             subprocess.run(f"ffmpeg -y -v error -f concat -safe 0 -i {l} -i {w} -map 0:v -map 1:a {enc} -c:a aac -b:a 256k -movflags +faststart {o}".split(), check=True); [os.remove(x) for x in Q + [l, w]]; print(o, M, "frames", round(I, 1), "LUFS before gain")
