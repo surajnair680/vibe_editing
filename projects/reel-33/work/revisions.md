@@ -64,3 +64,5 @@
   `versions/gen/v1, v3, v4, v5` (`make_pics.py`): food, both statues, two glasses, pipe. V5: him in a yellow-lined window (not cut out: the phone cuts his shoulder at the picture edge), light opening, pictures full screen.
 - V1, V3, V4, V5 sent (92.27, 97.13, 80.23, 102.53 s). Checked on the finished files: words, word timing (within 26 ms), day bar on every frame, no black frames, both sides of every scene change (`look.py`), crops, loudness -14 LUFS.
   Not checked: listening by ear. Nothing posted or scheduled. Waiting for his notes.
+- "Now that the final render is created, all I want you to do is schedule the trial reels." Scheduled with HyperProfile, `--trial manual`, 9:00 AM India time: V2 30 Dec 2026, V4 1 Jan, V3 3 Jan, V5 5 Jan, V1 7 Jan 2027.
+  His captions word for word (`versions/captions/`), covers from the first 3 seconds (`versions/covers/`; V4's message is 65 px higher on the cover only, `cover4.py`). Covers checked in the 3:4 grid crop: a split frame cut his face at the eyes, so V1, V3, V4 use the opening.
