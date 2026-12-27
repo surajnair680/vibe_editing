@@ -56,3 +56,6 @@
   near-lossless parts (`make_base.py`, `final.sh`, `render_final.py`). His thumbnail saved as `assets/cover.jpg`. Post caption drafted in `caption.txt` (r32 / r35 layout). Not scheduled: he gives the time.
 - **Final** (`out/reel-33-final.mp4`, 92.27 s, 27.5 MB, -14 LUFS). "caption is good, after the final render is ready I schedule for tomorrow 12:00 PM": scheduled with HyperProfile for
   Thu 24 Dec 2026, 12:00 PM India time, with his cover and `caption.txt` (id 3daf925b-6033-4710-8a04-bd1cf4311048).
+- **5 trial reel versions** (his prompt, 2026-12-27, replaces the earlier plans): same script, cuts, fonts, captions and picture ideas; new pictures, places, colour and speed. All in `versions/`, the original edit is untouched.
+  V2 first (`79_V2_1.10x`, orange, him on top), then his yes, then V1, V3, V4, V5. Build: `versions/work/v2.py` (scenes), `kit.py`, `caps.py`, `liquid.py`; `bake.py` (whole gym clips), `stills.py`, `check_crop.py`, `render.py`, `verify.py`.
+  Needs `work/final/base.mp4` and `work/audio/mix.wav` from the original build. Press clip = gym3, because the phone cut his arm off in gym2.
