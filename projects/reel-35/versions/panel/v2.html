@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Day 80 V2 graphics (him on top, graphics below, orange)</title>
+<link rel="stylesheet" href="kallaway.css"><link rel="stylesheet" href="themes/light-tone.css">
+<style>
+:root{--c:#E8590C;--g:#c4c4c1}
+.lab{position:absolute;text-align:center;font:800 54px/1 "Inter";letter-spacing:-.035em}
+.mk{position:absolute;text-align:center;font:400 62px/1 "Marker"}
+.seg{position:absolute;top:0;height:170px;width:145px;overflow:hidden}
+.seg i{position:absolute;inset:0;background:var(--c)}
+.seg b{position:absolute;inset:0;background:var(--g)}
+.br{position:absolute;height:26px;border:6px solid;border-top:0;border-radius:0 0 16px 16px}
+.row{position:absolute;left:300px;height:62px;border-radius:0 31px 31px 0;background:var(--c);transform-origin:left}
+.dose{position:absolute;left:60px;width:215px;text-align:right;font:800 60px/62px "Inter";letter-spacing:-.035em}
+img{position:absolute;display:block}
+</style><script src="kallaway.js"></script></head><body>
+<section class="k-scene light tone" data-start="-1" data-end="4.93"></section>
+<!-- 1. the 30 gram rule: one long bar of 6 blocks, the right half drains -->
+<section class="k-scene light tone" data-start="4.93" data-end="9.2667">
+ <div class="k-title" style="top:925px;font-size:104px" data-in="4.72" data-anim="rise">The 30 gram <em style="color:var(--c)">rule</em></div>
+ <div class="lab" style="left:0;width:1080px;top:1072px;font-size:54px" data-in="4.78" data-anim="soft">60 g of protein in one meal</div>
+ <div class="layer" id="blocks" style="position:absolute;left:90px;top:1165px;width:900px;height:170px;border-radius:40px;overflow:hidden" data-in="4.84" data-anim="soft"></div>
+ <div data-in="6.0" data-anim="soft"><div class="br" style="left:96px;width:436px;top:1352px;border-color:var(--c)"></div>
+ <div class="lab" style="left:90px;width:448px;top:1402px;font-size:84px">30 g<br><span style="font-size:56px">absorbed</span></div></div>
+ <div data-in="6.35" data-anim="soft"><div class="br" style="left:548px;width:436px;top:1352px;border-color:#8a8a87"></div>
+ <div class="lab" style="left:542px;width:448px;top:1402px;font-size:84px;color:#6d6d6b">30 g<br><span style="font-size:56px">wasted</span></div></div>
+</section>
+<section class="k-scene light tone" data-start="9.2667" data-end="12.4"></section>
+<!-- 2. the real study, then the three doses as lying bars (lengths in true proportion) -->
+<section class="k-scene light tone" data-start="12.4" data-end="21.1667">
+ <div style="position:absolute;inset:0;transform-origin:540px 905px" data-keys="[[12.4,0,120,1,1],[14.5,0,120,1,1],[15.25,0,0,0.92,1]]">
+  <div data-in="12.2" data-anim="soft" data-dur="0.45">
+   <img src="study.png" style="left:40px;top:905px;width:1000px;box-shadow:0 14px 40px rgba(0,0,0,.18)">
+   <div style="position:absolute;left:558px;top:1064px;width:244px;height:9px;border-radius:5px;background:var(--c);transform-origin:left" data-in="13.0" data-anim="wipe" data-dur="0.7"></div>
+   <div style="position:absolute;left:552px;top:1019px;width:256px;height:50px;background:rgba(232,89,12,.24);mix-blend-mode:multiply;transform-origin:left" data-in="13.0" data-anim="wipe" data-dur="0.7"></div>
+  </div></div>
+ <div class="lab" style="left:0;width:1080px;top:1340px;font-size:48px" data-in="14.95" data-anim="soft">Milk protein after training</div>
+ <div class="dose" style="top:1412px" data-in="15.3" data-anim="soft">0 g</div>
+ <div class="dose" style="top:1494px" data-in="16.2" data-anim="soft">25 g</div>
+ <div class="dose" style="top:1576px" data-in="17.0" data-anim="soft">100 g</div>
+ <div class="row" style="top:1412px;width:7px;border-radius:3px" data-in="15.3" data-anim="wipe" data-dur=".4"></div>
+ <div class="row" style="top:1494px;width:175px" data-in="16.2" data-anim="wipe" data-dur=".5"></div>
+ <div class="row" style="top:1576px;width:700px" data-in="17.0" data-anim="wipe" data-dur=".7"></div>
+</section>
+<section class="k-scene light tone" data-start="21.1667" data-end="33.6"></section>
+<!-- 3. before and after: whole photos, same height -->
+<section class="k-scene light tone" data-start="33.6" data-end="37.3">
+ <div data-in="33.55" data-anim="soft" data-dur="0.4"><div class="mk" style="left:95px;width:372px;top:905px">Before</div><img src="before.jpg" style="left:95px;top:985px;height:700px;box-shadow:0 0 0 7px #fff,0 14px 40px rgba(0,0,0,.25)"></div>
+ <div data-in="33.95" data-anim="soft" data-dur="0.5"><div class="mk" style="left:515px;width:468px;top:905px;color:var(--c)">After</div><img src="after.jpg" style="left:515px;top:985px;height:700px;box-shadow:0 0 0 7px var(--c),0 14px 40px rgba(0,0,0,.25)"></div>
+</section>
+<section class="k-scene light tone" data-start="37.3" data-end="60"></section>
+<script>
+document.getElementById('blocks').innerHTML=[0,1,2,3,4,5].map(i=>`<div class="seg" style="left:${i*151}px"><b></b><i ${i>2?`data-keys="[[0,0,0,1,1],[${(6.2+(5-i)*.12).toFixed(2)},0,0,1,1],[${(6.75+(5-i)*.12).toFixed(2)},0,175,1,1]]"`:''}></i></div>`).join('');
+</script></body></html>
