@@ -595,6 +595,17 @@ Learned on reel-37 (2026-12-24), Day 82 "Top 9 alternatives to lifting weights":
 - **No captions while he reads a chat that is on screen.** Meme endings: first flash on the frame after his last word, its own sound moved onto that frame, about 1.5 s.
 - **"Same soundtrack as Day 80" = same song, start point, drops and stops before the big lines:** copy `projects/reel-37/work/mix.py`. Full final in one command: `work/final.py`.
 
+Learned on reel-38 (2026-12-25), a posing edit to his song:
+- **Do only what he asked for.** Cuts, song and HDR means exactly that: no black and white, flashes, slow motion, split screens or added sounds, even if he says "amazing edit". Offer extras in one line.
+- **Posing clips: crop close, but his whole physique (both arms, elbows, hands) stays in frame, always.** That beats hiding the tripod or machine: he is fine with those showing sometimes.
+  Measure his body's width over every frame of the shot first. `projects/reel-38/work/extents.py`, `check_edges.py`, `build.py`.
+- **Start each pose on the movement that brings the muscle into view,** not on the held pose. Put the timeline page up with the first low-res, music-only clips too (`work/plan_timeline.py`), and ask for the
+  1080p / 4K originals at once when his uploads are 720p.
+
+Learned on reel-39 (2026-12-26), a Christmas home montage from phone clips:
+- **"Higher quality" = denoise, AI upscale, grade:** `projects/reel-39/work/build.py` + `sr.py`. Show a before / after sheet and a 3 s motion sample first; the full render is about 45 minutes for 28 s.
+- **No family members in an edit unless he asks for them.**
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.

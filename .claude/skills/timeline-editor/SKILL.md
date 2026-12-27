@@ -47,6 +47,11 @@ exact moments. Every video gets one page, kept up to date with every version.
 6. Functional check once: ArtifactData set a probe note, list `notes`, delete it (pin `if_version`).
 7. Give him the link. Commit `work/timeline/{index.html,timeline.json,media.json}` (proxy.mp4 stays out: *.mp4).
 
+**No voice (posing, gym or car clips cut to a song):** copy `projects/reel-38/work/plan_timeline.py`. It writes the cut plan, music and beat tracks and a silent proxy cropped like the edit.
+Tell him Live cut has no sound or effects there, and that trimming moves later cuts off the beat (you re-fit them).
+**Session without the Artifact / ArtifactData tools:** use `mcp__claude-artifacts__*`: `publish_files`, `declare_capabilities` (`db`, `user`, `assets`), `upload_asset`, then `db_list` / `db_get` / `db_write`.
+Republish with the live `base_version`. Working example of the order: `projects/reel-38/RENDER.md`.
+
 ## Every new version
 Export with the new `--version`, upload the new preview (delete the old preview asset only after the new one is
 live), rebuild, publish. Add extra tracks as the edit grows: write `work/timeline_extra.json` from the project's
