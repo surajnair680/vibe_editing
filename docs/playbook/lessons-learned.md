@@ -1963,3 +1963,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **reel-36 trial versions (2026-12-27):** (1) A headline at the very top of the video is cut by the Instagram grid (it hides 240 px at the top and bottom). Make the cover with the headline moved to the
   middle: `projects/reel-36/versions/work/covers.py`. (2) Mirroring a picture to fill a gap can copy shoes or lamps: look at the full cover at full size. (3) Several trial reels: schedule one, confirm `posts`
   says "trial reel (manual)", then the rest, and compare saved captions with the text files. (4) One script for many versions of a reel: `versions/work/multi.py`, `gyms.py` (crop check built in). [r36]
+- **reel-32 trial versions (2026-12-27):** (1) Speeding a finished mix with ffmpeg `rubberband`: always add `channels=together`. Without it left and right drift apart and the voice drops about 6 dB on a phone's
+  single speaker (it hit "mujhe" in the hook). Compare the level in mono every 100 ms with the original: `projects/reel-32/versions/work/resound.py`. (2) His phone frame cuts his sleeve, so a talking shot narrower than
+  the screen shows a hard line there: carry the frame's own edge on as a mirrored blur (`side()` in `versions/work/build.py`) or use an upright box. A cut-out of him would show a sliced arm. (3) Five looks from one page: only places,
+  colours and shapes change per version (`versions/work/page.js` + `vN/panel.html`). (4) Codex sometimes says it could not save a picture: it is in `~/.codex/generated_images/<session id>/`. [r32]
