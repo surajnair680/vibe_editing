@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+/* the 5 openings: same messages, same headline words, new place / colour / shape. chat.html?v=v1, seek(t), transparent 1080x1720 page laid over him */
+@font-face{font-family:IV;src:url(../../assets/fonts/Inter-Variable.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;height:1720px;overflow:hidden;font-family:IV;color:#fff;position:relative;background:transparent}body>*{position:absolute}
+.p{overflow:hidden}.p>*{position:absolute}.b{background:#38383b;color:#f5f5f5;border-radius:40px;padding:16px 28px;font-size:46px;line-height:1.24;letter-spacing:-.4px}
+.li .b{background:#e9e9ec;color:#101010}.b.me{background:linear-gradient(170deg,#8a3df5,#5b55f6 55%,#3a6ff6)!important;color:#fff!important}
+.av{width:66px;height:66px;border-radius:50%;background:#777}.av svg{position:absolute;left:-15px;top:-14px;width:96px;height:98px;transform:rotate(-14deg)}
+.h{font-weight:900;letter-spacing:-1px;text-align:center}
+</style></head><body><script>
+const Q=new URLSearchParams(location.search),v=Q.get('v'),cv=Q.get('cover');
+let seed=7;const R=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+function scrib(){seed=7;let d='';const P=(x0,y0,x1,y1,n,a)=>{d+=`M${x0+R()*2} ${y0+R()*2}`;for(let i=1;i<=n;i++){const t=i/n,s=i%2?1:-1,x=x0+(x1-x0)*t+s*a*(.85+R()*.3),y=y0+(y1-y0)*t+(R()-.5)*2.2;d+=` Q${x0+(x1-x0)*(t-.5/n)+s*a*.2} ${y-(y1-y0)/n*.5+(R()-.5)*2} ${x} ${y}`}};P(20,5,22,37,8,14);P(6,24,35,15,6,12);return `<svg viewBox="0 0 42 42"><path d="${d}" fill="none" stroke="#ff2a2a" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+// panel: x y w h, light?, header height, bubble left, max bubble width, font, radius
+const C={v1:{x:0,y:124,w:1080,h:596,li:1,hd:112,l:110,mw:960,f:46,r:0},v2:{x:0,y:0,w:600,h:985,li:0,hd:118,l:100,mw:478,f:42,r:0},v3:{x:36,y:22,w:1008,h:584,li:0,hd:104,l:104,mw:900,f:43,r:44,bd:1},
+ v4:{x:0,y:330,w:640,h:800,li:1,hd:118,l:100,mw:514,f:40,r:0},v5:{x:0,y:1012,w:1080,h:708,li:0,hd:0,l:110,mw:960,f:46,r:0,bot:400}}[v];
+if(cv&&v=='v1')C.y=0;if(cv&&v=='v4'){C.y=0;C.h=520;C.w=1080;C.mw=960;C.f=46}   // covers: headline nearer the middle, the grid hides 240 px at the top and bottom
+const T='TOP 9 ALTERNATIVES TO LIFTING WEIGHTS',L=['TOP 9 ALTERNATIVES','TO LIFTING WEIGHTS'];
+const H={v1:`<div class="h" style="left:0;top:${cv?596:0}px;width:1080px;height:124px;background:#ffd21f;color:#111;font-size:50px;line-height:124px">${T}</div>`,
+ v2:`<div class="h" style="left:600px;top:0;width:480px;height:560px;background:#1748e0;font-size:58px;line-height:1.16;padding:${cv?185:52}px 0;letter-spacing:-2px"><span style="font-size:128px;line-height:1.1;letter-spacing:-5px">TOP 9</span><br>ALTERNATIVES<br>TO LIFTING<br>WEIGHTS</div>`,
+ v3:`<div class="h" style="left:36px;top:634px;width:1008px;height:104px;background:#fff;color:#e0102a;border-radius:52px;font-size:46px;line-height:104px">${T}</div>`,
+ v4:L.map((x,i)=>`<div class="h" style="left:0;top:${(cv?556:40)+i*126}px;width:1080px"><span style="background:#0b0b0b;padding:10px 30px;font-size:82px;letter-spacing:-3px;line-height:112px;display:inline-block">${x}</span></div>`).join(''),
+ v5:`<div class="h" style="left:-20px;top:884px;width:1120px;height:122px;background:#0e8a4a;font-size:50px;line-height:122px">${T}</div>`}[v];
+const bg=C.li?'#fff':'#000',ln=C.li?'#dcdcdc':'#262626';
+const head=C.hd?`<div style="left:0;top:0;width:${C.w}px;height:${C.hd}px;background:${bg};border-bottom:2px solid ${ln}"></div><div style="left:34px;top:${C.hd/2-22}px"><svg width="26" height="44" viewBox="0 0 13 22"><path d="M11 2 2 11l9 9" stroke="${C.li?'#111':'#fff'}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="av" style="left:92px;top:${C.hd/2-35}px;width:70px;height:70px">${scrib()}</div><div style="left:186px;top:${C.hd/2-28}px;width:240px;height:24px;border-radius:13px;background:#8e8e8e;filter:blur(7px)"></div><div style="left:186px;top:${C.hd/2+8}px;width:150px;height:18px;border-radius:10px;background:#777;filter:blur(7px)"></div>`:'';
+const M=[[-9,"I don't like to lift weights"],[1.47,"Are there any alternatives?"],[3.05,"I am just not interested in lifting weights 😩"],[5.0,"Don't worry, kaafi acche alternatives hain",1]],D=.3,BOT=C.bot||C.h-26;
+document.body.innerHTML=`<div class="p ${C.li?'li':''}" style="left:${C.x}px;top:${C.y}px;width:${C.w}px;height:${C.h}px;background:${bg};border-radius:${C.r}px;${C.bd?'box-shadow:0 0 0 3px #3a3a3d,0 18px 50px #000a':''}">`+M.map((m,i)=>`<div class="b${m[2]?' me':''}" id="m${i}" style="${m[2]?'right:26px':`left:${C.l}px`};width:max-content;max-width:${C.mw}px;font-size:${C.f}px">${m[1]}</div>`).join('')+`<div class="av" id="av" style="left:${C.l-82}px">${scrib()}</div>${head}</div>`+H;
+window.seek=t=>{const e=M.map(m=>{const x=Math.min(Math.max((t-m[0])/D,0),1);return 1-(1-x)**3});let y=BOT,av=0,aw=0;
+ for(let i=M.length-1;i>=0;i--){const el=document.getElementById('m'+i),h=el.offsetHeight,g=i&&M[i][2]?18:9;el.style.top=(y-h+(1-e[i])*(h+40))+'px';el.style.opacity=e[i];if(!M[i][2]&&aw<1){const w=(1-aw)*e[i];av+=w*(y-66);aw+=w}y-=(h+g)*e[i]}
+ document.getElementById('av').style.top=av/aw+'px'};
+</script></body></html>

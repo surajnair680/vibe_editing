@@ -1,0 +1,4 @@
+// transparent overlay of every distinct state of each opening -> versions/work/hook/<v>_<frame>.png
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const d=__dirname+'/hook';fs.mkdirSync(d,{recursive:true});const b=await chromium.launch();const V=process.argv.slice(2).length?process.argv.slice(2):['v1','v2','v3','v4','v5'];
+await Promise.all(V.map(async v=>{const p=await b.newPage({viewport:{width:1080,height:1720}});await p.goto('file://'+__dirname+'/chat.html?v='+v);await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>seek(0));await p.waitForTimeout(300);
+const M=[1.47,3.05,5.0];for(let f=0;f<205;f++){const t=f/30;if(f&&!M.some(m=>t>m&&t<m+.34))continue;await p.evaluate(t=>seek(t),t);await p.screenshot({path:`${d}/${v}_${String(f).padStart(3,'0')}.png`,omitBackground:true})}}));await b.close()})()
