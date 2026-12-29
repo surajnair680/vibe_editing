@@ -1,0 +1,11 @@
+# reel-40: "the anthem hits so hard that you transform" (reference remake)
+
+Reference measured (720x1280, 30 fps, 316 frames, 10.53 s of picture; the file itself is not committed):
+- Frames 0 to 201 (0:00 to 6.73): one still "before" photo, no movement, no effects.
+- Caption in the first half only, 3 lines, bold rounded sans, cream with a dark edge, centred, about 63 % down:
+  "pov: when the anthem / hits so hard that / you transform"
+- Frame 202 (6.73): hard cut to one still "after" mirror photo, no text, held to the end.
+- Audio: Punjabi song. Loud vocal line to 3.5 s, quiet from 3.6 s, near silent by 6.3 s, then the full beat returns
+  at about 6.8 to 6.9 s, right after the cut.
+
+Status: waiting for his before photo, after photo or clip, caption wording.
