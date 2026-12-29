@@ -72,6 +72,9 @@ Add `--dry` to any `gen` to read the prompt first. Takes run in parallel, about 
 - Hands, straps, buckles and both earrings make sense; no text or signature.
 
 ## How the user works on this
+- **Style reference with an exaggerated body** (they flag it every time: too muscular, too busty): crop the reference above the body before passing
+  it as `--style`, describe the costume and pose in words, and set `build` to the person's natural figure in loose clothes. Worked first time.
+- When the reference has its own haircut, offer one take with the person's own hair and one with the reference's cut.
 - **"The bold look" = the cold stare:** half-lidded eyes, no smile, chin up, low camera, oversized collar and baggy sleeves, rough ink. For a
   matching second character pass the finished drawing as `--style` and say it shows a DIFFERENT person (no face or hair from it).
 - When they point at "the one from before" and several fit, show or name the candidate before drawing.
