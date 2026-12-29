@@ -10,4 +10,4 @@ Reference measured (720x1280, 30 fps, 316 frames, 10.53 s of picture; the file i
 
 Photos (his choice): before = reel-29 before.jpg, after = reel-11 mirror photo. Frames: `scene.py`.
 Caption: A, the reference height (his choice). Render: `sh render.sh` with the reference reel at `raw/ref.mp4` (audio copied bit for bit).
-Status: v1 delivered, waiting for his approval.
+Status: v1 approved as final (2026-12-29). Trial variations being planned.
