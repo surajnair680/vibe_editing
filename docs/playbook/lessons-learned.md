@@ -1997,4 +1997,8 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Check the pose before recommending it:** he spotted an over-the-shoulder head that "looks abnormally turned" in the take I had picked.
 - **One tilted photo is not enough for a likeness;** ask for straight on, side and full body up front.
 - **"First tell me what you understand" = words only,** then wait for his yes before generating.
+- **A face that is "not her" came from three things:** the reference's scowl was copied, the features were described vaguely, and the drawing was judged
+  alone. The tool now demands `proportions` and `resting`, keeps the reference's expression out, and saves `check/<name>.jpg` (photos beside the
+  drawn face) on every run. Tested on the case that failed: right on the first take. Rules pushed too hard on likeness give a portrait, not
+  manga, so the prompt pairs exact proportions with very few lines; an asked-for expression goes in with `--expression`.
 - The repo is public, so people's photos and drawings stay in a git-ignored project folder. Method and tool: `.claude/skills/photo-to-manga/`.

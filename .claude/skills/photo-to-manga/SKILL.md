@@ -15,6 +15,20 @@ Tool: `kit/avatar.py`. Prompts: `kit/prompts/`. It needs Codex signed in (CLAUDE
   likeness carried by 5 or 6 signature features and everything else following manga rules.
 - Never feed an earlier too-realistic drawing back in as a reference; it pulls the next one back to the cartoon look.
 
+## The face check (never skip it)
+On the third character the user had to say "I'm not sure if this looks like her". Three causes, each with its fix:
+1. **The style reference was scowling and the scowl was copied.** A frown changes the brows, eyes and mouth, so the likeness goes. Take the
+   costume, pose and ink from the reference, never its expression. An expression they ask for goes in with `--expression`.
+2. **The description was vague.** "Soft nose, wide mouth" came out small and narrow. `proportions` and `resting` in `character.json`
+   are now required: compare each feature with another one ("mouth as wide as the distance between the pupils").
+3. **It was judged on its own and called a good likeness.** Every manga or fix run now saves `check/<name>.jpg`, photos and drawn face side by side.
+   Open it and go through: brows, eye size and tilt, nose width, mouth width and corners, face length, cheeks, chin, parting.
+
+**Two or more wrong: do not send it.** Correct `character.json` and redraw with `--stage manga`, from scratch. Repairing a wrong face with
+`--stage fix` gave a likeness, but as a cartoon of the photo with tired lines. `fix` is for a face that is already right.
+Order that worked: get the likeness with their own calm expression first, then run `fix` with `--expression` for the bold look.
+Say plainly what is still off, and ask whether it looks like the person: they know the face, we only have photos.
+
 ## Privacy and limits (check first)
 - **The repo is public.** Photos, sheets, drawings and the filled-in `character.json` of a real person are never committed.
   `avatar.py init` writes a `.gitignore` that ignores the whole project folder. Tell the user to download what they like,
@@ -38,7 +52,7 @@ wide-angle distortion. Skip blurred ones and closed eyes. Fill `crops.json` (box
 python3 $K/avatar.py crop projects/<name>          # refs/<name>.jpg plus refs/board.jpg to check
 ```
 **3. Fill `character.json`** from the photos: signature features (hair, brows, eyes, lips, smile, jewellery), face shape, skin
-tone, build, outfit, mood. Describe what is really there, not a prettier version.
+tone, build, outfit, mood, plus `proportions` and `resting` (see the face check). Describe what is really there, not a prettier version.
 **4. Realistic sheets: only if asked.** The manga does not need them; the approved drawing came straight from the photos.
 Faces go on their own sheet, large: tiny faces on a full-body sheet lose the likeness.
 ```bash
@@ -67,6 +81,7 @@ Add `--dry` to any `gen` to read the prompt first. Takes run in parallel, about 
   hair as big black shapes with white shine.
 - **Could a person hold this pose?** Head turned no more than about 30 degrees from the chest, neck visible, little sideways
   tilt, shoulders low. An over-the-shoulder look came out with an "abnormally turned" head and I had recommended it.
+- **Likeness: open `check/<name>.jpg` first** (the face check above).
 - **Likeness drift, always in the same direction:** sharper jaw, pointed chin, thinner nose, paler skin, lighter eyes, older or
   tired look. The prompts push against each one; compare with the photos and list what is still off.
 - Hands, straps, buckles and both earrings make sense; no text or signature.

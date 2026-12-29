@@ -618,6 +618,8 @@ Learned on reel-39 (2026-12-26), a Christmas home montage from phone clips:
 Learned on the photo to manga character (2026-12-29):
 - **Stylised person = redraw from scratch, never convert:** "her exact face, drawn" came out as "an animated version of her". Carry the likeness
   with 5 or 6 signature features, let the style rule everything else, and check that a person could hold the pose. Skill: `photo-to-manga`.
+- **Check the face next to the photos before sending, never on its own** (he had to say "I'm not sure if this looks like her"). Take a style reference's
+  costume and ink, never its scowl; likeness first with the person's own calm expression, then the bold look. `photo-to-manga` makes the side-by-side itself.
 - **This repo is public:** never commit photos, drawings or descriptions of private people.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
