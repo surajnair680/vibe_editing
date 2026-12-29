@@ -1990,3 +1990,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **reel-35 trial versions, scheduling day (2026-12-27):** (1) "Whole head" includes the beard: contact sheets hid a beard cut 30 px by the screen edge. Measure hair top and beard bottom over the whole take
   (`projects/reel-35/versions/work/verify_body.py`, `verify_report.py`) before the first render, not after sending. (2) Look at every cover twice, full and cropped to y 240 to 1680: the grid cut his beard on three, and a
   mirrored background put a second plate at the edges. [r35]
+
+### Photo to manga character (2026-12-29)
+- **Likeness and manga feel pull against each other.** Prompting for exact likeness gave "an animated version of her", not manga. Redrawing from
+  scratch (style picture first, 1 to 3 photos, 5 or 6 signature features) got "Yes, I like the result". Never feed the too-realistic try back in.
+- **Check the pose before recommending it:** he spotted an over-the-shoulder head that "looks abnormally turned" in the take I had picked.
+- **One tilted photo is not enough for a likeness;** ask for straight on, side and full body up front.
+- **"First tell me what you understand" = words only,** then wait for his yes before generating.
+- The repo is public, so people's photos and drawings stay in a git-ignored project folder. Method and tool: `.claude/skills/photo-to-manga/`.

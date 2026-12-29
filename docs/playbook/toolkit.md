@@ -48,6 +48,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Copy one animation he liked (title pop, transition, caption style) | `reanimate` | measured against the reference |
 | Real footage or a real photo he didn't film (places, crowds, products, 4K B-roll) | `adobe-stock` skill (his Adobe Stock account via the Adobe connector) | search is free; licensing only on his yes to exact IDs; vertical first; log IDs in `assets/stock/STOCK.md` |
 | Missing footage, any image at all (food, gym, props, backgrounds, clean plates) | Codex image generation | `codex exec ... "Generate an image: ..."`, reach for it first (photoreal ones bring Instagram's AI label: C2PA tags) |
+| A real person as a manga / anime character (avatar, sticker, character for a story) | `photo-to-manga` | photos + a style picture -> Codex redraws from scratch, then a pose and face fix round; `kit/avatar.py`; photos and drawings stay out of git |
 | A manga look around real photos | reel-12 kit `projects/reel-12/work/mg/` | real food and photos stay unfiltered |
 | Retro game / 8-bit look | reel-11 pixel RPG layer + 8-bit music `projects/reel-11/scene.py`, `work/music.py` | |
 | Premium podcast look: gold serif keyword captions, halftone / gold / dark cutaway cards | reel-18 `projects/reel-18/work/style.py` + `render2.py` | Codex paints the cutaways |

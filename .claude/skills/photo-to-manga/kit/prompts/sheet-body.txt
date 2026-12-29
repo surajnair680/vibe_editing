@@ -1,0 +1,6 @@
+Use your built-in image generation, passing the attached photos as inputs, highest fidelity and resolution. They all show the same real person.
+IMAGES: {images}
+Generate ONE landscape photorealistic full-body turnaround: four standing views at the same scale, head to shoes, nothing cropped, evenly spaced, neutral pose with arms at sides: front, three-quarter, exact side profile, back.
+PERSON: {signature}. Face shape: {face}. Skin: {skin}. Eyes: {eyes}. Build: {build}, exactly as in the photos, neither slimmed nor made curvier.
+Clothes exactly as in the photos, same length and coverage. Do NOT beautify or change the age.
+Neutral daylight, plain light grey background, no text, labels or watermark.
