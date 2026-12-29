@@ -1,5 +1,5 @@
 """Trial versions of reel-40: same photos, same words. Only mirror, font and speed change.
-python3 versions/make.py stills | draft | final     (needs raw/ref.mp4 for the audio)"""
+python3 versions/make.py stills | draft | final [v1 v3 ...]   (needs raw/ref.mp4 for the audio)"""
 import os, sys, subprocess, re
 import numpy as np
 from scipy.signal import butter, sosfiltfilt
@@ -8,10 +8,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, R)
 from scene import cover, LINES, CREAM, EDGE, W
 OUT = f"{R}/out/versions"; os.makedirs(OUT, exist_ok=True)
-NOTO, SERIF, TYPE, MARK, ANTON = ("NotoSans-ExtraBold", 551, 60), ("playfair-display", 590, 64), ("courier-prime", 660, 62), ("permanent-marker", 600, 66), ("anton", 500, 74)
+NOTO, MONT, TYPE, ROUND, ANTON = ("NotoSans-ExtraBold", 551, 60), ("montserrat", 640, 66), ("courier-prime", 660, 62), ("fredoka", 600, 68), ("anton", 500, 74)
 # name: mirror, (font, width of line 1, line step), speed
-V = {"v1": (True, NOTO, 1.0), "v2": (False, SERIF, 1.0), "v3": (False, NOTO, 1.15),
-     "v4": (True, TYPE, 1.1), "v5": (False, MARK, 0.9), "v6": (True, ANTON, 1.2)}
+V = {"v1": (True, NOTO, 1.0), "v2": (False, MONT, 1.0), "v3": (False, NOTO, 1.15),
+     "v4": (True, TYPE, 1.1), "v5": (False, ROUND, 0.9), "v6": (True, ANTON, 1.2)}
 
 def caption(im, font, width, step, mid=1218):
     p = f"{R}/assets/fonts/{font}.ttf"
@@ -61,7 +61,7 @@ def video(n, final):
     return n, f"cut {cut/30:.3f}s drop {drop(o, 6.885 / sp):.3f}s length {tot/30:.2f}s level {level(['-i', o]):.1f} (ref {level(['-i', ref]):.1f})"
 
 if __name__ == "__main__":
-    mode = sys.argv[1]
+    mode = sys.argv[1]; pick = sys.argv[2:] or list(V)   # e.g. final v1 v3
     for n in V: frames(n)
     if mode == "stills":
         c = Image.new("RGB", (6 * 370, 1380), "white"); d = ImageDraw.Draw(c); f = ImageFont.truetype(f"{R}/assets/fonts/NotoSans-ExtraBold.ttf", 24)
@@ -71,4 +71,4 @@ if __name__ == "__main__":
         c.save(f"{OUT}/stills.png")
     else:
         with ThreadPoolExecutor(2) as ex:
-            for r in ex.map(lambda n: video(n, mode == "final"), V): print(*r)
+            for r in ex.map(lambda n: video(n, mode == "final"), pick): print(*r)

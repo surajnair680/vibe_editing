@@ -16,4 +16,5 @@ Status: v1 approved as final (2026-12-29). Trial variations being planned.
 His rule: the after photo appears exactly when the music drops, in every version, at every speed. The drop's bass hits
 at 6.885 s in the reference audio (its own cut is 0.15 s early). `versions/make.py stills | draft | final` finds the
 drop in each version's audio and cuts on that frame.
-Status: stills and low-res drafts sent, waiting for his go to render the finals.
+Status: V1, V3, V4, V6 approved and rendered. V2 (now Montserrat) and V5 (now Fredoka) changed because the serif and marker
+fonts were not readable enough; waiting for his OK on the new stills.
