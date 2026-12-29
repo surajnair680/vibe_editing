@@ -620,6 +620,7 @@ Other docs and when to read them: `docs/README.md`.
 - **A transformation switches exactly ON the drop, in every version and at every speed (his rule, reel-40):** "the after photo appears exactly when the music drops". Measure the bass hit in each
   version's own audio; don't copy the reference's cut, which was 0.15 s early. `drop()` in `projects/reel-40/versions/make.py`. [r40]
 - **Trial versions of a simple reel: send the list of variations first, before any stills;** he stopped a build to see it. Same photos and same words, only mirror, font and speed mixed. [r40]
+- **Caption fonts must read at a glance (reel-40):** he rejected Playfair Display (thin strokes) and Permanent Marker as "not as readable"; Noto Sans, Courier Prime bold and Anton passed. For a different look use another clean bold font. [r40]
 
 ## 3. Footage handling
 - **His phone films at an uneven frame rate even when ffprobe says 30/1**: 32.9 ms frames plus one 69 ms frame every
