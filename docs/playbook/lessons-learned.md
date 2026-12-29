@@ -614,6 +614,10 @@ Other docs and when to read them: `docs/README.md`.
   90x on pills, 40 % on the thread, with the same match to the reference (about 2 % of pixels).
   Code: `projects/reel-19/reanimate/wordwave/` (states.py `denoise`, render.py `_clean_piece`, jitter.py).
 
+- **Two-photo transformation meme (reel-40, final on v1):** a still before photo with a "pov" caption, a hard cut to a still after photo just before the beat returns, no zoom, effects or SFX.
+  Copy the reference's cut frame and audio exactly and say which of his own photos fit (before: reel-29 `before.jpg`, after: the mirror photo). He kept the caption at the reference's height,
+  even across his chest in the before photo. Code: `projects/reel-40/scene.py`, `render.sh`. [r40]
+
 ## 3. Footage handling
 - **His phone films at an uneven frame rate even when ffprobe says 30/1**: 32.9 ms frames plus one 69 ms frame every
   3.6 s. Counting frames after `-ss` (`setpts=PTS-STARTPTS,trim=end_frame=N`) drifted the picture up to 2 frames
