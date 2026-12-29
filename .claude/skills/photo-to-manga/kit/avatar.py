@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Photos of a person -> manga character, through Codex image generation. See ../SKILL.md."""
-import argparse, json, subprocess, sys
+import argparse, json, os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -47,6 +47,14 @@ def crop(a):
         board.paste(t, (i % 4 * 500, i // 4 * 500))
     board.save(p / "refs" / "board.jpg")
     print(f"{len(tiles)} crops, look at {p}/refs/board.jpg")
+
+
+def own_image(log):
+    """The image this Codex session made. Parallel sessions once copied each other's newest file."""
+    m = re.search(r"session id: ([0-9a-f-]+)", log.read_text(errors="replace"))
+    home = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex"))
+    made = list((home / "generated_images" / m.group(1)).glob("*.png")) if m else []
+    return max(made, key=lambda f: f.stat().st_mtime, default=None)
 
 
 def gen(a):
@@ -100,7 +108,10 @@ def gen(a):
                                stderr=subprocess.STDOUT, timeout=540)
             except subprocess.TimeoutExpired:
                 log.write("\ntimed out after 540 s\n")
-        return name, (p / "out" / f"{name}.png").exists()
+        src = own_image(p / "logs" / f"{name}.log")
+        if src:
+            shutil.copyfile(src, p / "out" / f"{name}.png")
+        return name, src is not None
 
     with ThreadPoolExecutor(3) as ex:
         res = list(ex.map(one, zip(names, takes)))

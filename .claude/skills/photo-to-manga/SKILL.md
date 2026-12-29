@@ -72,5 +72,8 @@ Add `--dry` to any `gen` to read the prompt first. Takes run in parallel, about 
 - Hands, straps, buckles and both earrings make sense; no text or signature.
 
 ## How the user works on this
+- **"The bold look" = the cold stare:** half-lidded eyes, no smile, chin up, low camera, oversized collar and baggy sleeves, rough ink. For a
+  matching second character pass the finished drawing as `--style` and say it shows a DIFFERENT person (no face or hair from it).
+- When they point at "the one from before" and several fit, show or name the candidate before drawing.
 - When they say "first tell me what you understand", answer in words only and wait for the yes. Generate nothing.
 - They judge likeness and feel, not detail. Give a pick, what is off, and one question at the end.
