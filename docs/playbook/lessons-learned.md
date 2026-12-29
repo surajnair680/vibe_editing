@@ -1760,6 +1760,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **HyperProfile can't share a reel to a story, no outside tool can [r32].** It can only post the same video as a separate story, with no
   tap-through. For the real thing he opens the reel, share arrow, "Add to story": send him the link once it is live. Check at noon + 6 min
   with a scheduled reminder.
+- **Songs through HyperProfile (checked 2026-12-29) [r40]:** Meta now has an Audio API for reels (since 2026: search a song, attach it with `audio_configuration`), but HyperProfile has no song
+  option yet and posts with Instagram Login, which that API refuses. It needs Facebook Login with a connected Facebook Page. It has no field for which part of the song plays, so it can't line up a drop;
+  not every app song is offered, and trial reels are not mentioned. For drop edits: song in the file, or add it in the Instagram app. I first said flatly "Meta doesn't offer it" from an old note: check Meta's docs before saying no.
 - **HyperProfile scheduling [r31]:** `hp.mjs post` with the final, his own thumbnail as the cover and the approved caption scheduled the reel (Sun 20 Dec 2026 12:00 IST). He asked whether it shows in the Instagram app's scheduled list: it does not. HyperProfile keeps the post on its own Worker and publishes through the Meta API at that time; it shows only on the HyperProfile dashboard. Say this when you confirm a schedule. reel-31 was HyperProfile's first real publish: check it went live (`hp.mjs posts`) and retry with `edit <id> --at now` if it failed.
 
 - **Final render recipe [r36]:** base from the raw take in 28 s (`work/make_base.py`), 4 full-size parts plus the join in 79 s (`work/final.sh`), crf 18 with maxrate 12M, a keyframe every second = 24 MB for 28.6 s, one file.
