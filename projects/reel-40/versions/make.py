@@ -1,6 +1,8 @@
 """Trial versions of reel-40: same photos, same words. Only mirror, font and speed change.
 python3 versions/make.py stills | draft | final     (needs raw/ref.mp4 for the audio)"""
 import os, sys, subprocess, re
+import numpy as np
+from scipy.signal import butter, sosfiltfilt
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, R)
@@ -32,14 +34,23 @@ def level(args):
     e = subprocess.run(["ffmpeg", "-hide_banner", *args, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1])
 
+def drop(path, near):
+    """Second at which the bass of the drop hits: the first strong low-band jump within 0.25 s of `near`."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "48000", "-f", "f32le", "-"], capture_output=True).stdout
+    x = sosfiltfilt(butter(4, 150, "low", fs=48000, output="sos"), np.frombuffer(raw, np.float32)); h = 240
+    e = np.sqrt((x[:len(x) // h * h].reshape(-1, h) ** 2).mean(1)); a = int((near - .12) * 200); b = int((near + .25) * 200)
+    return (a + int(np.argmax(e[a:b] > .6 * e[a:b].max()))) / 200
+
 def video(n, final):
-    sp = V[n][2]; cut, tot = round(202 / sp), round(316 / sp); ref = f"{R}/raw/ref.mp4"
-    o = f"{OUT}/reel-40-{n}{'' if final else '-draft'}.mp4"; aud = ["-map", "2:a", "-c:a", "copy"]; src = ref
+    sp = V[n][2]; ref = f"{R}/raw/ref.mp4"
+    o = f"{OUT}/reel-40-{n}{'' if final else '-draft'}.mp4"; aud = ["-map", "2:a", "-c:a", "copy"]; src = ref; trim = 0
     if sp != 1:
         src = f"{OUT}/{n}.wav"; rb = f"rubberband=tempo={sp}:channels=together"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ref, "-af", rb, "-c:a", "pcm_f32le", src], check=True)
+        trim = drop(src, 6.885 / sp) % (1 / 30)   # shift the music under one frame so the drop starts a frame
         g = level(["-i", ref]) - level(["-i", src])
-        aud = ["-map", "2:a", "-af", f"volume={g:.2f}dB,alimiter=limit=0.97:level=0", "-c:a", "aac", "-b:a", "256k"]
+        aud = ["-map", "2:a", "-af", f"atrim=start={trim:.5f},asetpts=PTS-STARTPTS,volume={g:.2f}dB,alimiter=limit=0.97:level=0", "-c:a", "aac", "-b:a", "256k"]
+    cut = round((drop(src, 6.885 / sp) - trim) * 30); tot = int((10.62 / sp - trim) * 30)
     size = "" if final else "scale=540:960,"
     fc = (f"[0:v]trim=end_frame={cut},setpts=PTS-STARTPTS[a];[1:v]trim=end_frame={tot-cut},setpts=PTS-STARTPTS[b];"
           f"[a][b]concat=n=2:v=1,{size}scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]")
@@ -47,7 +58,7 @@ def video(n, final):
     subprocess.run(["ffmpeg", "-v", "error", "-y", *img("before"), *img("after"), "-i", src, "-filter_complex", fc, "-map", "[v]", *aud,
         "-c:v", "libx264", "-crf", "12" if final else "24", "-preset", "slow" if final else "veryfast", "-threads", "2", "-r", "30", "-g", "30",
         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart", o], check=True)
-    return n, f"cut {cut/30:.2f}s length {tot/30:.2f}s level {level(['-i', o]):.1f} (ref {level(['-i', ref]):.1f})"
+    return n, f"cut {cut/30:.3f}s drop {drop(o, 6.885 / sp):.3f}s length {tot/30:.2f}s level {level(['-i', o]):.1f} (ref {level(['-i', ref]):.1f})"
 
 if __name__ == "__main__":
     mode = sys.argv[1]
