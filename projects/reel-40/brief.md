@@ -8,4 +8,5 @@ Reference measured (720x1280, 30 fps, 316 frames, 10.53 s of picture; the file i
 - Audio: Punjabi song. Loud vocal line to 3.5 s, quiet from 3.6 s, near silent by 6.3 s, then the full beat returns
   at about 6.8 to 6.9 s, right after the cut.
 
-Status: waiting for his before photo, after photo or clip, caption wording.
+Photos (his choice): before = reel-29 before.jpg, after = reel-11 mirror photo. Frames: `scene.py`.
+Status: stills sent, waiting for caption position (A reference height, B lower) and the go to render.
