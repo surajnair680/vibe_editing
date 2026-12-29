@@ -18,3 +18,6 @@ at 6.885 s in the reference audio (its own cut is 0.15 s early). `versions/make.
 drop in each version's audio and cuts on that frame.
 Status: all six approved and rendered (V2 Montserrat, V5 Fredoka after the serif and marker fonts were not readable enough).
 The first approved reel still switches 0.15 s before the drop; offered to fix, he has not answered.
+
+## Posting (he posts by hand in the Instagram app as trial reels; suggested, 1:00 PM IST, clear of his HyperProfile slots at 9, 5 and 8)
+Wed 30 Dec V6, Thu 31 Dec V2, Fri 1 Jan V4, Sat 2 Jan V3, Sun 3 Jan V1, Mon 4 Jan V5.
