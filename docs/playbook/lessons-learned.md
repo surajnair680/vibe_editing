@@ -617,6 +617,9 @@ Other docs and when to read them: `docs/README.md`.
 - **Two-photo transformation meme (reel-40, final on v1):** a still before photo with a "pov" caption, a hard cut to a still after photo just before the beat returns, no zoom, effects or SFX.
   Copy the reference's cut frame and audio exactly and say which of his own photos fit (before: reel-29 `before.jpg`, after: the mirror photo). He kept the caption at the reference's height,
   even across his chest in the before photo. Code: `projects/reel-40/scene.py`, `render.sh`. [r40]
+- **A transformation switches exactly ON the drop, in every version and at every speed (his rule, reel-40):** "the after photo appears exactly when the music drops". Measure the bass hit in each
+  version's own audio; don't copy the reference's cut, which was 0.15 s early. `drop()` in `projects/reel-40/versions/make.py`. [r40]
+- **Trial versions of a simple reel: send the list of variations first, before any stills;** he stopped a build to see it. Same photos and same words, only mirror, font and speed mixed. [r40]
 
 ## 3. Footage handling
 - **His phone films at an uneven frame rate even when ffprobe says 30/1**: 32.9 ms frames plus one 69 ms frame every
