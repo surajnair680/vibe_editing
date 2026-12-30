@@ -1170,8 +1170,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   from five hook styles shown on real frames; N is the real count of items he says. Code: `projects/reel-37/work/hook/chat.html` (messages land as he reads them), `work/render.py`. [r37]
 
 - **Don't write what the picture already says** (reel-41, 2026-12-30): on a two-set comparison with live rep counts he cut "+2 reps. The bulk is working." because the
-  numbers are "self-explanatory". Hook and counters only, no conclusion line at the end.
-- **On a full graphic layout the series name and day belong inside the design, not in the band** (reel-41): small "BULKING SERIES" line above the hook, DAY 70 / DAY 84
+  numbers are "self-explanatory". I then kept my own hook line ("Same weight. 14 days apart.") and he was annoyed: "I did not ask for
+  same weight fourteen days apart". When he cuts one line I invented, cut every line I invented. Only facts on screen: series, day, date, lift, weight, reps.
+- **On a full graphic layout the series name and day belong inside the design, not in the band** (reel-41): "BULKING SERIES" as the title, DAY 70 / DAY 84
   as tags over each clip. The separate top band stays for full-screen footage. `projects/reel-41/work/scene.py`.
 
 ## 7. Audio
