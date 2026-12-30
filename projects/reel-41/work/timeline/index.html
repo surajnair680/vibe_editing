@@ -102,12 +102,54 @@ canvas.wave { position: absolute; top: 0; left: 0; pointer-events: none; }
   .tlabel { font-size: 9.5px; letter-spacing: .03em; padding: 0 6px; overflow: hidden; }
   .transport .grow { display: none; }
 }
+@font-face{font-family:Rl;font-weight:600;src:url(inter-600.woff)}@font-face{font-family:Rl;font-weight:700;src:url(inter-700.woff)}
+@font-face{font-family:Rl;font-weight:800;src:url(inter-800.woff)}@font-face{font-family:Rl;font-weight:900;src:url(inter-900.woff)}
+#astage { position: absolute; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+#astage[hidden], [hidden] { display: none !important; }
+#art { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; background-size: 1080px 1920px; }
+.ael { position: absolute; transform: translate(-50%, -50%); cursor: grab; white-space: pre; font-family: Rl, sans-serif; text-align: center; font-kerning: normal; }
+.ael::after { content: ""; position: absolute; inset: calc(-1 * var(--hit, 14px)); }
+.ael.img::after { inset: 0; }
+.ael canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.ael.text, .ael.sel, #agrip { touch-action: none; }
+.ael.ghost { opacity: .35; }
+.ael.editing { cursor: text; } .ael.editing::after { display: none; }
+.ael textarea { position: absolute; left: -200px; right: -200px; width: auto; top: 0; bottom: -2px; min-height: 0; height: auto; margin: 0; padding: 0 200px; border: 0; border-radius: 0;
+  resize: none; overflow: hidden; background: none; color: transparent; caret-color: #1673ff; font: inherit; letter-spacing: inherit; line-height: inherit; text-align: inherit; white-space: pre;
+  outline: none !important; box-sizing: border-box; user-select: text; -webkit-user-select: text; touch-action: auto; }
+.ael textarea::selection { background: #1673ff55; color: transparent; }
+#aui { position: absolute; inset: 0; pointer-events: none; }
+.abox { position: absolute; border: 2px solid #1673ff; box-sizing: border-box; } .abox.ed { border-style: dashed; }
+#agrip { position: absolute; width: 40px; height: 40px; margin: -20px; pointer-events: auto; cursor: nwse-resize; }
+#agrip::after { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: #1673ff; border: 3px solid #fff; }
+.agx, .agy { position: absolute; background: #ff2bd0; } .agx { width: 1px; top: 0; bottom: 0; } .agy { height: 1px; left: 0; right: 0; }
+#asafe { position: absolute; inset: 0; pointer-events: none; }
+#asafe i { position: absolute; background: #1673ff38; color: #fff; font: 600 11px var(--ui); display: grid; place-items: center; text-align: center; text-shadow: 0 0 4px #000; }
+body.arr .frame { height: min(74vh, 860px); }
+.arrp { display: grid; gap: 12px; }
+.arrp .row-btns { margin: 0; } .arrp button { min-height: 38px; }
+.arrp button[aria-pressed="true"] { background: #e9ebef; color: #14161a; border-color: #e9ebef; }
+.arrp label, .arrp .lab { display: grid; gap: 5px; font-size: 12.5px; color: var(--muted); }
+.arrp input[type=range] { width: 100%; height: 30px; accent-color: #1673ff; margin: 0; }
+.arrp .sw { display: flex; gap: 8px; flex-wrap: wrap; } .arrp .sw button, .arrp .sw input { width: 40px; height: 38px; padding: 0; font-size: 11px; border: 2px solid #4a515e; border-radius: 8px; box-sizing: border-box; }
+.arrp .sw input { background: var(--panel2); } .arrp .sw button[aria-pressed="true"] { outline: 3px solid #1673ff; }
+.arrp .off { text-decoration: line-through; opacity: .65; }
+.elb { position: absolute; height: 22px; border-radius: 5px; box-sizing: border-box; background: #a8577e; color: #fff; font-size: 11.5px; line-height: 22px; padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; }
+.elb.sel { box-shadow: 0 0 0 2px #fff; z-index: 2; touch-action: none; cursor: grab; padding: 0 20px; }
+.elb .ehd { position: absolute; top: 0; bottom: 0; width: 18px; cursor: ew-resize; display: grid; place-items: center; } .elb .ehd::after { content: ""; width: 4px; height: 14px; border-radius: 3px; background: #fff; }
+.elb .ehd.l { left: 0; } .elb .ehd.r { right: 0; }
+@media (max-width: 760px) {
+  body.arr .frame { height: auto; width: min(100%, calc(72vh * 9 / 16)); } body.arr .viewer { width: 100%; }
+  body.arr .side { order: 3; margin: 0 0 14px; } body.arr .tl { order: 4; }
+}
+
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 
 <header class="top">
   <div class="title"><h1 id="pname">Timeline</h1><span class="chip" id="pver"></span></div>
   <div class="modes" role="tablist" aria-label="What plays">
+    <button id="mArr" role="tab" aria-selected="false" hidden>Arrange</button>
     <button id="mRender" role="tab" aria-selected="true">Last render</button>
     <button id="mLive" role="tab" aria-selected="false">Live cut</button>
   </div>
@@ -145,7 +187,7 @@ canvas.wave { position: absolute; top: 0; left: 0; pointer-events: none; }
   <div id="scroller"><div id="inner"><div id="playhead"></div></div></div>
 </section>
 
-<script type="application/json" id="tl-data">{"project":"reel-41","version":"v2","fps":30,"size":[1080,1920],"sources":{"length":17.8,"parts":[{"label":"Part 1","file":"draft.mp4","start":0.0,"end":17.8}]},"segments":[{"id":"c01","src_in":0.0,"src_out":17.8,"speed":1.0,"text":"Both sets together, 14 Dec left, 28 Dec right"}],"words":[],"peaks":null,"tracks":[{"id":"ra","label":"14 Dec reps","items":[{"id":"a0","label":"0 reps","start":0,"end":1.467,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"a1","label":"1 rep","start":1.467,"end":5.8,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"a2","label":"2 reps","start":5.8,"end":11.667,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"a3","label":"3 reps","start":11.667,"end":17.8,"anchor":"edit","detail":"the number changes when the arms lock out"}]},{"id":"rb","label":"28 Dec reps","items":[{"id":"b0","label":"0 reps","start":0,"end":1.3,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b1","label":"1 rep","start":1.3,"end":4.333,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b2","label":"2 reps","start":4.333,"end":7.0,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b3","label":"3 reps","start":7.0,"end":10.233,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b4","label":"4 reps","start":10.233,"end":15.0,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b5","label":"5 reps","start":15.0,"end":17.8,"anchor":"edit","detail":"the number changes when the arms lock out"}]},{"id":"text","label":"Text","items":[{"id":"t1","label":"Header, 95 kg, day tags in the clips","start":0,"end":17.8,"anchor":"edit","detail":"on screen all the time"}]},{"id":"grade","label":"HDR","items":[{"id":"g1","label":"HDR on skin only","start":0,"end":17.8,"anchor":"edit","detail":"same strength on both sides, gym untouched"}]},{"id":"music","label":"Music","items":[{"id":"m0","label":"No song yet","start":0,"end":15.0,"anchor":"edit","detail":"waiting for his pick"},{"id":"m1","label":"Drop goes here (rep 5)","start":15.0,"end":17.8,"anchor":"edit","detail":"the drop lands on the lockout of rep 5"}]}],"media":{"preview":"/_blob/c162deb5e11e76da754453b9658be027","proxy":"/_blob/fa09aced3a380914ed3bb81ee07a14f9"}}</script>
+<script type="application/json" id="tl-data">{"project":"reel-41","version":"v2","fps":30,"size":[1080,1920],"sources":{"length":17.8,"parts":[{"label":"Part 1","file":"draft.mp4","start":0.0,"end":17.8}]},"segments":[{"id":"c01","src_in":0.0,"src_out":17.8,"speed":1.0,"text":"Both sets together, 14 Dec left, 28 Dec right"}],"words":[],"peaks":null,"tracks":[{"id":"ra","label":"14 Dec reps","items":[{"id":"a0","label":"0 reps","start":0,"end":1.467,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"a1","label":"1 rep","start":1.467,"end":5.8,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"a2","label":"2 reps","start":5.8,"end":11.667,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"a3","label":"3 reps","start":11.667,"end":17.8,"anchor":"edit","detail":"the number changes when the arms lock out"}]},{"id":"rb","label":"28 Dec reps","items":[{"id":"b0","label":"0 reps","start":0,"end":1.3,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b1","label":"1 rep","start":1.3,"end":4.333,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b2","label":"2 reps","start":4.333,"end":7.0,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b3","label":"3 reps","start":7.0,"end":10.233,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b4","label":"4 reps","start":10.233,"end":15.0,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b5","label":"5 reps","start":15.0,"end":17.8,"anchor":"edit","detail":"the number changes when the arms lock out"}]},{"id":"grade","label":"HDR","items":[{"id":"g1","label":"HDR on skin only","start":0,"end":17.8,"anchor":"edit","detail":"same strength on both sides, gym untouched"}]},{"id":"music","label":"Music","items":[{"id":"m0","label":"No song yet","start":0,"end":15.0,"anchor":"edit","detail":"waiting for his pick"},{"id":"m1","label":"Drop goes here (rep 5)","start":15.0,"end":17.8,"anchor":"edit","detail":"the drop lands on the lockout of rep 5"}]}],"media":{"preview":"/_blob/c162deb5e11e76da754453b9658be027","proxy":"/_blob/fa09aced3a380914ed3bb81ee07a14f9"},"arrange":{"layout":[{"id":"clip_a","name":"14 Dec clip","type":"img","w":537,"x":269.3,"y":963.4},{"id":"clip_b","name":"28 Dec clip","type":"img","w":537,"x":810.8,"y":963.4},{"id":"day_a","name":"DAY 70 tag","type":"text","text":"DAY 70","x":125.6,"y":537.0,"size":46,"w":800,"color":"#ffffff","bg":"#111111"},{"id":"date_a","name":"14 Dec","type":"text","text":"14 Dec","x":299.5,"y":537.0,"size":34,"w":600,"color":"#ffffff"},{"id":"num_a","name":"14 Dec rep number","type":"text","text":"3","x":208.2,"y":1526.8,"size":150,"w":900,"color":"#111111","auto":"a"},{"id":"unit_a","name":"14 Dec \"reps\"","type":"text","text":"reps","x":328.5,"y":1563.9,"size":48,"w":700,"color":"#696969","auto":"unit_a"},{"id":"day_b","name":"DAY 84 tag","type":"text","text":"DAY 84","x":669.2,"y":537.0,"size":46,"w":800,"color":"#ffffff","bg":"#e0102a"},{"id":"date_b","name":"28 Dec","type":"text","text":"28 Dec","x":848.0,"y":537.0,"size":34,"w":600,"color":"#ffffff"},{"id":"num_b","name":"28 Dec rep number","type":"text","text":"5","x":748.2,"y":1526.8,"size":150,"w":900,"color":"#e0102a","auto":"b"},{"id":"unit_b","name":"28 Dec \"reps\"","type":"text","text":"reps","x":868.3,"y":1563.9,"size":48,"w":700,"color":"#696969","auto":"unit_b"},{"type":"text","w":800,"color":"#111111","x":540,"id":"title","name":"Header line 1","text":"BULKING TILL I LOOK LIKE","y":140,"size":68,"ls":0.02},{"type":"text","w":800,"color":"#111111","x":540,"id":"title2","name":"Header line 2","text":"AN ANIME VILLAIN","y":222,"size":96},{"type":"text","w":600,"color":"#111111","x":540,"id":"lift","name":"Exercise and weight","text":"Machine shoulder press - 95 kg","size":42,"y":322.5,"runs":[{"a":25,"b":30,"color":"#e0102a","w":800}]}],"counters":{"a":[1.4667,5.8,11.6667],"b":[1.3,4.3333,7.0,10.2333,15.0]},"accentAfter":{"b":3},"clips":{"clip_a":[0,0,0.5,1],"clip_b":[0.5,0,0.5,1]},"paper":"paper.png","poster":"strip.jpg","strip":"/_blob/063b7e0a01234e95621982fb32312d56"}}</script>
 <script>
 (() => {
 "use strict";
@@ -200,6 +242,7 @@ const E = { k: 0, act: va, nxt: vb, unlocked: false };
 function show(v) { [vr, va, vb].forEach((x) => x.classList.toggle("on", x === v)); }
 function noMedia(msg) { const n = $("nomedia"); n.hidden = !msg; n.textContent = msg || ""; }
 function syncMedia() {
+  if (S.mode === "arrange") { noMedia(""); show(null); A.seek(S.t); return; }
   if (S.mode === "render") {
     if (!hasPreview) { noMedia("No render uploaded for this version yet."); show(null); return; }
     noMedia(""); show(vr); try { vr.currentTime = Math.min(S.t, LEN); } catch (e) {}
@@ -217,23 +260,25 @@ function prepNext() { const g = SEG[E.k + 1]; if (!g) return; E.nxt.playbackRate
 function contiguous(a, b) { return b && Math.abs(b.src_in - a.src_out) < FR * 0.6 && b.speed === a.speed; }
 
 async function play() {
-  if (S.mode === "render" ? !hasPreview : !hasProxy) return;
+  if (S.mode === "arrange") A.clear(); else if (S.mode === "render" ? !hasPreview : !hasProxy) return;
   if (S.t >= LEN - FR) { S.t = 0; syncMedia(); }
   S.playing = true; $("play").textContent = "Pause";
   try {
-    if (S.mode === "render") await vr.play();
+    if (S.mode === "arrange") { renderSide(); await A.v.play(); }
+    else if (S.mode === "render") await vr.play();
     else {
       if (!E.unlocked) { E.unlocked = true; E.nxt.muted = true; E.nxt.play().then(() => { E.nxt.pause(); E.nxt.muted = false; prepNext(); }).catch(() => { E.nxt.muted = false; }); }
       await E.act.play();
     }
   } catch (e) { pause(); }
 }
-function pause() { S.playing = false; $("play").textContent = "Play"; [vr, va, vb].forEach((v) => { try { v.pause(); } catch (e) {} }); }
+function pause() { S.playing = false; $("play").textContent = "Play"; [vr, va, vb, A && A.v].forEach((v) => { try { v.pause(); } catch (e) {} }); }
 vr.addEventListener("ended", () => { pause(); });
 
 function tick() {
   if (S.playing) {
-    if (S.mode === "render") { S.t = vr.currentTime; if (S.t >= LEN) pause(); }
+    if (S.mode === "arrange") { S.t = A.v.currentTime; if (S.t >= LEN) pause(); }
+    else if (S.mode === "render") { S.t = vr.currentTime; if (S.t >= LEN) pause(); }
     else {
       let g = SEG[E.k];
       if (g && E.act.currentTime >= g.src_out - 0.012) {
@@ -247,6 +292,7 @@ function tick() {
     }
     follow();
   }
+  if (A) A.frame();
   drawHead();
   requestAnimationFrame(tick);
 }
@@ -258,6 +304,7 @@ const TRACKS = (() => {
   const def = [{ id: "gfx", label: "Graphics" }, { id: "sfx", label: "SFX" }, { id: "music", label: "Music" }];
   const tr = [{ id: "ruler", label: "", h: 24 }, { id: "cuts", label: "Cuts", h: 48 }, { id: "voice", label: "Voice", h: 40 }, { id: "words", label: "Words", h: 26 }];
   const seen = new Set();
+  if (T.arrange) { tr.push({ id: "els", label: "Text", h: 30 }); seen.add("gfx"); }
   extra.forEach((x) => { seen.add(x.id); tr.push({ id: x.id, label: x.label || x.id, h: 30, items: x.items || [], kind: x.kind || x.id }); });
   def.forEach((d) => { if (!seen.has(d.id)) tr.push({ ...d, h: 30, items: [], kind: d.id }); });
   tr.push({ id: "notes", label: "Notes", h: 28 });
@@ -270,6 +317,231 @@ TRACKS.forEach((tr) => {
 });
 const wave = document.createElement("canvas"); wave.className = "wave"; TRACKS.find((t) => t.id === "voice").lane.appendChild(wave);
 const X = (t) => t * S.pps;
+/* Arrange: every element on the frame can be dragged, resized, typed into and timed. Runs inside editor.html's closure, only when the project has T.arrange:
+   {layout:[items], counters:{a:[lockout seconds]}, accentAfter:{b:3}, clips:{clip_a:[x,y,w,h] as fractions of the strip video}, paper, strip, poster}
+   item: centre x,y in 1080x1920; text: size, w(eight), color, bg, ls(em), lh, align, runs:[{a,b,color,w}] = styled characters, t0/t1 = seconds on screen; img: w. Saved in layout/current. */
+const A = (() => {
+  const C = T.arrange; if (!C) return null;
+  const copy = (o) => JSON.parse(JSON.stringify(o)), BASE = JSON.stringify(C.layout), LH = 1.15;
+  let L = copy(C.layout), sel = [], past = [], next = [], scale = 1, multi = false, snapOn = true, safe = false, drag = null, ed = null, range = null, panelSig = "", stamp = "", dirty = false, timer = 0, chain = Promise.resolve(), msg = "";
+  const get = (i) => L.find((e) => e.id === i), nodes = new Map(), r1 = (v) => Math.round(v * 10) / 10;
+  const stage = document.createElement("div"); stage.id = "astage"; stage.hidden = true;
+  stage.innerHTML = '<div id="art"></div><div id="asafe" hidden><i style="left:0;right:0;top:0;height:11.5%">Instagram top bar</i><i style="left:0;right:0;bottom:0;height:17%">Your caption and username</i><i style="right:0;bottom:17%;width:12%;height:33%">Buttons</i></div><div id="aui"></div>';
+  $("frame").appendChild(stage);
+  const art = $("art"), aui = $("aui"); if (C.paper) art.style.backgroundImage = "url(" + C.paper + ")";
+  const vs = document.createElement("video"); vs.playsInline = true; vs.muted = true; vs.preload = "auto"; vs.src = C.strip; $("frame").insertBefore(vs, $("frame").firstChild);
+  const poster = new Image(); poster.onload = () => paint(); if (C.poster) poster.src = C.poster;
+  vs.addEventListener("ended", () => pause()); vs.addEventListener("seeked", () => paint()); vs.addEventListener("loadeddata", () => paint());
+
+  /* ---------- drawing ---------- */
+  const count = (k) => (C.counters[k] || []).filter((x) => S.t >= x - 1e-3).length;
+  const shown = (e) => {   // live numbers and rep / reps follow the time
+    if (!e.auto) return e.text; if (C.counters[e.auto]) return String(count(e.auto));
+    return count(e.auto.slice(-1)) === 1 ? e.text.replace("reps", "rep") : e.text; };
+  const ink = (e) => { const n = (C.accentAfter || {})[e.auto]; return n != null && count(e.auto) <= n ? e.color0 || "#111111" : e.color; };
+  const on = (e) => !e.hidden && S.t >= (e.t0 || 0) - 1e-3 && S.t < (e.t1 == null ? 1e9 : e.t1) - 1e-3;
+  const fillText = (n, e, t) => { n.textContent = ""; let p = 0;
+    const put = (s, r) => { if (!s) return; if (!r) { n.append(s); return; } const q = document.createElement("span"); q.textContent = s; if (r.color) q.style.color = r.color; if (r.w) q.style.fontWeight = r.w; n.append(q); };
+    (e.auto ? [] : e.runs || []).forEach((r) => { put(t.slice(p, r.a)); put(t.slice(r.a, r.b), r); p = r.b; }); put(t.slice(p));
+    if (/\n$|^$/.test(t)) n.append("\u200b"); };
+  function paint() {   // clip pictures
+    const s = vs.readyState >= 2 ? vs : poster.complete && poster.naturalWidth ? poster : null; if (!s || stage.hidden) return;
+    const W = s === vs ? vs.videoWidth : poster.naturalWidth, H = s === vs ? vs.videoHeight : poster.naturalHeight;
+    for (const [id, n] of nodes) { const c = n._cv, b = (C.clips || {})[id]; if (!c || !b) continue; const w = Math.round(b[2] * W), h = Math.round(b[3] * H);
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } c.getContext("2d").drawImage(s, b[0] * W, b[1] * H, w, h, 0, 0, w, h); }
+  }
+  function draw() {
+    for (const [id, n] of nodes) if (!get(id)) { n.remove(); nodes.delete(id); }
+    L.forEach((e, z) => {
+      let n = nodes.get(e.id);
+      if (!n) { n = document.createElement("div"); n.className = "ael " + e.type; n.dataset.id = e.id; if (e.type === "img") { n._cv = document.createElement("canvas"); n.append(n._cv); } else { n._tx = document.createElement("span"); n.append(n._tx); } art.append(n); nodes.set(e.id, n); }
+      const s = n.style, vis = on(e), isSel = sel.includes(e.id); s.left = e.x + "px"; s.top = e.y + "px"; s.zIndex = z;
+      s.display = e.hidden || (!vis && !isSel) ? "none" : ""; n.classList.toggle("ghost", !vis); n.classList.toggle("sel", isSel);
+      if (e.type === "img") { s.width = e.w + "px"; s.height = e.w * 16 / 9 + "px"; return; }
+      const l = (e.ls || 0) * e.size, lh = e.lh || LH, t = shown(e), key = JSON.stringify([t, e.runs]);
+      if (n._key !== key) { n._key = key; fillText(n._tx, e, t); }
+      s.fontSize = e.size + "px"; s.fontWeight = e.w; s.color = ink(e); s.background = e.bg || "none"; s.lineHeight = lh; s.textAlign = e.align || "center"; s.letterSpacing = l ? l + "px" : "normal";
+      const pv = Math.max(0, (1.26 - lh) / 2) * e.size, ph = .435 * e.size; s.padding = e.bg ? pv + "px " + (ph - l) + "px " + pv + "px " + ph + "px" : "0"; s.marginLeft = l ? l / 2 + "px" : 0; s.borderRadius = e.bg ? .3 * e.size + "px" : 0;
+    });
+    sel = sel.filter((i) => get(i) && !get(i).hidden); paint(); ui();
+  }
+  const size = (e) => { const n = nodes.get(e.id), d = n.style.display; if (d === "none") n.style.display = ""; const v = [n.offsetWidth, n.offsetHeight]; n.style.display = d; return v; };
+  function ui(gx, gy) {
+    aui.textContent = ""; const add = (c, css, id) => { const d = document.createElement("div"); d.className = c; if (id) d.id = id; d.style.cssText = css; aui.append(d); };
+    for (const i of sel) { const e = get(i), [w, h] = size(e); add("abox" + (ed ? " ed" : ""), `left:${(e.x - w / 2) * scale - 4}px;top:${(e.y - h / 2) * scale - 4}px;width:${w * scale + 8}px;height:${h * scale + 8}px`); }
+    if (sel.length === 1 && !ed) { const e = get(sel[0]), [w, h] = size(e); add("", `left:${Math.min((e.x + w / 2) * scale + 4, 1080 * scale - 10)}px;top:${Math.min((e.y + h / 2) * scale + 4, 1920 * scale - 10)}px`, "agrip"); }
+    if (gx != null) add("agx", "left:" + gx * scale + "px"); if (gy != null) add("agy", "top:" + gy * scale + "px");
+  }
+  function fit() { const w = $("frame").clientWidth; if (!w) return; scale = w / 1080; art.style.transform = "scale(" + scale + ")"; stage.style.setProperty("--hit", Math.max(14, 9 / scale) + "px"); ui(); }
+  new ResizeObserver(fit).observe($("frame"));
+
+  /* ---------- changes, undo, saving ---------- */
+  const mark = () => { past.push(JSON.stringify(L)); if (past.length > 200) past.shift(); next = []; };
+  const changed = () => { draw(); panelSig = ""; render(); save(); };
+  const act = (f) => { mark(); f(); changed(); };
+  const step = (from, to) => { if (!from.length) return; endEdit(); to.push(JSON.stringify(L)); L = JSON.parse(from.pop()); changed(); };
+  const isChanged = () => JSON.stringify(L) !== BASE;
+  function say(m) { msg = m; const p = $("amsg"); if (p) { p.textContent = m; p.className = "status" + (/^Saved/.test(m) ? " ok" : ""); } }
+  function save() {
+    dirty = true; if (!S.db) { say("Not connected yet, so this is only on your screen for now."); return; }
+    say("Saving..."); clearTimeout(timer);
+    timer = setTimeout(() => { const u = new Date().toISOString(), d = { base: T.version, layout: copy(L), status: "draft", updated: u }; stamp = u;
+      chain = chain.then(() => S.db.doc("layout/current").set(d)).then(() => { if (stamp === u) { dirty = false; say("Saved. Say done in the chat when you're finished."); renderSide(); } })
+        .catch((e) => say("Could not save (" + (e && e.code || "error") + "). Move something to try again.")); }, 500);
+  }
+  function listen() {
+    S.db.doc("layout/current").onSnapshot((s) => {
+      if (dirty) { if (!s.metadata.hasPendingWrites && !stamp) save(); return; }
+      const v = s.exists ? s.data() : null; if (!v || v.base !== T.version || !Array.isArray(v.layout) || v.updated === stamp || drag || ed) return;
+      stamp = v.updated; L = copy(v.layout); draw(); panelSig = ""; render();
+    }, (e) => say("Your saved layout can't be loaded (" + e.code + "). Reload the page."));
+  }
+
+  /* ---------- typing on the frame ---------- */
+  function shiftRuns(e, o, t) {   // keep the coloured words coloured while typing before, inside or after them
+    if (!e.runs) return; let a = 0; while (a < o.length && a < t.length && o[a] === t[a]) a++;
+    let z = 0; while (z < o.length - a && z < t.length - a && o[o.length - 1 - z] === t[t.length - 1 - z]) z++;
+    const oe = o.length - z, d = t.length - o.length;
+    e.runs = e.runs.map((r) => ({ ...r, a: r.a >= oe ? r.a + d : Math.min(r.a, a), b: r.b >= oe ? r.b + d : Math.min(r.b, a) })).filter((r) => r.b > r.a); if (!e.runs.length) delete e.runs;
+  }
+  function keepCorner(e, f) {   // text grows downwards like in any editor; left and right aligned text keep their edge
+    const [w, h] = size(e); f(); draw(); const [w2, h2] = size(e); e.y = r1(e.y + (h2 - h) / 2); if (e.align === "left") e.x = r1(e.x + (w2 - w) / 2); if (e.align === "right") e.x = r1(e.x - (w2 - w) / 2); draw(); }
+  function startEdit(id, all) {
+    const e = get(id); if (!e || e.type !== "text" || e.auto) return; if (ed) endEdit(); if (S.playing) pause(); sel = [id]; draw();
+    const n = nodes.get(id), ta = document.createElement("textarea"); ta.value = e.text; ta.spellcheck = false; ta.setAttribute("aria-label", "Edit text"); ta.maxLength = 400; ed = { id, ta, before: JSON.stringify(L), fresh: all }; range = null;
+    n.classList.add("editing"); n.append(ta); pad(e, ta);
+    ta.oninput = () => { const o = e.text, t = ta.value; keepCorner(e, () => { shiftRuns(e, o, t); e.text = t; }); pad(e, ta); range = null; save(); };
+    const keep = () => { if (document.activeElement === ta) range = ta.selectionEnd > ta.selectionStart ? [ta.selectionStart, ta.selectionEnd] : null; };
+    ["select", "keyup", "pointerup", "touchend"].forEach((k) => ta.addEventListener(k, () => setTimeout(keep, 0)));
+    ta.onkeydown = (k) => { k.stopPropagation(); if (k.key === "Escape") { endEdit(); render(); } };
+    ta.focus({ preventScroll: true }); if (all) ta.select(); else ta.setSelectionRange(e.text.length, e.text.length);
+    panelSig = ""; render();
+  }
+  const pad = (e, ta) => { const c = getComputedStyle(nodes.get(e.id)); ta.style.paddingTop = c.paddingTop; ta.style.paddingLeft = 200 + parseFloat(c.paddingLeft) + "px"; ta.style.paddingRight = 200 + parseFloat(c.paddingRight) + "px"; ta.scrollTop = 0; };
+  function endEdit() {
+    if (!ed) return; const { id, ta, before } = ed, e = get(id); ed = null; range = null; ta.remove(); nodes.get(id).classList.remove("editing");
+    const t = e.text.replace(/\s+$/, ""); if (t !== e.text) keepCorner(e, () => { shiftRuns(e, e.text, t); e.text = t; });
+    if (!t) { e.text = JSON.parse(before).find((x) => x.id === id)?.text || "Text"; e.hidden = true; }
+    if (JSON.stringify(L) !== before) { past.push(before); next = []; save(); } draw(); panelSig = "";
+  }
+  function style(key, val) {   // the selected words, or the whole text
+    const doIt = (e, r) => { if (!r) { e[key] = val; if (e.runs) { e.runs.forEach((q) => delete q[key]); e.runs = e.runs.filter((q) => q.color || q.w); if (!e.runs.length) delete e.runs; } return; }
+      const cs = Array.from({ length: e.text.length }, () => ({})); (e.runs || []).forEach((q) => { for (let i = q.a; i < q.b; i++) cs[i] = { color: q.color, w: q.w }; });
+      for (let i = r[0]; i < r[1] && i < cs.length; i++) cs[i][key] = val === e[key] ? undefined : val;
+      const out = []; cs.forEach((c, i) => { if (!c.color && !c.w) return; const p = out[out.length - 1]; if (p && p.b === i && p.color === c.color && p.w === c.w) p.b++; else out.push({ a: i, b: i + 1, color: c.color, w: c.w }); });
+      if (out.length) e.runs = copy(out); else delete e.runs; };
+    if (ed) { const r = range; doIt(get(ed.id), r); draw(); save(); ed.ta.focus({ preventScroll: true }); if (r) ed.ta.setSelectionRange(r[0], r[1]); range = r; }
+    else act(() => sel.map(get).filter((e) => e.type === "text").forEach((e) => doIt(e, null)));
+  }
+
+  /* ---------- drag and resize on the frame ---------- */
+  const pt = (e) => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / scale, (e.clientY - r.top) / scale]; };
+  const bounds = (ids) => { let b = [1e9, 1e9, -1e9, -1e9]; ids.forEach((i) => { const e = get(i), [w, h] = size(e); b = [Math.min(b[0], e.x - w / 2), Math.min(b[1], e.y - h / 2), Math.max(b[2], e.x + w / 2), Math.max(b[3], e.y + h / 2)]; }); return b; };
+  function hit(p) {   // the text really under the finger first, then the nearest text, then a clip: big tap areas never steal a neighbour's tap
+    let best = null, img = null; const tol = Math.max(14, 9 / scale);
+    for (let k = L.length - 1; k >= 0; k--) { const e = L[k]; if (e.hidden || (!on(e) && !sel.includes(e.id))) continue; const [w, h] = size(e), d = Math.hypot(Math.max(0, Math.abs(p[0] - e.x) - w / 2), Math.max(0, Math.abs(p[1] - e.y) - h / 2));
+      if (e.type === "img") { if (!d && !img) img = e.id; } else if (d <= tol && (!best || d < best[0])) best = [d, e.id]; }
+    return best ? best[1] : img;
+  }
+  function pick(i, add) { endEdit(); S.sel = null; S.draftNote = null; if (add || multi) sel = sel.includes(i) ? sel.filter((x) => x !== i) : [...sel, i]; else sel = [i]; draw(); panelSig = ""; render(); }
+  stage.addEventListener("pointerdown", (e) => {
+    if (drag || e.button > 0 || e.target.tagName === "TEXTAREA") return; const p = pt(e), i = hit(p);
+    if (ed) { endEdit(); render(); } if (S.playing) pause();
+    if (e.target.id === "agrip") { const o = get(sel[0]), k = o.type === "img" ? "w" : "size"; drag = { k, o, v: o[k], d: Math.hypot(p[0] - o.x, p[1] - o.y) || 1, before: JSON.stringify(L), id: e.pointerId }; }
+    else if (!i) { sel = []; draw(); panelSig = ""; render(); return; }
+    else { const was = sel.includes(i);
+      if (e.pointerType === "touch" && get(i).type === "img" && !was) { drag = { tap: i, id: e.pointerId, x: e.clientX, y: e.clientY }; return; }   // a swipe over a clip still scrolls the page
+      if (!was || e.shiftKey || multi) pick(i, e.shiftKey); if (!sel.length) return;
+      drag = { p, i, was, at: sel.map((j) => [j, get(j).x, get(j).y]), b: bounds(sel), before: JSON.stringify(L), id: e.pointerId }; }
+    try { stage.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault();
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id || drag.tap) return; const p = pt(e);
+    if (drag.k) { const o = drag.o, m = o.type === "img" ? [200, 1400] : [14, 400]; o[drag.k] = r1(Math.min(m[1], Math.max(m[0], drag.v * Math.hypot(p[0] - o.x, p[1] - o.y) / drag.d))); drag.moved = true; draw(); return; }
+    let dx = p[0] - drag.p[0], dy = p[1] - drag.p[1], gx = null, gy = null; if (!drag.moved && Math.hypot(dx, dy) * scale < 4) return; drag.moved = true;
+    if (snapOn) { const b = drag.b, xs = [540, 270, 810], ys = [960], tol = 9;
+      L.forEach((o) => { if (!on(o) || sel.includes(o.id)) return; const [w, h] = size(o); xs.push(o.x, o.x - w / 2, o.x + w / 2); ys.push(o.y, o.y - h / 2, o.y + h / 2); });
+      const near = (vals, ts) => { let r = null; vals.forEach((v) => ts.forEach((q) => { const d = q - v; if (Math.abs(d) < tol && (!r || Math.abs(d) < Math.abs(r[0]))) r = [d, q]; })); return r; };
+      const rx = near([(b[0] + b[2]) / 2 + dx, b[0] + dx, b[2] + dx], xs), ry = near([(b[1] + b[3]) / 2 + dy, b[1] + dy, b[3] + dy], ys);
+      if (rx) { dx += rx[0]; gx = rx[1]; } if (ry) { dy += ry[0]; gy = ry[1]; } }
+    drag.at.forEach(([i, x, y]) => { const o = get(i); o.x = r1(Math.min(1070, Math.max(10, x + dx))); o.y = r1(Math.min(1910, Math.max(10, y + dy))); }); draw(); ui(gx, gy);
+  });
+  const up = (e) => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null;
+    if (d.tap) { if (e.type === "pointerup" && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10) pick(d.tap); return; }
+    if (d.moved) { past.push(d.before); next = []; changed(); } else { ui(); if (e.type === "pointerup" && d.was && !multi && !e.shiftKey && sel.length === 1) startEdit(d.i); } };   // tap a selected text again = type in it
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+
+  /* ---------- panel ---------- */
+  function panel(I) {
+    const sig = JSON.stringify([sel, ed && ed.id, multi, snapOn, safe, past.length > 0, next.length > 0]); if (sig === panelSig && I.querySelector(".arrp")) return; panelSig = sig;
+    I.textContent = ""; const P = document.createElement("div"); P.className = "arrp"; I.append(P);
+    const one = sel.length === 1 ? get(sel[0]) : null, tx = sel.map(get).filter((e) => e.type === "text");
+    const el = (t, s, c) => { const d = document.createElement(t); if (s) d.textContent = s; if (c) d.className = c; return d; };
+    const btn = (s, f, o = {}) => { const b = el("button", s); b.type = "button"; b.onpointerdown = (e) => { if (ed) e.preventDefault(); }; b.onmousedown = b.onpointerdown; b.onclick = f; if (o.p != null) b.setAttribute("aria-pressed", o.p); if (o.id) b.id = o.id; if (o.c) b.className = o.c; b.disabled = !!o.d; return b; };
+    const row = (...k) => { const d = el("div", "", "row-btns"); d.append(...k); return d; };
+    const h = el("h2", one ? one.name : sel.length ? sel.length + " selected" : "Arrange"); h.style.margin = 0;
+    P.append(row(btn("Undo", () => step(past, next), { id: "aundo", d: !past.length && !ed }), btn("Redo", () => step(next, past), { id: "aredo", d: !next.length }), btn("Add text", addText, { id: "aadd" })), h);
+    if (!sel.length) P.append(el("p", "Tap anything on the video, then drag it. Pull the blue dot to resize. Tap a text twice to type in it, and press Enter for a new line.", "hint"));
+    if (one && one.auto) P.append(el("p", one.auto.length === 1 ? "This number counts the reps by itself, so you can't type in it. You can move, resize and recolour it." + ((C.accentAfter || {})[one.auto] != null ? " It turns to its colour once it is ahead of the other side." : "") : "This follows the number: “rep” at 1, “reps” after that.", "hint"));
+    if (one && one.type === "text" && !one.auto) P.append(ed ? row(btn("Finish typing", () => { endEdit(); render(); }, { id: "afin", c: "primary" })) : row(btn("Edit text", () => startEdit(one.id), { id: "aedit", c: "primary" })));
+    if (ed) P.append(el("p", "Enter makes a new line. Select some words first to colour only those.", "hint"));
+    const slide = (lab, k, a, b, s, v, id) => { const l = el("label", lab), r = document.createElement("input"); r.type = "range"; r.min = a; r.max = b; r.step = s; r.value = v; r.id = id; let first = true;
+      r.oninput = () => { if (first && !ed) mark(); first = false; one[k] = +r.value; draw(); save(); }; r.onchange = () => { first = true; }; l.append(r); P.append(l); };
+    if (one) { if (one.type === "img") slide("Size", "w", 200, 1400, 1, one.w, "asize"); else slide("Size", "size", 14, 400, 1, one.size, "asize"); }
+    if (one && one.type === "text" && one.text.includes("\n")) slide("Space between lines", "lh", .8, 2, .01, one.lh || LH, "alh");
+    if (tx.length) {
+      const free = tx.filter((e) => !e.auto);
+      const cur = ed ? "" : null, sw = (lab, key, cs, f) => { const d = el("div", lab, "lab"), q = el("div", "", "sw"); cs.forEach(([c, n]) => { const b = btn(c ? "" : "None", () => { f(c); panelSig = ""; renderSide(); }, { p: cur == null && tx.every((e) => (e[key] || null) === c) }); b.title = n; b.setAttribute("aria-label", lab + ": " + n); if (c) b.style.background = c; q.append(b); });
+        const i = document.createElement("input"); i.type = "color"; i.title = "Any colour"; i.setAttribute("aria-label", lab + ": any colour"); i.value = tx[0][key] || "#111111"; i.onchange = () => f(i.value); q.append(i); d.append(q); P.append(d); };
+      const CS = [["#111111", "Black"], ["#ffffff", "White"], ["#e0102a", "Red"], ["#696969", "Grey"], ["#ffd21f", "Yellow"]];
+      sw("Text colour", "color", CS, (c) => style("color", c));
+      sw("Box behind it", "bg", [[null, "None"], ...CS], (c) => { if (ed) { get(ed.id).bg = c; draw(); pad(get(ed.id), ed.ta); save(); } else act(() => tx.forEach((e) => { e.bg = c; })); });
+      const al = (v, n) => btn(n, () => { const f = () => tx.forEach((e) => { e.align = v; }); if (ed) { f(); draw(); save(); panelSig = ""; renderSide(); } else act(f); }, { p: tx.every((e) => (e.align || "center") === v) });
+      if (free.length) P.append(row(btn("Bold", () => { const r = range, e0 = tx[0], q = r && (e0.runs || []).find((x) => x.a <= r[0] && x.b > r[0]); style("w", (q && q.w || e0.w) >= 800 ? 600 : 800); }, { id: "abold" }), al("left", "Left"), al("center", "Middle"), al("right", "Right")));
+    }
+    if (one && one.type === "text") { const t = one, a = t.t0 || 0, b = t.t1 == null ? LEN : t.t1;
+      P.append(el("p", "On screen from " + tc(a) + " to " + tc(b), "hint"), row(btn("Start here", () => act(() => { t.t0 = snap(Math.min(S.t, b - .2)); if (t.t0 <= 0) delete t.t0; }), { id: "ast" }), btn("End here", () => act(() => { t.t1 = snap(Math.max(S.t, a + .2)); if (t.t1 >= LEN - FR) delete t.t1; }), { id: "aen" }), btn("Whole video", () => act(() => { delete t.t0; delete t.t1; })))); }
+    if (sel.length && !ed) P.append(row(btn("Centre", () => act(() => { const b = bounds(sel), d = 540 - (b[0] + b[2]) / 2; sel.forEach((i) => { get(i).x = r1(get(i).x + d); }); })),
+      btn("Duplicate", () => act(() => { const n = []; sel.forEach((i) => { const e = get(i); if (e.type === "img" || e.auto) return; const c = copy(e); c.id = "text_" + Date.now().toString(36) + n.length; c.name = e.name + " copy"; c.y = Math.min(1900, c.y + 60); L.push(c); n.push(c.id); }); if (n.length) sel = n; }), { d: !tx.some((e) => !e.auto) }),
+      btn("To front", () => act(() => { const m = L.filter((e) => sel.includes(e.id)); L = [...L.filter((e) => !sel.includes(e.id)), ...m]; })), btn("To back", () => act(() => { const m = L.filter((e) => sel.includes(e.id)); L = [...m, ...L.filter((e) => !sel.includes(e.id))]; })), btn("Delete", del, { id: "adel", c: "warn" })));
+    P.append(row(btn("Select several", () => { multi = !multi; panelSig = ""; renderSide(); }, { p: multi, id: "amulti" }), btn("Snap", () => { snapOn = !snapOn; panelSig = ""; renderSide(); }, { p: snapOn }), btn("Instagram zones", () => { safe = !safe; $("asafe").hidden = !safe; panelSig = ""; renderSide(); }, { p: safe })));
+    const gone = L.filter((e) => e.hidden); if (gone.length) P.append(el("p", "Deleted, tap to bring back:", "hint"), row(...gone.map((e) => btn(e.name, () => { act(() => { e.hidden = false; sel = [e.id]; }); }, { c: "off" }))));
+    const m = el("p", msg, "status" + (/^Saved/.test(msg) ? " ok" : "")); m.id = "amsg"; m.setAttribute("role", "status"); m.style.margin = 0; P.append(m);
+  }
+  function del() { act(() => { sel.forEach((i) => { get(i).hidden = true; }); sel = []; }); }
+  function addText() { endEdit(); mark(); const id = "text_" + Date.now().toString(36); L.push({ id, name: "New text", type: "text", text: "New text", x: 540, y: 1690, size: 48, w: 800, color: "#111111" }); sel = [id]; draw(); save(); startEdit(id, true); }
+
+  /* ---------- timeline rows: one block per text ---------- */
+  const RH = 26;
+  function track(lane) {
+    const ts = L.filter((e) => e.type === "text" && !e.hidden); lane.parentElement.style.height = Math.max(1, ts.length) * RH + 6 + "px";
+    lane.innerHTML = ts.map((e, k) => { const a = e.t0 || 0, b = e.t1 == null ? LEN : e.t1, s = sel.includes(e.id); return '<div class="elb' + (s ? " sel" : "") + '" data-el="' + esc(e.id) + '" style="top:' + (k * RH + 5) + "px;left:" + X(a) + "px;width:" + Math.max(8, X(b - a) - 1) + 'px">' + (s ? '<div class="ehd l"></div><div class="ehd r"></div>' : "") + esc(e.auto ? e.name : e.text.replace(/\n/g, " / ")) + "</div>"; }).join("");
+  }
+  let td = null;
+  inner.addEventListener("pointerdown", (ev) => { const b = ev.target.closest(".elb.sel"); if (!b) return; const e = get(b.dataset.el), h = ev.target.closest(".ehd");
+    td = { e, b, m: h ? (h.classList.contains("l") ? "l" : "r") : "m", x: ev.clientX, a: e.t0 || 0, z: e.t1 == null ? LEN : e.t1, before: JSON.stringify(L), id: ev.pointerId }; inner.setPointerCapture(ev.pointerId); ev.preventDefault(); });
+  inner.addEventListener("pointermove", (ev) => { if (!td || ev.pointerId !== td.id) return; let d = (ev.clientX - td.x) / S.pps, a = td.a, z = td.z; if (Math.abs(ev.clientX - td.x) > 3) td.moved = true; if (!td.moved) return;
+    if (td.m === "l") a = Math.max(0, Math.min(z - .2, a + d)); else if (td.m === "r") z = Math.min(LEN, Math.max(a + .2, z + d)); else { d = Math.max(-a, Math.min(LEN - z, d)); a += d; z += d; }
+    a = snap(a); z = snap(z); if (a > 0) td.e.t0 = a; else delete td.e.t0; if (z < LEN - FR / 2) td.e.t1 = z; else delete td.e.t1; td.b.style.left = X(a) + "px"; td.b.style.width = X(z - a) - 1 + "px"; draw(); });
+  const tu = (ev) => { if (!td || ev.pointerId !== td.id) return; const d = td; td = null; if (d.moved) { past.push(d.before); next = []; swallow = true; setTimeout(() => { swallow = false; }, 50); changed(); } };
+  let swallow = false; inner.addEventListener("pointerup", tu); inner.addEventListener("pointercancel", tu);
+
+  function key(e) {
+    const k = e.key.toLowerCase(); if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); e.shiftKey ? step(next, past) : step(past, next); return true; }
+    if (!sel.length || S.mode !== "arrange") return false; const m = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[k];
+    if (m) { e.preventDefault(); const q = e.shiftKey ? 10 : 1; act(() => sel.forEach((i) => { const o = get(i); o.x = r1(o.x + m[0] * q); o.y = r1(o.y + m[1] * q); })); return true; }
+    if (k === "enter" && sel.length === 1) { e.preventDefault(); startEdit(sel[0]); return true; }
+    if (k === "delete" || k === "backspace") { e.preventDefault(); del(); return true; } if (k === "escape") { sel = []; draw(); panelSig = ""; render(); return true; } return false;
+  }
+  let lastT = -1;
+  return { v: vs, panel, track, pick, key, listen, isChanged, endEdit, swallowed: () => swallow,
+    clear() { endEdit(); sel = []; draw(); panelSig = ""; },
+    show(y) { if (!y) { endEdit(); sel = []; } stage.hidden = !y; document.body.classList.toggle("arr", y); if (y) { fit(); draw(); } },
+    seek(t) { try { vs.currentTime = t + FR / 2; } catch (e) {} draw(); },
+    frame() { if (stage.hidden) return; if (S.playing) paint(); if (Math.abs(S.t - lastT) > 1e-4) { lastT = S.t; if (S.playing) draw(); } },
+    start() { document.fonts && Promise.all([600, 700, 800, 900].map((w) => document.fonts.load(w + " 40px Rl"))).then(() => { fit(); draw(); }).catch(() => {}); } };
+})();
+
 
 function render() {
   recompute();
@@ -300,6 +572,7 @@ function render() {
   });
   else h = '<span class="none">Zoom in to see words</span>';
   L("words").innerHTML = h;
+  if (A) A.track(L("els"));
   // extra tracks
   TRACKS.filter((t) => t.items).forEach((tr) => {
     if (!tr.items.length) { tr.lane.innerHTML = '<span class="none">Nothing yet</span>'; return; }
@@ -342,9 +615,12 @@ sc.addEventListener("scroll", () => { drawWave(); pinHints(); }, { passive: true
 
 function seek(t) { S.t = Math.max(0, Math.min(snap(t), Math.max(0, LEN - FR))); if (S.playing) pause(); syncMedia(); drawHead(); }
 inner.addEventListener("click", (e) => {
-  if (e.target.closest(".hdl")) return;
+  if (e.target.closest(".hdl") || (A && A.swallowed())) return;
+  const elb = A && e.target.closest("[data-el]");
+  if (elb) { if (S.mode !== "arrange") setMode("arrange"); A.pick(elb.dataset.el, e.shiftKey); return; }
   const cut = e.target.closest("[data-cut]"), note = e.target.closest("[data-note]"), item = e.target.closest("[data-item]");
   const t = (e.clientX - inner.getBoundingClientRect().left - labw()) / S.pps;
+  if (A && (note || item || cut)) A.clear();
   if (note) { S.sel = { type: "note", id: note.dataset.note }; S.draftNote = null; render(); return; }
   if (item) { S.sel = { type: "item", id: item.dataset.item, track: item.dataset.track }; render(); return; }
   if (cut) { S.sel = { type: "cut", id: cut.dataset.cut }; S.draftNote = null; seek(t); render(); return; }
@@ -373,8 +649,10 @@ function setMode(m) {
   if (m === "live" && !hasProxy) return;
   const src = editToSrc(S.t); pause(); S.mode = m; recompute(); S.t = Math.min(srcToEditNear(src), Math.max(0, LEN - FR));
   $("mRender").setAttribute("aria-selected", m === "render"); $("mLive").setAttribute("aria-selected", m === "live");
+  if (A) { $("mArr").setAttribute("aria-selected", m === "arrange"); A.show(m === "arrange"); }
   render(); syncMedia();
 }
+$("mArr").onclick = () => setMode("arrange");
 $("mRender").onclick = () => setMode("render");
 $("mLive").onclick = () => setMode("live");
 let drag = null;
@@ -396,7 +674,10 @@ inner.addEventListener("pointerup", endDrag); inner.addEventListener("pointercan
 /* ---------- side panels ---------- */
 function renderSide() {
   const b = $("banner"), n = nEdits();
-  if (S.mode === "render" && n) { b.hidden = false; b.innerHTML = "You are watching the last render (" + esc(T.version) + "). Your " + n + " change" + (n > 1 ? "s" : "") + " play in <b>Live cut</b>."; }
+  if (S.mode === "arrange" && !n) b.hidden = true;
+  else if (S.mode === "arrange") { b.hidden = false; b.innerHTML = "Your trims play in <b>Live cut</b>. Arrange always shows the full length."; }
+  else if (S.mode === "render" && A && A.isChanged()) { b.hidden = false; b.innerHTML = "You are watching the last render (" + esc(T.version) + "). What you moved or typed shows in <b>Arrange</b>."; }
+  else if (S.mode === "render" && n) { b.hidden = false; b.innerHTML = "You are watching the last render (" + esc(T.version) + "). Your " + n + " change" + (n > 1 ? "s" : "") + " play in <b>Live cut</b>."; }
   else if (S.mode === "live") { b.hidden = false; b.innerHTML = "Live cut plays your trims straight away from a low-res copy of the raw takes. Graphics and effects show up after Claude renders them."; }
   else b.hidden = true;
   const I = $("inspector"); const sel = S.sel;
@@ -433,14 +714,16 @@ function renderSide() {
     const tr = TRACKS.find((x) => x.id === sel.track), it = tr && tr.items.find((x) => x.id === sel.id);
     I.innerHTML = it ? "<h2>" + esc(tr.label) + '</h2><p class="quote"></p><dl class="kv"><dt>Starts</dt><dd>' + sec(it.start) + (it.anchor === "src" ? " (take time)" : "") + "</dd></dl>" : "<h2>Item</h2>";
     if (it) I.querySelector(".quote").textContent = (it.label || "") + (it.detail ? " · " + it.detail : "");
-  } else {
+  } else if (S.mode === "arrange") A.panel(I);
+  else {
     I.innerHTML = "<h2>How to use</h2><p class=\"hint\">Tap a cut to see where it comes from. Switch to <b>Live cut</b> to trim it with the buttons or the handles and hear the change at once. " +
       "Tap anywhere on the timeline to jump there, then <b>Add note here</b> to pin a note for Claude. Pinch or use - and + to zoom. Everything saves by itself. When you are finished, say done in the chat.</p>";
   }
   // changes
   const C = $("changes"), ids = Object.keys(S.edits.cuts), open = S.notes.filter((x) => !x.done);
   let h = "<h2>Your changes</h2>";
-  if (!ids.length && !open.length) h += '<p class="hint">No changes or notes yet. Trim a cut in Live cut or tap Add note here. Everything saves by itself.</p>';
+  if (A && A.isChanged()) h += '<p class="hint">You changed the layout. It is kept in Arrange.</p>';
+  if (!ids.length && !open.length) h += A && A.isChanged() ? "" : '<p class="hint">No changes or notes yet. Trim a cut in Live cut or tap Add note here. Everything saves by itself.</p>';
   else {
     h += '<ul class="chlist">' + ids.map((id) => { const i = segIndex[id], g = baseSegs[i], o = S.edits.cuts[id];
       let d = o.deleted ? "deleted" : [o.src_in != null ? "start " + fmtD(o.src_in - g.src_in) : "", o.src_out != null ? "end " + fmtD(o.src_out - g.src_out) : ""].filter(Boolean).join(", ");
@@ -479,10 +762,11 @@ function saveNote() {
 }
 function delNote(id) { S.sel = null; if (!S.db || id.startsWith("local")) { S.notes = S.notes.filter((n) => n.id !== id); render(); return; }
   S.db.doc("notes/" + id).delete().catch(() => {}); }
-$("addnote").onclick = () => { if (S.playing) pause(); S.sel = null; S.draftNote = { t: S.t }; renderSide(); $("inspector").scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+$("addnote").onclick = () => { if (S.playing) pause(); if (A) A.clear(); S.sel = null; S.draftNote = { t: S.t }; renderSide(); $("inspector").scrollIntoView({ block: "nearest", behavior: "smooth" }); };
 
 async function connect() {
   try { if (!window.claude || !window.claude.use) return; const db = await window.claude.use("db"); if (!db) return; S.db = db; } catch (e) { return; }
+  if (A) A.listen();
   const timer = setTimeout(() => { if (!S.loaded) { S.saveMsg = "Your saved changes can't be reached yet."; renderSide(); } }, 10000);
   S.db.doc("edits/current").onSnapshot((d) => {
     if (!d.metadata.fromCache) { clearTimeout(timer); S.loaded = true; }
@@ -490,7 +774,7 @@ async function connect() {
     const v = d.exists ? d.data() : null;
     if (v && v.base === T.version) { S.edits = { cuts: JSON.parse(JSON.stringify(v.cuts || {})), shifts: JSON.parse(JSON.stringify(v.shifts || {})) }; S.status = v.status || "draft"; }
     else if (!v) { S.edits = { cuts: {}, shifts: {} }; S.status = "draft"; }
-    if (nEdits() && S.mode === "render" && !S.autoLive && hasProxy) { S.autoLive = true; setMode("live"); } else render();
+    if (nEdits() && S.mode === "render" && !S.autoLive && !A && hasProxy) { S.autoLive = true; setMode("live"); } else render();
   }, (e) => { clearTimeout(timer); S.saveMsg = "Saved changes are unavailable (" + e.code + ")."; renderSide(); });
   S.db.collection("notes").orderBy("src_t").onSnapshot((q) => {
     S.notes = q.docs.map((d) => ({ id: d.id, ...d.data() })); render();
@@ -511,7 +795,7 @@ sc.addEventListener("touchmove", (e) => { if (!pinch || e.touches.length !== 2) 
   const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); const tAt = (pinch.sl + pinch.cx) / pinch.pps;
   S.pps = Math.max(8, Math.min(600, pinch.pps * d / pinch.d)); render(); sc.scrollLeft = Math.max(0, tAt * S.pps - pinch.cx); drawWave(); }, { passive: false });
 sc.addEventListener("touchend", () => { pinch = null; });
-document.addEventListener("keydown", (e) => { if (e.target.tagName === "TEXTAREA") return;
+document.addEventListener("keydown", (e) => { if (/^(TEXTAREA|INPUT)$/.test(e.target.tagName) || (A && A.key(e))) return;
   if (e.code === "Space") { e.preventDefault(); S.playing ? pause() : play(); }
   else if (e.key === "ArrowLeft") seek(S.t - (e.shiftKey ? 1 : FR)); else if (e.key === "ArrowRight") seek(S.t + (e.shiftKey ? 1 : FR)); });
 window.addEventListener("resize", () => render());
@@ -520,6 +804,7 @@ window.addEventListener("resize", () => render());
 $("pname").textContent = T.project; $("pver").textContent = T.version;
 if (!hasProxy) { $("mLive").disabled = true; $("mLive").title = "No low-res copy of the raw takes yet"; }
 S.pps = Math.max(18, Math.min(60, (sc.clientWidth - labw()) / 12));
-render(); syncMedia(); requestAnimationFrame(tick); connect();
+if (A) { $("mArr").hidden = false; setMode("arrange"); A.start(); } else { render(); syncMedia(); }
+requestAnimationFrame(tick); connect();
 })();
 </script>

@@ -1,0 +1,157 @@
+[
+ {
+  "id": "clip_a",
+  "name": "14 Dec clip",
+  "type": "img",
+  "w": 537,
+  "x": 269.3,
+  "y": 963.4
+ },
+ {
+  "id": "clip_b",
+  "name": "28 Dec clip",
+  "type": "img",
+  "w": 537,
+  "x": 810.8,
+  "y": 963.4
+ },
+ {
+  "id": "day_a",
+  "name": "DAY 70 tag",
+  "type": "text",
+  "text": "DAY 70",
+  "x": 125.6,
+  "y": 537.0,
+  "size": 46,
+  "w": 800,
+  "color": "#ffffff",
+  "bg": "#111111"
+ },
+ {
+  "id": "date_a",
+  "name": "14 Dec",
+  "type": "text",
+  "text": "14 Dec",
+  "x": 299.5,
+  "y": 537.0,
+  "size": 34,
+  "w": 600,
+  "color": "#ffffff"
+ },
+ {
+  "id": "num_a",
+  "name": "14 Dec rep number",
+  "type": "text",
+  "text": "3",
+  "x": 208.2,
+  "y": 1526.8,
+  "size": 150,
+  "w": 900,
+  "color": "#111111",
+  "auto": "a"
+ },
+ {
+  "id": "unit_a",
+  "name": "14 Dec \"reps\"",
+  "type": "text",
+  "text": "reps",
+  "x": 328.5,
+  "y": 1563.9,
+  "size": 48,
+  "w": 700,
+  "color": "#696969",
+  "auto": "unit_a"
+ },
+ {
+  "id": "day_b",
+  "name": "DAY 84 tag",
+  "type": "text",
+  "text": "DAY 84",
+  "x": 669.2,
+  "y": 537.0,
+  "size": 46,
+  "w": 800,
+  "color": "#ffffff",
+  "bg": "#e0102a"
+ },
+ {
+  "id": "date_b",
+  "name": "28 Dec",
+  "type": "text",
+  "text": "28 Dec",
+  "x": 848.0,
+  "y": 537.0,
+  "size": 34,
+  "w": 600,
+  "color": "#ffffff"
+ },
+ {
+  "id": "num_b",
+  "name": "28 Dec rep number",
+  "type": "text",
+  "text": "5",
+  "x": 748.2,
+  "y": 1526.8,
+  "size": 150,
+  "w": 900,
+  "color": "#e0102a",
+  "auto": "b"
+ },
+ {
+  "id": "unit_b",
+  "name": "28 Dec \"reps\"",
+  "type": "text",
+  "text": "reps",
+  "x": 868.3,
+  "y": 1563.9,
+  "size": 48,
+  "w": 700,
+  "color": "#696969",
+  "auto": "unit_b"
+ },
+ {
+  "type": "text",
+  "w": 800,
+  "color": "#111111",
+  "x": 540,
+  "id": "title",
+  "name": "Header line 1",
+  "text": "BULKING TILL I LOOK LIKE",
+  "y": 140,
+  "size": 68,
+  "ls": 0.02
+ },
+ {
+  "type": "text",
+  "w": 800,
+  "color": "#111111",
+  "x": 540,
+  "id": "title2",
+  "name": "Header line 2",
+  "text": "AN ANIME VILLAIN",
+  "y": 222,
+  "size": 96
+ },
+ {
+  "type": "text",
+  "w": 600,
+  "color": "#111111",
+  "x": 477.1,
+  "id": "lift",
+  "name": "Exercise",
+  "text": "Machine shoulder press -",
+  "size": 42,
+  "y": 322.5
+ },
+ {
+  "type": "text",
+  "w": 800,
+  "color": "#e0102a",
+  "x": 804.1,
+  "id": "weight",
+  "name": "95 kg",
+  "text": "95 kg",
+  "size": 42,
+  "y": 322.5
+ }
+]

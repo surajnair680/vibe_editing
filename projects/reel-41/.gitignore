@@ -8,3 +8,6 @@ work/cache/
 __pycache__/
 work/frames/
 work/editor/site/
+work/timeline/strip.jpg
+work/timeline/paper.png
+work/timeline/*.woff

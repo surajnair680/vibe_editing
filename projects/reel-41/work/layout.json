@@ -136,22 +136,19 @@
   "type": "text",
   "w": 600,
   "color": "#111111",
-  "x": 477.1,
+  "x": 540,
   "id": "lift",
-  "name": "Exercise",
-  "text": "Machine shoulder press -",
+  "name": "Exercise and weight",
+  "text": "Machine shoulder press - 95 kg",
   "size": 42,
-  "y": 322.5
- },
- {
-  "type": "text",
-  "w": 800,
-  "color": "#e0102a",
-  "x": 804.1,
-  "id": "weight",
-  "name": "95 kg",
-  "text": "95 kg",
-  "size": 42,
-  "y": 322.5
+  "y": 322.5,
+  "runs": [
+   {
+    "a": 25,
+    "b": 30,
+    "color": "#e0102a",
+    "w": 800
+   }
+  ]
  }
 ]

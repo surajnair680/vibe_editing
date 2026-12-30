@@ -93,20 +93,6 @@
    ]
   },
   {
-   "id": "text",
-   "label": "Text",
-   "items": [
-    {
-     "id": "t1",
-     "label": "Header, 95 kg, day tags in the clips",
-     "start": 0,
-     "end": 17.8,
-     "anchor": "edit",
-     "detail": "on screen all the time"
-    }
-   ]
-  },
-  {
    "id": "grade",
    "label": "HDR",
    "items": [

@@ -25,20 +25,38 @@ def clip(s,n,w=None):                                      # w None = native pix
     if w is None: return f
     return cv2.resize(f,(round(w),round(w*16/9)),interpolation=cv2.INTER_AREA if w<f.shape[1] else cv2.INTER_CUBIC)
 WN={600:"SemiBold",700:"Bold",800:"ExtraBold",900:"Black"}
+def runs(e,t):
+    """[(line, [(piece, weight, colour)])]: styled characters come from e['runs'] (a,b in UTF-16 units like the page)"""
+    st=[]; u=0
+    for ch in t:
+        r=next((r for r in ([] if e.get("auto") else e.get("runs",[])) if r["a"]<=u<r["b"]),{}); st.append((ch,r.get("w",e["w"]),r.get("color"))); u+=1+(ord(ch)>0xffff)
+    L=[[]]
+    for ch,w,c in st:
+        if ch=="\n": L.append([])
+        elif L[-1] and L[-1][-1][1:]==(w,c): L[-1][-1]=(L[-1][-1][0]+ch,w,c)
+        else: L[-1].append((ch,w,c))
+    return L
 def text(im,e,n):
     """one text item, drawn at centre x,y. Live numbers and rep/reps come from the frame, the 28 Dec number only takes its accent colour once it is ahead"""
-    t,col,au=e["text"],e["color"],e.get("auto"); 
+    if not e.get("t0",0)-1e-3<=n/FPS<e.get("t1",1e9)-1e-3: return
+    t,col,au=e["text"],e["color"],e.get("auto"); sz=e["size"]; F0=lambda w: ft(WN[w],round(sz))
     if au in("a","b"):
         t=str(count(au,n))
         if au=="b" and count("b",n)<=3: col=e.get("color0","#111111")
     elif au: t=t if count(au[-1],n)!=1 else re.sub("reps","rep",t)
-    f=ft(WN[e["w"]],round(e["size"])); d=ImageDraw.Draw(im); ls=e.get("ls",0)*e["size"]; w=f.getlength(t)+ls*(len(t)-1); x,y=e["x"],e["y"]
-    if au and au.startswith("unit"): x+=(f.getlength(t)-f.getlength(e["text"]))/2      # stays left aligned
+    d=ImageDraw.Draw(im); ls=e.get("ls",0)*sz; x,y=e["x"],e["y"]; lh=e.get("lh",1.15)*sz
+    if au and au.startswith("unit"): x+=(F0(e["w"]).getlength(t)-F0(e["w"]).getlength(e["text"]))/2      # stays left aligned
+    ln=runs(e,t); wd=[sum(F0(w).getlength(p)+ls*len(p) for p,w,_ in l)-(ls if l else 0) for l in ln]; W=max(wd)
     if e.get("bg"):
-        p,h=.435*e["size"],1.26*e["size"]; d.rounded_rectangle((x-w/2-p,y-h/2,x+w/2+p,y+h/2),radius=.3*e["size"],fill=e["bg"])
-    if not ls: d.text((x,y),t,font=f,fill=col,anchor="mm"); return
-    x-=w/2
-    for i,c in enumerate(t): d.text((x+f.getlength(t[:i])+ls*i,y),c,font=f,fill=col,anchor="lm")
+        p=.435*sz; h=len(ln)*lh+max(0,1.26*sz-lh); d.rounded_rectangle((x-W/2-p,y-h/2,x+W/2+p,y+h/2),radius=.3*sz,fill=e["bg"])
+    for k,l in enumerate(ln):
+        yy=y+(k-(len(ln)-1)/2)*lh; xx={"left":x-W/2,"right":x+W/2-wd[k]}.get(e.get("align"),x-wd[k]/2)
+        for p,w,c in l:
+            f=F0(w)
+            if ls:
+                for i,ch in enumerate(p): d.text((xx+f.getlength(p[:i])+ls*i,yy),ch,font=f,fill=c or col,anchor="lm")
+            else: d.text((xx,yy),p,font=f,fill=c or col,anchor="lm")
+            xx+=f.getlength(p)+ls*len(p)
 LAY=os.environ.get("LAYOUT","work/layout.json")
 def frame(n):
     im=Image.fromarray(PAPER.copy())
