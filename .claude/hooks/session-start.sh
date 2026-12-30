@@ -5,6 +5,7 @@ set -euo pipefail
 if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ]; then
   exit 0
 fi
+touch /tmp/vibe-setup.started   # tools/start.sh checks this, so the installs never start twice
 
 # System libraries the skia graphics engine needs, plus libGLESv2 for MediaPipe (person masks for cut-outs)
 if ! ldconfig -p | grep -q 'libEGL.so.1' || ! ldconfig -p | grep -q 'libGLESv2.so.2'; then

@@ -21,7 +21,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Many versions from one template, every format | `vibe-bulk-videos` |
 | Fresh looks of one posted talking reel (trial reels): new pictures, places, colour, speed | `projects/reel-33/versions/work/` (`vx.py` engine, `v1.py` to `v5.py` tables, `render.py`, `verify.py`, `check_crop.py`) |
 | Music-led, audiogram, lyric, beat-synced | `vibe-audio-videos` |
-| Copy a reference edit shot for shot | lessons section 2 (reel-03 method) + `reanimate` for single animations |
+| Copy a reference edit shot for shot | `lessons/reference-remakes.md` (reel-03 method) + `reanimate` for single animations |
 | Clip reel from someone else's podcast or YouTube video (link) | `yt-dlp` download + reel-18 cut recipe (`projects/reel-18/work/cuts.py`, `make_audio.py`, `make_video.py`): envelope cut points, frame-snapped, 9:16 crop per camera |
 | Not sure which kind | `vibe-editing-system` (entry point) |
 
@@ -103,9 +103,9 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Soft, satisfying SFX at an audible level | `projects/reel-13/work/sound/mix_sfx.py` (peaks on event frames, +17 dB pass, 9 kHz low-pass, bus limiter) + `earshot make` / `earshot critique` |
 | Music, extra SFX, voice, voice clean-up | ElevenLabs (`/v1/music`, `/v1/sound-generation`, TTS, `/v1/audio-isolation`) |
 | Transcript with word timings | `tools/transcribe_elevenlabs.py` (never Whisper, unless he asks: mlx-whisper on the local Mac) |
-| Captions exactly on each spoken word | reel-18 `projects/reel-18/work/align_words.py` + key-word check (lessons section 6) |
+| Captions exactly on each spoken word | reel-18 `projects/reel-18/work/align_words.py` + key-word check (`lessons/text-captions.md`) |
 | Captions as one line per sentence, each word fading in as spoken (his reel-20 choice) | `reveal` mode + hand-set `caption.lines` in `projects/reel-20/work/compose.py`; word starts snapped to speech runs after pauses |
-| A full mix: music ducked under the voice, Openverse SFX on their frames, ambience bed, -14 LUFS | `projects/reel-20/work/mix.py` + two-pass loudnorm (lessons section 7) |
+| A full mix: music ducked under the voice, Openverse SFX on their frames, ambience bed, -14 LUFS | `projects/reel-20/work/mix.py` + two-pass loudnorm (`lessons/audio.md`) |
 | Original chiptune / code-made music | reel-11 `work/music.py` |
 | Remove the lyrics from his song (instrumental under his voice) | ElevenLabs isolation on the used section + spectral mask: `projects/reel-22/work/music/remove_vocals.py`, check with a second isolation |
 | One edit, several hooks = several reels: music drop on the body, each hook gets the build-up | `projects/reel-22/work/sound/mix_music.py` |
@@ -113,7 +113,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 - **Song's build-up too short for the cut:** repeat two matching bars so the drop still lands: `projects/reel-32/work/mix.py` (also the +4 dB voice boost that leaves music and effects untouched) [r32]
 - **Map a whole song and match two drops to two cuts** (every silence before a drop, bass hits per 4 s): `projects/reel-35/work/song_map.py`, mix with the speech range dipped under his voice `work/mix.py`, check `work/mix_check.py` [r35]
 - **Music stops before a big line, beat drops on the word:** list of drops `D` in `projects/reel-33/work/mix.py` (needs a song with a steady bar grid) [r33]
-- **Horns or street noise under his voice:** ElevenLabs `/v1/audio-isolation` on the cut voice, then compare spectrograms and transcripts (lessons section 7) [r35]
+- **Horns or street noise under his voice:** ElevenLabs `/v1/audio-isolation` on the cut voice, then compare spectrograms and transcripts (`lessons/audio.md`) [r35]
 - **Song with speech over it, best part found by measuring:** bass per second map `projects/reel-41/work/song.py`, then `work/mix.py` puts the drop on a chosen frame and opens on a whole sentence (hidden 0.6 s cut in a pause) [r41]
 - **Meme as the last beat, no gap after his last word** (own sound moved onto the flash, music stops): `load_boom()` in `projects/reel-37/work/render.py`, `BOOM` in `work/mix.py` [r37]
 - **Joke list with real papers (picture + marked paper on top, him below), music stops and drops, explosion ending:** `projects/reel-37/work/scenes.py`, `mix.py`, `render.py`; one-command full-size final with skin HDR and series band `work/final.py` [r37]

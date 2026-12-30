@@ -1,6 +1,6 @@
 ---
 name: vibe-wrap-up
-description: End-of-session learning for the Vibe editing project. Use when the user calls /vibe-wrap-up, or says the editing session is done and asks what was learned, to "save the lessons", "remember this for next time", "wrap up", "debrief", or to carry knowledge into future sessions. Reviews the whole session, explains in detail every lesson, skill and piece of knowledge gained, and writes all of it permanently into docs/playbook/lessons-learned.md and CLAUDE.md (pushed to the default branch) so every future session starts better. Run once at the end of each video session; it is safe to run more than once.
+description: End-of-session learning for the Vibe editing project. Use when the user calls /vibe-wrap-up, or says the editing session is done and asks what was learned, to "save the lessons", "remember this for next time", "wrap up", "debrief", or to carry knowledge into future sessions. Reviews the whole session, explains in detail every lesson, skill and piece of knowledge gained, and writes all of it permanently into docs/playbook/lessons/ and CLAUDE.md (pushed to the default branch) so every future session starts better. Run once at the end of each video session; it is safe to run more than once.
 ---
 
 # Vibe wrap-up: learn from this session, permanently
@@ -14,8 +14,8 @@ Write in plain, human language, never em dashes (the user's rule).
 
 ## 1. Sync first
 - `git fetch origin`, merge the default branch (find it with `git remote show origin`, HEAD branch) into the session
-  branch, so you build on the latest `docs/playbook/lessons-learned.md` and `CLAUDE.md`.
-- Read `docs/playbook/lessons-learned.md` in full and the "Learning loop" and "Lessons from past edits" sections of
+  branch, so you build on the latest `docs/playbook/lessons/` and `CLAUDE.md`.
+- Read `docs/playbook/lessons-learned.md` (short), the topic files in `docs/playbook/lessons/` you will add to, and the "Learning loop" and "Lessons from past edits" sections of
   `CLAUDE.md`, so you know what is already recorded.
 
 ## 2. Gather the evidence (the whole session, not just the end)
@@ -46,11 +46,12 @@ Skip anything already recorded unless this session adds new detail; then update 
 writing a duplicate.
 
 ## 4. Write them down
-- **`docs/playbook/lessons-learned.md`:** put each lesson in the right section (1 the user, 2 reference remakes,
-  3 footage, 4 cut-outs, 5 effects, 6 text and captions, 7 audio, 8 workflow, 9 delivery, 10 mistakes). Add a new
-  section when a topic doesn't fit (for example a new video type). Tag every entry with the video name, like `[r04]`,
-  and add the tag to the legend at the top. Keep entries short and actionable: the rule first, then the evidence.
+- **`docs/playbook/lessons/`:** put each lesson at the end of the matching topic file (the table in `lessons-learned.md`
+  lists them). Add a new topic file only when nothing fits, with a row in that table. Tag every entry with the video
+  name, like `[r04]`, and add the tag to `lessons/README.md`. Keep entries short and actionable: the rule first, then the evidence.
   Merge with existing entries when they are about the same thing.
+- **`docs/playbook/lessons-learned.md` (the short version, read in full before every video):** only a rule that applies to
+  every video, merged into the line it belongs to. Keep it under 120 lines.
 - **`CLAUDE.md`, "Lessons from past edits":** add a short "Learned on <video> (<date>)" block with only the lessons
   that cost a revision or apply to every video (CLAUDE.md is always loaded, so keep it tight). Point to the lessons
   file for detail.

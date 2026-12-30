@@ -12,7 +12,8 @@ one line below. Don't nest deeper than these three folders.
 ## playbook/ : the user's own knowledge (grows every video)
 | File | Read it when |
 |---|---|
-| `playbook/lessons-learned.md` | Every video, in full, at the start and again before stills. Taste, recipes, mistakes. |
+| `playbook/lessons-learned.md` | Every video, in full, at the start and again before stills. The short version: rules for every video, and which topic file to open. |
+| `playbook/lessons/` | Every lesson word for word, one file per topic (captions, audio, bulking series...). Open only the ones the video needs. |
 | `playbook/toolkit.md` | Every video, at the start (toolkit pass) and before the beat sheet: every skill, tool and recipe by what a moment needs. |
 | `playbook/new-video-brief.md` | The moment he says "let's start a new video edit": the questions to ask in the first reply (with defaults) and how the edit goes after. |
 
@@ -39,5 +40,5 @@ one line below. Don't nest deeper than these three folders.
 - `.claude/skills/adobe-stock/`: find, license and download Adobe Stock photos and clips from his account into a project
   (house rules on top of the Adobe connector's stock skill; licensed IDs logged in `assets/stock/STOCK.md`).
 - `.claude/skills/vibe-wrap-up/`: run at the end of every session (`/vibe-wrap-up`): reviews the session, explains what was
-  learned and writes it into `playbook/lessons-learned.md` and `CLAUDE.md` for all future sessions.
+  learned and writes it into `playbook/lessons/` and `CLAUDE.md` for all future sessions.
 - `projects/<reel>/`: each video's brief, RENDER.md and code. The lessons file points to reusable recipes there.

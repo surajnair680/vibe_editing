@@ -33,7 +33,7 @@ this way (2026-11-29), matched within 1 to 2 levels of 255 and identical audio.
 6. **Git:** commit `make_manifest.py`, `compare.py`, the project `ae/README.md`; ignore `ae/assets/`, `ae/check/`,
    `ae/*.aep`, `ae/build.jsx`, `ae/manifest.json`, `ae/build_log.txt`, `ae/Auto-Save/`, `ae/*Logs/`.
 7. **Lessons:** anything new (an effect mapping, a gotcha) goes into `tools/ae_export/README.md` and
-   `docs/playbook/lessons-learned.md` the same day.
+   `docs/playbook/lessons/` the same day.
 
 ## Telling him how to look at it
 Project panel > Comps > the main comp (spacebar plays; the first pass builds the preview). Select a layer and press U

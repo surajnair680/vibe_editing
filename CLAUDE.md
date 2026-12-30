@@ -15,6 +15,14 @@ for talking-head footage; `edit-like-kallawaymarketing` for education reels in t
 default; `lemo-opuscar` for animated explainers and short films in one of 99 code-made film styles or the user's own;
 `voxel-reels` for blocky 3D cartoon dialogue reels, him as a voxel character plus a sidekick; `reanimate` to copy an animation from a reference reel, clip or site and measure the copy against it; `session-handoff` to write a full handoff of the chat into the repo so a new session continues with nothing lost; `photo-to-manga` to turn photos of a person into a manga character who still resembles them; `photo-parallax` for Vox-style 2.5D camera moves that make a still photo feel like video; `adobe-stock` to find and license Adobe Stock photos and clips from his account; `timeline-editor` for the web timeline of every video, where he sees every track, trims cuts himself and pins notes; `ae-export` to hand any finished edit over as an After Effects project with every layer editable; the 15-skill motion graphics pack, led by `vox-explainer` for Vox-style torn-paper explainers and `motion-effects` for premium UI, data and type effects). Follow the workflow below for the order of work, and the matching skill for the techniques.
 
+## First, in every thread or chat that works on a video (2026-12-30)
+Run `bash tools/start.sh` from this folder before anything else, then read this file again if it reports new rules. It
+fetches the latest rules and installs the editing tools. In a claude.ai project the threads open one folder above this
+repo, so the hooks in `.claude/hooks/` never run there and nothing is installed until you do this. In a normal chat the
+hooks have already run and the command only reports what is ready. The installs run in the background:
+`bash tools/start.sh status` shows what is ready. Before each new step, and before every push, run `bash tools/start.sh rules`. Skip it in threads that
+don't edit video.
+
 ## The workflow (every video)
 **Start of every new video (his rule, 2026-12-01):** when he says "let's start a new video edit" (or sends a new
 video's footage, link or reference), the first reply asks the brief in `docs/playbook/new-video-brief.md` in ONE
@@ -24,8 +32,8 @@ cut), then says in two or three lines how the edit goes from there. Cheaper by d
 reading whole transcripts, download only the needed minutes, no measuring tools unless he asks for an exact match,
 license and mix only the music he picked by ear.
 1. **Workspace:** one project folder per video under `projects/<name>/` (`new_project.py`). Check tools and do a short test render.
-2. **Reference:** the two guides above are already loaded. Also read `docs/playbook/lessons-learned.md` in full (everything
-   learned on past videos: the user's taste, recipes, mistakes) and **`docs/playbook/toolkit.md`** (the menu of every
+2. **Reference:** the two guides above are already loaded. Also read `docs/playbook/lessons-learned.md` in full (the short
+   version: rules for every video) plus the topic files in `docs/playbook/lessons/` that its table names for this video, and **`docs/playbook/toolkit.md`** (the menu of every
    skill, tool and proven recipe in this repo, by what a moment needs). Note any gap before editing.
 3. **Inputs:** confirm every file opens. Report duration, frame size and audio. Transcribe with word timings, inspect frames,
    get the language and correct spellings of names and brands, what must stay and what to leave out. Summarise before cutting.
@@ -77,7 +85,11 @@ The user edits several videos at the same time, one chat (cloud session) per vid
 its own clone of this repo, its own uploads and its own CPU. Handle everything below yourself; never make the user
 deal with git, branches or naming.
 
-1. **One session = one video = one folder.** At the start of a new video, fetch first (`git fetch origin`), then pick the
+1. **One session = one video = one folder.** **In a claude.ai project, the project chat (the coordinator) gives out the
+   reel number** when it starts the thread, so two threads started together never take the same one. Use the number you
+   were given; if you were given none, ask the coordinator for it (never the user) and carry on with work that doesn't
+   need it. How the next number is found: `python3 tools/next_reel.py` (highest number on any branch, plus one).
+   In a chat outside a project, pick it yourself: at the start of a new video, fetch first (`git fetch origin`), then pick the
    next free name `reel-NN` that exists in no branch (`git ls-tree -d --name-only origin/<branch> projects/` for every
    remote branch) unless the user names it. Create `projects/<name>/`, commit and push it at once to claim the name.
    Tell the user in one line: the video name and the branch. If the user refers to an existing video, work in that
@@ -95,7 +107,7 @@ deal with git, branches or naming.
    permission for this push to the default branch, for shared-file changes and finished videos only. Find the default
    branch with `git remote show origin` (HEAD branch).
 5. **Picking up other sessions' changes (automatic, never the user's job).** The hook `.claude/hooks/sync-rules.sh`
-   runs before every user message: it fetches the default branch and merges it into yours (it only brings shared files
+   runs before every user message (in project threads run it yourself with `bash tools/start.sh rules`): it fetches the default branch and merges it into yours (it only brings shared files
    and other videos' folders, which never conflict with your folder). When it reports changed shared files, re-read
    CLAUDE.md and any changed skill, hook or tool before doing anything else, tell the user in one line that the latest
    rules are loaded, and push the merge with your next push. If it reports a failed merge, merge by hand and re-read.
@@ -255,11 +267,12 @@ named `<project>-final.mp4`.
 ## Learning loop (user rule, 2026-10-29): get better with every video
 The user wants every lesson, skill and piece of knowledge from every session carried into all future sessions, with
 nothing missed. Memory does not survive between sessions; only this repo does. So:
-1. **Start of every video:** read `docs/playbook/lessons-learned.md` in full, and apply it from the first message (footage list,
+1. **Start of every video:** read `docs/playbook/lessons-learned.md` in full (short) and the topic files its table names for
+   this video, not the whole library, and apply it from the first message (footage list,
    beat sheet, stills checks, delivery).
 2. **During the video, as it happens:** whenever the user gives a note, corrects something, states a preference, or a
-   technique, tool, model or number proves itself (or fails), add it to `docs/playbook/lessons-learned.md` in the right section,
-   tagged with the video name. Don't wait for the end; a session can be cut off.
+   technique, tool, model or number proves itself (or fails), add it to the matching topic file in `docs/playbook/lessons/`
+   (and to the short `lessons-learned.md` only if it applies to every video), tagged with the video name. Don't wait for the end; a session can be cut off.
 3. **The most important ones** (things that cost a revision, or that apply to every video) also go as a short bullet in
    the lessons list below, since CLAUDE.md is always loaded.
 4. **Before calling a video done** (final approved, or the user moves on): review the whole session for anything not yet
@@ -274,7 +287,7 @@ nothing missed. Memory does not survive between sessions; only this repo does. S
    moment it serves, and gets wired into the skills that would use it (e.g. parallax inside `vox-explainer`). A tool
    that is not on the menu will be forgotten by the next session.
 
-## Lessons from past edits (keep adding to this list; full detail in docs/playbook/lessons-learned.md)
+## Lessons from past edits (keep adding to this list; full detail in docs/playbook/lessons/)
 Learned on reel-02 (2026-10-14). Each one cost a revision or a re-render once; follow them from the start.
 - **Cut audio from WAV, never by seeking into the phone MP4 or an MP3.** `-ss` on a phone MP4's AAC track (and on
   MP3s) lands up to 100 ms off, so rough cuts drift out of lip sync. Decode each clip's audio to WAV from the start
@@ -326,8 +339,8 @@ Learned on reel-03 (2026-10-29), a shot-for-shot remake of a reference edit with
   `projects/reel-03/work/matte/make_c07_alpha.py`. Never remove background people with a straight cutting line: fade
   the effect out on that side instead.
 - **Remaking a reference:** use its frame rate, measure every cut frame by frame, time captions from the reference's
-  picture (caption-band strip sheet), copy its audio bit-exact. Method and effects: `docs/playbook/lessons-learned.md` sections
-  2 and 5, code in `projects/reel-03/work/build/`.
+  picture (caption-band strip sheet), copy its audio bit-exact. Method and effects: `docs/playbook/lessons/reference-remakes.md`
+  and `effects.md`, code in `projects/reel-03/work/build/`.
 - **Footage requests:** describe the kind of footage each moment needs (feel + examples), not exact shots; track a short
   "still needed" list as clips arrive. Google Flow's sparkle watermark (bottom right) hides with a punch-in of 1.15+.
 - **Check every still yourself before sending:** logos and bystanders in crops, text on the face or beard, captions over
@@ -441,7 +454,7 @@ Learned on reel-18 (2026-11-27), a podcast clip reel in a Pinterest reference's 
 - **He dictates notes by voice:** read them phonetically ("Houdini" = Bodoni), restate and confirm before building.
 - **Local Mac sessions:** no ElevenLabs proxy (calls 401 until a key is stored), Zscaler needs the Mac's root
   certificates via `SSL_CERT_FILE`, Codex needs `codex-code-mode-host` and `< /dev/null` in scripts. Detail in
-  lessons sections 7, 9 and 10.
+  `docs/playbook/lessons/tools-setup.md`.
 
 Learned on reel-13 (2026-11-28/29), a bulking-series episode 0 in the Kallaway look:
 - **Movement must feel fluid, never "typical AI":** no overshoot pops or hard scene swaps; elements glide, every visual

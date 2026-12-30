@@ -19,7 +19,7 @@ unchanged below this section.
   footage is not in git, list each file with length and what it is); the approved cut and look; the current
   version (v1, v2...) and what the user said about it, word for word where it matters; every open question with the
   default; the exact rebuild steps (point to `RENDER.md`); paid audio already generated (never regenerate); lessons
-  not yet written to `docs/playbook/lessons-learned.md` (write them there too).
+  not yet written to `docs/playbook/lessons/` (write them there too).
 - Plain human language, no em dashes. End by reminding the user the summary is also saved at the path above.
 
 ---

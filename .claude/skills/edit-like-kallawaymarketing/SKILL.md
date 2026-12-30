@@ -61,7 +61,7 @@ A human (the user) directs what goes where; this skill supplies the look, the ru
    re-render only the range with `--start/--end` and splice (CLAUDE.md revision rule).
 9. **Sound.** Build the cue sheet from `rules/sound.md` (every pop, swish, whip, line draw, CTA hit), pick sounds from
    Openverse with peaks on the frames, mix voice + SFX (+ optional bed), mux onto the picture.
-10. **Export and log** as CLAUDE.md says. Add anything learned to `docs/playbook/lessons-learned.md`.
+10. **Export and log** as CLAUDE.md says. Add anything learned to `docs/playbook/lessons/`.
 
 ## Looks (themes) and the style picker
 Pick the look with the user before styling (workflow step 3b). Two tested looks:

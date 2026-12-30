@@ -66,7 +66,7 @@ paper.** A human (the user) directs what goes where; this skill supplies the loo
    only the range with `--start/--end` and splice (CLAUDE.md revision rule).
 9. **Sound.** Cue sheet from `rules/sound.md`, Openverse first, peaks on frames, music from 0:00 ducked under voice.
 10. **Export and log** as CLAUDE.md says (timeline page, final checks, ae-export). Add what was learned to
-   `docs/playbook/lessons-learned.md`, and measure cordia's sound if not done yet (`rules/sound.md`).
+   `docs/playbook/lessons/`, and measure cordia's sound if not done yet (`rules/sound.md`).
 
 ## compose.py layouts (`kit/style.json`)
 | layout | what |
