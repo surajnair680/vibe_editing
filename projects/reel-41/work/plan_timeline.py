@@ -8,5 +8,5 @@ def reps(s):
     return [it(f"{s}{k}",f"{k} rep{'' if k==1 else 's'}",t[k],t[k+1],"the number changes when the arms lock out") for k in range(len(t)-1)]
 json.dump(dict(tracks=[dict(id="ra",label="14 Dec reps",items=reps("a")),dict(id="rb",label="28 Dec reps",items=reps("b")),
  dict(id="grade",label="HDR",items=[it("g1","HDR on skin only",0,D,"same strength on both sides, gym untouched")]),
- dict(id="music",label="Music",items=[it("m0","No song yet",0,S.END/30,"waiting for his pick"),it("m1","Drop goes here (rep 5)",S.END/30,D,"the drop lands on the lockout of rep 5")])]),open("work/timeline_extra.json","w"),indent=1)
-subprocess.run("ffmpeg -v error -y -i out/draft.mp4 -vf scale=360:640 -c:v libx264 -preset veryfast -crf 28 -g 15 -keyint_min 15 -sc_threshold 0 -pix_fmt yuv420p -c:a aac -b:a 32k -movflags +faststart work/timeline/proxy.mp4".split(),check=True)
+ dict(id="music",label="Music",items=[it("m0","Garou speech, build-up",0,12.94,"Garou's speech x Help Urself (hxi remix), from 0:29.7 in the song"),it("m1","Bass cuts out",12.94,S.END/30,"I reject them both"),it("m2","DROP on rep 5",S.END/30,D,"the bass comes back on the lockout of rep 5")])]),open("work/timeline_extra.json","w"),indent=1)
+subprocess.run("ffmpeg -v error -y -i out/draft.mp4 -vf scale=360:640 -c:v libx264 -preset veryfast -crf 28 -g 15 -keyint_min 15 -sc_threshold 0 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart work/timeline/proxy.mp4".split(),check=True)

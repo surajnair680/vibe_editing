@@ -22,3 +22,4 @@ v4 still (2026-12-30, waiting for his OK): "95 kg × N reps" on each side, "Mach
 v4 still, round 2 (waiting for his OK): one row was "very crowded", so 95 kg on top and the rep count below it, no ×, dates with the year.
 v4 still, round 3 (waiting for his OK): 95 kg as a tag in the bottom left corner of each clip, rep count below the clips and moved up.
 v4 approved as a still and rendered low res (2026-12-30), on the timeline page as v4. Next: his song (drop on rep 5 at 15.0 s), then render.py final.
+v5 (2026-12-30): his song "Garou's speech x Help Urself (hxi remix)" (assets/music/garou.m4a, his upload, not in git, ask again if missing; decode to work/audio/garou.wav 48 kHz). `python3 work/mix.py`: opens on "It's not fair", bass out under "I reject them both", drop on rep 5 at 15.0 s, -14 LUFS. On the page as v5, waiting for his OK, then `python3 work/render.py final`.

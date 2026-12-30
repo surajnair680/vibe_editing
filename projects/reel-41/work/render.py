@@ -1,4 +1,4 @@
-"""python3 work/render.py draft|final   draft = 720x1280 -> out/draft.mp4, final = 1080x1920 -> out/master.mp4 (picture only, silent)"""
+"""python3 work/render.py draft|final   draft = 720x1280 -> out/draft.mp4, final = 1080x1920 -> out/master.mp4 (sound: work/audio/mix.wav from mix.py)"""
 import sys,os,cv2,subprocess,numpy as np,multiprocessing as mp
 sys.path.insert(0,"work"); import scene as S
 def cache(j):                            # skin mask per frame, averaged over 5 frames
@@ -21,4 +21,4 @@ if __name__=="__main__":
     with mp.get_context("spawn").Pool(4) as p:
         p.map(cache,J,chunksize=1); c=[round(S.N*i/4) for i in range(5)]; p.map(part,[(k,c[k],c[k+1],W) for k in range(4)],chunksize=1)
     open("out/list.txt","w").write("".join(f"file p{k}.mp4\n" for k in range(4)))
-    subprocess.run(f"ffmpeg -v error -y -f concat -safe 0 -i out/list.txt -f lavfi -i anullsrc=r=48000:cl=stereo -map 0:v -map 1:a -t {S.N/30} -c:v copy -c:a aac -b:a 64k -movflags +faststart {out}".split(),check=True)
+    subprocess.run(f"ffmpeg -v error -y -f concat -safe 0 -i out/list.txt -i work/audio/mix.wav -map 0:v -map 1:a -t {S.N/30} -c:v copy -c:a aac -b:a 256k -movflags +faststart {out}".split(),check=True)

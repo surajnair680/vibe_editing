@@ -223,6 +223,7 @@
  },
  "paper": "bg.jpg",
  "poster": "strip.jpg",
+ "sound": true,
  "newText": {
   "color": "#ffffff",
   "sh": 1

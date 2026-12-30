@@ -1,6 +1,6 @@
 {
 "project": "reel-41",
-"version": "v4",
+"version": "v5",
 "fps": 30,
 "size": [
 1080,
@@ -26,8 +26,167 @@
 "text": "Both sets together, 14 Dec left, 28 Dec right"
 }
 ],
-"words": [],
-"peaks": null,
+"words": [
+{
+"w": "It's",
+"s": 0.078,
+"e": 0.238
+},
+{
+"w": "not",
+"s": 0.298,
+"e": 0.498
+},
+{
+"w": "fair.",
+"s": 0.578,
+"e": 0.878
+},
+{
+"w": "I",
+"s": 1.518,
+"e": 1.638
+},
+{
+"w": "can't",
+"s": 1.718,
+"e": 1.938
+},
+{
+"w": "stand",
+"s": 2.098,
+"e": 2.338
+},
+{
+"w": "it.",
+"s": 2.378,
+"e": 2.518
+},
+{
+"w": "Pisses",
+"s": 3.038,
+"e": 3.338
+},
+{
+"w": "me",
+"s": 3.378,
+"e": 3.498
+},
+{
+"w": "off.",
+"s": 3.578,
+"e": 3.838
+},
+{
+"w": "All",
+"s": 4.718,
+"e": 4.858
+},
+{
+"w": "I",
+"s": 4.918,
+"e": 5.038
+},
+{
+"w": "want",
+"s": 5.078,
+"e": 5.258
+},
+{
+"w": "is",
+"s": 5.298,
+"e": 5.398
+},
+{
+"w": "to",
+"s": 5.438,
+"e": 5.558
+},
+{
+"w": "make",
+"s": 5.618,
+"e": 5.778
+},
+{
+"w": "them",
+"s": 5.818,
+"e": 5.938
+},
+{
+"w": "understand.",
+"s": 5.978,
+"e": 6.718
+},
+{
+"w": "I'm",
+"s": 8.94,
+"e": 9.08
+},
+{
+"w": "here",
+"s": 9.2,
+"e": 9.36
+},
+{
+"w": "to",
+"s": 9.4,
+"e": 9.5
+},
+{
+"w": "fight",
+"s": 9.66,
+"e": 9.86
+},
+{
+"w": "for",
+"s": 9.92,
+"e": 10.06
+},
+{
+"w": "underdogs",
+"s": 10.14,
+"e": 10.76
+},
+{
+"w": "everywhere.",
+"s": 10.84,
+"e": 11.42
+},
+{
+"w": "Good,",
+"s": 12.22,
+"e": 12.42
+},
+{
+"w": "evil,",
+"s": 13.04,
+"e": 13.38
+},
+{
+"w": "I",
+"s": 14.2,
+"e": 14.28
+},
+{
+"w": "reject",
+"s": 14.32,
+"e": 14.76
+},
+{
+"w": "them",
+"s": 14.82,
+"e": 14.98
+},
+{
+"w": "both.",
+"s": 15.08,
+"e": 15.42
+}
+],
+"peaks": {
+"rate": 100,
+"data": "wNDI08TSy9XBzMTNwM7FzsDKw8/AzMfQxdDGz8nHxce/xL/MycjMyMvLzMrLy8rLzMrRzMrQxcbAsKm2rK66w73Bw8C4wsHGxsTCyMTHxcvExb/FwMXEycXHxMfFwb3GtsC1wqG6xMrHyMnNz8/KzsjLyszLzcnM0NTW09XX1dbV1NPT1NjU1NjQzte8w56kdqKxvbzCx8S/wMPDxsXExsTFw8XGx8nHyMPExcjGwcfCx8G/wMLDwsLBwsDDwMPDyMfHxcnGysXKx8rIydLR09XU1NPS0MbIw7/CxMPCwMK7uaukn6C0tLy5vcbGwr+6wsPBwr/Gw8DCwMrExcbFysjGycbLycXKx83LyMzHzsvGzcjOz8jNzM7QytDN0NHI0c/M0MbRzs7TydLPy8i/wb68wcbDwL7At8G7vcC6t7Wtta+7wrzFw8vLwsbDyMzGyMvJxMLEwMC4u761vr+5wLu/v73DwsO/t8C/wMO5wL/AwLa/v8DHx8jHycrMy8vKys7OzM/QycnQu8eoqZKxu7zAwMbLxsrKz8rJy9HQysvPzsnN0M/Lzc7OzM7R0MzK08/LzNDOzc3Q0cnN0c/Oy9LRx8zP0M/M0dLJztLQzszR0sbDysXEwMbIvcHDwsPCvcTBw8XDxszLxcbKyMfJysfJy8zNy8zNxszBwKmatbm5vcPEysbGyc7Iw8jKysjIzMnEy83NyMnNzcfIzczIw8LFubm+tsW+v8rCxcnIysDNzMG5x8TIw8LFvcjKysjKy83LzMzLz8rKys7Gx8yuwqO2qZ3AvMLDysrGyM3OzMvQzsHLzcvKxsvMxMnJysvFzc3H0dLU09LT0s3Pzs7MycrOxMDHwby8r6qerryyvMzLzs/O0dLQztHQzdDP087O08nKxremnai8vrXEzLnRzrvR0sLU0sHR0MLS08LS0cLT0sTT1MbU08XT0sfT08XT1MTR08PR1MTS1cHT0r3V1L7U07/U1b/U1sLT1MHU1MLU1sLS08XT1cPR1MTR08PS1MTT19XX2NjX1dbY1tXW1dnU09nPzseykaSrmrS5w8HAzc3NzM7O08rQzdDM0M3SzdDQ0M7PzNLO0c/RzNPN087RydXM0s3Vz9PL0svSzNDK087VzdTM0szTx9TL1cfTztTK08vVydXN1MnVzNLG1MnU2NbY1sjJxMbDxcHAxMXDwse+vsSuu6minpyut6u9uci8xrjMw87AzsjOvMzCyb7IwMW/xb/Du8a9xLzFtb+7vLKwuci8y7rQwdC/0L/RvtHA0cHTyM/KxsfJx8TDw8fFxcfFysbCysLEvK2ej36WtbPBuMm7xLrMvs23zbrOvdPHz7nLvMm2yLzKvcy+yrPNwM7Czr/Ltsy8yrjOvMy2zbzOvtG7xbXJuMjLzcnNysjMycfGx8fLycjPxcPNt72NobOitLXJw8HGwsrIwsbCyMW/x8TLysTIyM3MxMjKycvCy8rIzcjMzMrKwsrExse9xsLExbrHxcTJv83IyMnFz8zHy8XLyMXKx87LxcvFzszGzMfPzMbNx9DNxcG/u8C4wcHFy8jQzs7Oxc/Ozs/Czs7N0cbS0MrSxdLRzdLG08/L0cfU0MzTyNHOzdLI0dHN0MbR087NzMzNz9DMzc3N0s3M083H0bjGl6qivre+v8jFyM7KxszOz83N0c3Jz87Py8vRzMnNzc3JzNPRz8rItbOuprKhoqKbpJiemZOhmJOgpqutraqmrKextL28taWYkpOZkZCbpK65s7S2srG2rq2toq+wqrSwrqmfiouKhoSCgH9uc3x7e3p9e29paoyZlJ2TlpOSlZybk46dl5eTlJOdk5KbnJmWnZegwrW2sa6yqqiglZKJiJKTkomIh46ZmJGMkKG0ubW2sbexsrW0tLKxr7Gprra6t7GwpayqioZ5ZnWTjpSenp+XmZ2fm560u7+3rq+2s7OspJiUk5eVkIiNlJidnbTBvL6/usbEwMbDyMnIxcjOzcnMxcPNzs/Q0snKxcXBx8bHysrIxMfAvsO6rbO4urewvcK9xce8x8vCyMvCyMvCyczCyszGzMzIzMzIzc3Hzs/IzdDIzdDIztTGz9LF0NPD0tDB0dPE0tLFz9DE0dDH0dLFz9LC0s/Ez9DDz9HG0NLH0tHIzszExsTFxcHAy87J0c7L0NTH0M/Lz9DN0c7Lzs/N0dDN0dDN0tDH0c7L09HK0NDN0tDM0NDM0c7K1NbY2NfY1tbY1dbY1dba1NHX0cXJsay1uLK6wcXHwtDIzMTRx9DE1cbSyNPJ1cXSx9DI08fSx9HLz8jVydHI0sjQx9PJ0cbVx9PI08fOxtPGzsTPxcW7x7rBtcCwt6i0pKibpJKVgoZuaE4/Cw=="
+},
 "tracks": [
 {
 "id": "ra",
@@ -141,19 +300,27 @@
 "items": [
 {
 "id": "m0",
-"label": "No song yet",
+"label": "Garou speech, build-up",
 "start": 0,
-"end": 15.0,
+"end": 12.94,
 "anchor": "edit",
-"detail": "waiting for his pick"
+"detail": "Garou's speech x Help Urself (hxi remix), from 0:29.7 in the song"
 },
 {
 "id": "m1",
-"label": "Drop goes here (rep 5)",
+"label": "Bass cuts out",
+"start": 12.94,
+"end": 15.0,
+"anchor": "edit",
+"detail": "I reject them both"
+},
+{
+"id": "m2",
+"label": "DROP on rep 5",
 "start": 15.0,
 "end": 17.8,
 "anchor": "edit",
-"detail": "the drop lands on the lockout of rep 5"
+"detail": "the bass comes back on the lockout of rep 5"
 }
 ]
 }

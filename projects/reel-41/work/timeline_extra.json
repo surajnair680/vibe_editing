@@ -112,19 +112,27 @@
    "items": [
     {
      "id": "m0",
-     "label": "No song yet",
+     "label": "Garou speech, build-up",
      "start": 0,
-     "end": 15.0,
+     "end": 12.94,
      "anchor": "edit",
-     "detail": "waiting for his pick"
+     "detail": "Garou's speech x Help Urself (hxi remix), from 0:29.7 in the song"
     },
     {
      "id": "m1",
-     "label": "Drop goes here (rep 5)",
+     "label": "Bass cuts out",
+     "start": 12.94,
+     "end": 15.0,
+     "anchor": "edit",
+     "detail": "I reject them both"
+    },
+    {
+     "id": "m2",
+     "label": "DROP on rep 5",
      "start": 15.0,
      "end": 17.8,
      "anchor": "edit",
-     "detail": "the drop lands on the lockout of rep 5"
+     "detail": "the bass comes back on the lockout of rep 5"
     }
    ]
   }
