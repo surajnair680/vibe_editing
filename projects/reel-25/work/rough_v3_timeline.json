@@ -1,0 +1,219 @@
+[
+ {
+  "clip": "x2",
+  "src": 4.47,
+  "len": 2.1,
+  "at": 11.4,
+  "note": "bottle down on desk"
+ },
+ {
+  "clip": "x4",
+  "src": 1.07,
+  "len": 2.167,
+  "at": 13.5,
+  "note": "typing"
+ },
+ {
+  "clip": "b1",
+  "src": 2.07,
+  "len": 2.2,
+  "at": 15.667,
+  "note": "dashboard lights up (night)"
+ },
+ {
+  "clip": "b2",
+  "src": 3.07,
+  "len": 2.2,
+  "at": 17.867,
+  "note": "riding POV"
+ },
+ {
+  "clip": "b3",
+  "src": 1.27,
+  "len": 1.733,
+  "at": 20.067,
+  "note": "bike parked, helmet"
+ },
+ {
+  "clip": "b4",
+  "src": 0.57,
+  "len": 2.2,
+  "at": 21.8,
+  "note": "stairs up"
+ },
+ {
+  "clip": "b5",
+  "src": 5.08,
+  "len": 2.633,
+  "at": 24.0,
+  "note": "walk in with bag"
+ },
+ {
+  "clip": "b7",
+  "src": 7.07,
+  "len": 2.167,
+  "at": 26.633,
+  "note": "walks up to camera"
+ },
+ {
+  "clip": "b8",
+  "src": 8.57,
+  "len": 2.2,
+  "at": 28.8,
+  "note": "sits, first reps"
+ },
+ {
+  "clip": "b9",
+  "src": 9.07,
+  "len": 2.2,
+  "at": 31.0,
+  "note": "reps"
+ },
+ {
+  "clip": "b10",
+  "src": 1.07,
+  "len": 2.633,
+  "at": 33.2,
+  "note": "reps"
+ },
+ {
+  "clip": "b11",
+  "src": 6.07,
+  "len": 2.167,
+  "at": 35.833,
+  "note": "at the machine"
+ },
+ {
+  "clip": "b14",
+  "src": 0.07,
+  "len": 2.2,
+  "at": 38.0,
+  "note": "plate load"
+ },
+ {
+  "clip": "b15",
+  "src": 3.37,
+  "len": 2.2,
+  "at": 40.2,
+  "note": "seated reps"
+ },
+ {
+  "clip": "b16",
+  "src": 3.57,
+  "len": 2.167,
+  "at": 42.4,
+  "note": "reps, stands"
+ },
+ {
+  "clip": "b17",
+  "src": 7.07,
+  "len": 2.2,
+  "at": 44.567,
+  "note": "back view, grabs handle"
+ },
+ {
+  "clip": "b18",
+  "src": 3.07,
+  "len": 2.2,
+  "at": 46.767,
+  "note": "back view pulling"
+ },
+ {
+  "clip": "b19",
+  "src": 8.07,
+  "len": 2.6,
+  "at": 48.967,
+  "note": "turns side-on"
+ },
+ {
+  "clip": "b20",
+  "src": 10.07,
+  "len": 2.2,
+  "at": 51.567,
+  "note": "side close-up, face"
+ },
+ {
+  "clip": "b21",
+  "src": 1.07,
+  "len": 2.2,
+  "at": 53.767,
+  "note": "front close-up pulldown"
+ },
+ {
+  "clip": "b22",
+  "src": 1.07,
+  "len": 2.167,
+  "at": 55.967,
+  "note": "last reps"
+ },
+ {
+  "clip": "b23",
+  "src": 4.67,
+  "len": 2.2,
+  "at": 58.133,
+  "note": "sits into pec deck"
+ },
+ {
+  "clip": "b24",
+  "src": 9.57,
+  "len": 2.2,
+  "at": 60.333,
+  "note": "takes handles"
+ },
+ {
+  "clip": "b25",
+  "src": 3.07,
+  "len": 2.6,
+  "at": 62.533,
+  "note": "pec deck reps"
+ },
+ {
+  "clip": "b26",
+  "src": 2.3,
+  "len": 2.2,
+  "at": 65.133,
+  "note": "chest fly: one full rep, stretch -> squeeze -> stretch (his note, v8)"
+ },
+ {
+  "clip": "b27",
+  "src": 1.58,
+  "len": 2.2,
+  "at": 67.333,
+  "note": "pec deck, leans forward to stand"
+ },
+ {
+  "clip": "b29",
+  "src": 38.77,
+  "len": 5.233,
+  "at": 69.533,
+  "note": "mirror flex, far from mirror, down light (he wants more of this)"
+ },
+ {
+  "clip": "b30",
+  "src": 3.47,
+  "len": 2.2,
+  "at": 74.767,
+  "note": "gym front at night"
+ },
+ {
+  "clip": "b31",
+  "src": 0.57,
+  "len": 2.2,
+  "at": 76.967,
+  "note": "stairs down"
+ },
+ {
+  "clip": "b32",
+  "src": 1.57,
+  "len": 2.167,
+  "at": 79.167,
+  "note": "back on the bike"
+ },
+ {
+  "clip": "n2",
+  "src": 2.05,
+  "len": 4.4,
+  "at": 81.333,
+  "note": "night car ride, streetlights (extended over the removed dashboard clip)"
+ }
+]

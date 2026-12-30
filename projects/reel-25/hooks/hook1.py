@@ -1,8 +1,9 @@
 """reel-25 hook 1: Degree vs Body split. python3 hook1.py stills|render"""
 import sys, subprocess, json, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0,'/home/user/vibe_editing/projects/reel-25/work'); from grade import hdr
 P='/home/user/vibe_editing/projects/reel-25/'
-W,H,FPS=1080,1920,30; DUR=11.4; MID=960
+W,H,FPS=1080,1920,30; DUR=11.4; MID=620   # uneven split: degree top third, him two thirds
 B='/usr/share/fonts/opentype/inter/Inter-Bold.otf'
 RED=(200,40,40)
 C1=dict(src=P+'raw/h1_clip1.mp4',start=0.5)   # grey tee, mirror + tripod
@@ -19,7 +20,7 @@ def frames(c):
     p=subprocess.run(['ffmpeg','-v','error','-ss',str(c['start']),'-i',c['src'],'-t',str(DUR),'-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
     a=np.frombuffer(p,np.uint8).reshape(-1,1920,1080,3); _cache[c['src']]=a; return a
 def grab(c,t):
-    a=frames(c); return a[min(int(round(t*FPS)),len(a)-1)]
+    a=frames(c); return hdr(a[min(int(round(t*FPS)),len(a)-1)])   # gym grade
 deg=None
 def degree():
     global deg
@@ -30,12 +31,12 @@ def degree():
     return deg
 def top_half(t):
     d=degree(); h,w=d.shape[:2]
-    s=(745/1055)*(1+0.04*min(t/T_LEKIN,1.2))     # whole frame (1055 px tall in source) fits the half
+    s=(430/1055)*(1+0.04*min(t/T_LEKIN,1.2))     # whole frame (1055 px tall in source) fits the half
     cx,cy=w*472/941,h*857/1672                    # frame centre
-    M=np.float32([[s,0,W/2-cx*s],[0,s,MID/2+40-cy*s]])
+    M=np.float32([[s,0,W/2-cx*s],[0,s,345-cy*s]])
     return cv2.warpAffine(d,M,(W,MID),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE).astype(np.uint8)
-CAP_LOW=1560
-CROP1=110   # source row shown at the divider while split
+CAP_TOP=62; CAP_LOW=1480   # content y, under his fists; the top band pushes the frame 200 px down (screen 1620)
+CROP1=130   # source row shown at the divider while split
 def font(s): return ImageFont.truetype(B,s)
 def label_box(d,x,y,text,size,fg,bg,a,rad=10):
     if a<=0: return
@@ -43,6 +44,12 @@ def label_box(d,x,y,text,size,fg,bg,a,rad=10):
     x=x+off; al=int(255*ease(a))
     d.rounded_rectangle((x,y,x+tw+36,y+size*1.55),radius=rad,fill=bg+(al,))
     d.text((x+18,y+size*0.77),text,font=f,fill=fg+(al,),anchor='lm')
+def stack_label(d,cx,cy,top,big,fg,bg):
+    f1,f2=font(34),font(54); w=max(d.textlength(top,font=f1),d.textlength(big,font=f2))+44
+    h=44+66+18
+    d.rounded_rectangle((cx-w/2,cy-h/2,cx+w/2,cy+h/2),radius=18,fill=bg+(235,))
+    d.text((cx,cy-h/2+12+22),top,font=f1,fill=fg+(200,),anchor='mm')
+    d.text((cx,cy-h/2+44+33+4),big,font=f2,fill=fg+(255,),anchor='mm')
 def caption(d,t):
     cur=None
     for i,(s,txt) in enumerate(CAPS):
@@ -50,16 +57,20 @@ def caption(d,t):
     if not cur: return
     s,txt=cur; f=font(62); words=txt.split(' ')
     red = txt.startswith('life')
-    tw=d.textlength(txt,font=f); x=(W-tw)/2; y=MID+(CAP_LOW-MID)*eio((t-T_LEKIN)/0.6)   # off the arms once full screen
-    ba=ease((t-s)/0.15)
-    d.rounded_rectangle((x-26,y-46,x+tw+26,y+46),radius=22,fill=(12,12,12,int(225*ba)))
+    tw=d.textlength(txt,font=f); x=(W-tw)/2; y=MID if t<T_LEKIN else CAP_TOP   # once full screen: just under the top band, above his hair (his hands drop to the bottom)
+    if t>=T_CUT: y=H/2                     # clip 2: captions centred on screen
     # words appear one by one across the group's span (0.12 s apart), slide 24 px from right
     for k,wd in enumerate(words):
         ws=d.textlength(wd+' ',font=f); a=ease((t-s-k*0.12)/0.22)
         if a>0:
             xo=x+(1-a)*24; al=int(255*a)
-            d.text((xo,y),wd,font=f,fill=((235,70,60) if red else (255,255,255))+(al,),anchor='lm',stroke_width=0)
+            d.text((xo,y),wd,font=f,fill=((235,70,60) if red else (255,255,255))+(al,),anchor='lm',stroke_width=5,stroke_fill=(0,0,0,al))
         x+=ws
+def cap_gap(t):
+    cur=[txt for s,txt in CAPS if t>=s]
+    if not cur: return W,W
+    tw=ImageDraw.Draw(Image.new('L',(1,1))).textlength(cur[-1],font=font(62))
+    return int((W-tw)/2-24),int((W+tw)/2+24)
 def frame(t):
     out=np.zeros((H,W,3),np.uint8)
     if t<T_CUT:
@@ -72,7 +83,8 @@ def frame(t):
         out[top:]=full[top:]
         if top>0:
             th=top_half(t); out[:top]=th[MID-top:]   # degree pushed up
-            out[max(top-3,0):top+3]=255                # thin white divider
+            g0,g1=cap_gap(t)                           # thin white divider, gapped around the caption
+            out[max(top-3,0):top+3,:g0]=255; out[max(top-3,0):top+3,g1:]=255
     else:
         u=eio((t-T_CUT)/(DUR-T_CUT)); s=1.19*(1+0.10*u)
         src=grab(C2,t-T_CUT)[150:1770]
@@ -80,11 +92,11 @@ def frame(t):
         M=np.float32([[s,0,W/2-cx*s],[0,s,H/2-cy*s]])
         out=cv2.warpAffine(src,M,(W,H),flags=cv2.INTER_LINEAR)
     im=Image.fromarray(out).convert('RGBA'); ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
-    if t<T_LEKIN+0.6:
+    if t<T_LEKIN+0.6:                     # on screen from frame 1, left of the certificate; rides up with the panel
         yshift=-MID*eio((t-T_LEKIN)/0.6)
-        label_box(d,(W-546)/2,14+yshift,'Degree = 4 years',62,(20,20,20),(255,255,255),(t-T_DEG)/0.35)
-    if T_BODY<=t<T_CUT:
-        label_box(d,(W-610)/2,40,'Body = 0.33 years',62,(255,255,255),RED,(t-T_BODY)/0.35,rad=40)
+        stack_label(d,181,444+yshift,'DEGREE','4 years',(20,20,20),(255,255,255))
+    if t<T_CUT:                           # on screen from frame 1, left of his head
+        stack_label(d,175,800-(MID-CROP1)*eio((t-T_LEKIN)/0.6),'BODY','0.33 years',(255,255,255),RED)   # follows his head up
     caption(d,t)
     return np.array(Image.alpha_composite(im,ov).convert('RGB'))
 if __name__=='__main__':
