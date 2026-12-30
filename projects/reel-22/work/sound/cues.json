@@ -1,0 +1,310 @@
+[
+ {
+  "t": 0.9,
+  "file": "whoosh-04.mp3",
+  "peak_dbfs": -26,
+  "pitch": 0,
+  "what": "hook: flex and eating cards rise from the bottom and land"
+ },
+ {
+  "t": 3.55,
+  "file": "send_swoosh.wav",
+  "peak_dbfs": -29,
+  "pitch": 0,
+  "what": "cards out, the four steps in"
+ },
+ {
+  "t": 3.8,
+  "file": "next_page.wav",
+  "peak_dbfs": -34,
+  "pitch": 0,
+  "what": "pills land"
+ },
+ {
+  "t": 4.95,
+  "file": "pop-02.mp3",
+  "peak_dbfs": -28,
+  "pitch": 0,
+  "what": "Surplus lights up + 'I'm here'"
+ },
+ {
+  "t": 6.35,
+  "file": "whoosh-02.mp3",
+  "peak_dbfs": -28,
+  "pitch": 1,
+  "what": "hook B: flex card rises, steps land"
+ },
+ {
+  "t": 8.6,
+  "file": "pop-03.mp3",
+  "peak_dbfs": -29,
+  "pitch": -1,
+  "what": "steps 1 and 2 grey out, 'skipped?'"
+ },
+ {
+  "t": 11.67,
+  "file": "boom_heavy.wav",
+  "peak_dbfs": -27,
+  "pitch": 0,
+  "what": "'the opposite' (full-screen punch word)"
+ },
+ {
+  "t": 12.3,
+  "file": "next_page.wav",
+  "peak_dbfs": -35,
+  "pitch": 1,
+  "what": "Day 60 card"
+ },
+ {
+  "t": 12.35,
+  "file": "cloth_rustle.wav",
+  "peak_dbfs": -31,
+  "pitch": 0,
+  "what": "hook C: Day 1 line draws"
+ },
+ {
+  "t": 14.35,
+  "file": "whoosh_airy.wav",
+  "peak_dbfs": -29,
+  "pitch": 0,
+  "what": "camera slides back to the dip, eating card"
+ },
+ {
+  "t": 15.06,
+  "file": "marker_whiteboard.wav",
+  "peak_dbfs": -28,
+  "pitch": 0,
+  "what": "red cross over the eating card"
+ },
+ {
+  "t": 17.3,
+  "file": "whoosh-03.mp3",
+  "peak_dbfs": -27,
+  "pitch": 0,
+  "what": "Episode 1 card: you and Toji rise"
+ },
+ {
+  "t": 18.6,
+  "file": "boom_heavy.wav",
+  "peak_dbfs": -26,
+  "pitch": -2,
+  "what": "Toji's red glow ('anime villain')"
+ },
+ {
+  "t": 19.8,
+  "file": "next_page.wav",
+  "peak_dbfs": -33,
+  "pitch": 0,
+  "what": "step 1: cut photo"
+ },
+ {
+  "t": 21.3,
+  "file": "marker_whiteboard.wav",
+  "peak_dbfs": -30,
+  "pitch": 2,
+  "what": "'as lean as possible' tag and leader line"
+ },
+ {
+  "t": 22.6,
+  "file": "whoosh-01.mp3",
+  "peak_dbfs": -28,
+  "pitch": 0,
+  "what": "cut to the pull-ups"
+ },
+ {
+  "t": 24.55,
+  "file": "next_page.wav",
+  "peak_dbfs": -33,
+  "pitch": -1,
+  "what": "ripped and fat bodies"
+ },
+ {
+  "t": 25.5,
+  "file": "toggle_rocker_on.wav",
+  "peak_dbfs": -27,
+  "pitch": 0,
+  "what": "green tick under the ripped body"
+ },
+ {
+  "t": 25.62,
+  "file": "toggle_rocker_off.wav",
+  "peak_dbfs": -27,
+  "pitch": 0,
+  "what": "red cross under the fat body"
+ },
+ {
+  "t": 26.5,
+  "file": "next_page.wav",
+  "peak_dbfs": -34,
+  "pitch": 0,
+  "what": "cut photo + dial"
+ },
+ {
+  "t": 28.3,
+  "file": "swell_air.wav",
+  "peak_dbfs": -33,
+  "pitch": 0,
+  "what": "dial needle swings to High"
+ },
+ {
+  "t": 31.0,
+  "file": "next_page.wav",
+  "peak_dbfs": -34,
+  "pitch": 1,
+  "what": "jars"
+ },
+ {
+  "t": 33.35,
+  "file": "pop-04.mp3",
+  "peak_dbfs": -29,
+  "pitch": 0,
+  "what": "Muscle / Fat tags"
+ },
+ {
+  "t": 34.7,
+  "file": "next_page.wav",
+  "peak_dbfs": -33,
+  "pitch": 0,
+  "what": "step 2: big 2"
+ },
+ {
+  "t": 36.42,
+  "file": "whoosh-04.mp3",
+  "peak_dbfs": -29,
+  "pitch": -1,
+  "what": "cut to the white vest flex"
+ },
+ {
+  "t": 38.6,
+  "file": "next_page.wav",
+  "peak_dbfs": -34,
+  "pitch": 0,
+  "what": "calorie bars"
+ },
+ {
+  "t": 40.85,
+  "file": "next_page.wav",
+  "peak_dbfs": -33,
+  "pitch": -1,
+  "what": "step 3: scale"
+ },
+ {
+  "t": 42.0,
+  "file": "send_swoosh.wav",
+  "peak_dbfs": -29,
+  "pitch": 1,
+  "what": "eating card slides in"
+ },
+ {
+  "t": 44.12,
+  "file": "cloth_rustle.wav",
+  "peak_dbfs": -31,
+  "pitch": 0,
+  "what": "eating goes full screen"
+ },
+ {
+  "t": 45.15,
+  "file": "next_page.wav",
+  "peak_dbfs": -33,
+  "pitch": 0,
+  "what": "fuel scene: press card + gauge"
+ },
+ {
+  "t": 46.3,
+  "file": "swell_air.wav",
+  "peak_dbfs": -32,
+  "pitch": 2,
+  "what": "fuel needle climbs to F"
+ },
+ {
+  "t": 47.6,
+  "file": "whoosh_airy.wav",
+  "peak_dbfs": -29,
+  "pitch": 0,
+  "what": "cut to the chest fly"
+ },
+ {
+  "t": 49.7,
+  "file": "next_page.wav",
+  "peak_dbfs": -33,
+  "pitch": 0,
+  "what": "lift graph"
+ },
+ {
+  "t": 50.2,
+  "file": "cloth_rustle.wav",
+  "peak_dbfs": -32,
+  "pitch": 1,
+  "what": "lift line draws"
+ },
+ {
+  "t": 51.85,
+  "file": "send_swoosh.wav",
+  "peak_dbfs": -29,
+  "pitch": 0,
+  "what": "graph shrinks, measuring and weigh-in cards in"
+ },
+ {
+  "t": 54.75,
+  "file": "success_rise.wav",
+  "peak_dbfs": -32,
+  "pitch": 0,
+  "what": "three green arrows up ('go up too')"
+ },
+ {
+  "t": 55.85,
+  "file": "next_page.wav",
+  "peak_dbfs": -33,
+  "pitch": 0,
+  "what": "step 4: months chart"
+ },
+ {
+  "t": 56.6,
+  "file": "cloth_rustle.wav",
+  "peak_dbfs": -32,
+  "pitch": -1,
+  "what": "body fat line draws"
+ },
+ {
+  "t": 57.85,
+  "file": "pop-02.mp3",
+  "peak_dbfs": -29,
+  "pitch": -1,
+  "what": "'mini cut' tag"
+ },
+ {
+  "t": 60.1,
+  "file": "send_swoosh.wav",
+  "peak_dbfs": -29,
+  "pitch": -1,
+  "what": "loop arrow + the line climbs back into surplus"
+ },
+ {
+  "t": 60.12,
+  "file": "pop-03.mp3",
+  "peak_dbfs": -30,
+  "pitch": 1,
+  "what": "'surplus' tag"
+ },
+ {
+  "t": 61.85,
+  "file": "whoosh-02.mp3",
+  "peak_dbfs": -29,
+  "pitch": -2,
+  "what": "your photo full screen (parallax)"
+ },
+ {
+  "t": 63.4,
+  "file": "cymbal_reverse.wav",
+  "peak_dbfs": -28,
+  "pitch": 0,
+  "what": "photo shrinks into the end card, Toji rises: soft swell into 'this journey'"
+ },
+ {
+  "t": 64.35,
+  "file": "pop-01.mp3",
+  "peak_dbfs": -30,
+  "pitch": 0,
+  "what": "'Episode 2 next'"
+ }
+]
