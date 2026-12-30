@@ -6,11 +6,10 @@ sys.path.insert(0,"work")
 from PIL import Image,ImageDraw,ImageFont
 import band
 FPS,LEAD,N=30,6,534                       # 17.8 s
-R=json.load(open("work/reps.json")); W2,CH,CY=540,960,496
+R=json.load(open("work/reps.json")); W2,CH,CY=540,960,506
 F="/usr/share/fonts/opentype/inter/Inter-%s.otf"
 INK,RED,GREY=(17,17,17),(224,16,42),(105,105,105)
-PAPER=band._ground(); PAPER[:band.BAND]=band.BG[:band.BAND]; PAPER[band.BAND-14:band.BAND]=band._ground()[band.BAND-14:band.BAND]   # light paper all over, thin line under the band
-PAPER[band.BAND:band.BAND+3]=17
+PAPER=band._ground()   # v2 (his note): no band, series and days are part of the design, no end text
 ZOOM={"a":1.0,"b":1.052}   # b: grows from the bottom right corner, only trims the bystander on the left edge and some ceiling
 def ft(w,s): return ImageFont.truetype(F%w,s)
 def ev(s,k): return R[s]["lockouts"][k]-R[s]["start"]+LEAD      # edit frame of lockout k+1
@@ -25,17 +24,20 @@ def clip(s,n):
     return cv2.resize(f,(W2,CH),interpolation=cv2.INTER_AREA)
 def frame(n):
     im=Image.fromarray(PAPER.copy()); d=ImageDraw.Draw(im)
-    l1,l2=("Same weight.","14 days apart.") if n<END else ("+2 reps.","The bulk is working.")
-    d.text((540,278),l1,font=ft("ExtraBold",76),fill=INK if n<END else RED,anchor="mm")
-    d.text((540,366),l2,font=ft("ExtraBold",76),fill=RED if n<END else INK,anchor="mm")
-    for x,date,day,s in ((270,"14 DEC","DAY 70","a"),(810,"28 DEC","DAY 84","b")):
-        t=f"{date}  ·  {day}"; d.text((x,458),t,font=ft("Bold",36),fill=INK,anchor="mm")
+    k="BULKING SERIES"; f=ft("Bold",38); sp=7; w=sum(d.textlength(c,font=f)+sp for c in k)-sp; x=540-w/2
+    for c in k: d.text((x,172),c,font=f,fill=INK,anchor="lm"); x+=d.textlength(c,font=f)+sp
+    d.text((540,254),"Same weight.",font=ft("ExtraBold",80),fill=INK,anchor="mm")
+    d.text((540,344),"14 days apart.",font=ft("ExtraBold",80),fill=RED,anchor="mm")
+    for x,date,day,s in ((270,"14 Dec","DAY 70","a"),(810,"28 Dec","DAY 84","b")):
+        fa,fb=ft("ExtraBold",46),ft("SemiBold",34); wa=d.textlength(day,font=fa)+40; w=wa+16+d.textlength(date,font=fb); x0=x-w/2
+        d.rounded_rectangle((x0,427,x0+wa,485),radius=14,fill=RED if s=="b" else INK)
+        d.text((x0+wa/2,456),day,font=fa,fill="white",anchor="mm"); d.text((x0+w,456),date,font=fb,fill=INK,anchor="rm")
         c=count(s,n); hot=s=="b" and c>3
         a,b=str(c),"rep" if c==1 else "reps"; fa,fb=ft("Black",150),ft("Bold",48)
         w=d.textlength(a,font=fa)+18+d.textlength(b,font=fb); x0=x-w/2
-        d.text((x0,1590),a,font=fa,fill=RED if hot else INK,anchor="ls")
-        d.text((x0+w,1590),b,font=fb,fill=GREY,anchor="rs")
-    d.text((540,1650),"Machine shoulder press, 95 kg",font=ft("SemiBold",38),fill=INK,anchor="mm")
+        d.text((x0,1604),a,font=fa,fill=RED if hot else INK,anchor="ls")
+        d.text((x0+w,1604),b,font=fb,fill=GREY,anchor="rs")
+    d.text((540,1664),"Machine shoulder press, 95 kg",font=ft("SemiBold",38),fill=INK,anchor="mm")
     o=np.array(im)[...,::-1].copy()
     o[CY:CY+CH,:W2]=clip("a",n); o[CY:CY+CH,W2:]=clip("b",n); o[CY:CY+CH,W2-3:W2+3]=226
     return o
