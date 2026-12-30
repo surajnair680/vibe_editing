@@ -1178,6 +1178,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Layout by hand beats rounds of notes** (reel-41): after three stills versions he asked for a still with draggable elements "so that I don't have to prompt you again and again".
   Put it on the timeline page itself (the Arrange tab, `timeline-editor` skill), not on a second page: he asked for exactly that, with typing that works like a normal text editor
   (Enter for a new line, colour on selected words) (reel-41).
+- **Side by side comparison clips: labels live in the corners inside each clip** (day and date top left, weight bottom left, small boxes), and only the live count stays outside. He called
+  weight, count and exercise in one row "very crowded". Dates carry the year (reel-41, `projects/reel-41/work/apply_v5.py`).
+- **His picture as the background:** darken it only behind the text, switch the text to white with a soft shadow, and place it so the eyes show above the header (reel-41, `work/bg.py`).
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by

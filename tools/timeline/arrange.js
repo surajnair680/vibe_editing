@@ -128,7 +128,9 @@ const A = (() => {
   stage.addEventListener("pointerdown", (e) => {
     if (drag || e.button > 0 || e.target.tagName === "TEXTAREA") return; const p = pt(e), i = hit(p);
     if (ed) { endEdit(); render(); } if (S.playing) pause();
-    if (e.target.id === "agrip") { const o = get(sel[0]), k = o.type === "img" ? "w" : "size"; drag = { k, o, v: o[k], d: Math.hypot(p[0] - o.x, p[1] - o.y) || 1, before: JSON.stringify(L), id: e.pointerId }; }
+    let grip = e.target.id === "agrip";
+    if (grip && i && !sel.includes(i) && get(i).type === "text") { const g = e.target.getBoundingClientRect(); grip = Math.hypot(e.clientX - g.left - 20, e.clientY - g.top - 20) < 11; }   // the dot's big tap area never blocks a text next to it
+    if (grip) { const o = get(sel[0]), k = o.type === "img" ? "w" : "size"; drag = { k, o, v: o[k], d: Math.hypot(p[0] - o.x, p[1] - o.y) || 1, before: JSON.stringify(L), id: e.pointerId }; }
     else if (!i) { sel = []; draw(); panelSig = ""; render(); return; }
     else { const was = sel.includes(i);
       if (e.pointerType === "touch" && get(i).type === "img" && !was) { drag = { tap: i, id: e.pointerId, x: e.clientX, y: e.clientY }; return; }   // a swipe over a clip still scrolls the page
