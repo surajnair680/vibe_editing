@@ -20,8 +20,8 @@
   "name": "DAY 70 tag",
   "type": "text",
   "text": "DAY 70",
-  "x": 206.3,
-  "y": 429.4,
+  "x": 125.6,
+  "y": 537.0,
   "size": 46,
   "w": 800,
   "color": "#ffffff",
@@ -32,11 +32,11 @@
   "name": "14 Dec",
   "type": "text",
   "text": "14 Dec",
-  "x": 380.1,
-  "y": 429.4,
+  "x": 299.5,
+  "y": 537.0,
   "size": 34,
   "w": 600,
-  "color": "#111111"
+  "color": "#ffffff"
  },
  {
   "id": "num_a",
@@ -67,8 +67,8 @@
   "name": "DAY 84 tag",
   "type": "text",
   "text": "DAY 84",
-  "x": 743.3,
-  "y": 429.4,
+  "x": 669.2,
+  "y": 537.0,
   "size": 46,
   "w": 800,
   "color": "#ffffff",
@@ -79,11 +79,11 @@
   "name": "28 Dec",
   "type": "text",
   "text": "28 Dec",
-  "x": 922.2,
-  "y": 429.4,
+  "x": 848.0,
+  "y": 537.0,
   "size": 34,
   "w": 600,
-  "color": "#111111"
+  "color": "#ffffff"
  },
  {
   "id": "num_b",
