@@ -16,8 +16,9 @@ def ev(s,k): return R[s]["lockouts"][k]-R[s]["start"]+LEAD      # edit frame of 
 END=ev("b",4)
 def count(s,n): return sum(n>=ev(s,k) for k in range(len(R[s]["lockouts"])))
 def clip(s,n,w=None):                                      # w None = native pixels
+    i=n-LEAD+R[s]["start"]; q=f"work/frames/{s}h/{i:04d}.png"
+    if os.path.exists(q): f=cv2.imread(q); return f if w is None else cv2.resize(f,(round(w),round(w*16/9)),interpolation=cv2.INTER_AREA if w<f.shape[1] else cv2.INTER_CUBIC)
     import hdr_body as H
-    i=n-LEAD+R[s]["start"]
     g=lambda j: cv2.imread(f"work/frames/{s}/{min(max(j,1),600):04d}.jpg")
     f=g(i); a=np.mean([H.mask(g(i+d)) for d in (-2,-1,0,1,2)],0)
     z=ZOOM[s]; f=H.mix(f,a,1.0); h,W0=f.shape[:2]; f=f[h-round(h/z):,W0-round(W0/z):]

@@ -9,3 +9,7 @@ Status: stills sent for approval first.
 ## Layout editor (he drags the elements himself)
 Page: https://claude.ai/artifact/HhTzS7corDedqZztpPrxV4 (slug 87389a49-010f-40bf-987e-45b2cf983fbf, private). Built by `work/editor/make.py` + `work/editor/template.html`; his clips on the page are not in git.
 When he says "done": db_get `layouts/current`, save its `layout` list as `work/layout.json`, then `python3 work/scene.py`. The renderer draws exactly that file.
+
+## Timeline page
+https://claude.ai/artifact/SV5pj9PNb28S2BZRMyo1ht (slug ce6043a6-9833-4c0f-bc45-3578c30c5e73). New version: `python3 work/render.py draft`, `python3 work/plan_timeline.py`, tools/timeline export_timeline.py + build_page.py, upload the draft, publish. Final picture: `python3 work/render.py final`.
+v1 (2026-12-30): his editor layout (work/layout_his.json) + header on two lines + 95 kg in red (work/apply_v4.py). Silent until he picks the song; drop on rep 5 at 15.0 s.

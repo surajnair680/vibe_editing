@@ -1,0 +1,146 @@
+{
+ "tracks": [
+  {
+   "id": "ra",
+   "label": "14 Dec reps",
+   "items": [
+    {
+     "id": "a0",
+     "label": "0 reps",
+     "start": 0,
+     "end": 1.467,
+     "anchor": "edit",
+     "detail": "the number changes when the arms lock out"
+    },
+    {
+     "id": "a1",
+     "label": "1 rep",
+     "start": 1.467,
+     "end": 5.8,
+     "anchor": "edit",
+     "detail": "the number changes when the arms lock out"
+    },
+    {
+     "id": "a2",
+     "label": "2 reps",
+     "start": 5.8,
+     "end": 11.667,
+     "anchor": "edit",
+     "detail": "the number changes when the arms lock out"
+    },
+    {
+     "id": "a3",
+     "label": "3 reps",
+     "start": 11.667,
+     "end": 17.8,
+     "anchor": "edit",
+     "detail": "the number changes when the arms lock out"
+    }
+   ]
+  },
+  {
+   "id": "rb",
+   "label": "28 Dec reps",
+   "items": [
+    {
+     "id": "b0",
+     "label": "0 reps",
+     "start": 0,
+     "end": 1.3,
+     "anchor": "edit",
+     "detail": "the number changes when the arms lock out"
+    },
+    {
+     "id": "b1",
+     "label": "1 rep",
+     "start": 1.3,
+     "end": 4.333,
+     "anchor": "edit",
+     "detail": "the number changes when the arms lock out"
+    },
+    {
+     "id": "b2",
+     "label": "2 reps",
+     "start": 4.333,
+     "end": 7.0,
+     "anchor": "edit",
+     "detail": "the number changes when the arms lock out"
+    },
+    {
+     "id": "b3",
+     "label": "3 reps",
+     "start": 7.0,
+     "end": 10.233,
+     "anchor": "edit",
+     "detail": "the number changes when the arms lock out"
+    },
+    {
+     "id": "b4",
+     "label": "4 reps",
+     "start": 10.233,
+     "end": 15.0,
+     "anchor": "edit",
+     "detail": "the number changes when the arms lock out"
+    },
+    {
+     "id": "b5",
+     "label": "5 reps",
+     "start": 15.0,
+     "end": 17.8,
+     "anchor": "edit",
+     "detail": "the number changes when the arms lock out"
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "label": "Text",
+   "items": [
+    {
+     "id": "t1",
+     "label": "Header, 95 kg, day tags",
+     "start": 0,
+     "end": 17.8,
+     "anchor": "edit",
+     "detail": "on screen all the time"
+    }
+   ]
+  },
+  {
+   "id": "grade",
+   "label": "HDR",
+   "items": [
+    {
+     "id": "g1",
+     "label": "HDR on skin only",
+     "start": 0,
+     "end": 17.8,
+     "anchor": "edit",
+     "detail": "same strength on both sides, gym untouched"
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "label": "Music",
+   "items": [
+    {
+     "id": "m0",
+     "label": "No song yet",
+     "start": 0,
+     "end": 15.0,
+     "anchor": "edit",
+     "detail": "waiting for his pick"
+    },
+    {
+     "id": "m1",
+     "label": "Drop goes here (rep 5)",
+     "start": 15.0,
+     "end": 17.8,
+     "anchor": "edit",
+     "detail": "the drop lands on the lockout of rep 5"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+[
+ {
+  "id": "clip_a",
+  "name": "14 Dec clip",
+  "type": "img",
+  "w": 537,
+  "x": 269.3,
+  "y": 963.4
+ },
+ {
+  "id": "clip_b",
+  "name": "28 Dec clip",
+  "type": "img",
+  "w": 537,
+  "x": 810.8,
+  "y": 963.4
+ },
+ {
+  "id": "title",
+  "name": "Title",
+  "type": "text",
+  "text": "BULKING TILL I LOOK LIKE AN ANIME VILLAIN",
+  "x": 533.7,
+  "y": 224.9,
+  "size": 72,
+  "w": 800,
+  "color": "#111111",
+  "ls": 0.07
+ },
+ {
+  "id": "day_a",
+  "name": "DAY 70 tag",
+  "type": "text",
+  "text": "DAY 70",
+  "x": 206.3,
+  "y": 429.4,
+  "size": 46,
+  "w": 800,
+  "color": "#ffffff",
+  "bg": "#111111"
+ },
+ {
+  "id": "date_a",
+  "name": "14 Dec",
+  "type": "text",
+  "text": "14 Dec",
+  "x": 380.1,
+  "y": 429.4,
+  "size": 34,
+  "w": 600,
+  "color": "#111111"
+ },
+ {
+  "id": "num_a",
+  "name": "14 Dec rep number",
+  "type": "text",
+  "text": "3",
+  "x": 208.2,
+  "y": 1526.8,
+  "size": 150,
+  "w": 900,
+  "color": "#111111",
+  "auto": "a"
+ },
+ {
+  "id": "unit_a",
+  "name": "14 Dec \"reps\"",
+  "type": "text",
+  "text": "reps",
+  "x": 328.5,
+  "y": 1563.9,
+  "size": 48,
+  "w": 700,
+  "color": "#696969",
+  "auto": "unit_a"
+ },
+ {
+  "id": "day_b",
+  "name": "DAY 84 tag",
+  "type": "text",
+  "text": "DAY 84",
+  "x": 743.3,
+  "y": 429.4,
+  "size": 46,
+  "w": 800,
+  "color": "#ffffff",
+  "bg": "#e0102a"
+ },
+ {
+  "id": "date_b",
+  "name": "28 Dec",
+  "type": "text",
+  "text": "28 Dec",
+  "x": 922.2,
+  "y": 429.4,
+  "size": 34,
+  "w": 600,
+  "color": "#111111"
+ },
+ {
+  "id": "num_b",
+  "name": "28 Dec rep number",
+  "type": "text",
+  "text": "5",
+  "x": 748.2,
+  "y": 1526.8,
+  "size": 150,
+  "w": 900,
+  "color": "#e0102a",
+  "auto": "b"
+ },
+ {
+  "id": "unit_b",
+  "name": "28 Dec \"reps\"",
+  "type": "text",
+  "text": "reps",
+  "x": 868.3,
+  "y": 1563.9,
+  "size": 48,
+  "w": 700,
+  "color": "#696969",
+  "auto": "unit_b"
+ },
+ {
+  "id": "lift",
+  "name": "Exercise and weight",
+  "type": "text",
+  "text": "Machine shoulder press  - 95 kg",
+  "x": 516.2,
+  "y": 322.5,
+  "size": 38,
+  "w": 600,
+  "color": "#111111"
+ }
+]
