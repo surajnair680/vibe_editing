@@ -9,7 +9,8 @@ FPS,LEAD,N=30,6,534                       # 17.8 s
 R=json.load(open("work/reps.json")); 
 F="/usr/share/fonts/opentype/inter/Inter-%s.otf"
 INK,RED,GREY=(17,17,17),(224,16,42),(105,105,105)
-PAPER=band._ground()   # v2 (his note): no band, series and days are part of the design, no end text
+BG=os.environ.get("BG","work/bg.png")
+PAPER=cv2.imread(BG)[...,::-1] if os.path.exists(BG) else band._ground()   # v2 (his note): no band, series and days are part of the design, no end text
 ZOOM={"a":1.0,"b":1.052}   # b: grows from the bottom right corner, only trims the bystander on the left edge and some ceiling
 def ft(w,s): return ImageFont.truetype(F%w,s)
 def ev(s,k): return R[s]["lockouts"][k]-R[s]["start"]+LEAD      # edit frame of lockout k+1
@@ -36,7 +37,17 @@ def runs(e,t):
         elif L[-1] and L[-1][-1][1:]==(w,c): L[-1][-1]=(L[-1][-1][0]+ch,w,c)
         else: L[-1].append((ch,w,c))
     return L
+_SH={}
 def text(im,e,n):
+    """sh = soft dark shadow so light text reads on a picture (page: text-shadow 0 .04em .16em #000c twice)"""
+    if not e.get("sh") : return _text(im,e,n)
+    from PIL import ImageFilter
+    k=(json.dumps(e,sort_keys=True),count("a",n),count("b",n),e.get("t0",0)<=n/FPS<e.get("t1",1e9))
+    if k not in _SH:
+        g=Image.new("RGB",im.size); q={**e,"color":"#ffffff","color0":"#ffffff","runs":[{**r,"color":"#ffffff"} for r in e.get("runs",[])],"y":e["y"]+.04*e["size"]}; _text(g,q,n)
+        a=np.asarray(g.convert("L").filter(ImageFilter.GaussianBlur(.08*e["size"])),np.float32)/255*.8; _SH[k]=Image.fromarray(((1-(1-a)**2)*255).astype(np.uint8))
+    im.paste((0,0,0),(0,0),_SH[k]); _text(im,e,n)
+def _text(im,e,n):
     """one text item, drawn at centre x,y. Live numbers and rep/reps come from the frame, the 28 Dec number only takes its accent colour once it is ahead"""
     if not e.get("t0",0)-1e-3<=n/FPS<e.get("t1",1e9)-1e-3: return
     t,col,au=e["text"],e["color"],e.get("auto"); sz=e["size"]; F0=lambda w: ft(WN[w],round(sz))

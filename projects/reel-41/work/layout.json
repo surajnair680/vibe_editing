@@ -47,8 +47,9 @@
   "y": 1526.8,
   "size": 150,
   "w": 900,
-  "color": "#111111",
-  "auto": "a"
+  "color": "#ffffff",
+  "auto": "a",
+  "sh": 1
  },
  {
   "id": "unit_a",
@@ -59,8 +60,9 @@
   "y": 1563.9,
   "size": 48,
   "w": 700,
-  "color": "#696969",
-  "auto": "unit_a"
+  "color": "#e4e4e4",
+  "auto": "unit_a",
+  "sh": 1
  },
  {
   "id": "day_b",
@@ -94,8 +96,10 @@
   "y": 1526.8,
   "size": 150,
   "w": 900,
-  "color": "#e0102a",
-  "auto": "b"
+  "color": "#ff2f45",
+  "auto": "b",
+  "color0": "#ffffff",
+  "sh": 1
  },
  {
   "id": "unit_b",
@@ -106,49 +110,53 @@
   "y": 1563.9,
   "size": 48,
   "w": 700,
-  "color": "#696969",
-  "auto": "unit_b"
+  "color": "#e4e4e4",
+  "auto": "unit_b",
+  "sh": 1
  },
  {
   "type": "text",
   "w": 800,
-  "color": "#111111",
+  "color": "#ffffff",
   "x": 540,
   "id": "title",
   "name": "Header line 1",
   "text": "BULKING TILL I LOOK LIKE",
-  "y": 140,
+  "y": 178.7,
   "size": 68,
-  "ls": 0.02
+  "ls": 0.02,
+  "sh": 1
  },
  {
   "type": "text",
   "w": 800,
-  "color": "#111111",
-  "x": 540,
+  "color": "#ffffff",
+  "x": 542.3,
   "id": "title2",
   "name": "Header line 2",
   "text": "AN ANIME VILLAIN",
-  "y": 222,
-  "size": 96
+  "y": 277,
+  "size": 96,
+  "sh": 1
  },
  {
   "type": "text",
   "w": 600,
-  "color": "#111111",
+  "color": "#ffffff",
   "x": 540,
   "id": "lift",
   "name": "Exercise and weight",
   "text": "Machine shoulder press - 95 kg",
   "size": 42,
-  "y": 322.5,
+  "y": 385.7,
   "runs": [
    {
     "a": 25,
     "b": 30,
-    "color": "#e0102a",
+    "color": "#ff2f45",
     "w": 800
    }
-  ]
+  ],
+  "sh": 1
  }
 ]
