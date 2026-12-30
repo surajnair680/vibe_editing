@@ -1,0 +1,40 @@
+@font-face{font-family:Rl;font-weight:600;src:url(inter-600.woff)}@font-face{font-family:Rl;font-weight:700;src:url(inter-700.woff)}
+@font-face{font-family:Rl;font-weight:800;src:url(inter-800.woff)}@font-face{font-family:Rl;font-weight:900;src:url(inter-900.woff)}
+#astage { position: absolute; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+#astage[hidden], [hidden] { display: none !important; }
+#art { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; background-size: 1080px 1920px; }
+.ael { position: absolute; transform: translate(-50%, -50%); cursor: grab; white-space: pre; font-family: Rl, sans-serif; text-align: center; font-kerning: normal; }
+.ael::after { content: ""; position: absolute; inset: calc(-1 * var(--hit, 14px)); }
+.ael.img::after { inset: 0; }
+.ael canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.ael.text, .ael.sel, #agrip { touch-action: none; }
+.ael.ghost { opacity: .35; }
+.ael.editing { cursor: text; } .ael.editing::after { display: none; }
+.ael textarea { position: absolute; left: -200px; right: -200px; width: auto; top: 0; bottom: -2px; min-height: 0; height: auto; margin: 0; padding: 0 200px; border: 0; border-radius: 0;
+  resize: none; overflow: hidden; background: none; color: transparent; caret-color: #1673ff; font: inherit; letter-spacing: inherit; line-height: inherit; text-align: inherit; white-space: pre;
+  outline: none !important; box-sizing: border-box; user-select: text; -webkit-user-select: text; touch-action: auto; }
+.ael textarea::selection { background: #1673ff55; color: transparent; }
+#aui { position: absolute; inset: 0; pointer-events: none; }
+.abox { position: absolute; border: 2px solid #1673ff; box-sizing: border-box; } .abox.ed { border-style: dashed; }
+#agrip { position: absolute; width: 40px; height: 40px; margin: -20px; pointer-events: auto; cursor: nwse-resize; }
+#agrip::after { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: #1673ff; border: 3px solid #fff; }
+.agx, .agy { position: absolute; background: #ff2bd0; } .agx { width: 1px; top: 0; bottom: 0; } .agy { height: 1px; left: 0; right: 0; }
+#asafe { position: absolute; inset: 0; pointer-events: none; }
+#asafe i { position: absolute; background: #1673ff38; color: #fff; font: 600 11px var(--ui); display: grid; place-items: center; text-align: center; text-shadow: 0 0 4px #000; }
+body.arr .frame { height: min(74vh, 860px); }
+.arrp { display: grid; gap: 12px; }
+.arrp .row-btns { margin: 0; } .arrp button { min-height: 38px; }
+.arrp button[aria-pressed="true"] { background: #e9ebef; color: #14161a; border-color: #e9ebef; }
+.arrp label, .arrp .lab { display: grid; gap: 5px; font-size: 12.5px; color: var(--muted); }
+.arrp input[type=range] { width: 100%; height: 30px; accent-color: #1673ff; margin: 0; }
+.arrp .sw { display: flex; gap: 8px; flex-wrap: wrap; } .arrp .sw button, .arrp .sw input { width: 40px; height: 38px; padding: 0; font-size: 11px; border: 2px solid #4a515e; border-radius: 8px; box-sizing: border-box; }
+.arrp .sw input { background: var(--panel2); } .arrp .sw button[aria-pressed="true"] { outline: 3px solid #1673ff; }
+.arrp .off { text-decoration: line-through; opacity: .65; }
+.elb { position: absolute; height: 22px; border-radius: 5px; box-sizing: border-box; background: #a8577e; color: #fff; font-size: 11.5px; line-height: 22px; padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; }
+.elb.sel { box-shadow: 0 0 0 2px #fff; z-index: 2; touch-action: none; cursor: grab; padding: 0 20px; }
+.elb .ehd { position: absolute; top: 0; bottom: 0; width: 18px; cursor: ew-resize; display: grid; place-items: center; } .elb .ehd::after { content: ""; width: 4px; height: 14px; border-radius: 3px; background: #fff; }
+.elb .ehd.l { left: 0; } .elb .ehd.r { right: 0; }
+@media (max-width: 760px) {
+  body.arr .frame { height: auto; width: min(100%, calc(72vh * 9 / 16)); } body.arr .viewer { width: 100%; }
+  body.arr .side { order: 3; margin: 0 0 14px; } body.arr .tl { order: 4; }
+}
