@@ -18,3 +18,4 @@ Arrange tab (2026-12-30): he drags, types and times everything on the timeline p
 v3 still (2026-12-30, waiting for his OK): his Toji picture (assets/bg/toji.jpg, his upload, not in git, ask again if missing) as the background: `python3 work/bg.py 2.25 -196 -142 work/bg.png`. White text with a soft shadow ("sh"), brighter red #ff2f45, header where he dragged it (layout db version 6).
 On approval: draft render, `sh` as text-shadow and the new background in the Arrange tab, republish as v3.
 v3 approved as a still and rendered low res (2026-12-30), on the timeline page as v3. Next: his song (drop on rep 5 at 15.0 s), then render.py final.
+v4 still (2026-12-30, waiting for his OK): "95 kg × N reps" on each side, "Machine shoulder press" between them, DAY 84 where the exercise line was (work/apply_v5.py). On approval: render draft, arrange.py, republish as v4.
