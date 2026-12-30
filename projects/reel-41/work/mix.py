@@ -1,9 +1,9 @@
-"""Song: Garou's speech x Help Urself (his upload). Drop (45.20 s in the song) lands on rep 5 (edit 15.0). The reel opens on "It's not fair" by taking about one beat out of the
+"""Song: Garou's speech x Help Urself (his upload). Drop (45.20 s in the song) lands on rep 4 of 28 Dec (edit 10.23, the rep that beats the old 3; he wanted it earlier than rep 5). The reel opens on "All I want" by taking a bit out of the
 speech pause at 36.4 to 39.1, at the splice where both sides match best.  python3 work/mix.py -> work/audio/mix.wav, work/words_full.json"""
 import json,subprocess,numpy as np,soundfile as sf
-y,sr=sf.read("work/audio/garou.wav"); DROP,HIT,D=45.20,15.0,17.8; m=y.mean(1); s=lambda t:int(round(t*sr))
+y,sr=sf.read("work/audio/garou.wav"); DROP,HIT,D=45.20,307/30,17.8; m=y.mean(1); s=lambda t:int(round(t*sr))
 best=[]; w=s(.35); e=m.astype(np.float64)
-for L in range(s(.47),s(.80),24):                       # length taken out
+for L in range(s(DROP-HIT-34.35),s(DROP-HIT-34.24),24):                       # length taken out
     for t in np.arange(36.75,39.05-L/sr-.3,.02):
         a,b=e[s(t)-w:s(t)+w],e[s(t)+L-w:s(t)+L+w]; best.append((float(a@b/np.sqrt((a@a)*(b@b)+1e-9)),t,L))
 c,t,L=max(best); start=DROP-HIT-L/sr

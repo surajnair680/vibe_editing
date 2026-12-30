@@ -1,6 +1,6 @@
 {
 "project": "reel-41",
-"version": "v5",
+"version": "v6",
 "fps": 30,
 "size": [
 1080,
@@ -28,164 +28,114 @@
 ],
 "words": [
 {
-"w": "It's",
-"s": 0.078,
-"e": 0.238
-},
-{
-"w": "not",
-"s": 0.298,
-"e": 0.498
-},
-{
-"w": "fair.",
-"s": 0.578,
-"e": 0.878
-},
-{
-"w": "I",
-"s": 1.518,
-"e": 1.638
-},
-{
-"w": "can't",
-"s": 1.718,
-"e": 1.938
-},
-{
-"w": "stand",
-"s": 2.098,
-"e": 2.338
-},
-{
-"w": "it.",
-"s": 2.378,
-"e": 2.518
-},
-{
-"w": "Pisses",
-"s": 3.038,
-"e": 3.338
-},
-{
-"w": "me",
-"s": 3.378,
-"e": 3.498
-},
-{
-"w": "off.",
-"s": 3.578,
-"e": 3.838
-},
-{
 "w": "All",
-"s": 4.718,
-"e": 4.858
+"s": 0.072,
+"e": 0.212
 },
 {
 "w": "I",
-"s": 4.918,
-"e": 5.038
+"s": 0.271,
+"e": 0.392
 },
 {
 "w": "want",
-"s": 5.078,
-"e": 5.258
+"s": 0.431,
+"e": 0.611
 },
 {
 "w": "is",
-"s": 5.298,
-"e": 5.398
+"s": 0.651,
+"e": 0.752
 },
 {
 "w": "to",
-"s": 5.438,
-"e": 5.558
+"s": 0.791,
+"e": 0.911
 },
 {
 "w": "make",
-"s": 5.618,
-"e": 5.778
+"s": 0.971,
+"e": 1.131
 },
 {
 "w": "them",
-"s": 5.818,
-"e": 5.938
+"s": 1.171,
+"e": 1.291
 },
 {
 "w": "understand.",
-"s": 5.978,
-"e": 6.718
+"s": 1.331,
+"e": 2.072
 },
 {
 "w": "I'm",
-"s": 8.94,
-"e": 9.08
+"s": 4.173,
+"e": 4.313
 },
 {
 "w": "here",
-"s": 9.2,
-"e": 9.36
+"s": 4.433,
+"e": 4.593
 },
 {
 "w": "to",
-"s": 9.4,
-"e": 9.5
+"s": 4.633,
+"e": 4.733
 },
 {
 "w": "fight",
-"s": 9.66,
-"e": 9.86
+"s": 4.893,
+"e": 5.093
 },
 {
 "w": "for",
-"s": 9.92,
-"e": 10.06
+"s": 5.153,
+"e": 5.293
 },
 {
 "w": "underdogs",
-"s": 10.14,
-"e": 10.76
+"s": 5.373,
+"e": 5.993
 },
 {
 "w": "everywhere.",
-"s": 10.84,
-"e": 11.42
+"s": 6.073,
+"e": 6.653
 },
 {
 "w": "Good,",
-"s": 12.22,
-"e": 12.42
+"s": 7.453,
+"e": 7.653
 },
 {
 "w": "evil,",
-"s": 13.04,
-"e": 13.38
+"s": 8.273,
+"e": 8.613
 },
 {
 "w": "I",
-"s": 14.2,
-"e": 14.28
+"s": 9.433,
+"e": 9.513
 },
 {
 "w": "reject",
-"s": 14.32,
-"e": 14.76
+"s": 9.553,
+"e": 9.993
 },
 {
 "w": "them",
-"s": 14.82,
-"e": 14.98
+"s": 10.053,
+"e": 10.213
 },
 {
 "w": "both.",
-"s": 15.08,
-"e": 15.42
+"s": 10.313,
+"e": 10.653
 }
 ],
 "peaks": {
 "rate": 100,
-"data": "wNDI08TSy9XBzMTNwM7FzsDKw8/AzMfQxdDGz8nHxce/xL/MycjMyMvLzMrLy8rLzMrRzMrQxcbAsKm2rK66w73Bw8C4wsHGxsTCyMTHxcvExb/FwMXEycXHxMfFwb3GtsC1wqG6xMrHyMnNz8/KzsjLyszLzcnM0NTW09XX1dbV1NPT1NjU1NjQzte8w56kdqKxvbzCx8S/wMPDxsXExsTFw8XGx8nHyMPExcjGwcfCx8G/wMLDwsLBwsDDwMPDyMfHxcnGysXKx8rIydLR09XU1NPS0MbIw7/CxMPCwMK7uaukn6C0tLy5vcbGwr+6wsPBwr/Gw8DCwMrExcbFysjGycbLycXKx83LyMzHzsvGzcjOz8jNzM7QytDN0NHI0c/M0MbRzs7TydLPy8i/wb68wcbDwL7At8G7vcC6t7Wtta+7wrzFw8vLwsbDyMzGyMvJxMLEwMC4u761vr+5wLu/v73DwsO/t8C/wMO5wL/AwLa/v8DHx8jHycrMy8vKys7OzM/QycnQu8eoqZKxu7zAwMbLxsrKz8rJy9HQysvPzsnN0M/Lzc7OzM7R0MzK08/LzNDOzc3Q0cnN0c/Oy9LRx8zP0M/M0dLJztLQzszR0sbDysXEwMbIvcHDwsPCvcTBw8XDxszLxcbKyMfJysfJy8zNy8zNxszBwKmatbm5vcPEysbGyc7Iw8jKysjIzMnEy83NyMnNzcfIzczIw8LFubm+tsW+v8rCxcnIysDNzMG5x8TIw8LFvcjKysjKy83LzMzLz8rKys7Gx8yuwqO2qZ3AvMLDysrGyM3OzMvQzsHLzcvKxsvMxMnJysvFzc3H0dLU09LT0s3Pzs7MycrOxMDHwby8r6qerryyvMzLzs/O0dLQztHQzdDP087O08nKxremnai8vrXEzLnRzrvR0sLU0sHR0MLS08LS0cLT0sTT1MbU08XT0sfT08XT1MTR08PR1MTS1cHT0r3V1L7U07/U1b/U1sLT1MHU1MLU1sLS08XT1cPR1MTR08PS1MTT19XX2NjX1dbY1tXW1dnU09nPzseykaSrmrS5w8HAzc3NzM7O08rQzdDM0M3SzdDQ0M7PzNLO0c/RzNPN087RydXM0s3Vz9PL0svSzNDK087VzdTM0szTx9TL1cfTztTK08vVydXN1MnVzNLG1MnU2NbY1sjJxMbDxcHAxMXDwse+vsSuu6minpyut6u9uci8xrjMw87AzsjOvMzCyb7IwMW/xb/Du8a9xLzFtb+7vLKwuci8y7rQwdC/0L/RvtHA0cHTyM/KxsfJx8TDw8fFxcfFysbCysLEvK2ej36WtbPBuMm7xLrMvs23zbrOvdPHz7nLvMm2yLzKvcy+yrPNwM7Czr/Ltsy8yrjOvMy2zbzOvtG7xbXJuMjLzcnNysjMycfGx8fLycjPxcPNt72NobOitLXJw8HGwsrIwsbCyMW/x8TLysTIyM3MxMjKycvCy8rIzcjMzMrKwsrExse9xsLExbrHxcTJv83IyMnFz8zHy8XLyMXKx87LxcvFzszGzMfPzMbNx9DNxcG/u8C4wcHFy8jQzs7Oxc/Ozs/Czs7N0cbS0MrSxdLRzdLG08/L0cfU0MzTyNHOzdLI0dHN0MbR087NzMzNz9DMzc3N0s3M083H0bjGl6qivre+v8jFyM7KxszOz83N0c3Jz87Py8vRzMnNzc3JzNPRz8rItbOuprKhoqKbpJiemZOhmJOgpqutraqmrKextL28taWYkpOZkZCbpK65s7S2srG2rq2toq+wqrSwrqmfiouKhoSCgH9uc3x7e3p9e29paoyZlJ2TlpOSlZybk46dl5eTlJOdk5KbnJmWnZegwrW2sa6yqqiglZKJiJKTkomIh46ZmJGMkKG0ubW2sbexsrW0tLKxr7Gprra6t7GwpayqioZ5ZnWTjpSenp+XmZ2fm560u7+3rq+2s7OspJiUk5eVkIiNlJidnbTBvL6/usbEwMbDyMnIxcjOzcnMxcPNzs/Q0snKxcXBx8bHysrIxMfAvsO6rbO4urewvcK9xce8x8vCyMvCyMvCyczCyszGzMzIzMzIzc3Hzs/IzdDIzdDIztTGz9LF0NPD0tDB0dPE0tLFz9DE0dDH0dLFz9LC0s/Ez9DDz9HG0NLH0tHIzszExsTFxcHAy87J0c7L0NTH0M/Lz9DN0c7Lzs/N0dDN0dDN0tDH0c7L09HK0NDN0tDM0NDM0c7K1NbY2NfY1tbY1dbY1dba1NHX0cXJsay1uLK6wcXHwtDIzMTRx9DE1cbSyNPJ1cXSx9DI08fSx9HLz8jVydHI0sjQx9PJ0cbVx9PI08fOxtPGzsTPxcW7x7rBtcCwt6i0pKibpJKVgoZuaE4/Cw=="
+"data": "ycbHx8O/wcTCv8DCv7/BwLnCxMK8xcfKwsXIxcjGxMXIx8zLxs7Gw866w6qcob+tt8LGx8HBysvDxMrIwsTLyMbCy8vGxMvKyMbMysTIxb7Bv7i5s7vCvsTAycfAwcbKysS7wcLCwMW3w8LIycfHysnJycnOzcXFzMjIycK9vbCisqG+trzCxMq/y8vEysjNzMXLzMXIxcnHw8rKwMnHycnFztDR0dDR0M7Lz8vJxsvIw8XDvMGztZmppbuptsnIys7Lzs/Pz8zNy87RzczRy8fPvMGYo6WyvLu5yMLKy8TKzsnOz8jMzcfNzsnNzsfOz8nP0crP0cjP0MnQ0MfQ0MPP0cXO0cPQ0sTP1MPR0cLR0MLS08LQ0MHT0cHR0MLR0L/Q0sDQ1dLU1tbV09fU0tPU19PS19HN1LvBlomul6yvw7jDvtHCz8TSydDH0sTPyNLK0MfUxtHG0cjRyNTGz8nTyNLH0cjSydPJ0svTxc/J0sbNytTK0cvSx9DLz8nPzc/I0czRyNDO0MvSy9LK0cvNys/M1tTU1czHw8TAwMDCwMHAwsO8w7y4uaifpJqgrLazvrrFucHDyMjFxcvJxMXGv8S/xMK/v8K8wLzBwb+7vri9srukuL/CxcLHx8nHxcjIyMfJyMrIzMvKxcXHxcHCxMLDxMXHw8PHwb/JsbiWmHKUqrG5v73BvsHEwsjCw8LHxcnJzcPBwMe7wcDCwca/ybjFxMfEyr7LusPAxMHGwMfAxMDHxcrBw7nBvcLJyMzJycfGx8jExcfGxcvHxMfHvL+gna2kqbm/w77FxcHIv8fCv8K+yMXDx8LJycLIx8vIw8PGy8i/ysjOyr/LwsrBvMbAxcK7wr3ExbrHwcnIv8jFys2/yMjGyL/IycfLwMvHxcvCzMnGy8LMysfNx8K+tLy5wMG2ycbQz8PLx9DNxMzGzs3EzcjSzcPMytDPxtDKz9DDzsnQ0cPQzM3Pw9HMy9DE0cvK0MzMzMvKzcrMyszOzsvNzsnKzrzGqamZrb28vr7GycjGxs3LyM3Oy8jJ0MrJzMzMyMfPysfKzM7KzdDFs7erqKupmqSXopqYnI6dm46coKSsrqqhqqSrrLi/tqWakZGWj4uSoqyytLGws7Our62pqqirrK+usKSjjoSJh4GCf39vb3h7enB/eWtsaWqYlpeWkZORkZiVl4yYmJSSkJWYlouWm5iWmpOZu7a1rq6xqaWglZKJg42Ujo2EhIiTmJOJjJ6ttbWzsrG0sa2zs6+vrqyuqq64trOsqaerkYd6anGLjo6anJ2YlZqcmpupub23raywsrWropmSlJWTi4yJkpSSnqm8vLq8v73AxcDBxcfGwsTMyMrMxb7KzMvN0cfKxMPCwcPFxsnGxcO+wL2+rLKvu7SwuL68w8O8xsXAyce/yca/ycfCycnAzcnBzsjEzcrDzs3Ezc3Ezc3EztDFzs7Gzs/Fz87CztDDz8/Dz8zEzc7F0M/Fzs/AztC+zs+9zc/A0M/B0dHAzsrDx77CxMO4yczAz9DB0dLAz9HAz9DD0dDAz8/C0dLB0dLD0dO9z8+/0dO80NLA0tG/0dK+0tDB0dPU1tbW1dPW19PT0tXX0tPVy8/AvKmxtK+3vsHBxMjNxMnIzcfKys/IzsrQy8/IzcfNy83JzcjPycvLzszLy87HzcrPx87KzszNy83GzMzOyszM0MjHyszIyszMyMrKzMfMzM3MzMzLyMrMzMvNy9PU0dXT1NXV1NTS09fT09fS0NLOxciuoqqWq6++wcTKysjJy8rNzM3NysnNzc7Ky83NzMvMzMvKysnHyMXCxr7Ct8PFxszHzcnPzszIzMrMyc/LzMnT1dXW1dbU1NjU0dLT19PT1dLM07vAo6eUprO7v8XHysbDzMrMyc3JzcrMyc3JzcrNyM3My8rQzM3Ly8rLys7LysfMys7Lz8vNyc3NzcjPzM3Lz8zM1NTY1dfX1tbV0tPW1NPX087Uz8fJs6Cos7SwtsDAyMHHuMDPydG9xNLL0sDG08nQxL7SytPDv9TJ0sW/08rWx7nTytXIvdDN1Mm708zTybnRy9LMvM/Ozcq70MzOzr3Qzs7JtNDOz8+1z8/Pz7XO0MrNxs7LyMi6x8y9zLbDzsvKsMrO0My5zdHM0bbL0cjTuMbRytK5y9HL07rH0sfTt8nSydS0ydLG0NTV1NXW1tXU1NPU1dLU2NPO0NDGzcCxsLTGwMDFxMrEx83Nx8jPy8jHzM3HyszNyMXMz8vMz8vHx8vKxcrKz8bGy8zKyc3OysvNzcbIzs7IxczOy8jJzcrHzM3Jx83MycjPzcrIzNDKx83KycbKyMPIycrFxsK/vri1sKuop5yWk4B1b0o7AA=="
 },
 "tracks": [
 {
@@ -302,25 +252,25 @@
 "id": "m0",
 "label": "Garou speech, build-up",
 "start": 0,
-"end": 12.94,
+"end": 8.17,
 "anchor": "edit",
-"detail": "Garou's speech x Help Urself (hxi remix), from 0:29.7 in the song"
+"detail": "Garou's speech x Help Urself (hxi remix), from 0:34.3 in the song"
 },
 {
 "id": "m1",
 "label": "Bass cuts out",
-"start": 12.94,
-"end": 15.0,
+"start": 8.17,
+"end": 10.233,
 "anchor": "edit",
 "detail": "I reject them both"
 },
 {
 "id": "m2",
-"label": "DROP on rep 5",
-"start": 15.0,
+"label": "DROP on rep 4",
+"start": 10.233,
 "end": 17.8,
 "anchor": "edit",
-"detail": "the bass comes back on the lockout of rep 5"
+"detail": "the bass comes back on the lockout of rep 4, the rep that beats 14 Dec"
 }
 ]
 }

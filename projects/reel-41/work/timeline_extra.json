@@ -114,25 +114,25 @@
      "id": "m0",
      "label": "Garou speech, build-up",
      "start": 0,
-     "end": 12.94,
+     "end": 8.17,
      "anchor": "edit",
-     "detail": "Garou's speech x Help Urself (hxi remix), from 0:29.7 in the song"
+     "detail": "Garou's speech x Help Urself (hxi remix), from 0:34.3 in the song"
     },
     {
      "id": "m1",
      "label": "Bass cuts out",
-     "start": 12.94,
-     "end": 15.0,
+     "start": 8.17,
+     "end": 10.233,
      "anchor": "edit",
      "detail": "I reject them both"
     },
     {
      "id": "m2",
-     "label": "DROP on rep 5",
-     "start": 15.0,
+     "label": "DROP on rep 4",
+     "start": 10.233,
      "end": 17.8,
      "anchor": "edit",
-     "detail": "the bass comes back on the lockout of rep 5"
+     "detail": "the bass comes back on the lockout of rep 4, the rep that beats 14 Dec"
     }
    ]
   }
