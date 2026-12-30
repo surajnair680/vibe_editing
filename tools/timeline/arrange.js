@@ -1,5 +1,5 @@
 /* Arrange: every element on the frame can be dragged, resized, typed into and timed. Runs inside editor.html's closure, only when the project has T.arrange:
-   {layout:[items], counters:{a:[lockout seconds]}, accentAfter:{b:3}, clips:{clip_a:[x,y,w,h] as fractions of the strip video}, paper, strip, poster, newText:{color,sh} = look of added text}
+   {layout:[items], counters:{a:[lockout seconds]}, accentAfter:{b:3}, clips:{clip_a:[x,y,w,h] as fractions of the strip video}, paper, strip, poster, newText:{color,sh} = look of added text, sound: true when the strip carries the soundtrack}
    item: centre x,y in 1080x1920; text: size, w(eight), color, bg, ls(em), lh, align, sh = soft dark shadow, runs:[{a,b,color,w}] = styled characters, t0/t1 = seconds on screen; img: w. Saved in layout/current. */
 const A = (() => {
   const C = T.arrange; if (!C) return null;
@@ -10,7 +10,7 @@ const A = (() => {
   stage.innerHTML = '<div id="art"></div><div id="asafe" hidden><i style="left:0;right:0;top:0;height:11.5%">Instagram top bar</i><i style="left:0;right:0;bottom:0;height:17%">Your caption and username</i><i style="right:0;bottom:17%;width:12%;height:33%">Buttons</i></div><div id="aui"></div>';
   $("frame").appendChild(stage);
   const art = $("art"), aui = $("aui"); if (C.paper) art.style.backgroundImage = "url(" + C.paper + ")";
-  const vs = document.createElement("video"); vs.playsInline = true; vs.muted = true; vs.preload = "auto"; vs.src = C.strip; $("frame").insertBefore(vs, $("frame").firstChild);
+  const vs = document.createElement("video"); vs.playsInline = true; vs.muted = !C.sound; vs.preload = "auto"; vs.src = C.strip; $("frame").insertBefore(vs, $("frame").firstChild);
   const poster = new Image(); poster.onload = () => paint(); if (C.poster) poster.src = C.poster;
   vs.addEventListener("ended", () => pause()); vs.addEventListener("seeked", () => paint()); vs.addEventListener("loadeddata", () => paint());
 

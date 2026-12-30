@@ -1181,6 +1181,8 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **Side by side comparison clips: labels live in the corners inside each clip** (day and date top left, weight bottom left, small boxes), and only the live count stays outside. He called
   weight, count and exercise in one row "very crowded". Dates carry the year (reel-41, `projects/reel-41/work/apply_v5.py`).
 - **His picture as the background:** darken it only behind the text, switch the text to white with a soft shadow, and place it so the eyes show above the header (reel-41, `work/bg.py`).
+- **"Pick the best part" of a song with speech:** transcribe it, find where the bass drops out and slams back under a strong line, put that hit on the biggest moment, then open on a whole sentence. When the
+  start falls inside a sentence, take a short piece out of a pause without speech at the best matching splice (reel-41, `work/mix.py`: 0.54 s out, 92 % match).
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by

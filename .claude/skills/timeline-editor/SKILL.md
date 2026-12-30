@@ -40,7 +40,7 @@ colour only the selected words, bold, alignment, box, add / duplicate / delete, 
 when it shows. The clips play live under it, so a move needs no render.
 1. The project draws from `work/layout.json` (format at the top of `tools/timeline/arrange.js`); copy `runs()` and `text()` from `projects/reel-41/work/scene.py` so the render matches the page.
 2. `work/arrange.py` (copy reel-41's) writes the clean clips side by side (`strip.mp4`, no text on them), paper, fonts and `work/timeline/arrange.json`.
-3. Upload `strip.mp4` as an asset, `build_page.py ... --strip <url>`, publish index.html together with paper.png, strip.jpg and the inter-*.woff files.
+3. Once there is a soundtrack, mux it into the strip and set `sound: true` in arrange.json, so Arrange plays it (reel-41's `work/arrange.py`). Upload the strip as an asset, `build_page.py ... --strip <url>`, publish index.html together with paper.png, strip.jpg and the inter-*.woff files.
 4. When he says done: `db_get layout/current`, save its `layout` as `work/layout.json`, stills if anything is new, render, publish the new version. A new version ignores a layout saved
    under the old one, so read it right before every republish and never drop his changes. Join words that belong together into one text with coloured `runs`, not two texts.
 
