@@ -6,7 +6,7 @@ sys.path.insert(0,"work")
 from PIL import Image,ImageDraw,ImageFont
 import band
 FPS,LEAD,N=30,6,534                       # 17.8 s
-R=json.load(open("work/reps.json")); W2,CH,CY=540,960,506
+R=json.load(open("work/reps.json")); W2,CH,CY=540,960,430
 F="/usr/share/fonts/opentype/inter/Inter-%s.otf"
 INK,RED,GREY=(17,17,17),(224,16,42),(105,105,105)
 PAPER=band._ground()   # v2 (his note): no band, series and days are part of the design, no end text
@@ -24,20 +24,18 @@ def clip(s,n):
     return cv2.resize(f,(W2,CH),interpolation=cv2.INTER_AREA)
 def frame(n):
     im=Image.fromarray(PAPER.copy()); d=ImageDraw.Draw(im)
-    k="BULKING SERIES"; f=ft("Bold",38); sp=7; w=sum(d.textlength(c,font=f)+sp for c in k)-sp; x=540-w/2
-    for c in k: d.text((x,172),c,font=f,fill=INK,anchor="lm"); x+=d.textlength(c,font=f)+sp
-    d.text((540,254),"Same weight.",font=ft("ExtraBold",80),fill=INK,anchor="mm")
-    d.text((540,344),"14 days apart.",font=ft("ExtraBold",80),fill=RED,anchor="mm")
+    k="BULKING SERIES"; f=ft("ExtraBold",72); sp=5; w=sum(d.textlength(c,font=f)+sp for c in k)-sp; x=540-w/2
+    for c in k: d.text((x,262),c,font=f,fill=INK,anchor="lm"); x+=d.textlength(c,font=f)+sp
     for x,date,day,s in ((270,"14 Dec","DAY 70","a"),(810,"28 Dec","DAY 84","b")):
         fa,fb=ft("ExtraBold",46),ft("SemiBold",34); wa=d.textlength(day,font=fa)+40; w=wa+16+d.textlength(date,font=fb); x0=x-w/2
-        d.rounded_rectangle((x0,427,x0+wa,485),radius=14,fill=RED if s=="b" else INK)
-        d.text((x0+wa/2,456),day,font=fa,fill="white",anchor="mm"); d.text((x0+w,456),date,font=fb,fill=INK,anchor="rm")
+        d.rounded_rectangle((x0,347,x0+wa,405),radius=14,fill=RED if s=="b" else INK)
+        d.text((x0+wa/2,376),day,font=fa,fill="white",anchor="mm"); d.text((x0+w,376),date,font=fb,fill=INK,anchor="rm")
         c=count(s,n); hot=s=="b" and c>3
         a,b=str(c),"rep" if c==1 else "reps"; fa,fb=ft("Black",150),ft("Bold",48)
         w=d.textlength(a,font=fa)+18+d.textlength(b,font=fb); x0=x-w/2
-        d.text((x0,1604),a,font=fa,fill=RED if hot else INK,anchor="ls")
-        d.text((x0+w,1604),b,font=fb,fill=GREY,anchor="rs")
-    d.text((540,1664),"Machine shoulder press, 95 kg",font=ft("SemiBold",38),fill=INK,anchor="mm")
+        d.text((x0,1528),a,font=fa,fill=RED if hot else INK,anchor="ls")
+        d.text((x0+w,1528),b,font=fb,fill=GREY,anchor="rs")
+    d.text((540,1588),"Machine shoulder press, 95 kg",font=ft("SemiBold",38),fill=INK,anchor="mm")
     o=np.array(im)[...,::-1].copy()
     o[CY:CY+CH,:W2]=clip("a",n); o[CY:CY+CH,W2:]=clip("b",n); o[CY:CY+CH,W2-3:W2+3]=226
     return o
