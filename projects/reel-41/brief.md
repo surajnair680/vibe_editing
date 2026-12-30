@@ -26,3 +26,4 @@ v5 (2026-12-30): his song "Garou's speech x Help Urself (hxi remix)" (assets/mus
 v6 (2026-12-30): he said the best part came too late. Drop moved from rep 5 (15.0 s) to rep 4 of 28 Dec (10.23 s, the rep that beats the old 3); opens on "All I want is to make them understand". v5 mix: work/mix_v5.py.
 FINAL approved and delivered 2026-12-30 (v6 at full quality, out/reel-41-final.mp4). See RENDER.md.
 Cover: `cover/cover_day84.jpg` (series template, see lessons). First post attempt was stopped by him before anything went out; post only on his next yes.
+POSTED 2026-12-30 12:49 India time: https://www.instagram.com/reel/DhkGScHsfBj/ (HyperProfile id 2ed292f8), normal reel, series cover.
