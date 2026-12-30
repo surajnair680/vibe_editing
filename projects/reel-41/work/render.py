@@ -8,7 +8,7 @@ def cache(j):                            # skin mask per frame, averaged over 5 
         f=H.mix(F[i],np.mean([M[k] for k in range(i-2,i+3)],0),1.0); h,w=f.shape[:2]; f=f[h-round(h/z):,w-round(w/z):]
         cv2.imwrite(f"work/frames/{s}h/tmp{i:04d}.png",f,[16,1]); os.replace(f"work/frames/{s}h/tmp{i:04d}.png",f"work/frames/{s}h/{i:04d}.png")
 def part(j):
-    k,a,b,W=j; p=subprocess.Popen(f"ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{W*16//9} -r 30 -i - -vf scale=out_color_matrix=bt709:out_range=tv -c:v libx264 -crf {21 if W<1080 else 14} -preset veryfast -g 30 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 out/p{k}.mp4".split(),stdin=subprocess.PIPE)
+    k,a,b,W=j; p=subprocess.Popen(f"ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{W*16//9} -r 30 -i - -vf scale=out_color_matrix=bt709:out_range=tv -c:v libx264 -crf {21 if W<1080 else 15} -preset {"veryfast" if W<1080 else "medium"} -g 30 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 out/p{k}.mp4".split(),stdin=subprocess.PIPE)
     for n in range(a,b):
         f=S.frame(n); p.stdin.write((f if W==1080 else cv2.resize(f,(W,W*16//9),interpolation=cv2.INTER_AREA)).tobytes())
     p.stdin.close(); assert p.wait()==0
