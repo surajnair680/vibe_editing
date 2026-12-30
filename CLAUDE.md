@@ -622,6 +622,13 @@ Learned on the photo to manga character (2026-12-29):
   costume and ink, never its scowl; likeness first with the person's own calm expression, then the bold look. `photo-to-manga` makes the side-by-side itself.
 - **This repo is public:** never commit photos, drawings or descriptions of private people.
 
+Learned on reel-41 (2026-12-30), Day 84 shoulder press race:
+- **On-screen text is only what he asked for plus plain facts** (series, day, date, lift, weight, reps). When he cuts one line I invented, cut every line I invented in the same go.
+- **Before posting, one message with the final, the full caption, the cover and what else is in the HyperProfile queue near that time;** then one yes / no question. "Just post it now" with an unseen cover: show the cover first.
+- **Bulking day covers use the series template:** `sh projects/reel-41/cover/make.sh <day> <out.jpg>`, never a video frame.
+- **Short reel: the song's drop by about 0:10,** on a moment that means something (the rep that beats the old record). `projects/reel-41/work/mix.py`.
+- **Layout notes: point him to the Arrange tab** on the timeline page (drag, resize, type). Strength progress = two sets side by side with live rep counts: `projects/reel-41/work/scene.py`, `reps.py`.
+
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short
   plain paragraphs, what the clip shows, then the fitness point. No emoji, hashtags, CTA or rhetorical lists.

@@ -114,6 +114,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 - **Map a whole song and match two drops to two cuts** (every silence before a drop, bass hits per 4 s): `projects/reel-35/work/song_map.py`, mix with the speech range dipped under his voice `work/mix.py`, check `work/mix_check.py` [r35]
 - **Music stops before a big line, beat drops on the word:** list of drops `D` in `projects/reel-33/work/mix.py` (needs a song with a steady bar grid) [r33]
 - **Horns or street noise under his voice:** ElevenLabs `/v1/audio-isolation` on the cut voice, then compare spectrograms and transcripts (lessons section 7) [r35]
+- **Song with speech over it, best part found by measuring:** bass per second map `projects/reel-41/work/song.py`, then `work/mix.py` puts the drop on a chosen frame and opens on a whole sentence (hidden 0.6 s cut in a pause) [r41]
 - **Meme as the last beat, no gap after his last word** (own sound moved onto the flash, music stops): `load_boom()` in `projects/reel-37/work/render.py`, `BOOM` in `work/mix.py` [r37]
 - **Joke list with real papers (picture + marked paper on top, him below), music stops and drops, explosion ending:** `projects/reel-37/work/scenes.py`, `mix.py`, `render.py`; one-command full-size final with skin HDR and series band `work/final.py` [r37]
 - **His own song, drop on the biggest cut** (start offset = drop time minus cut time, music from 0:00, ducked from the voice, voice-up by compressing the voice stem): `projects/reel-29/work/mix.py`
@@ -121,7 +122,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 ## Seeing and reviewing the edit
 | Need | Tool |
 |---|---|
-| He wants to place text and clips on a still himself (drag, resize, recolour, delete, autosave) and have the render follow it | `projects/reel-41/work/editor/` (`make.py`, `template.html`; the page saves `layouts/current`, `work/scene.py` renders `work/layout.json`) |
+| Older one-still version of Arrange (use Arrange below instead) | `projects/reel-41/work/editor/` (`make.py`, `template.html`; the page saves `layouts/current`, `work/scene.py` renders `work/layout.json`) |
 | He wants to see every track, trim cuts himself, hear trims at once, pin notes at exact moments | `timeline-editor` skill, `tools/timeline/` (one private page per video, made at the rough cut, republished every version) |
 | He wants to move, resize, type or time the texts and clips himself | **Arrange** tab on the timeline page (`timeline-editor` skill, section Arrange; `tools/timeline/arrange.js`, first use reel-41) |
 
@@ -132,6 +133,9 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 ## Session tools
 `session-handoff` (move to a new chat), `vibe-wrap-up` (end of session lessons), `brand-intake` (his brand files for
 the motion pack), `tools/seek_render.mjs` (render any `window.seek` page), `tools/lemo.sh` (Lemo commands).
+- **Cover for any bulking day, one command:** `sh projects/reel-41/cover/make.sh 85 /path/cover_day85.jpg` [r41]
+- **Strength progress race** (two sets side by side, same start, live rep counts from plate tracking): `projects/reel-41/work/reps.py`, `scene.py` [r41]
+- **A picture he sends as the reel's background,** darkened only behind the text: `projects/reel-41/work/bg.py` [r41]
 - **HDR on his body only, room untouched, face at half strength:** `body()`, `grade()` in `projects/reel-33/work/broll.py` [r33]
 - **HDR on his skin only, for moving clips (no flicker) and photos:** `projects/reel-36/work/hdr_body.py` [r36]
 - **HDR / clarity look for muscles (reel-31):** `projects/reel-31/work/hdr.py`, per-frame cv2: large-radius local contrast on lightness, mild CLAHE, fine sharpening, +12 % saturation; highlights and shadows protected. Makes veins and muscle lines pop; about 40 s for 17 s at 720p.
