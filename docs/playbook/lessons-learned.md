@@ -1169,6 +1169,11 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   where every spoken line is a message. Captions start with the first line that is not in the chat; cut from the chat to the full shot on that line. He picked "chat on top + red Top N strip"
   from five hook styles shown on real frames; N is the real count of items he says. Code: `projects/reel-37/work/hook/chat.html` (messages land as he reads them), `work/render.py`. [r37]
 
+- **Don't write what the picture already says** (reel-41, 2026-12-30): on a two-set comparison with live rep counts he cut "+2 reps. The bulk is working." because the
+  numbers are "self-explanatory". Hook and counters only, no conclusion line at the end.
+- **On a full graphic layout the series name and day belong inside the design, not in the band** (reel-41): small "BULKING SERIES" line above the hook, DAY 70 / DAY 84
+  as tags over each clip. The separate top band stays for full-screen footage. `projects/reel-41/work/scene.py`.
+
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
   cross-correlation against audio decoded from the start. [r02]
