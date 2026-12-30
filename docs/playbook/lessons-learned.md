@@ -1175,6 +1175,9 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
 - **On a full graphic layout the series name and day belong inside the design, not in the band** (reel-41): "BULKING SERIES" as the title, DAY 70 / DAY 84
   as tags over each clip. The separate top band stays for full-screen footage. `projects/reel-41/work/scene.py`.
 
+- **Layout by hand beats rounds of notes** (reel-41): after three stills versions he asked for a still with draggable elements "so that I don't have to prompt you again and again".
+  Offer the layout editor page with the first stills of any designed layout: `projects/reel-41/work/editor/`.
+
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
   cross-correlation against audio decoded from the start. [r02]

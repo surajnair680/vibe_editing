@@ -121,6 +121,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 ## Seeing and reviewing the edit
 | Need | Tool |
 |---|---|
+| He wants to place text and clips on a still himself (drag, resize, recolour, delete, autosave) and have the render follow it | `projects/reel-41/work/editor/` (`make.py`, `template.html`; the page saves `layouts/current`, `work/scene.py` renders `work/layout.json`) |
 | He wants to see every track, trim cuts himself, hear trims at once, pin notes at exact moments | `timeline-editor` skill, `tools/timeline/` (one private page per video, made at the rough cut, republished every version) |
 
 - **Cleaner full-size final** (cut rebuilt near lossless from the raw take, 92 s in 5.5 minutes): `projects/reel-33/work/make_base.py`, `final.sh`, `render_final.py` [r33]
