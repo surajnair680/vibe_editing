@@ -25,3 +25,4 @@ v4 approved as a still and rendered low res (2026-12-30), on the timeline page a
 v5 (2026-12-30): his song "Garou's speech x Help Urself (hxi remix)" (assets/music/garou.m4a, his upload, not in git, ask again if missing; decode to work/audio/garou.wav 48 kHz). `python3 work/mix.py`: opens on "It's not fair", bass out under "I reject them both", drop on rep 5 at 15.0 s, -14 LUFS. On the page as v5, waiting for his OK, then `python3 work/render.py final`.
 v6 (2026-12-30): he said the best part came too late. Drop moved from rep 5 (15.0 s) to rep 4 of 28 Dec (10.23 s, the rep that beats the old 3); opens on "All I want is to make them understand". v5 mix: work/mix_v5.py.
 FINAL approved and delivered 2026-12-30 (v6 at full quality, out/reel-41-final.mp4). See RENDER.md.
+Cover: `cover/cover_day84.jpg` (series template, see lessons). First post attempt was stopped by him before anything went out; post only on his next yes.
