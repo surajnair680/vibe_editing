@@ -1,6 +1,6 @@
 /* Arrange: every element on the frame can be dragged, resized, typed into and timed. Runs inside editor.html's closure, only when the project has T.arrange:
-   {layout:[items], counters:{a:[lockout seconds]}, accentAfter:{b:3}, clips:{clip_a:[x,y,w,h] as fractions of the strip video}, paper, strip, poster}
-   item: centre x,y in 1080x1920; text: size, w(eight), color, bg, ls(em), lh, align, runs:[{a,b,color,w}] = styled characters, t0/t1 = seconds on screen; img: w. Saved in layout/current. */
+   {layout:[items], counters:{a:[lockout seconds]}, accentAfter:{b:3}, clips:{clip_a:[x,y,w,h] as fractions of the strip video}, paper, strip, poster, newText:{color,sh} = look of added text}
+   item: centre x,y in 1080x1920; text: size, w(eight), color, bg, ls(em), lh, align, sh = soft dark shadow, runs:[{a,b,color,w}] = styled characters, t0/t1 = seconds on screen; img: w. Saved in layout/current. */
 const A = (() => {
   const C = T.arrange; if (!C) return null;
   const copy = (o) => JSON.parse(JSON.stringify(o)), BASE = JSON.stringify(C.layout), LH = 1.15;
@@ -41,7 +41,7 @@ const A = (() => {
       if (e.type === "img") { s.width = e.w + "px"; s.height = e.w * 16 / 9 + "px"; return; }
       const l = (e.ls || 0) * e.size, lh = e.lh || LH, t = shown(e), key = JSON.stringify([t, e.runs]);
       if (n._key !== key) { n._key = key; fillText(n._tx, e, t); }
-      s.fontSize = e.size + "px"; s.fontWeight = e.w; s.color = ink(e); s.background = e.bg || "none"; s.lineHeight = lh; s.textAlign = e.align || "center"; s.letterSpacing = l ? l + "px" : "normal";
+      s.fontSize = e.size + "px"; s.fontWeight = e.w; s.color = ink(e); s.background = e.bg || "none"; s.textShadow = e.sh ? "0 .04em .16em #000c, 0 .04em .16em #000c" : "none"; s.lineHeight = lh; s.textAlign = e.align || "center"; s.letterSpacing = l ? l + "px" : "normal";
       const pv = Math.max(0, (1.26 - lh) / 2) * e.size, ph = .435 * e.size; s.padding = e.bg ? pv + "px " + (ph - l) + "px " + pv + "px " + ph + "px" : "0"; s.marginLeft = l ? l / 2 + "px" : 0; s.borderRadius = e.bg ? .3 * e.size + "px" : 0;
     });
     sel = sel.filter((i) => get(i) && !get(i).hidden); paint(); ui();
@@ -190,7 +190,7 @@ const A = (() => {
     const m = el("p", msg, "status" + (/^Saved/.test(msg) ? " ok" : "")); m.id = "amsg"; m.setAttribute("role", "status"); m.style.margin = 0; P.append(m);
   }
   function del() { act(() => { sel.forEach((i) => { get(i).hidden = true; }); sel = []; }); }
-  function addText() { endEdit(); mark(); const id = "text_" + Date.now().toString(36); L.push({ id, name: "New text", type: "text", text: "New text", x: 540, y: 1690, size: 48, w: 800, color: "#111111" }); sel = [id]; draw(); save(); startEdit(id, true); }
+  function addText() { endEdit(); mark(); const id = "text_" + Date.now().toString(36); L.push({ id, name: "New text", type: "text", text: "New text", x: 540, y: 1690, size: 48, w: 800, color: "#111111", ...(C.newText || {}) }); sel = [id]; draw(); save(); startEdit(id, true); }
 
   /* ---------- timeline rows: one block per text ---------- */
   const RH = 26;
