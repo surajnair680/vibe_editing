@@ -44,9 +44,9 @@ When two entries disagree, the one with the later reel tag or date wins.
 - **Setup jobs: he wants it automatic and fixed at the root.** He gives exact steps ("check the domains, stop if one is
   blocked, install, device sign-in, add it to the hook") and wants short replies: what was done, what he does next.
   When another session gets something wrong, he shows it here: fix the shared rule so no session repeats it, and tell
-  that session yourself. He asked for Codex sign-in to be requested at the start of every session, not when needed. [codex]
+  that session yourself. Codex sign-in: only when a video needs it (2026-12-30; before that he wanted it every session). [codex]
 - Before suggesting a workaround to a repeated chore (like saving the Codex login), he wants it looked up and the
-  honest trade-off given; he accepted "sign in each session" once he saw why the shortcut breaks. [codex]
+  honest trade-off given; he accepted signing in again per session once he saw why the shortcut breaks. [codex]
 - He gives free rein on taste calls ("make your own judgment") for sound design: propose a palette with a reason per
   sound, keep it subtle with one or two bold hits, and let him react to the result. [r04]
 - **He may upload a reel with no message at all** (reel-07). Give a short breakdown (what it is, format, audio) plus 2 or 3

@@ -3,7 +3,7 @@
 When he says "let's start a new video edit" (or sends footage, a link or a reference for a new video), the **first reply
 asks these questions in one message**, each with a default in brackets, so he can answer everything at once ("defaults"
 is a valid answer). Then say in two or three lines how the edit will go from there (the order of steps below), so he
-knows what comes next. Do the Codex sign-in check in the same reply (CLAUDE.md rule).
+knows what comes next. Ask for the Codex sign-in only once the plan needs Codex (CLAUDE.md rule).
 
 Why: on reel-21 these choices were settled one at a time across the session (text style, entrance variety, music,
 SFX level, punch-word direction, After Effects frame rate), which cost about six round trips, and the measuring and

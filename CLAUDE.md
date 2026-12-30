@@ -162,8 +162,9 @@ named `<project>-final.mp4`.
   user's **ChatGPT Go account, never an API key** (no API billing; there is no OPENAI_API_KEY and none is needed).
   auth.openai.com, chatgpt.com and api.openai.com are allowed in the network settings (curl on their home pages shows
   Cloudflare 403 challenges; that is normal, not a block). Sign-in is lost with each container. **User rule
-  (2026-11-01): every new session asks for the Codex sign-in at the start**, in the reply to the user's first message,
-  whatever it says: wait for the install (`until command -v codex; do sleep 2; done`), check `codex login status`; if
+  (2026-12-30, replaces the 2026-11-01 one): ask for the Codex sign-in only when the video needs Codex**, never at the
+  start of a session by habit. Ask as soon as the plan includes something Codex will make (an image, a clean plate, a drawn
+  character), so he can sign in while other work goes on. Then: wait for the install (`until command -v codex; do sleep 2; done`), check `codex login status`; if
   not logged in, run `codex login --device-auth` in the background (output to a log file), give the user the link
   (https://auth.openai.com/codex/device) and the one-time code, then carry on with their request and confirm once the
   status says "Logged in using ChatGPT" (watch it with a background until-loop; "Not logged in" also contains
