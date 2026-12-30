@@ -1182,7 +1182,7 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   weight, count and exercise in one row "very crowded". Dates carry the year (reel-41, `projects/reel-41/work/apply_v5.py`).
 - **His picture as the background:** darken it only behind the text, switch the text to white with a soft shadow, and place it so the eyes show above the header (reel-41, `work/bg.py`).
 - **"Pick the best part" of a song with speech:** transcribe it, find where the bass drops out and slams back under a strong line, put that hit on the biggest moment, then open on a whole sentence. When the
-  start falls inside a sentence, take a short piece out of a pause without speech at the best matching splice (reel-41, `work/mix.py`: 0.54 s out, 92 % match).
+  start falls inside a sentence, take a short piece out of a pause without speech at the best matching splice (reel-41, `work/mix.py`: about 0.6 s out, 92 % match). **Put the drop by about 10 s at the latest in a short reel:** at 0:15 of 0:18 he said "the best part comes too late"; it moved to the rep that beats the old record.
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by
