@@ -7,3 +7,4 @@ work/cache/
 *.npy
 __pycache__/
 work/frames/
+work/editor/site/
