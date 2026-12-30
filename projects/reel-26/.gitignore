@@ -1,0 +1,19 @@
+# Keep heavy media out of git, keep scripts and paid audio in
+raw/
+out/
+work/**/*.mp4
+work/**/*.mov
+work/**/*.wav
+work/**/*.png
+work/**/*.jpg
+*.mp4
+*.mov
+*.wav
+*.npy
+*.npz
+*.onnx
+__pycache__/
+.DS_Store
+assets/stock/**/*.mp4
+assets/stock/**/*.jpg
+!out/stills/*.png
