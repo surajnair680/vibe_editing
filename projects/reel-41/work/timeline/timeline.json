@@ -1,6 +1,6 @@
 {
 "project": "reel-41",
-"version": "v1",
+"version": "v2",
 "fps": 30,
 "size": [
 1080,
@@ -127,7 +127,7 @@
 "items": [
 {
 "id": "t1",
-"label": "Header, 95 kg, day tags",
+"label": "Header, 95 kg, day tags in the clips",
 "start": 0,
 "end": 17.8,
 "anchor": "edit",

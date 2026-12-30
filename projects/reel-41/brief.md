@@ -13,3 +13,4 @@ When he says "done": db_get `layouts/current`, save its `layout` list as `work/l
 ## Timeline page
 https://claude.ai/artifact/SV5pj9PNb28S2BZRMyo1ht (slug ce6043a6-9833-4c0f-bc45-3578c30c5e73). New version: `python3 work/render.py draft`, `python3 work/plan_timeline.py`, tools/timeline export_timeline.py + build_page.py, upload the draft, publish. Final picture: `python3 work/render.py final`.
 v1 (2026-12-30): his editor layout (work/layout_his.json) + header on two lines + 95 kg in red (work/apply_v4.py). Silent until he picks the song; drop on rep 5 at 15.0 s.
+v2 (2026-12-30): day tag and date inside each clip, top left; still approved. Low-res on the page.
