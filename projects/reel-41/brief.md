@@ -20,3 +20,4 @@ On approval: draft render, `sh` as text-shadow and the new background in the Arr
 v3 approved as a still and rendered low res (2026-12-30), on the timeline page as v3. Next: his song (drop on rep 5 at 15.0 s), then render.py final.
 v4 still (2026-12-30, waiting for his OK): "95 kg × N reps" on each side, "Machine shoulder press" between them, DAY 84 where the exercise line was (work/apply_v5.py). On approval: render draft, arrange.py, republish as v4.
 v4 still, round 2 (waiting for his OK): one row was "very crowded", so 95 kg on top and the rep count below it, no ×, dates with the year.
+v4 still, round 3 (waiting for his OK): 95 kg as a tag in the bottom left corner of each clip, rep count below the clips and moved up.
