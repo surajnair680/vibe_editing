@@ -1176,7 +1176,8 @@ All in `projects/reel-03/work/build/fx.py` (helpers) and `edit.py` (beats). Dete
   as tags over each clip. The separate top band stays for full-screen footage. `projects/reel-41/work/scene.py`.
 
 - **Layout by hand beats rounds of notes** (reel-41): after three stills versions he asked for a still with draggable elements "so that I don't have to prompt you again and again".
-  Offer the layout editor page with the first stills of any designed layout: `projects/reel-41/work/editor/`.
+  Put it on the timeline page itself (the Arrange tab, `timeline-editor` skill), not on a second page: he asked for exactly that, with typing that works like a normal text editor
+  (Enter for a new line, colour on selected words) (reel-41).
 
 ## 7. Audio
 - Cut audio from WAV decoded from the start, never by seeking an MP4/MP3 (up to 100 ms off). Verify sync by

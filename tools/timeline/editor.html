@@ -102,12 +102,14 @@ canvas.wave { position: absolute; top: 0; left: 0; pointer-events: none; }
   .tlabel { font-size: 9.5px; letter-spacing: .03em; padding: 0 6px; overflow: hidden; }
   .transport .grow { display: none; }
 }
+/*ARRANGE_CSS*/
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
 
 <header class="top">
   <div class="title"><h1 id="pname">Timeline</h1><span class="chip" id="pver"></span></div>
   <div class="modes" role="tablist" aria-label="What plays">
+    <button id="mArr" role="tab" aria-selected="false" hidden>Arrange</button>
     <button id="mRender" role="tab" aria-selected="true">Last render</button>
     <button id="mLive" role="tab" aria-selected="false">Live cut</button>
   </div>
@@ -200,6 +202,7 @@ const E = { k: 0, act: va, nxt: vb, unlocked: false };
 function show(v) { [vr, va, vb].forEach((x) => x.classList.toggle("on", x === v)); }
 function noMedia(msg) { const n = $("nomedia"); n.hidden = !msg; n.textContent = msg || ""; }
 function syncMedia() {
+  if (S.mode === "arrange") { noMedia(""); show(null); A.seek(S.t); return; }
   if (S.mode === "render") {
     if (!hasPreview) { noMedia("No render uploaded for this version yet."); show(null); return; }
     noMedia(""); show(vr); try { vr.currentTime = Math.min(S.t, LEN); } catch (e) {}
@@ -217,23 +220,25 @@ function prepNext() { const g = SEG[E.k + 1]; if (!g) return; E.nxt.playbackRate
 function contiguous(a, b) { return b && Math.abs(b.src_in - a.src_out) < FR * 0.6 && b.speed === a.speed; }
 
 async function play() {
-  if (S.mode === "render" ? !hasPreview : !hasProxy) return;
+  if (S.mode === "arrange") A.clear(); else if (S.mode === "render" ? !hasPreview : !hasProxy) return;
   if (S.t >= LEN - FR) { S.t = 0; syncMedia(); }
   S.playing = true; $("play").textContent = "Pause";
   try {
-    if (S.mode === "render") await vr.play();
+    if (S.mode === "arrange") { renderSide(); await A.v.play(); }
+    else if (S.mode === "render") await vr.play();
     else {
       if (!E.unlocked) { E.unlocked = true; E.nxt.muted = true; E.nxt.play().then(() => { E.nxt.pause(); E.nxt.muted = false; prepNext(); }).catch(() => { E.nxt.muted = false; }); }
       await E.act.play();
     }
   } catch (e) { pause(); }
 }
-function pause() { S.playing = false; $("play").textContent = "Play"; [vr, va, vb].forEach((v) => { try { v.pause(); } catch (e) {} }); }
+function pause() { S.playing = false; $("play").textContent = "Play"; [vr, va, vb, A && A.v].forEach((v) => { try { v.pause(); } catch (e) {} }); }
 vr.addEventListener("ended", () => { pause(); });
 
 function tick() {
   if (S.playing) {
-    if (S.mode === "render") { S.t = vr.currentTime; if (S.t >= LEN) pause(); }
+    if (S.mode === "arrange") { S.t = A.v.currentTime; if (S.t >= LEN) pause(); }
+    else if (S.mode === "render") { S.t = vr.currentTime; if (S.t >= LEN) pause(); }
     else {
       let g = SEG[E.k];
       if (g && E.act.currentTime >= g.src_out - 0.012) {
@@ -247,6 +252,7 @@ function tick() {
     }
     follow();
   }
+  if (A) A.frame();
   drawHead();
   requestAnimationFrame(tick);
 }
@@ -258,6 +264,7 @@ const TRACKS = (() => {
   const def = [{ id: "gfx", label: "Graphics" }, { id: "sfx", label: "SFX" }, { id: "music", label: "Music" }];
   const tr = [{ id: "ruler", label: "", h: 24 }, { id: "cuts", label: "Cuts", h: 48 }, { id: "voice", label: "Voice", h: 40 }, { id: "words", label: "Words", h: 26 }];
   const seen = new Set();
+  if (T.arrange) { tr.push({ id: "els", label: "Text", h: 30 }); seen.add("gfx"); }
   extra.forEach((x) => { seen.add(x.id); tr.push({ id: x.id, label: x.label || x.id, h: 30, items: x.items || [], kind: x.kind || x.id }); });
   def.forEach((d) => { if (!seen.has(d.id)) tr.push({ ...d, h: 30, items: [], kind: d.id }); });
   tr.push({ id: "notes", label: "Notes", h: 28 });
@@ -270,6 +277,7 @@ TRACKS.forEach((tr) => {
 });
 const wave = document.createElement("canvas"); wave.className = "wave"; TRACKS.find((t) => t.id === "voice").lane.appendChild(wave);
 const X = (t) => t * S.pps;
+/*ARRANGE_JS*/
 
 function render() {
   recompute();
@@ -300,6 +308,7 @@ function render() {
   });
   else h = '<span class="none">Zoom in to see words</span>';
   L("words").innerHTML = h;
+  if (A) A.track(L("els"));
   // extra tracks
   TRACKS.filter((t) => t.items).forEach((tr) => {
     if (!tr.items.length) { tr.lane.innerHTML = '<span class="none">Nothing yet</span>'; return; }
@@ -342,9 +351,12 @@ sc.addEventListener("scroll", () => { drawWave(); pinHints(); }, { passive: true
 
 function seek(t) { S.t = Math.max(0, Math.min(snap(t), Math.max(0, LEN - FR))); if (S.playing) pause(); syncMedia(); drawHead(); }
 inner.addEventListener("click", (e) => {
-  if (e.target.closest(".hdl")) return;
+  if (e.target.closest(".hdl") || (A && A.swallowed())) return;
+  const elb = A && e.target.closest("[data-el]");
+  if (elb) { if (S.mode !== "arrange") setMode("arrange"); A.pick(elb.dataset.el, e.shiftKey); return; }
   const cut = e.target.closest("[data-cut]"), note = e.target.closest("[data-note]"), item = e.target.closest("[data-item]");
   const t = (e.clientX - inner.getBoundingClientRect().left - labw()) / S.pps;
+  if (A && (note || item || cut)) A.clear();
   if (note) { S.sel = { type: "note", id: note.dataset.note }; S.draftNote = null; render(); return; }
   if (item) { S.sel = { type: "item", id: item.dataset.item, track: item.dataset.track }; render(); return; }
   if (cut) { S.sel = { type: "cut", id: cut.dataset.cut }; S.draftNote = null; seek(t); render(); return; }
@@ -373,8 +385,10 @@ function setMode(m) {
   if (m === "live" && !hasProxy) return;
   const src = editToSrc(S.t); pause(); S.mode = m; recompute(); S.t = Math.min(srcToEditNear(src), Math.max(0, LEN - FR));
   $("mRender").setAttribute("aria-selected", m === "render"); $("mLive").setAttribute("aria-selected", m === "live");
+  if (A) { $("mArr").setAttribute("aria-selected", m === "arrange"); A.show(m === "arrange"); }
   render(); syncMedia();
 }
+$("mArr").onclick = () => setMode("arrange");
 $("mRender").onclick = () => setMode("render");
 $("mLive").onclick = () => setMode("live");
 let drag = null;
@@ -396,7 +410,10 @@ inner.addEventListener("pointerup", endDrag); inner.addEventListener("pointercan
 /* ---------- side panels ---------- */
 function renderSide() {
   const b = $("banner"), n = nEdits();
-  if (S.mode === "render" && n) { b.hidden = false; b.innerHTML = "You are watching the last render (" + esc(T.version) + "). Your " + n + " change" + (n > 1 ? "s" : "") + " play in <b>Live cut</b>."; }
+  if (S.mode === "arrange" && !n) b.hidden = true;
+  else if (S.mode === "arrange") { b.hidden = false; b.innerHTML = "Your trims play in <b>Live cut</b>. Arrange always shows the full length."; }
+  else if (S.mode === "render" && A && A.isChanged()) { b.hidden = false; b.innerHTML = "You are watching the last render (" + esc(T.version) + "). What you moved or typed shows in <b>Arrange</b>."; }
+  else if (S.mode === "render" && n) { b.hidden = false; b.innerHTML = "You are watching the last render (" + esc(T.version) + "). Your " + n + " change" + (n > 1 ? "s" : "") + " play in <b>Live cut</b>."; }
   else if (S.mode === "live") { b.hidden = false; b.innerHTML = "Live cut plays your trims straight away from a low-res copy of the raw takes. Graphics and effects show up after Claude renders them."; }
   else b.hidden = true;
   const I = $("inspector"); const sel = S.sel;
@@ -433,14 +450,16 @@ function renderSide() {
     const tr = TRACKS.find((x) => x.id === sel.track), it = tr && tr.items.find((x) => x.id === sel.id);
     I.innerHTML = it ? "<h2>" + esc(tr.label) + '</h2><p class="quote"></p><dl class="kv"><dt>Starts</dt><dd>' + sec(it.start) + (it.anchor === "src" ? " (take time)" : "") + "</dd></dl>" : "<h2>Item</h2>";
     if (it) I.querySelector(".quote").textContent = (it.label || "") + (it.detail ? " · " + it.detail : "");
-  } else {
+  } else if (S.mode === "arrange") A.panel(I);
+  else {
     I.innerHTML = "<h2>How to use</h2><p class=\"hint\">Tap a cut to see where it comes from. Switch to <b>Live cut</b> to trim it with the buttons or the handles and hear the change at once. " +
       "Tap anywhere on the timeline to jump there, then <b>Add note here</b> to pin a note for Claude. Pinch or use - and + to zoom. Everything saves by itself. When you are finished, say done in the chat.</p>";
   }
   // changes
   const C = $("changes"), ids = Object.keys(S.edits.cuts), open = S.notes.filter((x) => !x.done);
   let h = "<h2>Your changes</h2>";
-  if (!ids.length && !open.length) h += '<p class="hint">No changes or notes yet. Trim a cut in Live cut or tap Add note here. Everything saves by itself.</p>';
+  if (A && A.isChanged()) h += '<p class="hint">You changed the layout. It is kept in Arrange.</p>';
+  if (!ids.length && !open.length) h += A && A.isChanged() ? "" : '<p class="hint">No changes or notes yet. Trim a cut in Live cut or tap Add note here. Everything saves by itself.</p>';
   else {
     h += '<ul class="chlist">' + ids.map((id) => { const i = segIndex[id], g = baseSegs[i], o = S.edits.cuts[id];
       let d = o.deleted ? "deleted" : [o.src_in != null ? "start " + fmtD(o.src_in - g.src_in) : "", o.src_out != null ? "end " + fmtD(o.src_out - g.src_out) : ""].filter(Boolean).join(", ");
@@ -479,10 +498,11 @@ function saveNote() {
 }
 function delNote(id) { S.sel = null; if (!S.db || id.startsWith("local")) { S.notes = S.notes.filter((n) => n.id !== id); render(); return; }
   S.db.doc("notes/" + id).delete().catch(() => {}); }
-$("addnote").onclick = () => { if (S.playing) pause(); S.sel = null; S.draftNote = { t: S.t }; renderSide(); $("inspector").scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+$("addnote").onclick = () => { if (S.playing) pause(); if (A) A.clear(); S.sel = null; S.draftNote = { t: S.t }; renderSide(); $("inspector").scrollIntoView({ block: "nearest", behavior: "smooth" }); };
 
 async function connect() {
   try { if (!window.claude || !window.claude.use) return; const db = await window.claude.use("db"); if (!db) return; S.db = db; } catch (e) { return; }
+  if (A) A.listen();
   const timer = setTimeout(() => { if (!S.loaded) { S.saveMsg = "Your saved changes can't be reached yet."; renderSide(); } }, 10000);
   S.db.doc("edits/current").onSnapshot((d) => {
     if (!d.metadata.fromCache) { clearTimeout(timer); S.loaded = true; }
@@ -490,7 +510,7 @@ async function connect() {
     const v = d.exists ? d.data() : null;
     if (v && v.base === T.version) { S.edits = { cuts: JSON.parse(JSON.stringify(v.cuts || {})), shifts: JSON.parse(JSON.stringify(v.shifts || {})) }; S.status = v.status || "draft"; }
     else if (!v) { S.edits = { cuts: {}, shifts: {} }; S.status = "draft"; }
-    if (nEdits() && S.mode === "render" && !S.autoLive && hasProxy) { S.autoLive = true; setMode("live"); } else render();
+    if (nEdits() && S.mode === "render" && !S.autoLive && !A && hasProxy) { S.autoLive = true; setMode("live"); } else render();
   }, (e) => { clearTimeout(timer); S.saveMsg = "Saved changes are unavailable (" + e.code + ")."; renderSide(); });
   S.db.collection("notes").orderBy("src_t").onSnapshot((q) => {
     S.notes = q.docs.map((d) => ({ id: d.id, ...d.data() })); render();
@@ -511,7 +531,7 @@ sc.addEventListener("touchmove", (e) => { if (!pinch || e.touches.length !== 2) 
   const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); const tAt = (pinch.sl + pinch.cx) / pinch.pps;
   S.pps = Math.max(8, Math.min(600, pinch.pps * d / pinch.d)); render(); sc.scrollLeft = Math.max(0, tAt * S.pps - pinch.cx); drawWave(); }, { passive: false });
 sc.addEventListener("touchend", () => { pinch = null; });
-document.addEventListener("keydown", (e) => { if (e.target.tagName === "TEXTAREA") return;
+document.addEventListener("keydown", (e) => { if (/^(TEXTAREA|INPUT)$/.test(e.target.tagName) || (A && A.key(e))) return;
   if (e.code === "Space") { e.preventDefault(); S.playing ? pause() : play(); }
   else if (e.key === "ArrowLeft") seek(S.t - (e.shiftKey ? 1 : FR)); else if (e.key === "ArrowRight") seek(S.t + (e.shiftKey ? 1 : FR)); });
 window.addEventListener("resize", () => render());
@@ -520,6 +540,7 @@ window.addEventListener("resize", () => render());
 $("pname").textContent = T.project; $("pver").textContent = T.version;
 if (!hasProxy) { $("mLive").disabled = true; $("mLive").title = "No low-res copy of the raw takes yet"; }
 S.pps = Math.max(18, Math.min(60, (sc.clientWidth - labw()) / 12));
-render(); syncMedia(); requestAnimationFrame(tick); connect();
+if (A) { $("mArr").hidden = false; setMode("arrange"); A.start(); } else { render(); syncMedia(); }
+requestAnimationFrame(tick); connect();
 })();
 </script>
