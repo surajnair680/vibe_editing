@@ -31,6 +31,19 @@ exact moments. Every video gets one page, kept up to date with every version.
 - `notes/<id>`: `{src_t, edit_t, mode, version, text, done, created}` (`edit_t` is in the timeline he was viewing:
   Last render or Live cut).
 
+- `layout/current` (Arrange): `{base, layout: [items], status, updated}`, the same items as the project's `work/layout.json`.
+
+## Arrange: he moves and types everything himself (user rule, 2026-12-30, reel-41)
+"I should be able to drag every element... edit them just like I would edit it normally. Like if I press Enter." Use it for every designed layout
+(titles, tags, clips in boxes, counters). It is the first tab when the project has it: drag, resize, undo, tap a text twice to type in it (Enter = new line),
+colour only the selected words, bold, alignment, box, add / duplicate / delete, snapping, Instagram zones, and one block per text on the timeline to set
+when it shows. The clips play live under it, so a move needs no render.
+1. The project draws from `work/layout.json` (format at the top of `tools/timeline/arrange.js`); copy `runs()` and `text()` from `projects/reel-41/work/scene.py` so the render matches the page.
+2. `work/arrange.py` (copy reel-41's) writes the clean clips side by side (`strip.mp4`, no text on them), paper, fonts and `work/timeline/arrange.json`.
+3. Once there is a soundtrack, mux it into the strip and set `sound: true` in arrange.json, so Arrange plays it (reel-41's `work/arrange.py`). Upload the strip as an asset, `build_page.py ... --strip <url>`, publish index.html together with paper.png, strip.jpg and the inter-*.woff files.
+4. When he says done: `db_get layout/current`, save its `layout` as `work/layout.json`, stills if anything is new, render, publish the new version. A new version ignores a layout saved
+   under the old one, so read it right before every republish and never drop his changes. Join words that belong together into one text with coloured `runs`, not two texts.
+
 ## Making the page for a project (once a rough cut exists)
 1. `python3 tools/timeline/export_timeline.py projects/<name> --version <ver>` -> `work/timeline/timeline.json`
    (needs `work/cut_plan.json`; uses `work/parts.json`, `work/words_full.json`, `work/audio/full_iso.wav`,
@@ -46,6 +59,11 @@ exact moments. Every video gets one page, kept up to date with every version.
    `work/timeline/media.json`) and publish the same file path again (keeps the URL and capabilities).
 6. Functional check once: ArtifactData set a probe note, list `notes`, delete it (pin `if_version`).
 7. Give him the link. Commit `work/timeline/{index.html,timeline.json,media.json}` (proxy.mp4 stays out: *.mp4).
+
+**No voice (posing, gym or car clips cut to a song):** copy `projects/reel-38/work/plan_timeline.py`. It writes the cut plan, music and beat tracks and a silent proxy cropped like the edit.
+Tell him Live cut has no sound or effects there, and that trimming moves later cuts off the beat (you re-fit them).
+**Session without the Artifact / ArtifactData tools:** use `mcp__claude-artifacts__*`: `publish_files`, `declare_capabilities` (`db`, `user`, `assets`), `upload_asset`, then `db_list` / `db_get` / `db_write`.
+Republish with the live `base_version`. Working example of the order: `projects/reel-38/RENDER.md`.
 
 ## Every new version
 Export with the new `--version`, upload the new preview (delete the old preview asset only after the new one is

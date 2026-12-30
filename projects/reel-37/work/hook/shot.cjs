@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const os=(process.argv[2]||'ABCDE').split('');
+await Promise.all(os.map(async o=>{const p=await b.newPage({viewport:{width:1080,height:1920}});for(const m of 'abc'){await p.goto('file://'+__dirname+`/hook.html?o=${o}&m=${m}`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);await p.screenshot({path:`${__dirname}/../../out/hook/${o}_${m}.png`})}}));await b.close()})()

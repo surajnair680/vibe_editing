@@ -56,3 +56,13 @@
   near-lossless parts (`make_base.py`, `final.sh`, `render_final.py`). His thumbnail saved as `assets/cover.jpg`. Post caption drafted in `caption.txt` (r32 / r35 layout). Not scheduled: he gives the time.
 - **Final** (`out/reel-33-final.mp4`, 92.27 s, 27.5 MB, -14 LUFS). "caption is good, after the final render is ready I schedule for tomorrow 12:00 PM": scheduled with HyperProfile for
   Thu 24 Dec 2026, 12:00 PM India time, with his cover and `caption.txt` (id 3daf925b-6033-4710-8a04-bd1cf4311048).
+- **5 trial reel versions** (his prompt, 2026-12-27, replaces the earlier plans): same script, cuts, fonts, captions and picture ideas; new pictures, places, colour and speed. All in `versions/`, the original edit is untouched.
+  V2 first (`79_V2_1.10x`, orange, him on top), then his yes, then V1, V3, V4, V5. Build: `versions/work/v2.py` (scenes), `kit.py`, `caps.py`, `liquid.py`; `bake.py` (whole gym clips), `stills.py`, `check_crop.py`, `render.py`, `verify.py`.
+  Needs `work/final/base.mp4` and `work/audio/mix.wav` from the original build. Press clip = gym3, because the phone cut his arm off in gym2.
+- V2 sent (`79_V2_1.10x.mp4`, 83.87 s, 1080x1920). Checked: words, day bar on all 2516 frames, crops, voice pitch, loudness, end. Waiting for his yes before V1, V3, V4, V5.
+- V2 approved: "yes, make V1, V3, V4 and V5". One engine for the four (`versions/work/vx.py`), one small file each (`v1.py`, `v3.py`, `v4.py`, `v5.py`) with its places, colour, looks and clips. New Codex pictures in
+  `versions/gen/v1, v3, v4, v5` (`make_pics.py`): food, both statues, two glasses, pipe. V5: him in a yellow-lined window (not cut out: the phone cuts his shoulder at the picture edge), light opening, pictures full screen.
+- V1, V3, V4, V5 sent (92.27, 97.13, 80.23, 102.53 s). Checked on the finished files: words, word timing (within 26 ms), day bar on every frame, no black frames, both sides of every scene change (`look.py`), crops, loudness -14 LUFS.
+  Not checked: listening by ear. Nothing posted or scheduled. Waiting for his notes.
+- "Now that the final render is created, all I want you to do is schedule the trial reels." Scheduled with HyperProfile, `--trial manual`, 9:00 AM India time: V2 30 Dec 2026, V4 1 Jan, V3 3 Jan, V5 5 Jan, V1 7 Jan 2027.
+  His captions word for word (`versions/captions/`), covers from the first 3 seconds (`versions/covers/`; V4's message is 65 px higher on the cover only, `cover4.py`). Covers checked in the 3:4 grid crop: a split frame cut his face at the eyes, so V1, V3, V4 use the opening.

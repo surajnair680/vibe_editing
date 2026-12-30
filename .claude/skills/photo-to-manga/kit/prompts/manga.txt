@@ -1,0 +1,22 @@
+Use your built-in image generation, passing the attached images as inputs, highest fidelity. Draw ONE original black and white manga character illustration, {format} format.
+IMAGES: {images}
+Do NOT trace, filter or cartoonise the photos. Invent a manga character from scratch, as this artist would design them for a serialized seinen action manga, who happens to resemble the person in the photos.
+MANGA LANGUAGE (must be obvious at first glance):
+- Hand-inked G-pen line: strong thick-to-thin variation, fast tapering strokes, some contours broken or unfinished, a few sketchy strokes. Never smooth even vector outlines.
+- Lots of untouched white paper, plain white background.
+- Face in simple manga lines: sharp stylised eyes with a heavy black upper lash line and a clean lower lid; nose only a small shadow and a few short lines, but keeping the person's own width and tip shape; mouth a thin line with a small shadow under the lower lip, no glossy lips. No realistic shading, no eye bags.
+- Skin: an even light screentone that suits the person's real skin tone, with small white highlights. Never paper white for brown or dark skin.
+- Hair as big graphic shapes: large locks in solid black with sharp white shine and thin loose strands moving in the wind. Not every strand.
+- Clothes: solid blacks with dry-brush highlights and scratchy hatching.
+- Presence: a protagonist caught in a story panel, not posing for a photo. Waist-up.
+POSE RULES: torso open to the viewer, both shoulders low and visible, head turned at most 20 to 30 degrees from the chest, almost no sideways tilt, a visible stretch of neck joining the shoulders believably, natural elbows and hands.
+LIKENESS: before drawing, measure the face in the photos and hold to it: {proportions}.
+EXPRESSION: {expression}
+CLEAN, STYLISED FACE: hold these proportions with as few ink lines as possible, like a manga lead and not a portrait of the photo: eyes drawn a little larger, nose and mouth in a few strokes, skin one flat even tone with no modelling. No lines or bags under the eyes, no smile creases, no freckles or skin texture, nothing that adds years.
+KEEP RECOGNISABLE: {signature}
+FACE SHAPE: {face}. Do not sharpen the jaw or chin, narrow the nose, lighten the eyes or skin, or make them look older or tired.
+SKIN: {skin}. EYES: {eyes}.
+BUILD: {build}. Do not exaggerate the body.
+OUTFIT: {outfit}. Fully covered, nothing sexualised.
+MOOD: {mood}. {avoid}
+Pure greyscale, no text, signature or watermark.

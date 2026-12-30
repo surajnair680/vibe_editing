@@ -1,0 +1,5 @@
+// node versions/work/render_g.cjs v2 <outdir> <speed> [t,t,t]  : graphics layer as transparent PNGs, one per output frame (4 pages at once), or only the given edit times
+const{chromium}=require('playwright'),fs=require('fs'),path=require('path');const[v,out,sp,ts]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
+(async()=>{const b=await chromium.launch();const n=Math.round(1200/sp),jobs=ts?ts.split(',').map(t=>[+t,`t${(+t).toFixed(2).padStart(5,'0')}.png`]):[...Array(n)].map((_,i)=>[i/30*sp,`${String(i).padStart(4,'0')}.png`]);
+let k=0;await Promise.all([0,1,2,3].map(async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.error(e.message);process.exit(1)});await p.goto('file://'+path.resolve(__dirname,'..',v,'panel.html'));await p.evaluate(()=>READY);
+while(k<jobs.length){const[t,f]=jobs[k++];await p.evaluate(t=>{seek(t);return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))},t);await p.screenshot({path:path.join(out,f),omitBackground:true})}}));await b.close();console.log('graphics',jobs.length)})();

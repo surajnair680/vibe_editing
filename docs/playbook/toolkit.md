@@ -19,6 +19,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | AI clips (Veo, Sora, Kling, Flow) or a faceless video | `vibe-ai-footage` |
 | Promo, launch, course, ad with variants | `vibe-launch-ads`, `launch-video` |
 | Many versions from one template, every format | `vibe-bulk-videos` |
+| Fresh looks of one posted talking reel (trial reels): new pictures, places, colour, speed | `projects/reel-33/versions/work/` (`vx.py` engine, `v1.py` to `v5.py` tables, `render.py`, `verify.py`, `check_crop.py`) |
 | Music-led, audiogram, lyric, beat-synced | `vibe-audio-videos` |
 | Copy a reference edit shot for shot | lessons section 2 (reel-03 method) + `reanimate` for single animations |
 | Clip reel from someone else's podcast or YouTube video (link) | `yt-dlp` download + reel-18 cut recipe (`projects/reel-18/work/cuts.py`, `make_audio.py`, `make_video.py`): envelope cut points, frame-snapped, 9:16 crop per camera |
@@ -47,6 +48,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 | Copy one animation he liked (title pop, transition, caption style) | `reanimate` | measured against the reference |
 | Real footage or a real photo he didn't film (places, crowds, products, 4K B-roll) | `adobe-stock` skill (his Adobe Stock account via the Adobe connector) | search is free; licensing only on his yes to exact IDs; vertical first; log IDs in `assets/stock/STOCK.md` |
 | Missing footage, any image at all (food, gym, props, backgrounds, clean plates) | Codex image generation | `codex exec ... "Generate an image: ..."`, reach for it first (photoreal ones bring Instagram's AI label: C2PA tags) |
+| A real person as a manga / anime character (avatar, sticker, character for a story) | `photo-to-manga` | photos + a style picture -> Codex redraws from scratch, then a pose and face fix round; `kit/avatar.py`; photos and drawings stay out of git |
 | A manga look around real photos | reel-12 kit `projects/reel-12/work/mg/` | real food and photos stay unfiltered |
 | Retro game / 8-bit look | reel-11 pixel RPG layer + 8-bit music `projects/reel-11/scene.py`, `work/music.py` | |
 | Premium podcast look: gold serif keyword captions, halftone / gold / dark cutaway cards | reel-18 `projects/reel-18/work/style.py` + `render2.py` | Codex paints the cutaways |
@@ -67,6 +69,7 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 - **Instagram DM on screen** (code-built bubbles, sender hidden by a red pen scribble, his reply pops in; no "AI info" label): `projects/reel-32/work/dm/` [r32]
 - **Claim hook "this turns you into that"**: before / after person, the food between them, a self-drawing arrow, claim on the seam: `projects/reel-36/work/hook/` [r36]
 - **Study card that glides up, then result rows land on his words** ("NO CHANGE"): `projects/reel-36/work/scenes.py`, `work/render.py` [r36]
+- **Two-photo before / after meme cut on the beat** (still photo + "pov" caption, hard cut, Noto Sans extra bold in cream): `projects/reel-40/scene.py`, `render.sh` [r40]
 - **Fast gym montage under the last lines** (7 shots cut on the song's hits, one line per shot) **and captions on the split divider with red key words**: `projects/reel-36/work/gym/make.py`, `work/captions.py` [r36]
 - **Chat hook: Instagram chat fills the top third, messages land as he reads them, red "Top N" strip under it**: `projects/reel-37/work/hook/chat.html` + `work/render.py` [r37]
 - **Reddit post with zoom and highlighter lines on his words**, above his talking head: `projects/reel-32/work/comp/comp.py` [r32]
@@ -111,19 +114,32 @@ When a new skill, tool, kit or proven recipe is added to the repo, add a line he
 - **Map a whole song and match two drops to two cuts** (every silence before a drop, bass hits per 4 s): `projects/reel-35/work/song_map.py`, mix with the speech range dipped under his voice `work/mix.py`, check `work/mix_check.py` [r35]
 - **Music stops before a big line, beat drops on the word:** list of drops `D` in `projects/reel-33/work/mix.py` (needs a song with a steady bar grid) [r33]
 - **Horns or street noise under his voice:** ElevenLabs `/v1/audio-isolation` on the cut voice, then compare spectrograms and transcripts (lessons section 7) [r35]
+- **Song with speech over it, best part found by measuring:** bass per second map `projects/reel-41/work/song.py`, then `work/mix.py` puts the drop on a chosen frame and opens on a whole sentence (hidden 0.6 s cut in a pause) [r41]
+- **Meme as the last beat, no gap after his last word** (own sound moved onto the flash, music stops): `load_boom()` in `projects/reel-37/work/render.py`, `BOOM` in `work/mix.py` [r37]
+- **Joke list with real papers (picture + marked paper on top, him below), music stops and drops, explosion ending:** `projects/reel-37/work/scenes.py`, `mix.py`, `render.py`; one-command full-size final with skin HDR and series band `work/final.py` [r37]
 - **His own song, drop on the biggest cut** (start offset = drop time minus cut time, music from 0:00, ducked from the voice, voice-up by compressing the voice stem): `projects/reel-29/work/mix.py`
 
 ## Seeing and reviewing the edit
 | Need | Tool |
 |---|---|
+| Older one-still version of Arrange (use Arrange below instead) | `projects/reel-41/work/editor/` (`make.py`, `template.html`; the page saves `layouts/current`, `work/scene.py` renders `work/layout.json`) |
 | He wants to see every track, trim cuts himself, hear trims at once, pin notes at exact moments | `timeline-editor` skill, `tools/timeline/` (one private page per video, made at the rough cut, republished every version) |
+| He wants to move, resize, type or time the texts and clips himself | **Arrange** tab on the timeline page (`timeline-editor` skill, section Arrange; `tools/timeline/arrange.js`, first use reel-41) |
 
 - **Cleaner full-size final** (cut rebuilt near lossless from the raw take, 92 s in 5.5 minutes): `projects/reel-33/work/make_base.py`, `final.sh`, `render_final.py` [r33]
+- **Several new looks of one finished reel, each at its own speed with normal voice pitch**, with crop, word and scene-change checks: `projects/reel-35/versions/` (README there) [r35]
 - **Full-size final from parallel parts** (45 s in about 2 minutes on 4 cores): `projects/reel-35/work/final.sh` [r35]
 
 ## Session tools
 `session-handoff` (move to a new chat), `vibe-wrap-up` (end of session lessons), `brand-intake` (his brand files for
 the motion pack), `tools/seek_render.mjs` (render any `window.seek` page), `tools/lemo.sh` (Lemo commands).
+- **Cover for any bulking day, one command:** `sh projects/reel-41/cover/make.sh 85 /path/cover_day85.jpg` [r41]
+- **Strength progress race** (two sets side by side, same start, live rep counts from plate tracking): `projects/reel-41/work/reps.py`, `scene.py` [r41]
+- **A picture he sends as the reel's background,** darkened only behind the text: `projects/reel-41/work/bg.py` [r41]
 - **HDR on his body only, room untouched, face at half strength:** `body()`, `grade()` in `projects/reel-33/work/broll.py` [r33]
 - **HDR on his skin only, for moving clips (no flicker) and photos:** `projects/reel-36/work/hdr_body.py` [r36]
 - **HDR / clarity look for muscles (reel-31):** `projects/reel-31/work/hdr.py`, per-frame cv2: large-radius local contrast on lightness, mild CLAHE, fine sharpening, +12 % saturation; highlights and shadows protected. Makes veins and muscle lines pop; about 40 s for 17 s at 720p.
+- **Posing clips to his song: plain cuts on the beat, tight crops, skin HDR** (16 s draft in 50 s): `projects/reel-38/work/build.py`; timeline page for an edit with no voice: `work/plan_timeline.py` [r38]
+- **Low-res, dark or grainy clips made cleaner and sharper** (motion-aligned denoise, Real-ESRGAN AI upscale, warm grade with glow; 3.5 s a frame): `projects/reel-39/work/build.py`, `work/sr.py`, comparison sheet `work/before_after.py` [r39]
+
+**Any clip or photo of him in a panel, card or split:** `projects/reel-36/versions/work/check_crop.py` checks that the crop keeps his whole body (run before each render).

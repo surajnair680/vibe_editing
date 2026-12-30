@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel layout editor</title>
+<meta name="claude:search" content="A drag and drop layout editor for one vertical reel frame with two gym clips side by side. Move, resize, recolour, edit, hide or add text and clips, with snapping, undo and autosave. A light paper poster beside a compact control panel, like a small Canva.">
+<style>
+@font-face{font-family:Rl;font-weight:600;src:url(inter-600.woff)}@font-face{font-family:Rl;font-weight:700;src:url(inter-700.woff)}
+@font-face{font-family:Rl;font-weight:800;src:url(inter-800.woff)}@font-face{font-family:Rl;font-weight:900;src:url(inter-900.woff)}
+:root{color-scheme:light dark;--bg:light-dark(#c9c9c5,#1b1b1b);--panel:light-dark(#fff,#262626);--ink:light-dark(#111,#f2f2f0);--soft:light-dark(#5a5a5a,#b5b5b2);--line:light-dark(#d5d5d2,#444);--red:light-dark(#e0102a,#ff4a5e);--btn:light-dark(#efefec,#363636)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.4 Rl,system-ui,sans-serif;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 360px;overflow:hidden}
+#wrap{display:grid;place-items:center;padding:16px;height:100dvh;overflow:hidden}
+#stage{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 8px 40px #0005}
+#art{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;background:url(paper.png)}
+.el{position:absolute;transform:translate(-50%,-50%);cursor:grab;white-space:pre;line-height:1}
+.el::after{content:"";position:absolute;inset:-14px}
+.el.img::after{inset:0}
+.el img{display:block;width:100%;pointer-events:none;-webkit-touch-callout:none}
+#ui{position:absolute;inset:0;pointer-events:none}
+.box{position:absolute;border:2px solid #1673ff}
+#grip{position:absolute;width:44px;height:44px;margin:-22px;pointer-events:auto;cursor:nwse-resize;touch-action:none}
+#grip::after{content:"";position:absolute;inset:12px;border-radius:50%;background:#1673ff;border:3px solid #fff}
+.gx,.gy{position:absolute;background:#ff2bd0}.gx{width:1px;top:0;bottom:0}.gy{height:1px;left:0;right:0}
+#safe{position:absolute;inset:0;pointer-events:none}
+#safe i{position:absolute;background:#1673ff38;color:#fff;font:600 12px Rl;font-style:normal;display:grid;place-items:center;text-shadow:0 0 4px #000}
+#panel{background:var(--panel);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;height:100dvh}
+h1{font-size:20px;line-height:1.1;margin:0;font-weight:800}
+p{margin:0;font-size:14px;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:var(--btn);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+button:focus-visible,input:focus-visible{outline:3px solid #1673ff;outline-offset:2px}
+#done{background:#e0102a;color:#fff;font-weight:800}
+input[type=text]{font:inherit;width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+input[type=range]{flex:1 1 120px;height:44px;accent-color:#e0102a}
+label{font-size:14px;color:var(--soft);display:grid;gap:4px}
+.sw{display:flex;gap:8px}.sw button{width:44px;flex:none;border:2px solid var(--line);padding:0;font-size:12px}.sw button[aria-pressed=true]{outline:3px solid #1673ff;background:var(--btn);color:var(--ink)}
+#sel{display:grid;gap:12px;padding-block:14px;border-block:1px solid var(--line)}
+#sel b{font-weight:800}
+#list button{flex:0 1 auto;font-size:14px}
+#list button.off{text-decoration:line-through;opacity:.65}
+[hidden]{display:none!important}
+@media(max-width:760px){body{display:block;height:auto;overflow:auto}#wrap{height:60dvh;padding:8px;position:sticky;top:0;z-index:2;background:var(--bg)}#panel{height:auto;overflow:visible;padding-bottom:40px}}
+</style></head><body>
+<main id="wrap"><div id="stage"><div id="art"></div><div id="safe" hidden><i style="left:0;right:0;top:0;height:11.5%">Instagram top bar</i><i style="left:0;right:0;bottom:0;height:17%">Your caption and username</i><i style="right:0;bottom:17%;width:12%;height:33%">Buttons</i></div><div id="ui"></div></div></main>
+<aside id="panel">
+<h1>Arrange your reel</h1>
+<p id="msg" role="status">Loading your layout...</p>
+<div class="row"><button id="undo">Undo</button><button id="redo">Redo</button><button id="multi" aria-pressed="false">Select several</button><button id="done">I'm done</button></div>
+<section id="sel"></section>
+<div class="row"><button id="add">Add text</button><button id="snap" aria-pressed="true">Snap</button><button id="ig" aria-pressed="false">Instagram zones</button></div>
+<div><p style="margin-bottom:8px">All elements</p><div id="list" class="row"></div></div>
+<div class="row"><button id="reset">Back to the start</button></div>
+</aside>
+<script>{
+const BASE=/*LAYOUT*/null,$=i=>document.getElementById(i),copy=o=>JSON.parse(JSON.stringify(o)),W=1080,H=1920;
+let L=copy(BASE),S=[],past=[],next=[],scale=1,multi=false,snap=true,db=null,ready=false,dirty=false,timer=0,chain=Promise.resolve(),stamp="",drag=null,last="";
+const get=i=>L.find(e=>e.id===i),nodes=new Map(),msg=t=>$("msg").textContent=t;
+const mark=()=>{past.push(JSON.stringify(L));if(past.length>150)past.shift();next=[]};
+function draw(){
+  const art=$("art");
+  for(const [id,n] of nodes)if(!get(id)){n.remove();nodes.delete(id)}
+  L.forEach((e,z)=>{let n=nodes.get(e.id);
+    if(!n){n=document.createElement("div");n.className="el "+e.type;n.dataset.id=e.id;if(e.type==="img"){const i=new Image();i.src=e.id+".jpg";i.alt=e.name;i.draggable=false;n.append(i)}art.append(n);nodes.set(e.id,n)}
+    const s=n.style;s.left=e.x+"px";s.top=e.y+"px";s.zIndex=z;s.display=e.hidden?"none":"";
+    if(e.type==="img"){s.width=e.w+"px";s.height=e.w*16/9+"px"}
+    else{if(n.textContent!==e.text)n.textContent=e.text;s.fontSize=e.size+"px";s.fontWeight=e.w;s.color=e.color;s.background=e.bg||"none";
+      const l=(e.ls||0)*e.size;s.letterSpacing=l?l+"px":"normal";
+      s.padding=e.bg?`${.13*e.size}px ${.435*e.size-l}px ${.13*e.size}px ${.435*e.size}px`:`0`;s.marginLeft=l?l/2+"px":0;s.borderRadius=e.bg?.3*e.size+"px":0}});
+  S=S.filter(i=>get(i)&&!get(i).hidden);ui()
+}
+const size=e=>{const n=nodes.get(e.id);return[n.offsetWidth,n.offsetHeight]};
+function ui(gx,gy){
+  const u=$("ui");u.textContent="";
+  for(const i of S){const e=get(i),[w,h]=size(e),b=document.createElement("div");b.className="box";b.style.cssText=`left:${(e.x-w/2)*scale-3}px;top:${(e.y-h/2)*scale-3}px;width:${w*scale+6}px;height:${h*scale+6}px`;u.append(b)}
+  if(S.length===1){const e=get(S[0]),[w,h]=size(e),g=document.createElement("div");g.id="grip";g.style.left=Math.min((e.x+w/2)*scale+3,W*scale-12)+"px";g.style.top=Math.min((e.y+h/2)*scale+3,H*scale-12)+"px";u.append(g)}
+  if(gx!=null){const g=document.createElement("div");g.className="gx";g.style.left=gx*scale+"px";u.append(g)}
+  if(gy!=null){const g=document.createElement("div");g.className="gy";g.style.top=gy*scale+"px";u.append(g)}
+}
+const btn=(t,f,o={})=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;Object.assign(b,o);return b};
+const each=f=>{mark();S.forEach(i=>f(get(i)));changed()};
+function panel(){
+  const p=$("sel"),one=S.length===1?get(S[0]):null;p.textContent="";
+  const h=document.createElement("b");h.textContent=one?one.name:S.length?S.length+" selected":"Tap anything on the frame";p.append(h);
+  if(!S.length){const t=document.createElement("p");t.textContent="Drag to move it. Pull the blue dot to resize it.";p.append(t)}
+  if(one&&one.type==="text"){
+    if(one.auto){const t=document.createElement("p");t.textContent=one.auto.length===1?"This number counts up by itself in the video, so only its place, size and colour can change.":"Follows the number: “rep” at 1, “reps” after that.";p.append(t)}
+    else{const l=document.createElement("label"),i=document.createElement("input");l.textContent="Text";i.type="text";i.id="txt";i.value=one.text;i.maxLength=80;let first=true;
+      i.oninput=()=>{if(first){mark();first=false}one.text=i.value;draw();save()};l.append(i);p.append(l)}}
+  if(one){const l=document.createElement("label"),r=document.createElement("input"),k=one.type==="img"?"w":"size";l.textContent="Size";r.type="range";r.id="size";r.min=k==="w"?200:18;r.max=k==="w"?1080:320;r.value=one[k];let first=true;
+    r.oninput=()=>{if(first){mark();first=false}one[k]=+r.value;draw();save()};r.onchange=()=>first=true;l.append(r);p.append(l)}
+  const tx=S.map(get).filter(e=>e.type==="text");
+  if(tx.length){const sw=(lab,key,cs)=>{const l=document.createElement("div"),t=document.createElement("p"),d=document.createElement("div");t.textContent=lab;d.className="sw";
+      cs.forEach(([c,n])=>{const b=btn(c?"":"None",()=>{mark();tx.forEach(e=>e[key]=c);changed()},{title:n});b.setAttribute("aria-label",lab+": "+n);b.setAttribute("aria-pressed",tx.every(e=>(e[key]||null)===c));if(c)b.style.background=c;d.append(b)});l.append(t,d);p.append(l)};
+    const C=[["#111111","Black"],["#ffffff","White"],["#e0102a","Red"],["#696969","Grey"]];sw("Text colour","color",C);sw("Box behind it","bg",[[null,"None"],...C])}
+  if(S.length){const r=document.createElement("div");r.className="row";
+    r.append(btn("Centre",()=>{mark();const b=bounds(S),d=540-(b[0]+b[2])/2;S.forEach(i=>get(i).x+=d);changed()}),
+      btn("To front",()=>{mark();const m=L.filter(e=>S.includes(e.id));L=[...L.filter(e=>!S.includes(e.id)),...m];changed()}),
+      btn("To back",()=>{mark();const m=L.filter(e=>S.includes(e.id));L=[...m,...L.filter(e=>!S.includes(e.id))];changed()}),
+      btn("Delete",del));p.append(r)}
+  const q=$("list");q.textContent="";
+  L.forEach(e=>{const b=btn(e.hidden?e.name+" (deleted, tap to restore)":e.name,()=>{if(e.hidden){mark();e.hidden=false;S=[e.id];changed()}else pick(e.id)});if(e.hidden)b.className="off";b.setAttribute("aria-pressed",S.includes(e.id));q.append(b)});
+  $("undo").disabled=!past.length;$("redo").disabled=!next.length
+}
+const del=()=>each(e=>e.hidden=true);
+const bounds=ids=>{let b=[1e9,1e9,-1e9,-1e9];ids.forEach(i=>{const e=get(i),[w,h]=size(e);b=[Math.min(b[0],e.x-w/2),Math.min(b[1],e.y-h/2),Math.max(b[2],e.x+w/2),Math.max(b[3],e.y+h/2)]});return b};
+function pick(i,add){if(add||multi)S=S.includes(i)?S.filter(x=>x!==i):[...S,i];else S=[i];ui();panel()}
+function changed(){draw();panel();save()}
+function save(done){
+  dirty=true;const st=done?"done":"draft";
+  if(!db||!ready){msg(ready?"Saving is not available here. Your changes stay on this screen only.":"Connecting...");return}
+  msg("Saving...");clearTimeout(timer);
+  timer=setTimeout(()=>{const u=new Date().toISOString(),d={layout:copy(L),status:st,updated:u,base:"v3"};stamp=u;
+    chain=chain.then(()=>db.doc("layouts/current").set(d)).then(()=>{if(stamp===u){dirty=false;msg(st==="done"?"Saved. Now tell Claude “done” in the chat.":"Saved")}}).catch(e=>msg("Could not save ("+(e&&e.code||"error")+"). Try moving something again."))},done?0:500)
+}
+const pt=e=>{const r=$("stage").getBoundingClientRect();return[(e.clientX-r.left)/scale,(e.clientY-r.top)/scale]};
+$("stage").onpointerdown=e=>{
+  if(drag||e.button>0)return;const p=pt(e);
+  if(e.target.id==="grip"){const o=get(S[0]),k=o.type==="img"?"w":"size";drag={k,o,v:o[k],d:Math.hypot(p[0]-o.x,p[1]-o.y)||1,before:JSON.stringify(L),id:e.pointerId}}
+  else{const n=e.target.closest(".el");if(!n){S=[];ui();panel();return}
+    const i=n.dataset.id;if(!S.includes(i)||e.shiftKey||multi)pick(i,e.shiftKey);if(!S.length)return;
+    drag={p,at:S.map(j=>[j,get(j).x,get(j).y]),b:bounds(S),before:JSON.stringify(L),id:e.pointerId}}
+  $("stage").setPointerCapture(e.pointerId);e.preventDefault()
+};
+$("stage").onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.id)return;const p=pt(e);
+  if(drag.k){const o=drag.o,m=o.type==="img"?[200,1080]:[18,320];o[drag.k]=Math.round(Math.min(m[1],Math.max(m[0],drag.v*Math.hypot(p[0]-o.x,p[1]-o.y)/drag.d))*10)/10;drag.moved=true;draw();return}
+  let dx=p[0]-drag.p[0],dy=p[1]-drag.p[1],gx=null,gy=null;if(!drag.moved&&Math.hypot(dx,dy)*scale<4)return;drag.moved=true;
+  if(snap){const b=drag.b,xs=[540,270,810],ys=[960],t=9;
+    L.forEach(o=>{if(o.hidden||S.includes(o.id))return;const[w,h]=size(o);xs.push(o.x,o.x-w/2,o.x+w/2);ys.push(o.y,o.y-h/2,o.y+h/2)});
+    const near=(vals,ts)=>{let r=null;vals.forEach(v=>ts.forEach(q=>{const d=q-v;if(Math.abs(d)<t&&(!r||Math.abs(d)<Math.abs(r[0])))r=[d,q]}));return r};
+    const rx=near([(b[0]+b[2])/2+dx,b[0]+dx,b[2]+dx],xs),ry=near([(b[1]+b[3])/2+dy,b[1]+dy,b[3]+dy],ys);
+    if(rx){dx+=rx[0];gx=rx[1]}if(ry){dy+=ry[0];gy=ry[1]}}
+  drag.at.forEach(([i,x,y])=>{const o=get(i);o.x=Math.round(Math.min(1070,Math.max(10,x+dx))*10)/10;o.y=Math.round(Math.min(1910,Math.max(10,y+dy))*10)/10});draw();ui(gx,gy)
+};
+const up=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(d.moved){past.push(d.before);next=[];changed()}else ui()};
+$("stage").onpointerup=up;$("stage").onpointercancel=up;
+$("stage").ondblclick=()=>$("txt")?.focus();
+const step=(from,to)=>{if(!from.length)return;to.push(JSON.stringify(L));L=JSON.parse(from.pop());changed()};
+$("undo").onclick=()=>step(past,next);$("redo").onclick=()=>step(next,past);
+const tog=(i,f)=>$(i).onclick=()=>{const v=$(i).getAttribute("aria-pressed")!=="true";$(i).setAttribute("aria-pressed",v);f(v)};
+tog("multi",v=>multi=v);tog("snap",v=>snap=v);tog("ig",v=>$("safe").hidden=!v);
+$("add").onclick=()=>{mark();const id="text_"+Date.now().toString(36);L.push({id,name:"New text",type:"text",text:"New text",x:540,y:1690,size:48,w:800,color:"#111111"});S=[id];changed();$("txt").focus();$("txt").select()};
+$("reset").onclick=()=>{mark();L=copy(BASE);S=[];changed()};
+$("done").onclick=()=>save(true);
+addEventListener("keydown",e=>{const f=/INPUT/.test(e.target.tagName),k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&k==="z"&&e.target.type!=="text"){e.preventDefault();e.shiftKey?$("redo").click():$("undo").click();return}
+  if(f||!S.length)return;const m={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];
+  if(m){e.preventDefault();const q=e.shiftKey?10:1;each(o=>{o.x+=m[0]*q;o.y+=m[1]*q})}else if(k==="delete"||k==="backspace"){e.preventDefault();del()}else if(k==="escape"){S=[];ui();panel()}});
+function fit(){const w=$("wrap"),c=getComputedStyle(w),aw=w.clientWidth-2*parseFloat(c.paddingLeft),ah=w.clientHeight-2*parseFloat(c.paddingTop);scale=Math.min(aw/W,ah/H);$("stage").style.width=W*scale+"px";$("stage").style.height=H*scale+"px";$("art").style.transform=`scale(${scale})`;ui()}
+const ro=new ResizeObserver(fit);ro.observe($("wrap"));draw();fit();panel();document.fonts.ready.then(()=>{draw();panel()});
+const late=setTimeout(()=>{if(!ready)msg("Still connecting. You can start, it saves once connected.")},10000);
+(async()=>{let d=null;try{d=await window.claude?.use?.("db")}catch{}
+  if(!d){clearTimeout(late);ready=true;msg("Saving is not available here. Your changes stay on this screen only.");return}
+  db=d;db.doc("layouts/current").onSnapshot(s=>{if(s.metadata?.fromCache&&!ready)return;const first=!ready;ready=true;clearTimeout(late);
+    if(dirty){if(first)save();return}
+    const v=s.exists?s.data():null;if(v&&Array.isArray(v.layout)&&v.updated!==stamp&&!drag){stamp=v.updated;L=copy(v.layout);draw();panel()}
+    if(first)msg("Ready. Everything saves by itself.")},()=>{ready=true;msg("Could not load your saved layout. Reload the page.")})})();
+}</script></body></html>

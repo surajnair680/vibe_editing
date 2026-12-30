@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Day 78 V2</title>
+<!-- V2: him on top, graphics below, orange. Transparent page; him and the grounds are laid under it by work/build.py. seek(t) = original edit time. -->
+<style>
+@font-face{font-family:Inter;src:url(../../mg/panel/fonts/Inter-Variable.ttf);font-weight:100 900}
+@font-face{font-family:Marker;src:url(../../mg/panel/fonts/PermanentMarker-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter;color:#111}
+:root{--a:#FF7A00;--ad:#D95400}
+.s,.s>*{position:absolute}.s{inset:0}
+#cap{position:absolute;left:0;width:1080px;text-align:center;font-weight:700;letter-spacing:-.03em;white-space:nowrap;line-height:1}
+#cap.p0{top:886px;font-size:68px;color:#fff;text-shadow:0 0 18px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.7)}#cap.p0 b{color:#FF8A1F}
+#cap.p1{top:898px;font-size:56px;color:#111}#cap.p1 b{color:var(--ad)}#cap b{font-weight:700}
+h1{left:0;width:1080px;top:984px;text-align:center;font-size:80px;font-weight:800;letter-spacing:-.055em;white-space:nowrap;line-height:1.1}
+h1 em{font-family:Marker;font-style:normal;font-weight:400;letter-spacing:0;font-size:1.02em;display:inline-block}
+.sh{box-shadow:0 14px 40px rgba(0,0,0,.45)}
+/* message card, light mode this time */
+.dm{background:#fff;padding:26px 24px 26px 92px}
+.dm .b{background:#EFEFEF;color:#111;font-size:39px;line-height:50px;letter-spacing:-.01em;padding:22px 30px;border-radius:46px;width:max-content}
+.dm .b1{border-bottom-left-radius:14px}.dm .b1.solo{border-bottom-left-radius:46px}.dm .b2{border-top-left-radius:14px;margin-top:6px}
+.dm .av{position:absolute;left:18px;bottom:26px;width:62px;height:62px;border-radius:50%;background:linear-gradient(160deg,#8fa1ad,#59645f)}
+.dm svg{position:absolute;left:2px;width:94px;height:94px}
+.dm .r{margin:26px 0 0 auto;background:linear-gradient(170deg,#FF9A2E,#FF6A00);color:#111;font-weight:500}
+.dm .seen{text-align:right;color:#777;font-size:28px;font-weight:500;margin-top:8px;height:34px}
+</style></head><body>
+<div class="s" id="open">
+  <img id="skinny" class="sh" src="../../assets/reactions/skinny.jpg" style="left:44px;top:984px;height:640px;width:359px">
+  <div id="dm1" class="dm sh" style="left:428px;width:560px;bottom:296px">
+    <div class="b b1" id="b1">Bro, mujhe lagta<br>hai I am eating a lot,<br>but I am not<br>gaining weight</div><div class="b b2" id="b2">I think it's because<br>of my fast<br>metabolism 😩</div>
+    <div class="av" id="av1"></div><svg id="sc1" viewBox="0 0 42 42"></svg></div>
+</div>
+<div class="s" id="red">
+  <div id="post" class="sh" style="left:60px;top:994px;width:960px;height:590px;overflow:hidden"><img src="../assets/reddit.png" style="width:960px;display:block"><div id="dim" style="position:absolute;inset:0;background:#000"></div>
+    <div id="dim2" style="position:absolute;left:0;top:0;width:100%;height:424px;background:#0E1113"></div>
+    <div id="tot" style="position:absolute;left:46px;top:425px;width:864px;height:42px;border:5px solid var(--a);transform-origin:left"></div></div>
+  <div id="pull" class="sh" style="left:42px;top:1270px;width:996px;height:216px;overflow:hidden;background:#0E1113;border-left:14px solid var(--a)">
+    <canvas id="lines" width="1960" height="432" style="width:980px;height:216px;position:absolute;left:0;top:0"></canvas>
+    <div id="u1" class="u" style="left:32px;top:96px;width:914px"></div><div id="u2" class="u" style="left:32px;top:186px;width:492px"></div></div>
+  <div id="ptot" class="sh" style="left:232px;top:1290px;width:700px;height:134px;overflow:hidden;border:8px solid var(--a);background:#1a1a1a"><img src="../assets/reddit.png" style="position:absolute;width:3306px;left:-1970px;top:-1471px"></div>
+</div>
+<style>.u{position:absolute;height:9px;background:var(--a);transform-origin:left;border-radius:5px}</style>
+<div class="s" id="dm2wrap"><div id="dm2" class="dm sh" style="left:90px;width:900px;bottom:330px">
+    <div class="b b1">Bro, mujhe lagta hai I am eating a<br>lot, but I am not gaining weight</div><div class="b b2">I think it's because of my fast<br>metabolism 😩</div>
+    <div id="rep"><div class="b r">You are just not eating enough.</div><div class="seen">Seen</div></div>
+    <div class="av" id="av2"></div><svg id="sc2" viewBox="0 0 42 42"></svg></div></div>
+
+<div class="s" id="track"><h1><span class="x">Track your calories</span> <em id="once" style="margin-left:16px;color:var(--ad)">ONCE</em></h1>
+  <svg style="left:0;top:0" width="1080" height="1920"><path id="onceO" d="M792 1034 C790 984 860 972 925 974 C1010 976 1052 1000 1046 1036 C1040 1078 970 1090 900 1086 C830 1084 786 1072 794 1028" fill="none" stroke="var(--a)" stroke-width="7" stroke-linecap="round"/></svg>
+  <div id="kcal" style="left:190px;top:1098px;width:700px;height:100px;background:#111;color:#fff;display:flex;align-items:center"><span style="font-size:48px;font-weight:800;letter-spacing:-.04em;width:210px;text-align:center">Total</span>
+    <span style="flex:1;height:100px;background:var(--a);color:#111;clip-path:polygon(34px 0,100% 0,100% 100%,0 100%);text-align:center;line-height:98px;font-weight:900;font-size:74px;letter-spacing:-.055em">1,250<span style="font-size:52px;font-weight:800"> kcal</span></span></div>
+  <canvas id="meme" width="996" height="548" style="left:90px;top:1212px;width:900px;height:495px"></canvas></div>
+
+<div class="s" id="add"><h1>Add 200 to 300 <em>CALORIES</em></h1>
+  <div id="now" style="left:90px;top:1300px;width:620px;height:190px;background:#2B2B2B;color:#F0F0F0;font-size:52px;font-weight:700;letter-spacing:-.035em;transform-origin:left"></div>
+  <div id="nowt" style="left:90px;top:1300px;width:620px;height:190px;color:#F0F0F0;font-size:52px;font-weight:700;letter-spacing:-.035em;display:flex;align-items:center;justify-content:center">What you eat now</div>
+  <div id="plus" style="left:722px;top:1300px;width:268px;height:190px;background:var(--a)"></div>
+  <div id="plust" style="left:470px;width:520px;top:1144px;text-align:right;font-size:72px;font-weight:900;letter-spacing:-.055em">+200 to 300</div>
+  <svg id="brk" style="left:0;top:0" width="1080" height="1920"><path d="M722 1284 L722 1254 L990 1254 L990 1284" fill="none" stroke="#111" stroke-width="6"/></svg></div>
+
+<div class="s" id="food"><h1>Calorie <em>DENSE</em> foods</h1>
+  <img id="pb" src="../assets/v2/peanut_butter_cut.png" style="left:80px;top:1096px;width:440px;height:440px;object-fit:contain;object-position:center bottom;transform-origin:50% 100%">
+  <img id="oa" src="../assets/v2/oats_cut.png" style="left:550px;top:1096px;width:450px;height:440px;object-fit:contain;object-position:center bottom;transform-origin:50% 100%">
+  <div class="fl" id="pbl" style="left:80px;width:440px"><i>Peanut butter</i></div><div class="fl" id="oal" style="left:550px;width:450px"><i>Oats</i></div></div>
+<style>.fl{top:1562px;text-align:center;font-size:48px;font-weight:700;letter-spacing:-.035em}.fl i{font-style:normal;padding:6px 26px 10px;display:inline-block;background:#111;color:#fff}</style>
+
+<div class="s" id="avg"><h1>Weekly average goes <em id="up" style="color:var(--ad)">UP</em></h1>
+  <svg id="ch" style="left:0;top:0" width="1080" height="1920"></svg></div>
+
+<div class="s" id="feel">
+  <img src="../../assets/reactions/stare.png" class="sh" style="left:240px;top:1092px;width:600px;height:588px;box-shadow:0 10px 30px rgba(0,0,0,.25)">
+  <div class="tg" style="left:176px;top:990px;background:#111;color:#fff">Feelings</div><div class="tg" style="left:560px;top:990px;background:var(--a);color:#111">Numbers</div>
+  <svg style="left:0;top:0" width="1080" height="1920"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M652 1084 L620 1228 M596 1196 L619 1231 L650 1208" stroke="#fff" stroke-width="20"/><path d="M652 1084 L620 1228 M596 1196 L619 1231 L650 1208" stroke="#FF7A00" stroke-width="11"/></g></svg></div>
+<style>.tg{font:400 62px/1 Marker;padding:12px 22px 14px;white-space:nowrap}</style>
+<div id="cap"></div>
+<script src="../work/data.js"></script><script src="../work/lib.js"></script>
+<script>
+scribble('sc1','#111',5.6);scribble('sc2','#111',5.6);
+const chart=(()=>{ // same daily numbers and weekly averages as the original, drawn as a curve over bars
+  const X=x=>90+x*1.045,Y=y=>1076+y*.93,xs=[150,370,590,810],ys=[400,330,250,150];let h=`<line x1="${X(55)}" y1="${Y(500)}" x2="${X(860)}" y2="${Y(500)}" stroke="#111" stroke-width="4"/>`;
+  daily().forEach((p,i)=>h+=`<rect class="d" data-t="${22.3+11.85+i*1.25/27}" x="${X(p[0])-9}" y="${Y(p[1])}" width="18" height="${Y(500)-Y(p[1])}" fill="#BDBDBB"/>`);
+  h+=`<path id="ln" d="M${X(150)} ${Y(400)} C${X(230)} ${Y(378)} ${X(290)} ${Y(358)} ${X(370)} ${Y(330)} S${X(510)} ${Y(284)} ${X(590)} ${Y(250)} S${X(740)} ${Y(184)} ${X(810)} ${Y(150)}" fill="none" stroke="#FF7A00" stroke-width="13" stroke-linecap="round"/>`;
+  xs.forEach((x,i)=>{h+=`<rect class="k" data-t="${22.3+13.38+i*.3}" x="${X(x)-15}" y="${Y(ys[i])-15}" width="30" height="30" fill="#111" transform="rotate(45 ${X(x)} ${Y(ys[i])})"/><text x="${X(x)}" y="${Y(500)+46}" font-size="38" font-weight="700" text-anchor="middle" letter-spacing="-1">Week ${i+1}</text>`});
+  h+=`<rect x="250" y="1614" width="26" height="26" fill="#BDBDBB"/><text x="290" y="1640" font-size="36" font-weight="600" letter-spacing="-1">Daily weight</text><line x1="548" y1="1628" x2="606" y2="1628" stroke="#FF7A00" stroke-width="11" stroke-linecap="round"/><text x="624" y="1640" font-size="36" font-weight="600" letter-spacing="-1">Weekly average</text>`;
+  $('ch').innerHTML=h;const l=$('ln'),L=l.getTotalLength();l.style.strokeDasharray=L+' '+(L+20);
+  return t=>{l.style.strokeDashoffset=L*(1-smooth((t-35.68)/1.02));l.style.opacity=t>35.68?1:0;document.querySelectorAll('#ch .d').forEach(e=>{const k=ease((t-e.dataset.t)/.35);e.style.transform=`scaleY(${k})`;e.style.transformOrigin=`0 ${Y(500)}px`});document.querySelectorAll('#ch .k').forEach(e=>e.style.opacity=ease((t-e.dataset.t)/.25))}})();
+{window.ringFit=()=>{show('track',true);const q=$('once').getBoundingClientRect();O.setAttribute('transform',`translate(${q.left+q.width/2} ${q.top+q.height/2+2}) scale(${(q.width+34)/262} ${(q.height+4)/112}) translate(-919 -1030)`)}}const O=$('onceO'),OL=O.getTotalLength();O.style.strokeDasharray=OL+' '+(OL+20);
+let sheet;window.READY=(async()=>{await document.fonts.load('400 60px Marker');await document.fonts.load('700 60px Inter');await document.fonts.ready;await loadMeme();ringFit();await Promise.all([...document.images].map(i=>i.decode()));
+  sheet=[...document.images].find(i=>i.src.endsWith('reddit.png'));const c=$('lines').getContext('2d');c.imageSmoothingQuality='high';c.fillStyle='#0E1113';c.fillRect(0,0,1960,432);
+  c.drawImage(sheet,36,556,590,34,30,40,1888,109);c.drawImage(sheet,36,606,590,34,30,226,1888,109)})();
+window.seek=t=>{
+  show('open',t<6.15);show('red',t>=6.15&&t<18.6);show('dm2wrap',t>=18.6&&t<22.3);const e=t-22.3;show('track',e>=0&&e<4.9);show('add',e>=4.9&&e<8.79);show('food',e>=8.79&&e<11.43);show('avg',e>=11.43&&e<14.8);show('feel',e>=14.8);
+  const f=1-ease((t-6)/.15);$('open').style.opacity=f; // message card grows upwards when the second message comes
+  const two=t>=3.03,k=ease((t-3.03)/.3);$('b2').style.display=two?'':'none';$('b2').style.opacity=k;$('b1').classList.toggle('solo',!two);$('b2').style.transform=`translateY(${(1-k)*30}px)`;
+  mv('post',t,6.15,0,60);const q=ease((t-9)/.4)*(1-ease((t-15.6)/.3)),T=ease((t-16.13)/.35);
+  $('dim').style.opacity=.62*q;$('pull').style.display=q>.001?'':'none';$('pull').style.clipPath=t<14?`inset(0 ${100*(1-smooth((t-9)/.45))}% 0 0)`:`inset(0 0 0 ${100*smooth((t-15.6)/.3)}%)`; // solid wipe, never see-through over the table
+  
+  $('u1').style.transform=`scaleX(${ease((t-9.37)/2.2)})`;$('u2').style.transform=`scaleX(${ease((t-12.53)/1.2)})`;
+  $('tot').style.opacity=t>=16.13?1:0;$('tot').style.transform=`scaleX(${T})`;const P=ease((t-16.4)/.4);$('ptot').style.opacity=P;$('dim2').style.opacity=.72*P;$('ptot').style.transform=`translateY(${(1-P)*70}px)`;
+  mv('dm2',t,18.6,0,50);const r=t>=20.75,rk=ease((t-20.75)/.3);$('rep').style.display=r?'':'none';$('rep').style.opacity=rk;
+  sync(1,t);sync(2,t);
+  $('once').style.opacity=ease((e-.88)/.3);O.style.strokeDashoffset=OL*(1-smooth((e-.95)/.55));O.style.opacity=e>.95?1:0;
+  const g=smooth((e-1.05)/.4);$('kcal').style.transform=`translateY(${(1-g)*170}px) scale(${1.22-.22*g})`;meme('meme',t);
+  $('now').style.transform=`scaleX(${smooth((e-4.9)/.55)})`;$('nowt').style.opacity=ease((e-5.32)/.4);const p=ease((e-5.45)/.45);$('plus').style.opacity=p;$('plus').style.transform=`translateX(${(1-p)*90}px)`;$('plust').style.opacity=$('brk').style.opacity=ease((e-5.55)/.4);
+  const a=smooth((e-10.03)/.35),b=smooth((e-10.73)/.35);$('pb').style.transform=`scale(${.94+.06*a-.06*b})`;$('oa').style.transform=`scale(${.94+.06*b})`;tag('pbl',a-b*.0);tag('oal',b);
+  $('up').style.opacity=ease((e-14.3)/.3);$('up').style.transform=`translateY(${(1-ease((e-14.3)/.4))*40}px)`;chart(t);cap(t)};
+function sync(n,t){const c=$(n==1?'dm1':'dm2'),b=c.querySelectorAll('.b2')[0],h=b.offsetParent&&b.style.display!='none'?b:c.querySelector('.b1');const y=h.offsetTop+h.offsetHeight-62;$('av'+n).style.bottom='auto';$('av'+n).style.top=y+'px';$('sc'+n).style.top=y-16+'px'}
+function tag(i,k){const x=$(i).firstChild;x.style.background=`rgba(255,122,0,${k})`;x.style.color=k>.5?'#111':'#777'}
+</script></body></html>

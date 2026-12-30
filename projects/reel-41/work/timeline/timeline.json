@@ -1,0 +1,282 @@
+{
+"project": "reel-41",
+"version": "v6",
+"fps": 30,
+"size": [
+1080,
+1920
+],
+"sources": {
+"length": 17.8,
+"parts": [
+{
+"label": "Part 1",
+"file": "draft.mp4",
+"start": 0.0,
+"end": 17.8
+}
+]
+},
+"segments": [
+{
+"id": "c01",
+"src_in": 0.0,
+"src_out": 17.8,
+"speed": 1.0,
+"text": "Both sets together, 14 Dec left, 28 Dec right"
+}
+],
+"words": [
+{
+"w": "All",
+"s": 0.072,
+"e": 0.212
+},
+{
+"w": "I",
+"s": 0.271,
+"e": 0.392
+},
+{
+"w": "want",
+"s": 0.431,
+"e": 0.611
+},
+{
+"w": "is",
+"s": 0.651,
+"e": 0.752
+},
+{
+"w": "to",
+"s": 0.791,
+"e": 0.911
+},
+{
+"w": "make",
+"s": 0.971,
+"e": 1.131
+},
+{
+"w": "them",
+"s": 1.171,
+"e": 1.291
+},
+{
+"w": "understand.",
+"s": 1.331,
+"e": 2.072
+},
+{
+"w": "I'm",
+"s": 4.173,
+"e": 4.313
+},
+{
+"w": "here",
+"s": 4.433,
+"e": 4.593
+},
+{
+"w": "to",
+"s": 4.633,
+"e": 4.733
+},
+{
+"w": "fight",
+"s": 4.893,
+"e": 5.093
+},
+{
+"w": "for",
+"s": 5.153,
+"e": 5.293
+},
+{
+"w": "underdogs",
+"s": 5.373,
+"e": 5.993
+},
+{
+"w": "everywhere.",
+"s": 6.073,
+"e": 6.653
+},
+{
+"w": "Good,",
+"s": 7.453,
+"e": 7.653
+},
+{
+"w": "evil,",
+"s": 8.273,
+"e": 8.613
+},
+{
+"w": "I",
+"s": 9.433,
+"e": 9.513
+},
+{
+"w": "reject",
+"s": 9.553,
+"e": 9.993
+},
+{
+"w": "them",
+"s": 10.053,
+"e": 10.213
+},
+{
+"w": "both.",
+"s": 10.313,
+"e": 10.653
+}
+],
+"peaks": {
+"rate": 100,
+"data": "ycbHx8O/wcTCv8DCv7/BwLnCxMK8xcfKwsXIxcjGxMXIx8zLxs7Gw866w6qcob+tt8LGx8HBysvDxMrIwsTLyMbCy8vGxMvKyMbMysTIxb7Bv7i5s7vCvsTAycfAwcbKysS7wcLCwMW3w8LIycfHysnJycnOzcXFzMjIycK9vbCisqG+trzCxMq/y8vEysjNzMXLzMXIxcnHw8rKwMnHycnFztDR0dDR0M7Lz8vJxsvIw8XDvMGztZmppbuptsnIys7Lzs/Pz8zNy87RzczRy8fPvMGYo6WyvLu5yMLKy8TKzsnOz8jMzcfNzsnNzsfOz8nP0crP0cjP0MnQ0MfQ0MPP0cXO0cPQ0sTP1MPR0cLR0MLS08LQ0MHT0cHR0MLR0L/Q0sDQ1dLU1tbV09fU0tPU19PS19HN1LvBlomul6yvw7jDvtHCz8TSydDH0sTPyNLK0MfUxtHG0cjRyNTGz8nTyNLH0cjSydPJ0svTxc/J0sbNytTK0cvSx9DLz8nPzc/I0czRyNDO0MvSy9LK0cvNys/M1tTU1czHw8TAwMDCwMHAwsO8w7y4uaifpJqgrLazvrrFucHDyMjFxcvJxMXGv8S/xMK/v8K8wLzBwb+7vri9srukuL/CxcLHx8nHxcjIyMfJyMrIzMvKxcXHxcHCxMLDxMXHw8PHwb/JsbiWmHKUqrG5v73BvsHEwsjCw8LHxcnJzcPBwMe7wcDCwca/ybjFxMfEyr7LusPAxMHGwMfAxMDHxcrBw7nBvcLJyMzJycfGx8jExcfGxcvHxMfHvL+gna2kqbm/w77FxcHIv8fCv8K+yMXDx8LJycLIx8vIw8PGy8i/ysjOyr/LwsrBvMbAxcK7wr3ExbrHwcnIv8jFys2/yMjGyL/IycfLwMvHxcvCzMnGy8LMysfNx8K+tLy5wMG2ycbQz8PLx9DNxMzGzs3EzcjSzcPMytDPxtDKz9DDzsnQ0cPQzM3Pw9HMy9DE0cvK0MzMzMvKzcrMyszOzsvNzsnKzrzGqamZrb28vr7GycjGxs3LyM3Oy8jJ0MrJzMzMyMfPysfKzM7KzdDFs7erqKupmqSXopqYnI6dm46coKSsrqqhqqSrrLi/tqWakZGWj4uSoqyytLGws7Our62pqqirrK+usKSjjoSJh4GCf39vb3h7enB/eWtsaWqYlpeWkZORkZiVl4yYmJSSkJWYlouWm5iWmpOZu7a1rq6xqaWglZKJg42Ujo2EhIiTmJOJjJ6ttbWzsrG0sa2zs6+vrqyuqq64trOsqaerkYd6anGLjo6anJ2YlZqcmpupub23raywsrWropmSlJWTi4yJkpSSnqm8vLq8v73AxcDBxcfGwsTMyMrMxb7KzMvN0cfKxMPCwcPFxsnGxcO+wL2+rLKvu7SwuL68w8O8xsXAyce/yca/ycfCycnAzcnBzsjEzcrDzs3Ezc3Ezc3EztDFzs7Gzs/Fz87CztDDz8/Dz8zEzc7F0M/Fzs/AztC+zs+9zc/A0M/B0dHAzsrDx77CxMO4yczAz9DB0dLAz9HAz9DD0dDAz8/C0dLB0dLD0dO9z8+/0dO80NLA0tG/0dK+0tDB0dPU1tbW1dPW19PT0tXX0tPVy8/AvKmxtK+3vsHBxMjNxMnIzcfKys/IzsrQy8/IzcfNy83JzcjPycvLzszLy87HzcrPx87KzszNy83GzMzOyszM0MjHyszIyszMyMrKzMfMzM3MzMzLyMrMzMvNy9PU0dXT1NXV1NTS09fT09fS0NLOxciuoqqWq6++wcTKysjJy8rNzM3NysnNzc7Ky83NzMvMzMvKysnHyMXCxr7Ct8PFxszHzcnPzszIzMrMyc/LzMnT1dXW1dbU1NjU0dLT19PT1dLM07vAo6eUprO7v8XHysbDzMrMyc3JzcrMyc3JzcrNyM3My8rQzM3Ly8rLys7LysfMys7Lz8vNyc3NzcjPzM3Lz8zM1NTY1dfX1tbV0tPW1NPX087Uz8fJs6Cos7SwtsDAyMHHuMDPydG9xNLL0sDG08nQxL7SytPDv9TJ0sW/08rWx7nTytXIvdDN1Mm708zTybnRy9LMvM/Ozcq70MzOzr3Qzs7JtNDOz8+1z8/Pz7XO0MrNxs7LyMi6x8y9zLbDzsvKsMrO0My5zdHM0bbL0cjTuMbRytK5y9HL07rH0sfTt8nSydS0ydLG0NTV1NXW1tXU1NPU1dLU2NPO0NDGzcCxsLTGwMDFxMrEx83Nx8jPy8jHzM3HyszNyMXMz8vMz8vHx8vKxcrKz8bGy8zKyc3OysvNzcbIzs7IxczOy8jJzcrHzM3Jx83MycjPzcrIzNDKx83KycbKyMPIycrFxsK/vri1sKuop5yWk4B1b0o7AA=="
+},
+"tracks": [
+{
+"id": "ra",
+"label": "14 Dec reps",
+"items": [
+{
+"id": "a0",
+"label": "0 reps",
+"start": 0,
+"end": 1.467,
+"anchor": "edit",
+"detail": "the number changes when the arms lock out"
+},
+{
+"id": "a1",
+"label": "1 rep",
+"start": 1.467,
+"end": 5.8,
+"anchor": "edit",
+"detail": "the number changes when the arms lock out"
+},
+{
+"id": "a2",
+"label": "2 reps",
+"start": 5.8,
+"end": 11.667,
+"anchor": "edit",
+"detail": "the number changes when the arms lock out"
+},
+{
+"id": "a3",
+"label": "3 reps",
+"start": 11.667,
+"end": 17.8,
+"anchor": "edit",
+"detail": "the number changes when the arms lock out"
+}
+]
+},
+{
+"id": "rb",
+"label": "28 Dec reps",
+"items": [
+{
+"id": "b0",
+"label": "0 reps",
+"start": 0,
+"end": 1.3,
+"anchor": "edit",
+"detail": "the number changes when the arms lock out"
+},
+{
+"id": "b1",
+"label": "1 rep",
+"start": 1.3,
+"end": 4.333,
+"anchor": "edit",
+"detail": "the number changes when the arms lock out"
+},
+{
+"id": "b2",
+"label": "2 reps",
+"start": 4.333,
+"end": 7.0,
+"anchor": "edit",
+"detail": "the number changes when the arms lock out"
+},
+{
+"id": "b3",
+"label": "3 reps",
+"start": 7.0,
+"end": 10.233,
+"anchor": "edit",
+"detail": "the number changes when the arms lock out"
+},
+{
+"id": "b4",
+"label": "4 reps",
+"start": 10.233,
+"end": 15.0,
+"anchor": "edit",
+"detail": "the number changes when the arms lock out"
+},
+{
+"id": "b5",
+"label": "5 reps",
+"start": 15.0,
+"end": 17.8,
+"anchor": "edit",
+"detail": "the number changes when the arms lock out"
+}
+]
+},
+{
+"id": "grade",
+"label": "HDR",
+"items": [
+{
+"id": "g1",
+"label": "HDR on skin only",
+"start": 0,
+"end": 17.8,
+"anchor": "edit",
+"detail": "same strength on both sides, gym untouched"
+}
+]
+},
+{
+"id": "music",
+"label": "Music",
+"items": [
+{
+"id": "m0",
+"label": "Garou speech, build-up",
+"start": 0,
+"end": 8.17,
+"anchor": "edit",
+"detail": "Garou's speech x Help Urself (hxi remix), from 0:34.3 in the song"
+},
+{
+"id": "m1",
+"label": "Bass cuts out",
+"start": 8.17,
+"end": 10.233,
+"anchor": "edit",
+"detail": "I reject them both"
+},
+{
+"id": "m2",
+"label": "DROP on rep 4",
+"start": 10.233,
+"end": 17.8,
+"anchor": "edit",
+"detail": "the bass comes back on the lockout of rep 4, the rep that beats 14 Dec"
+}
+]
+}
+],
+"media": {
+"preview": null,
+"proxy": null
+}
+}

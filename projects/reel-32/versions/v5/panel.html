@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Day 78</title></head><body><script src="../work/data.js"></script><script src="../work/lib.js"></script><script>
+// V5: the picture fills the screen behind him, him in a box in front, dark yellow
+const blur=(u,s,p='50% 30%')=>`<div style="inset:-80px;background:url(${u}) ${p}/cover;filter:blur(38px) brightness(${s})"></div>`;
+window.C={v:'v5',a:'#E3A400',ad:'#8A6100',al:'#FFC21A',on:'#111',seed:77,capY:[1158,1158],cap:t=>!(t>=27.2&&t<31.09||t>=33.73&&t<37.1),
+openBg:blur('../../assets/reactions/skinny.jpg',.5),redBg:'<div style="inset:0;background:#0A0C0E"></div>',dm2Bg:blur('../../assets/reactions/skinny.jpg',.4),
+trackBg:'<canvas id="memebg" width="99" height="137" style="left:-60px;top:-60px;width:1200px;height:2040px;filter:blur(34px) brightness(.38)"></canvas>',panelBg:'<div style="inset:0;background:url(../assets/paper.png)"></div>',foodBg:'<img src="../assets/v5/foods.png" style="left:0;top:-66px;width:1080px;height:1986px;object-fit:cover;object-position:50% 0">',feelBg:blur('../../assets/reactions/stare.png',.45,'50% 50%'),
+photo:{x:556,y:218,h:900},dm:{bg:'#FFF6DC',b:'#F1DFAA',fg:'#2b2107',r:'#E3A400',rf:'#1d1500',seen:'#7d6c3c',scr:'#7a5600'},dm1:{x:18,b:1118,w:520,fs:36},dm2:{x:20,b:1050,w:1040,fs:48},
+post:{x:0,y:230,w:1080},pull:{x:0,y:590,w:1080,css:'border-top:7px solid #FFC21A;border-bottom:7px solid #FFC21A'},ptot:{x:70,y:505,w:940,css:'border:9px solid #FFC21A'},mark:'under',wipe:'v',enter:[90,0],
+title:{y:224,fs:80},ring:'zig',ringw:9,kcal:{x:60,y:345,w:960,h:150,from:[0,220,1.2],html:'<div style="width:100%;height:100%;color:#fff;display:flex;align-items:center;justify-content:center;gap:44px;font-weight:900;font-size:138px;letter-spacing:-.055em;border-bottom:12px solid var(--al)"><span style="font-size:60px;letter-spacing:-.03em;font-weight:800">Total</span><span style="color:var(--al)">1,250<span style="font-size:84px;font-weight:800"> kcal</span></span></div>'},meme:{x:0,y:530,w:1080},
+add:{type:'cols',x:130,y:480,w:820,h:640,fs:56},food:{fs:50,l:[{x:60,y:1052,w:420},{x:470,y:1052,w:460}]},tag:(i,k)=>{const x=$(i).firstChild;x.style.background=k>.02?`rgba(227,164,0,${k})`:'rgba(0,0,0,.45)';x.style.color=k>.5?'#111':'#ddd'},
+graph:{type:'curve',x:50,y:360,w:980,h:610,fs:42,lw:18},feel:{fs:78,x:140,y:330,w:800,l1:{x:140,y:212},l2:{x:600,y:212},arrows:[['M770 322 L700 480 M670 436 L698 484 L748 462','#E3A400']]},
+css:'.t1{color:#fff;text-shadow:0 4px 16px #000;padding:.1em 0}.t2{color:var(--al);text-shadow:0 4px 16px #000;padding:.1em 0}'};
+</script><script src="../work/page.js"></script></body></html>

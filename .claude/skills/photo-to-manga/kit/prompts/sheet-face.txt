@@ -1,0 +1,6 @@
+Use your built-in image generation, passing the attached photos as inputs, highest fidelity and resolution. They all show the same real person. This is a likeness job: a friend must recognise them instantly.
+IMAGES: {images}
+Generate ONE landscape photorealistic face reference sheet, 3 columns x 2 rows, heads large, same person and light in all six: front neutral; front with their soft closed smile; front with their open smile; three-quarter left; exact side profile; three-quarter right.
+FEATURES: {signature}. Face shape: {face}. Skin: {skin}. Eyes: {eyes}. The photos win over this text wherever they differ. Close selfies have wide-angle distortion: take proportions from the photos taken further away.
+Do NOT beautify, slim, sharpen the jaw, narrow the nose, enlarge the eyes, lighten or smooth the skin, or change the age.
+Clothes exactly as in the photos. Neutral daylight, plain light grey background, no text, labels or watermark.

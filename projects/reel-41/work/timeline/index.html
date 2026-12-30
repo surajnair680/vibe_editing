@@ -1,0 +1,812 @@
+<title>reel-41 Timeline</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: editing-suite. Player + inspector on top (side by side when wide), transport bar, full-width multitrack
+   timeline below with sticky track labels. Deliberately dark only, like every edit suite. */
+:root {
+  --bg: #121418; --panel: #1a1d23; --panel2: #20242b; --line: #2b3039; --fg: #e9ebef; --muted: #959cab;
+  --cut: #2f6f7d; --cut-hi: #58b6c8; --voice: #7d93c4; --word: #3a4150; --gfx: #4f8a5b; --sfx: #b98a4c;
+  --music: #8070ad; --note: #e0b84f; --head: #ff5a52; --changed: #e09a3e; --ok: #5bb37a;
+  --ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --labw: 76px;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--ui); font-size: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 28px; }
+button { font: inherit; color: inherit; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 11px; cursor: pointer; touch-action: manipulation; }
+button:hover { border-color: #3d4452; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--cut-hi); outline-offset: 1px; }
+button.primary { background: var(--cut); border-color: var(--cut); color: #fff; font-weight: 600; }
+button.warn { color: #ffb1ac; }
+button:disabled { opacity: .45; cursor: default; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.title { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.title h1 { font-size: 18px; margin: 0; font-weight: 700; letter-spacing: .01em; }
+.chip { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; }
+.modes { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; }
+.modes button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; color: var(--muted); }
+.modes button[aria-selected="true"] { background: var(--panel2); color: var(--fg); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+.stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; }
+.frame { position: relative; height: min(58vh, 620px); aspect-ratio: 9 / 16; max-width: 100%; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; visibility: hidden; }
+.frame video.on { visibility: visible; }
+.frame .empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 20px; font-size: 13px; }
+.side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.card h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+.banner { border-color: #5a4320; background: #241d12; color: #f0d2a2; font-size: 13px; line-height: 1.45; }
+.quote { font-size: 15px; line-height: 1.45; margin: 0 0 10px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; margin-bottom: 12px; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; font-family: var(--mono); font-size: 12.5px; }
+.nudge { display: grid; grid-template-columns: 64px repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; margin-bottom: 6px; }
+.nudge span { color: var(--muted); font-size: 12px; }
+.nudge button { padding: 7px 0; font-family: var(--mono); font-size: 12px; }
+.row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.hint { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin: 0; }
+.changed { color: var(--changed); font-weight: 600; }
+.chlist { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.chlist li { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.chlist li span { min-width: 0; }
+.chlist button { padding: 3px 8px; font-size: 12px; }
+textarea { width: 100%; min-height: 70px; resize: vertical; background: var(--panel2); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; box-sizing: border-box; }
+.transport { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 8px; }
+.transport .tc { font-family: var(--mono); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 9.5ch; }
+.transport .len { font-family: var(--mono); color: var(--muted); font-size: 12.5px; }
+.transport .grow { flex: 1; }
+#play { min-width: 74px; font-weight: 600; }
+.tl { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+#scroller { overflow-x: auto; overflow-y: hidden; position: relative; -webkit-overflow-scrolling: touch; }
+#inner { position: relative; }
+.trow { position: relative; border-bottom: 1px solid var(--line); }
+.trow:last-child { border-bottom: 0; }
+.tlabel { position: sticky; left: 0; z-index: 4; width: var(--labw); height: 100%; box-sizing: border-box; background: var(--panel);
+  border-right: 1px solid var(--line); font-size: 11px; font-weight: 600; color: var(--muted); padding: 0 8px;
+  display: flex; align-items: center; text-transform: uppercase; letter-spacing: .06em; }
+.lane { position: absolute; top: 0; bottom: 0; left: var(--labw); right: 0; }
+.ruler .tick { position: absolute; top: 0; bottom: 0; border-left: 1px solid #333945; }
+.ruler .tick b { position: absolute; top: 4px; left: 4px; font: 500 10.5px var(--mono); color: var(--muted); white-space: nowrap; }
+.ruler .tick.minor { top: 60%; border-color: #2a2f38; }
+.blk { position: absolute; top: 5px; bottom: 5px; border-radius: 6px; overflow: hidden; box-sizing: border-box; cursor: pointer;
+  font-size: 11.5px; line-height: 1.25; padding: 4px 6px; white-space: nowrap; text-overflow: ellipsis; color: #f2f5f8; }
+.cut { background: var(--cut); border: 1px solid #3b8797; }
+.cut.alt { background: #296270; }
+.cut.mod { box-shadow: inset 0 -3px 0 var(--changed); }
+.cut.sel { background: #3a8a9b; border-color: var(--cut-hi); box-shadow: 0 0 0 2px var(--cut-hi); z-index: 2; padding-left: 18px; padding-right: 18px; }
+.cut .n { font: 700 10px var(--mono); opacity: .75; margin-right: 5px; }
+.hdl { position: absolute; top: 0; bottom: 0; width: 18px; z-index: 3; touch-action: none; cursor: ew-resize; display: grid; place-items: center; }
+.hdl::after { content: ""; width: 5px; height: 70%; border-radius: 3px; background: #fff; }
+.hdl.l { left: 0; } .hdl.r { right: 0; }
+.word { position: absolute; top: 4px; bottom: 4px; background: var(--word); border-radius: 4px; font-size: 10.5px; color: #cdd3dd; padding: 2px 3px; overflow: hidden; white-space: nowrap; box-sizing: border-box; }
+.item { background: var(--sfx); }
+.item.gfx { background: var(--gfx); } .item.music { background: var(--music); }
+.pin { position: absolute; top: 3px; bottom: 3px; width: 18px; margin-left: -9px; border-radius: 5px; background: var(--note); color: #241a00; font: 700 11px var(--ui); display: grid; place-items: center; cursor: pointer; }
+.pin.done { opacity: .45; }
+.none { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #5d6472; font-size: 11.5px; white-space: nowrap; }
+canvas.wave { position: absolute; top: 0; left: 0; pointer-events: none; }
+#playhead { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--head); z-index: 5; pointer-events: none; }
+#playhead::before { content: ""; position: absolute; top: 0; left: -5px; border: 6px solid transparent; border-top-color: var(--head); }
+.status { font-size: 12.5px; color: var(--muted); }
+.status.ok { color: var(--ok); }
+@media (max-width: 760px) {
+  body { display: flex; flex-direction: column; }
+  .stage { display: contents; }
+  .top { order: 0; } .viewer { order: 1; } .transport { order: 2; } .tl { order: 3; } .side { order: 4; margin-top: 14px; }
+  .viewer { display: flex; justify-content: center; }
+  .frame { height: min(46vh, 520px); }
+  :root { --labw: 62px; }
+  .tlabel { font-size: 9.5px; letter-spacing: .03em; padding: 0 6px; overflow: hidden; }
+  .transport .grow { display: none; }
+}
+@font-face{font-family:Rl;font-weight:600;src:url(inter-600.woff)}@font-face{font-family:Rl;font-weight:700;src:url(inter-700.woff)}
+@font-face{font-family:Rl;font-weight:800;src:url(inter-800.woff)}@font-face{font-family:Rl;font-weight:900;src:url(inter-900.woff)}
+#astage { position: absolute; inset: 0; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+#astage[hidden], [hidden] { display: none !important; }
+#art { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; background-size: 1080px 1920px; }
+.ael { position: absolute; transform: translate(-50%, -50%); cursor: grab; white-space: pre; font-family: Rl, sans-serif; text-align: center; font-kerning: normal; }
+.ael::after { content: ""; position: absolute; inset: calc(-1 * var(--hit, 14px)); }
+.ael.img::after { inset: 0; }
+.ael canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.ael.text, .ael.sel, #agrip { touch-action: none; }
+.ael.ghost { opacity: .35; }
+.ael.editing { cursor: text; } .ael.editing::after { display: none; }
+.ael textarea { position: absolute; left: -200px; right: -200px; width: auto; top: 0; bottom: -2px; min-height: 0; height: auto; margin: 0; padding: 0 200px; border: 0; border-radius: 0;
+  resize: none; overflow: hidden; background: none; color: transparent; caret-color: #1673ff; font: inherit; letter-spacing: inherit; line-height: inherit; text-align: inherit; white-space: pre;
+  outline: none !important; box-sizing: border-box; user-select: text; -webkit-user-select: text; touch-action: auto; }
+.ael textarea::selection { background: #1673ff55; color: transparent; }
+#aui { position: absolute; inset: 0; pointer-events: none; }
+.abox { position: absolute; border: 2px solid #1673ff; box-sizing: border-box; } .abox.ed { border-style: dashed; }
+#agrip { position: absolute; width: 40px; height: 40px; margin: -20px; pointer-events: auto; cursor: nwse-resize; }
+#agrip::after { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: #1673ff; border: 3px solid #fff; }
+.agx, .agy { position: absolute; background: #ff2bd0; } .agx { width: 1px; top: 0; bottom: 0; } .agy { height: 1px; left: 0; right: 0; }
+#asafe { position: absolute; inset: 0; pointer-events: none; }
+#asafe i { position: absolute; background: #1673ff38; color: #fff; font: 600 11px var(--ui); display: grid; place-items: center; text-align: center; text-shadow: 0 0 4px #000; }
+body.arr .frame { height: min(74vh, 860px); }
+.arrp { display: grid; gap: 12px; }
+.arrp .row-btns { margin: 0; } .arrp button { min-height: 38px; }
+.arrp button[aria-pressed="true"] { background: #e9ebef; color: #14161a; border-color: #e9ebef; }
+.arrp label, .arrp .lab { display: grid; gap: 5px; font-size: 12.5px; color: var(--muted); }
+.arrp input[type=range] { width: 100%; height: 30px; accent-color: #1673ff; margin: 0; }
+.arrp .sw { display: flex; gap: 8px; flex-wrap: wrap; } .arrp .sw button, .arrp .sw input { width: 40px; height: 38px; padding: 0; font-size: 11px; border: 2px solid #4a515e; border-radius: 8px; box-sizing: border-box; }
+.arrp .sw input { background: var(--panel2); } .arrp .sw button[aria-pressed="true"] { outline: 3px solid #1673ff; }
+.arrp .off { text-decoration: line-through; opacity: .65; }
+.elb { position: absolute; height: 22px; border-radius: 5px; box-sizing: border-box; background: #a8577e; color: #fff; font-size: 11.5px; line-height: 22px; padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; }
+.elb.sel { box-shadow: 0 0 0 2px #fff; z-index: 2; touch-action: none; cursor: grab; padding: 0 20px; }
+.elb .ehd { position: absolute; top: 0; bottom: 0; width: 18px; cursor: ew-resize; display: grid; place-items: center; } .elb .ehd::after { content: ""; width: 4px; height: 14px; border-radius: 3px; background: #fff; }
+.elb .ehd.l { left: 0; } .elb .ehd.r { right: 0; }
+@media (max-width: 760px) {
+  body.arr .frame { height: auto; width: min(100%, calc(72vh * 9 / 16)); } body.arr .viewer { width: 100%; }
+  body.arr .side { order: 3; margin: 0 0 14px; } body.arr .tl { order: 4; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<header class="top">
+  <div class="title"><h1 id="pname">Timeline</h1><span class="chip" id="pver"></span></div>
+  <div class="modes" role="tablist" aria-label="What plays">
+    <button id="mArr" role="tab" aria-selected="false" hidden>Arrange</button>
+    <button id="mRender" role="tab" aria-selected="true">Last render</button>
+    <button id="mLive" role="tab" aria-selected="false">Live cut</button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="viewer">
+    <div class="frame" id="frame">
+      <video id="vr" playsinline preload="auto"></video>
+      <video id="va" playsinline preload="auto"></video>
+      <video id="vb" playsinline preload="auto"></video>
+      <div class="empty" id="nomedia" hidden></div>
+    </div>
+  </div>
+  <aside class="side">
+    <div class="card banner" id="banner" hidden></div>
+    <div class="card" id="inspector"></div>
+    <div class="card" id="changes"></div>
+  </aside>
+</main>
+
+<div class="transport">
+  <button id="play" aria-label="Play">Play</button>
+  <button id="back" aria-label="Back one frame">-1f</button>
+  <button id="fwd" aria-label="Forward one frame">+1f</button>
+  <span class="tc" id="tc">0:00.00</span><span class="len" id="len"></span>
+  <span class="grow"></span>
+  <button id="zout" aria-label="Zoom out">-</button>
+  <button id="zin" aria-label="Zoom in">+</button>
+  <button id="addnote">Add note here</button>
+  <span class="status" id="savebar"></span>
+</div>
+
+<section class="tl" aria-label="Timeline">
+  <div id="scroller"><div id="inner"><div id="playhead"></div></div></div>
+</section>
+
+<script type="application/json" id="tl-data">{"project":"reel-41","version":"v6","fps":30,"size":[1080,1920],"sources":{"length":17.8,"parts":[{"label":"Part 1","file":"draft.mp4","start":0.0,"end":17.8}]},"segments":[{"id":"c01","src_in":0.0,"src_out":17.8,"speed":1.0,"text":"Both sets together, 14 Dec left, 28 Dec right"}],"words":[{"w":"All","s":0.072,"e":0.212},{"w":"I","s":0.271,"e":0.392},{"w":"want","s":0.431,"e":0.611},{"w":"is","s":0.651,"e":0.752},{"w":"to","s":0.791,"e":0.911},{"w":"make","s":0.971,"e":1.131},{"w":"them","s":1.171,"e":1.291},{"w":"understand.","s":1.331,"e":2.072},{"w":"I'm","s":4.173,"e":4.313},{"w":"here","s":4.433,"e":4.593},{"w":"to","s":4.633,"e":4.733},{"w":"fight","s":4.893,"e":5.093},{"w":"for","s":5.153,"e":5.293},{"w":"underdogs","s":5.373,"e":5.993},{"w":"everywhere.","s":6.073,"e":6.653},{"w":"Good,","s":7.453,"e":7.653},{"w":"evil,","s":8.273,"e":8.613},{"w":"I","s":9.433,"e":9.513},{"w":"reject","s":9.553,"e":9.993},{"w":"them","s":10.053,"e":10.213},{"w":"both.","s":10.313,"e":10.653}],"peaks":{"rate":100,"data":"ycbHx8O/wcTCv8DCv7/BwLnCxMK8xcfKwsXIxcjGxMXIx8zLxs7Gw866w6qcob+tt8LGx8HBysvDxMrIwsTLyMbCy8vGxMvKyMbMysTIxb7Bv7i5s7vCvsTAycfAwcbKysS7wcLCwMW3w8LIycfHysnJycnOzcXFzMjIycK9vbCisqG+trzCxMq/y8vEysjNzMXLzMXIxcnHw8rKwMnHycnFztDR0dDR0M7Lz8vJxsvIw8XDvMGztZmppbuptsnIys7Lzs/Pz8zNy87RzczRy8fPvMGYo6WyvLu5yMLKy8TKzsnOz8jMzcfNzsnNzsfOz8nP0crP0cjP0MnQ0MfQ0MPP0cXO0cPQ0sTP1MPR0cLR0MLS08LQ0MHT0cHR0MLR0L/Q0sDQ1dLU1tbV09fU0tPU19PS19HN1LvBlomul6yvw7jDvtHCz8TSydDH0sTPyNLK0MfUxtHG0cjRyNTGz8nTyNLH0cjSydPJ0svTxc/J0sbNytTK0cvSx9DLz8nPzc/I0czRyNDO0MvSy9LK0cvNys/M1tTU1czHw8TAwMDCwMHAwsO8w7y4uaifpJqgrLazvrrFucHDyMjFxcvJxMXGv8S/xMK/v8K8wLzBwb+7vri9srukuL/CxcLHx8nHxcjIyMfJyMrIzMvKxcXHxcHCxMLDxMXHw8PHwb/JsbiWmHKUqrG5v73BvsHEwsjCw8LHxcnJzcPBwMe7wcDCwca/ybjFxMfEyr7LusPAxMHGwMfAxMDHxcrBw7nBvcLJyMzJycfGx8jExcfGxcvHxMfHvL+gna2kqbm/w77FxcHIv8fCv8K+yMXDx8LJycLIx8vIw8PGy8i/ysjOyr/LwsrBvMbAxcK7wr3ExbrHwcnIv8jFys2/yMjGyL/IycfLwMvHxcvCzMnGy8LMysfNx8K+tLy5wMG2ycbQz8PLx9DNxMzGzs3EzcjSzcPMytDPxtDKz9DDzsnQ0cPQzM3Pw9HMy9DE0cvK0MzMzMvKzcrMyszOzsvNzsnKzrzGqamZrb28vr7GycjGxs3LyM3Oy8jJ0MrJzMzMyMfPysfKzM7KzdDFs7erqKupmqSXopqYnI6dm46coKSsrqqhqqSrrLi/tqWakZGWj4uSoqyytLGws7Our62pqqirrK+usKSjjoSJh4GCf39vb3h7enB/eWtsaWqYlpeWkZORkZiVl4yYmJSSkJWYlouWm5iWmpOZu7a1rq6xqaWglZKJg42Ujo2EhIiTmJOJjJ6ttbWzsrG0sa2zs6+vrqyuqq64trOsqaerkYd6anGLjo6anJ2YlZqcmpupub23raywsrWropmSlJWTi4yJkpSSnqm8vLq8v73AxcDBxcfGwsTMyMrMxb7KzMvN0cfKxMPCwcPFxsnGxcO+wL2+rLKvu7SwuL68w8O8xsXAyce/yca/ycfCycnAzcnBzsjEzcrDzs3Ezc3Ezc3EztDFzs7Gzs/Fz87CztDDz8/Dz8zEzc7F0M/Fzs/AztC+zs+9zc/A0M/B0dHAzsrDx77CxMO4yczAz9DB0dLAz9HAz9DD0dDAz8/C0dLB0dLD0dO9z8+/0dO80NLA0tG/0dK+0tDB0dPU1tbW1dPW19PT0tXX0tPVy8/AvKmxtK+3vsHBxMjNxMnIzcfKys/IzsrQy8/IzcfNy83JzcjPycvLzszLy87HzcrPx87KzszNy83GzMzOyszM0MjHyszIyszMyMrKzMfMzM3MzMzLyMrMzMvNy9PU0dXT1NXV1NTS09fT09fS0NLOxciuoqqWq6++wcTKysjJy8rNzM3NysnNzc7Ky83NzMvMzMvKysnHyMXCxr7Ct8PFxszHzcnPzszIzMrMyc/LzMnT1dXW1dbU1NjU0dLT19PT1dLM07vAo6eUprO7v8XHysbDzMrMyc3JzcrMyc3JzcrNyM3My8rQzM3Ly8rLys7LysfMys7Lz8vNyc3NzcjPzM3Lz8zM1NTY1dfX1tbV0tPW1NPX087Uz8fJs6Cos7SwtsDAyMHHuMDPydG9xNLL0sDG08nQxL7SytPDv9TJ0sW/08rWx7nTytXIvdDN1Mm708zTybnRy9LMvM/Ozcq70MzOzr3Qzs7JtNDOz8+1z8/Pz7XO0MrNxs7LyMi6x8y9zLbDzsvKsMrO0My5zdHM0bbL0cjTuMbRytK5y9HL07rH0sfTt8nSydS0ydLG0NTV1NXW1tXU1NPU1dLU2NPO0NDGzcCxsLTGwMDFxMrEx83Nx8jPy8jHzM3HyszNyMXMz8vMz8vHx8vKxcrKz8bGy8zKyc3OysvNzcbIzs7IxczOy8jJzcrHzM3Jx83MycjPzcrIzNDKx83KycbKyMPIycrFxsK/vri1sKuop5yWk4B1b0o7AA=="},"tracks":[{"id":"ra","label":"14 Dec reps","items":[{"id":"a0","label":"0 reps","start":0,"end":1.467,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"a1","label":"1 rep","start":1.467,"end":5.8,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"a2","label":"2 reps","start":5.8,"end":11.667,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"a3","label":"3 reps","start":11.667,"end":17.8,"anchor":"edit","detail":"the number changes when the arms lock out"}]},{"id":"rb","label":"28 Dec reps","items":[{"id":"b0","label":"0 reps","start":0,"end":1.3,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b1","label":"1 rep","start":1.3,"end":4.333,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b2","label":"2 reps","start":4.333,"end":7.0,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b3","label":"3 reps","start":7.0,"end":10.233,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b4","label":"4 reps","start":10.233,"end":15.0,"anchor":"edit","detail":"the number changes when the arms lock out"},{"id":"b5","label":"5 reps","start":15.0,"end":17.8,"anchor":"edit","detail":"the number changes when the arms lock out"}]},{"id":"grade","label":"HDR","items":[{"id":"g1","label":"HDR on skin only","start":0,"end":17.8,"anchor":"edit","detail":"same strength on both sides, gym untouched"}]},{"id":"music","label":"Music","items":[{"id":"m0","label":"Garou speech, build-up","start":0,"end":8.17,"anchor":"edit","detail":"Garou's speech x Help Urself (hxi remix), from 0:34.3 in the song"},{"id":"m1","label":"Bass cuts out","start":8.17,"end":10.233,"anchor":"edit","detail":"I reject them both"},{"id":"m2","label":"DROP on rep 4","start":10.233,"end":17.8,"anchor":"edit","detail":"the bass comes back on the lockout of rep 4, the rep that beats 14 Dec"}]}],"media":{"preview":"/_blob/6742574a35e8012a73483be9c960c080","proxy":"/_blob/0bb0589c14af52c52be99d7625d5812d"},"arrange":{"layout":[{"id":"clip_a","name":"14 Dec clip","type":"img","w":537,"x":269.3,"y":963.4},{"id":"clip_b","name":"28 Dec clip","type":"img","w":537,"x":810.8,"y":963.4},{"id":"day_a","name":"DAY 70 tag","type":"text","text":"DAY 70","x":125.6,"y":537.0,"size":46,"w":800,"color":"#ffffff","bg":"#111111"},{"id":"date_a","name":"14 Dec","type":"text","text":"14 Dec 2026","x":347.1,"y":537.0,"size":34,"w":600,"color":"#ffffff"},{"id":"num_a","name":"14 Dec rep number","type":"text","text":"3","x":213.4,"y":1516.9,"size":124,"w":900,"color":"#ffffff","auto":"a","sh":1},{"id":"unit_a","name":"14 Dec \"reps\"","type":"text","text":"reps","x":316.6,"y":1545.3,"size":46,"w":700,"color":"#e4e4e4","auto":"unit_a","sh":1},{"id":"day_b","name":"DAY 84 tag","type":"text","text":"DAY 84","x":669.2,"y":537.0,"size":46,"w":800,"color":"#ffffff","bg":"#e0102a"},{"id":"date_b","name":"28 Dec","type":"text","text":"28 Dec 2026","x":895.6,"y":537.0,"size":34,"w":600,"color":"#ffffff"},{"id":"num_b","name":"28 Dec rep number","type":"text","text":"5","x":754.9,"y":1516.9,"size":124,"w":900,"color":"#ff2f45","auto":"b","color0":"#ffffff","sh":1},{"id":"unit_b","name":"28 Dec \"reps\"","type":"text","text":"reps","x":858.1,"y":1545.3,"size":46,"w":700,"color":"#e4e4e4","auto":"unit_b","sh":1},{"type":"text","w":800,"color":"#ffffff","x":540,"id":"title","name":"Header line 1","text":"BULKING TILL I LOOK LIKE","y":178.7,"size":68,"ls":0.02,"sh":1},{"type":"text","w":800,"color":"#ffffff","x":542.3,"id":"title2","name":"Header line 2","text":"AN ANIME VILLAIN","y":277,"size":96,"sh":1},{"type":"text","w":800,"color":"#ff2f45","x":540,"id":"lift","name":"DAY 84 under the header","text":"DAY 84","size":56,"y":388,"sh":1},{"id":"kg_a","name":"14 Dec 95 kg","type":"text","text":"95 kg","x":105.9,"y":1389.8,"size":46,"w":800,"color":"#ff2f45","bg":"#111111"},{"id":"kg_b","name":"28 Dec 95 kg","type":"text","text":"95 kg","x":647.4,"y":1389.8,"size":46,"w":800,"color":"#ff2f45","bg":"#111111"},{"id":"ex","name":"Machine shoulder press","type":"text","text":"Machine\nshoulder\npress","x":540,"y":1519,"size":36,"w":700,"color":"#ffffff","sh":1,"lh":1.12}],"counters":{"a":[1.4667,5.8,11.6667],"b":[1.3,4.3333,7.0,10.2333,15.0]},"accentAfter":{"b":3},"clips":{"clip_a":[0,0,0.5,1],"clip_b":[0.5,0,0.5,1]},"paper":"bg.jpg","poster":"strip.jpg","sound":true,"newText":{"color":"#ffffff","sh":1},"strip":"/_blob/87f80b0bd7325cf27b51008f235c1b9c"}}</script>
+<script>
+(() => {
+"use strict";
+const T = JSON.parse(document.getElementById("tl-data").textContent);
+const FPS = T.fps || 30, FR = 1 / FPS;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const snap = (t) => Math.round(t * FPS) / FPS;
+const tc = (t) => { const c = Math.round(Math.max(0, t) * 100), s = Math.floor(c / 100);   // m:ss.hh (hundredths, not frames)
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + "." + String(c % 100).padStart(2, "0"); };
+const sec = (t) => t.toFixed(2) + " s";
+const labw = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--labw")) || 76;
+
+/* ---------- state ---------- */
+const S = { mode: "render", t: 0, playing: false, pps: 46, sel: null, edits: { cuts: {}, shifts: {} },
+  status: "draft", notes: [], db: null, saveMsg: "", draftNote: null, confirmReset: false };
+const baseSegs = T.segments.map((g) => ({ ...g }));
+const segIndex = Object.fromEntries(baseSegs.map((g, i) => [g.id, i]));
+const parts = T.sources.parts;
+const partOf = (s) => parts.find((p) => s >= p.start - 1e-6 && s < p.end + 1e-6) || parts[0];
+const peaks = T.peaks ? Uint8Array.from(atob(T.peaks.data), (c) => c.charCodeAt(0)) : null;
+
+function build(useEdits) {
+  let t = 0; const out = [];
+  baseSegs.forEach((g, i) => {
+    const o = useEdits ? S.edits.cuts[g.id] : null;
+    if (o && o.deleted) return;
+    const a = o && o.src_in != null ? o.src_in : g.src_in, b = o && o.src_out != null ? o.src_out : g.src_out;
+    const sp = g.speed || 1, len = Math.round((b - a) / sp * FPS) / FPS;
+    out.push({ ...g, n: i + 1, src_in: a, src_out: b, speed: sp, edit_in: t, len, mod: !!o });
+    t += len;
+  });
+  return out;
+}
+let SEG = build(false), LEN = 0;
+const recompute = () => { SEG = build(S.mode === "live"); LEN = SEG.length ? SEG[SEG.length - 1].edit_in + SEG[SEG.length - 1].len : 0; };
+const nEdits = () => Object.keys(S.edits.cuts).length + Object.keys(S.edits.shifts).length;
+function segAt(t, segs = SEG) { let lo = 0, hi = segs.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (segs[m].edit_in <= t + 1e-9) lo = m; else hi = m - 1; } return lo; }
+function editToSrc(t, segs = SEG) { const g = segs[segAt(t, segs)]; return g ? g.src_in + (t - g.edit_in) * g.speed : 0; }
+function srcToEdit(s, segs = SEG) {   // null when that moment of the take is cut out
+  for (const g of segs) if (s >= g.src_in - 1e-6 && s <= g.src_out + 1e-6) return g.edit_in + (s - g.src_in) / g.speed;
+  return null; }
+function srcToEditNear(s, segs = SEG) { const e = srcToEdit(s, segs); if (e != null) return e;
+  const g = segs.find((x) => x.src_in >= s); return g ? g.edit_in : LEN; }
+
+/* ---------- media ---------- */
+const vr = $("vr"), va = $("va"), vb = $("vb");
+const hasPreview = !!(T.media && T.media.preview), hasProxy = !!(T.media && T.media.proxy);
+if (hasPreview) vr.src = T.media.preview;
+if (hasProxy) { va.src = T.media.proxy; vb.src = T.media.proxy; }
+const E = { k: 0, act: va, nxt: vb, unlocked: false };
+function show(v) { [vr, va, vb].forEach((x) => x.classList.toggle("on", x === v)); }
+function noMedia(msg) { const n = $("nomedia"); n.hidden = !msg; n.textContent = msg || ""; }
+function syncMedia() {
+  if (S.mode === "arrange") { noMedia(""); show(null); A.seek(S.t); return; }
+  if (S.mode === "render") {
+    if (!hasPreview) { noMedia("No render uploaded for this version yet."); show(null); return; }
+    noMedia(""); show(vr); try { vr.currentTime = Math.min(S.t, LEN); } catch (e) {}
+  } else {
+    if (!hasProxy) { noMedia("Live cut needs the low-res copy of the raw takes. Ask Claude to add it."); show(null); return; }
+    noMedia(""); liveLoad(S.t);
+  }
+}
+function liveLoad(t) {
+  if (!SEG.length) return; E.k = segAt(t); const g = SEG[E.k];
+  E.act.playbackRate = g.speed; try { E.act.currentTime = g.src_in + (t - g.edit_in) * g.speed; } catch (e) {}
+  show(E.act); prepNext();
+}
+function prepNext() { const g = SEG[E.k + 1]; if (!g) return; E.nxt.playbackRate = g.speed; try { E.nxt.currentTime = g.src_in; } catch (e) {} }
+function contiguous(a, b) { return b && Math.abs(b.src_in - a.src_out) < FR * 0.6 && b.speed === a.speed; }
+
+async function play() {
+  if (S.mode === "arrange") A.clear(); else if (S.mode === "render" ? !hasPreview : !hasProxy) return;
+  if (S.t >= LEN - FR) { S.t = 0; syncMedia(); }
+  S.playing = true; $("play").textContent = "Pause";
+  try {
+    if (S.mode === "arrange") { renderSide(); await A.v.play(); }
+    else if (S.mode === "render") await vr.play();
+    else {
+      if (!E.unlocked) { E.unlocked = true; E.nxt.muted = true; E.nxt.play().then(() => { E.nxt.pause(); E.nxt.muted = false; prepNext(); }).catch(() => { E.nxt.muted = false; }); }
+      await E.act.play();
+    }
+  } catch (e) { pause(); }
+}
+function pause() { S.playing = false; $("play").textContent = "Play"; [vr, va, vb, A && A.v].forEach((v) => { try { v.pause(); } catch (e) {} }); }
+vr.addEventListener("ended", () => { pause(); });
+
+function tick() {
+  if (S.playing) {
+    if (S.mode === "arrange") { S.t = A.v.currentTime; if (S.t >= LEN) pause(); }
+    else if (S.mode === "render") { S.t = vr.currentTime; if (S.t >= LEN) pause(); }
+    else {
+      let g = SEG[E.k];
+      if (g && E.act.currentTime >= g.src_out - 0.012) {
+        const nx = SEG[E.k + 1];
+        if (!nx) { S.t = LEN; pause(); }
+        else if (contiguous(g, nx)) { E.k++; prepNext(); }
+        else { E.k++; const old = E.act; E.act = E.nxt; E.nxt = old; E.act.play().catch(() => {}); old.pause(); show(E.act); prepNext(); }
+        g = SEG[E.k];
+      }
+      if (S.playing && g) S.t = g.edit_in + (E.act.currentTime - g.src_in) / g.speed;
+    }
+    follow();
+  }
+  if (A) A.frame();
+  drawHead();
+  requestAnimationFrame(tick);
+}
+
+/* ---------- timeline ---------- */
+const sc = $("scroller"), inner = $("inner");
+const TRACKS = (() => {
+  const extra = T.tracks || [];
+  const def = [{ id: "gfx", label: "Graphics" }, { id: "sfx", label: "SFX" }, { id: "music", label: "Music" }];
+  const tr = [{ id: "ruler", label: "", h: 24 }, { id: "cuts", label: "Cuts", h: 48 }, { id: "voice", label: "Voice", h: 40 }, { id: "words", label: "Words", h: 26 }];
+  const seen = new Set();
+  if (T.arrange) { tr.push({ id: "els", label: "Text", h: 30 }); seen.add("gfx"); }
+  extra.forEach((x) => { seen.add(x.id); tr.push({ id: x.id, label: x.label || x.id, h: 30, items: x.items || [], kind: x.kind || x.id }); });
+  def.forEach((d) => { if (!seen.has(d.id)) tr.push({ ...d, h: 30, items: [], kind: d.id }); });
+  tr.push({ id: "notes", label: "Notes", h: 28 });
+  return tr;
+})();
+TRACKS.forEach((tr) => {
+  const row = document.createElement("div"); row.className = "trow" + (tr.id === "ruler" ? " ruler" : ""); row.style.height = tr.h + "px";
+  row.innerHTML = '<div class="tlabel">' + esc(tr.label) + '</div><div class="lane" id="lane-' + tr.id + '"></div>';
+  inner.insertBefore(row, $("playhead")); tr.lane = row.querySelector(".lane");
+});
+const wave = document.createElement("canvas"); wave.className = "wave"; TRACKS.find((t) => t.id === "voice").lane.appendChild(wave);
+const X = (t) => t * S.pps;
+/* Arrange: every element on the frame can be dragged, resized, typed into and timed. Runs inside editor.html's closure, only when the project has T.arrange:
+   {layout:[items], counters:{a:[lockout seconds]}, accentAfter:{b:3}, clips:{clip_a:[x,y,w,h] as fractions of the strip video}, paper, strip, poster, newText:{color,sh} = look of added text, sound: true when the strip carries the soundtrack}
+   item: centre x,y in 1080x1920; text: size, w(eight), color, bg, ls(em), lh, align, sh = soft dark shadow, runs:[{a,b,color,w}] = styled characters, t0/t1 = seconds on screen; img: w. Saved in layout/current. */
+const A = (() => {
+  const C = T.arrange; if (!C) return null;
+  const copy = (o) => JSON.parse(JSON.stringify(o)), BASE = JSON.stringify(C.layout), LH = 1.15;
+  let L = copy(C.layout), sel = [], past = [], next = [], scale = 1, multi = false, snapOn = true, safe = false, drag = null, ed = null, range = null, panelSig = "", stamp = "", dirty = false, timer = 0, chain = Promise.resolve(), msg = "";
+  const get = (i) => L.find((e) => e.id === i), nodes = new Map(), r1 = (v) => Math.round(v * 10) / 10;
+  const stage = document.createElement("div"); stage.id = "astage"; stage.hidden = true;
+  stage.innerHTML = '<div id="art"></div><div id="asafe" hidden><i style="left:0;right:0;top:0;height:11.5%">Instagram top bar</i><i style="left:0;right:0;bottom:0;height:17%">Your caption and username</i><i style="right:0;bottom:17%;width:12%;height:33%">Buttons</i></div><div id="aui"></div>';
+  $("frame").appendChild(stage);
+  const art = $("art"), aui = $("aui"); if (C.paper) art.style.backgroundImage = "url(" + C.paper + ")";
+  const vs = document.createElement("video"); vs.playsInline = true; vs.muted = !C.sound; vs.preload = "auto"; vs.src = C.strip; $("frame").insertBefore(vs, $("frame").firstChild);
+  const poster = new Image(); poster.onload = () => paint(); if (C.poster) poster.src = C.poster;
+  vs.addEventListener("ended", () => pause()); vs.addEventListener("seeked", () => paint()); vs.addEventListener("loadeddata", () => paint());
+
+  /* ---------- drawing ---------- */
+  const count = (k) => (C.counters[k] || []).filter((x) => S.t >= x - 1e-3).length;
+  const shown = (e) => {   // live numbers and rep / reps follow the time
+    if (!e.auto) return e.text; if (C.counters[e.auto]) return String(count(e.auto));
+    return count(e.auto.slice(-1)) === 1 ? e.text.replace("reps", "rep") : e.text; };
+  const ink = (e) => { const n = (C.accentAfter || {})[e.auto]; return n != null && count(e.auto) <= n ? e.color0 || "#111111" : e.color; };
+  const on = (e) => !e.hidden && S.t >= (e.t0 || 0) - 1e-3 && S.t < (e.t1 == null ? 1e9 : e.t1) - 1e-3;
+  const fillText = (n, e, t) => { n.textContent = ""; let p = 0;
+    const put = (s, r) => { if (!s) return; if (!r) { n.append(s); return; } const q = document.createElement("span"); q.textContent = s; if (r.color) q.style.color = r.color; if (r.w) q.style.fontWeight = r.w; n.append(q); };
+    (e.auto ? [] : e.runs || []).forEach((r) => { put(t.slice(p, r.a)); put(t.slice(r.a, r.b), r); p = r.b; }); put(t.slice(p));
+    if (/\n$|^$/.test(t)) n.append("\u200b"); };
+  function paint() {   // clip pictures
+    const s = vs.readyState >= 2 ? vs : poster.complete && poster.naturalWidth ? poster : null; if (!s || stage.hidden) return;
+    const W = s === vs ? vs.videoWidth : poster.naturalWidth, H = s === vs ? vs.videoHeight : poster.naturalHeight;
+    for (const [id, n] of nodes) { const c = n._cv, b = (C.clips || {})[id]; if (!c || !b) continue; const w = Math.round(b[2] * W), h = Math.round(b[3] * H);
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } c.getContext("2d").drawImage(s, b[0] * W, b[1] * H, w, h, 0, 0, w, h); }
+  }
+  function draw() {
+    for (const [id, n] of nodes) if (!get(id)) { n.remove(); nodes.delete(id); }
+    L.forEach((e, z) => {
+      let n = nodes.get(e.id);
+      if (!n) { n = document.createElement("div"); n.className = "ael " + e.type; n.dataset.id = e.id; if (e.type === "img") { n._cv = document.createElement("canvas"); n.append(n._cv); } else { n._tx = document.createElement("span"); n.append(n._tx); } art.append(n); nodes.set(e.id, n); }
+      const s = n.style, vis = on(e), isSel = sel.includes(e.id); s.left = e.x + "px"; s.top = e.y + "px"; s.zIndex = z;
+      s.display = e.hidden || (!vis && !isSel) ? "none" : ""; n.classList.toggle("ghost", !vis); n.classList.toggle("sel", isSel);
+      if (e.type === "img") { s.width = e.w + "px"; s.height = e.w * 16 / 9 + "px"; return; }
+      const l = (e.ls || 0) * e.size, lh = e.lh || LH, t = shown(e), key = JSON.stringify([t, e.runs]);
+      if (n._key !== key) { n._key = key; fillText(n._tx, e, t); }
+      s.fontSize = e.size + "px"; s.fontWeight = e.w; s.color = ink(e); s.background = e.bg || "none"; s.textShadow = e.sh ? "0 .04em .16em #000c, 0 .04em .16em #000c" : "none"; s.lineHeight = lh; s.textAlign = e.align || "center"; s.letterSpacing = l ? l + "px" : "normal";
+      const pv = Math.max(0, (1.26 - lh) / 2) * e.size, ph = .435 * e.size; s.padding = e.bg ? pv + "px " + (ph - l) + "px " + pv + "px " + ph + "px" : "0"; s.marginLeft = l ? l / 2 + "px" : 0; s.borderRadius = e.bg ? .3 * e.size + "px" : 0;
+    });
+    sel = sel.filter((i) => get(i) && !get(i).hidden); paint(); ui();
+  }
+  const size = (e) => { const n = nodes.get(e.id), d = n.style.display; if (d === "none") n.style.display = ""; const v = [n.offsetWidth, n.offsetHeight]; n.style.display = d; return v; };
+  function ui(gx, gy) {
+    aui.textContent = ""; const add = (c, css, id) => { const d = document.createElement("div"); d.className = c; if (id) d.id = id; d.style.cssText = css; aui.append(d); };
+    for (const i of sel) { const e = get(i), [w, h] = size(e); add("abox" + (ed ? " ed" : ""), `left:${(e.x - w / 2) * scale - 4}px;top:${(e.y - h / 2) * scale - 4}px;width:${w * scale + 8}px;height:${h * scale + 8}px`); }
+    if (sel.length === 1 && !ed) { const e = get(sel[0]), [w, h] = size(e); add("", `left:${Math.min((e.x + w / 2) * scale + 4, 1080 * scale - 10)}px;top:${Math.min((e.y + h / 2) * scale + 4, 1920 * scale - 10)}px`, "agrip"); }
+    if (gx != null) add("agx", "left:" + gx * scale + "px"); if (gy != null) add("agy", "top:" + gy * scale + "px");
+  }
+  function fit() { const w = $("frame").clientWidth; if (!w) return; scale = w / 1080; art.style.transform = "scale(" + scale + ")"; stage.style.setProperty("--hit", Math.max(14, 9 / scale) + "px"); ui(); }
+  new ResizeObserver(fit).observe($("frame"));
+
+  /* ---------- changes, undo, saving ---------- */
+  const mark = () => { past.push(JSON.stringify(L)); if (past.length > 200) past.shift(); next = []; };
+  const changed = () => { draw(); panelSig = ""; render(); save(); };
+  const act = (f) => { mark(); f(); changed(); };
+  const step = (from, to) => { if (!from.length) return; endEdit(); to.push(JSON.stringify(L)); L = JSON.parse(from.pop()); changed(); };
+  const isChanged = () => JSON.stringify(L) !== BASE;
+  function say(m) { msg = m; const p = $("amsg"); if (p) { p.textContent = m; p.className = "status" + (/^Saved/.test(m) ? " ok" : ""); } }
+  function save() {
+    dirty = true; if (!S.db) { say("Not connected yet, so this is only on your screen for now."); return; }
+    say("Saving..."); clearTimeout(timer);
+    timer = setTimeout(() => { const u = new Date().toISOString(), d = { base: T.version, layout: copy(L), status: "draft", updated: u }; stamp = u;
+      chain = chain.then(() => S.db.doc("layout/current").set(d)).then(() => { if (stamp === u) { dirty = false; say("Saved. Say done in the chat when you're finished."); renderSide(); } })
+        .catch((e) => say("Could not save (" + (e && e.code || "error") + "). Move something to try again.")); }, 500);
+  }
+  function listen() {
+    S.db.doc("layout/current").onSnapshot((s) => {
+      if (dirty) { if (!s.metadata.hasPendingWrites && !stamp) save(); return; }
+      const v = s.exists ? s.data() : null; if (!v || v.base !== T.version || !Array.isArray(v.layout) || v.updated === stamp || drag || ed) return;
+      stamp = v.updated; L = copy(v.layout); draw(); panelSig = ""; render();
+    }, (e) => say("Your saved layout can't be loaded (" + e.code + "). Reload the page."));
+  }
+
+  /* ---------- typing on the frame ---------- */
+  function shiftRuns(e, o, t) {   // keep the coloured words coloured while typing before, inside or after them
+    if (!e.runs) return; let a = 0; while (a < o.length && a < t.length && o[a] === t[a]) a++;
+    let z = 0; while (z < o.length - a && z < t.length - a && o[o.length - 1 - z] === t[t.length - 1 - z]) z++;
+    const oe = o.length - z, d = t.length - o.length;
+    e.runs = e.runs.map((r) => ({ ...r, a: r.a >= oe ? r.a + d : Math.min(r.a, a), b: r.b >= oe ? r.b + d : Math.min(r.b, a) })).filter((r) => r.b > r.a); if (!e.runs.length) delete e.runs;
+  }
+  function keepCorner(e, f) {   // text grows downwards like in any editor; left and right aligned text keep their edge
+    const [w, h] = size(e); f(); draw(); const [w2, h2] = size(e); e.y = r1(e.y + (h2 - h) / 2); if (e.align === "left") e.x = r1(e.x + (w2 - w) / 2); if (e.align === "right") e.x = r1(e.x - (w2 - w) / 2); draw(); }
+  function startEdit(id, all) {
+    const e = get(id); if (!e || e.type !== "text" || e.auto) return; if (ed) endEdit(); if (S.playing) pause(); sel = [id]; draw();
+    const n = nodes.get(id), ta = document.createElement("textarea"); ta.value = e.text; ta.spellcheck = false; ta.setAttribute("aria-label", "Edit text"); ta.maxLength = 400; ed = { id, ta, before: JSON.stringify(L), fresh: all }; range = null;
+    n.classList.add("editing"); n.append(ta); pad(e, ta);
+    ta.oninput = () => { const o = e.text, t = ta.value; keepCorner(e, () => { shiftRuns(e, o, t); e.text = t; }); pad(e, ta); range = null; save(); };
+    const keep = () => { if (document.activeElement === ta) range = ta.selectionEnd > ta.selectionStart ? [ta.selectionStart, ta.selectionEnd] : null; };
+    ["select", "keyup", "pointerup", "touchend"].forEach((k) => ta.addEventListener(k, () => setTimeout(keep, 0)));
+    ta.onkeydown = (k) => { k.stopPropagation(); if (k.key === "Escape") { endEdit(); render(); } };
+    ta.focus({ preventScroll: true }); if (all) ta.select(); else ta.setSelectionRange(e.text.length, e.text.length);
+    panelSig = ""; render();
+  }
+  const pad = (e, ta) => { const c = getComputedStyle(nodes.get(e.id)); ta.style.paddingTop = c.paddingTop; ta.style.paddingLeft = 200 + parseFloat(c.paddingLeft) + "px"; ta.style.paddingRight = 200 + parseFloat(c.paddingRight) + "px"; ta.scrollTop = 0; };
+  function endEdit() {
+    if (!ed) return; const { id, ta, before } = ed, e = get(id); ed = null; range = null; ta.remove(); nodes.get(id).classList.remove("editing");
+    const t = e.text.replace(/\s+$/, ""); if (t !== e.text) keepCorner(e, () => { shiftRuns(e, e.text, t); e.text = t; });
+    if (!t) { e.text = JSON.parse(before).find((x) => x.id === id)?.text || "Text"; e.hidden = true; }
+    if (JSON.stringify(L) !== before) { past.push(before); next = []; save(); } draw(); panelSig = "";
+  }
+  function style(key, val) {   // the selected words, or the whole text
+    const doIt = (e, r) => { if (!r) { e[key] = val; if (e.runs) { e.runs.forEach((q) => delete q[key]); e.runs = e.runs.filter((q) => q.color || q.w); if (!e.runs.length) delete e.runs; } return; }
+      const cs = Array.from({ length: e.text.length }, () => ({})); (e.runs || []).forEach((q) => { for (let i = q.a; i < q.b; i++) cs[i] = { color: q.color, w: q.w }; });
+      for (let i = r[0]; i < r[1] && i < cs.length; i++) cs[i][key] = val === e[key] ? undefined : val;
+      const out = []; cs.forEach((c, i) => { if (!c.color && !c.w) return; const p = out[out.length - 1]; if (p && p.b === i && p.color === c.color && p.w === c.w) p.b++; else out.push({ a: i, b: i + 1, color: c.color, w: c.w }); });
+      if (out.length) e.runs = copy(out); else delete e.runs; };
+    if (ed) { const r = range; doIt(get(ed.id), r); draw(); save(); ed.ta.focus({ preventScroll: true }); if (r) ed.ta.setSelectionRange(r[0], r[1]); range = r; }
+    else act(() => sel.map(get).filter((e) => e.type === "text").forEach((e) => doIt(e, null)));
+  }
+
+  /* ---------- drag and resize on the frame ---------- */
+  const pt = (e) => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / scale, (e.clientY - r.top) / scale]; };
+  const bounds = (ids) => { let b = [1e9, 1e9, -1e9, -1e9]; ids.forEach((i) => { const e = get(i), [w, h] = size(e); b = [Math.min(b[0], e.x - w / 2), Math.min(b[1], e.y - h / 2), Math.max(b[2], e.x + w / 2), Math.max(b[3], e.y + h / 2)]; }); return b; };
+  function hit(p) {   // the text really under the finger first, then the nearest text, then a clip: big tap areas never steal a neighbour's tap
+    let best = null, img = null; const tol = Math.max(14, 9 / scale);
+    for (let k = L.length - 1; k >= 0; k--) { const e = L[k]; if (e.hidden || (!on(e) && !sel.includes(e.id))) continue; const [w, h] = size(e), d = Math.hypot(Math.max(0, Math.abs(p[0] - e.x) - w / 2), Math.max(0, Math.abs(p[1] - e.y) - h / 2));
+      if (e.type === "img") { if (!d && !img) img = e.id; } else if (d <= tol && (!best || d < best[0])) best = [d, e.id]; }
+    return best ? best[1] : img;
+  }
+  function pick(i, add) { endEdit(); S.sel = null; S.draftNote = null; if (add || multi) sel = sel.includes(i) ? sel.filter((x) => x !== i) : [...sel, i]; else sel = [i]; draw(); panelSig = ""; render(); }
+  stage.addEventListener("pointerdown", (e) => {
+    if (drag || e.button > 0 || e.target.tagName === "TEXTAREA") return; const p = pt(e), i = hit(p);
+    if (ed) { endEdit(); render(); } if (S.playing) pause();
+    let grip = e.target.id === "agrip";
+    if (grip && i && !sel.includes(i) && get(i).type === "text") { const g = e.target.getBoundingClientRect(); grip = Math.hypot(e.clientX - g.left - 20, e.clientY - g.top - 20) < 11; }   // the dot's big tap area never blocks a text next to it
+    if (grip) { const o = get(sel[0]), k = o.type === "img" ? "w" : "size"; drag = { k, o, v: o[k], d: Math.hypot(p[0] - o.x, p[1] - o.y) || 1, before: JSON.stringify(L), id: e.pointerId }; }
+    else if (!i) { sel = []; draw(); panelSig = ""; render(); return; }
+    else { const was = sel.includes(i);
+      if (e.pointerType === "touch" && get(i).type === "img" && !was) { drag = { tap: i, id: e.pointerId, x: e.clientX, y: e.clientY }; return; }   // a swipe over a clip still scrolls the page
+      if (!was || e.shiftKey || multi) pick(i, e.shiftKey); if (!sel.length) return;
+      drag = { p, i, was, at: sel.map((j) => [j, get(j).x, get(j).y]), b: bounds(sel), before: JSON.stringify(L), id: e.pointerId }; }
+    try { stage.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault();
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id || drag.tap) return; const p = pt(e);
+    if (drag.k) { const o = drag.o, m = o.type === "img" ? [200, 1400] : [14, 400]; o[drag.k] = r1(Math.min(m[1], Math.max(m[0], drag.v * Math.hypot(p[0] - o.x, p[1] - o.y) / drag.d))); drag.moved = true; draw(); return; }
+    let dx = p[0] - drag.p[0], dy = p[1] - drag.p[1], gx = null, gy = null; if (!drag.moved && Math.hypot(dx, dy) * scale < 4) return; drag.moved = true;
+    if (snapOn) { const b = drag.b, xs = [540, 270, 810], ys = [960], tol = 9;
+      L.forEach((o) => { if (!on(o) || sel.includes(o.id)) return; const [w, h] = size(o); xs.push(o.x, o.x - w / 2, o.x + w / 2); ys.push(o.y, o.y - h / 2, o.y + h / 2); });
+      const near = (vals, ts) => { let r = null; vals.forEach((v) => ts.forEach((q) => { const d = q - v; if (Math.abs(d) < tol && (!r || Math.abs(d) < Math.abs(r[0]))) r = [d, q]; })); return r; };
+      const rx = near([(b[0] + b[2]) / 2 + dx, b[0] + dx, b[2] + dx], xs), ry = near([(b[1] + b[3]) / 2 + dy, b[1] + dy, b[3] + dy], ys);
+      if (rx) { dx += rx[0]; gx = rx[1]; } if (ry) { dy += ry[0]; gy = ry[1]; } }
+    drag.at.forEach(([i, x, y]) => { const o = get(i); o.x = r1(Math.min(1070, Math.max(10, x + dx))); o.y = r1(Math.min(1910, Math.max(10, y + dy))); }); draw(); ui(gx, gy);
+  });
+  const up = (e) => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null;
+    if (d.tap) { if (e.type === "pointerup" && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10) pick(d.tap); return; }
+    if (d.moved) { past.push(d.before); next = []; changed(); } else { ui(); if (e.type === "pointerup" && d.was && !multi && !e.shiftKey && sel.length === 1) startEdit(d.i); } };   // tap a selected text again = type in it
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+
+  /* ---------- panel ---------- */
+  function panel(I) {
+    const sig = JSON.stringify([sel, ed && ed.id, multi, snapOn, safe, past.length > 0, next.length > 0]); if (sig === panelSig && I.querySelector(".arrp")) return; panelSig = sig;
+    I.textContent = ""; const P = document.createElement("div"); P.className = "arrp"; I.append(P);
+    const one = sel.length === 1 ? get(sel[0]) : null, tx = sel.map(get).filter((e) => e.type === "text");
+    const el = (t, s, c) => { const d = document.createElement(t); if (s) d.textContent = s; if (c) d.className = c; return d; };
+    const btn = (s, f, o = {}) => { const b = el("button", s); b.type = "button"; b.onpointerdown = (e) => { if (ed) e.preventDefault(); }; b.onmousedown = b.onpointerdown; b.onclick = f; if (o.p != null) b.setAttribute("aria-pressed", o.p); if (o.id) b.id = o.id; if (o.c) b.className = o.c; b.disabled = !!o.d; return b; };
+    const row = (...k) => { const d = el("div", "", "row-btns"); d.append(...k); return d; };
+    const h = el("h2", one ? one.name : sel.length ? sel.length + " selected" : "Arrange"); h.style.margin = 0;
+    P.append(row(btn("Undo", () => step(past, next), { id: "aundo", d: !past.length && !ed }), btn("Redo", () => step(next, past), { id: "aredo", d: !next.length }), btn("Add text", addText, { id: "aadd" })), h);
+    if (!sel.length) P.append(el("p", "Tap anything on the video, then drag it. Pull the blue dot to resize. Tap a text twice to type in it, and press Enter for a new line.", "hint"));
+    if (one && one.auto) P.append(el("p", one.auto.length === 1 ? "This number counts the reps by itself, so you can't type in it. You can move, resize and recolour it." + ((C.accentAfter || {})[one.auto] != null ? " It turns to its colour once it is ahead of the other side." : "") : "This follows the number: “rep” at 1, “reps” after that.", "hint"));
+    if (one && one.type === "text" && !one.auto) P.append(ed ? row(btn("Finish typing", () => { endEdit(); render(); }, { id: "afin", c: "primary" })) : row(btn("Edit text", () => startEdit(one.id), { id: "aedit", c: "primary" })));
+    if (ed) P.append(el("p", "Enter makes a new line. Select some words first to colour only those.", "hint"));
+    const slide = (lab, k, a, b, s, v, id) => { const l = el("label", lab), r = document.createElement("input"); r.type = "range"; r.min = a; r.max = b; r.step = s; r.value = v; r.id = id; let first = true;
+      r.oninput = () => { if (first && !ed) mark(); first = false; one[k] = +r.value; draw(); save(); }; r.onchange = () => { first = true; }; l.append(r); P.append(l); };
+    if (one) { if (one.type === "img") slide("Size", "w", 200, 1400, 1, one.w, "asize"); else slide("Size", "size", 14, 400, 1, one.size, "asize"); }
+    if (one && one.type === "text" && one.text.includes("\n")) slide("Space between lines", "lh", .8, 2, .01, one.lh || LH, "alh");
+    if (tx.length) {
+      const free = tx.filter((e) => !e.auto);
+      const cur = ed ? "" : null, sw = (lab, key, cs, f) => { const d = el("div", lab, "lab"), q = el("div", "", "sw"); cs.forEach(([c, n]) => { const b = btn(c ? "" : "None", () => { f(c); panelSig = ""; renderSide(); }, { p: cur == null && tx.every((e) => (e[key] || null) === c) }); b.title = n; b.setAttribute("aria-label", lab + ": " + n); if (c) b.style.background = c; q.append(b); });
+        const i = document.createElement("input"); i.type = "color"; i.title = "Any colour"; i.setAttribute("aria-label", lab + ": any colour"); i.value = tx[0][key] || "#111111"; i.onchange = () => f(i.value); q.append(i); d.append(q); P.append(d); };
+      const CS = [["#111111", "Black"], ["#ffffff", "White"], ["#e0102a", "Red"], ["#696969", "Grey"], ["#ffd21f", "Yellow"]];
+      sw("Text colour", "color", CS, (c) => style("color", c));
+      sw("Box behind it", "bg", [[null, "None"], ...CS], (c) => { if (ed) { get(ed.id).bg = c; draw(); pad(get(ed.id), ed.ta); save(); } else act(() => tx.forEach((e) => { e.bg = c; })); });
+      const al = (v, n) => btn(n, () => { const f = () => tx.forEach((e) => { e.align = v; }); if (ed) { f(); draw(); save(); panelSig = ""; renderSide(); } else act(f); }, { p: tx.every((e) => (e.align || "center") === v) });
+      if (free.length) P.append(row(btn("Bold", () => { const r = range, e0 = tx[0], q = r && (e0.runs || []).find((x) => x.a <= r[0] && x.b > r[0]); style("w", (q && q.w || e0.w) >= 800 ? 600 : 800); }, { id: "abold" }), al("left", "Left"), al("center", "Middle"), al("right", "Right")));
+    }
+    if (one && one.type === "text") { const t = one, a = t.t0 || 0, b = t.t1 == null ? LEN : t.t1;
+      P.append(el("p", "On screen from " + tc(a) + " to " + tc(b), "hint"), row(btn("Start here", () => act(() => { t.t0 = snap(Math.min(S.t, b - .2)); if (t.t0 <= 0) delete t.t0; }), { id: "ast" }), btn("End here", () => act(() => { t.t1 = snap(Math.max(S.t, a + .2)); if (t.t1 >= LEN - FR) delete t.t1; }), { id: "aen" }), btn("Whole video", () => act(() => { delete t.t0; delete t.t1; })))); }
+    if (sel.length && !ed) P.append(row(btn("Centre", () => act(() => { const b = bounds(sel), d = 540 - (b[0] + b[2]) / 2; sel.forEach((i) => { get(i).x = r1(get(i).x + d); }); })),
+      btn("Duplicate", () => act(() => { const n = []; sel.forEach((i) => { const e = get(i); if (e.type === "img" || e.auto) return; const c = copy(e); c.id = "text_" + Date.now().toString(36) + n.length; c.name = e.name + " copy"; c.y = Math.min(1900, c.y + 60); L.push(c); n.push(c.id); }); if (n.length) sel = n; }), { d: !tx.some((e) => !e.auto) }),
+      btn("To front", () => act(() => { const m = L.filter((e) => sel.includes(e.id)); L = [...L.filter((e) => !sel.includes(e.id)), ...m]; })), btn("To back", () => act(() => { const m = L.filter((e) => sel.includes(e.id)); L = [...m, ...L.filter((e) => !sel.includes(e.id))]; })), btn("Delete", del, { id: "adel", c: "warn" })));
+    P.append(row(btn("Select several", () => { multi = !multi; panelSig = ""; renderSide(); }, { p: multi, id: "amulti" }), btn("Snap", () => { snapOn = !snapOn; panelSig = ""; renderSide(); }, { p: snapOn }), btn("Instagram zones", () => { safe = !safe; $("asafe").hidden = !safe; panelSig = ""; renderSide(); }, { p: safe })));
+    const gone = L.filter((e) => e.hidden); if (gone.length) P.append(el("p", "Deleted, tap to bring back:", "hint"), row(...gone.map((e) => btn(e.name, () => { act(() => { e.hidden = false; sel = [e.id]; }); }, { c: "off" }))));
+    const m = el("p", msg, "status" + (/^Saved/.test(msg) ? " ok" : "")); m.id = "amsg"; m.setAttribute("role", "status"); m.style.margin = 0; P.append(m);
+  }
+  function del() { act(() => { sel.forEach((i) => { get(i).hidden = true; }); sel = []; }); }
+  function addText() { endEdit(); mark(); const id = "text_" + Date.now().toString(36); L.push({ id, name: "New text", type: "text", text: "New text", x: 540, y: 1690, size: 48, w: 800, color: "#111111", ...(C.newText || {}) }); sel = [id]; draw(); save(); startEdit(id, true); }
+
+  /* ---------- timeline rows: one block per text ---------- */
+  const RH = 26;
+  function track(lane) {
+    const ts = L.filter((e) => e.type === "text" && !e.hidden); lane.parentElement.style.height = Math.max(1, ts.length) * RH + 6 + "px";
+    lane.innerHTML = ts.map((e, k) => { const a = e.t0 || 0, b = e.t1 == null ? LEN : e.t1, s = sel.includes(e.id); return '<div class="elb' + (s ? " sel" : "") + '" data-el="' + esc(e.id) + '" style="top:' + (k * RH + 5) + "px;left:" + X(a) + "px;width:" + Math.max(8, X(b - a) - 1) + 'px">' + (s ? '<div class="ehd l"></div><div class="ehd r"></div>' : "") + esc(e.auto ? e.name : e.text.replace(/\n/g, " / ")) + "</div>"; }).join("");
+  }
+  let td = null;
+  inner.addEventListener("pointerdown", (ev) => { const b = ev.target.closest(".elb.sel"); if (!b) return; const e = get(b.dataset.el), h = ev.target.closest(".ehd");
+    td = { e, b, m: h ? (h.classList.contains("l") ? "l" : "r") : "m", x: ev.clientX, a: e.t0 || 0, z: e.t1 == null ? LEN : e.t1, before: JSON.stringify(L), id: ev.pointerId }; inner.setPointerCapture(ev.pointerId); ev.preventDefault(); });
+  inner.addEventListener("pointermove", (ev) => { if (!td || ev.pointerId !== td.id) return; let d = (ev.clientX - td.x) / S.pps, a = td.a, z = td.z; if (Math.abs(ev.clientX - td.x) > 3) td.moved = true; if (!td.moved) return;
+    if (td.m === "l") a = Math.max(0, Math.min(z - .2, a + d)); else if (td.m === "r") z = Math.min(LEN, Math.max(a + .2, z + d)); else { d = Math.max(-a, Math.min(LEN - z, d)); a += d; z += d; }
+    a = snap(a); z = snap(z); if (a > 0) td.e.t0 = a; else delete td.e.t0; if (z < LEN - FR / 2) td.e.t1 = z; else delete td.e.t1; td.b.style.left = X(a) + "px"; td.b.style.width = X(z - a) - 1 + "px"; draw(); });
+  const tu = (ev) => { if (!td || ev.pointerId !== td.id) return; const d = td; td = null; if (d.moved) { past.push(d.before); next = []; swallow = true; setTimeout(() => { swallow = false; }, 50); changed(); } };
+  let swallow = false; inner.addEventListener("pointerup", tu); inner.addEventListener("pointercancel", tu);
+
+  function key(e) {
+    const k = e.key.toLowerCase(); if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); e.shiftKey ? step(next, past) : step(past, next); return true; }
+    if (!sel.length || S.mode !== "arrange") return false; const m = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] }[k];
+    if (m) { e.preventDefault(); const q = e.shiftKey ? 10 : 1; act(() => sel.forEach((i) => { const o = get(i); o.x = r1(o.x + m[0] * q); o.y = r1(o.y + m[1] * q); })); return true; }
+    if (k === "enter" && sel.length === 1) { e.preventDefault(); startEdit(sel[0]); return true; }
+    if (k === "delete" || k === "backspace") { e.preventDefault(); del(); return true; } if (k === "escape") { sel = []; draw(); panelSig = ""; render(); return true; } return false;
+  }
+  let lastT = -1;
+  return { v: vs, panel, track, pick, key, listen, isChanged, endEdit, swallowed: () => swallow,
+    clear() { endEdit(); sel = []; draw(); panelSig = ""; },
+    show(y) { if (!y) { endEdit(); sel = []; } stage.hidden = !y; document.body.classList.toggle("arr", y); if (y) { fit(); draw(); } },
+    seek(t) { try { vs.currentTime = t + FR / 2; } catch (e) {} draw(); },
+    frame() { if (stage.hidden) return; if (S.playing) paint(); if (Math.abs(S.t - lastT) > 1e-4) { lastT = S.t; if (S.playing) draw(); } },
+    start() { document.fonts && Promise.all([600, 700, 800, 900].map((w) => document.fonts.load(w + " 40px Rl"))).then(() => { fit(); draw(); }).catch(() => {}); } };
+})();
+
+
+function render() {
+  recompute();
+  const W = Math.max(X(LEN) + 60, sc.clientWidth - labw());
+  inner.style.width = (W + labw()) + "px";
+  const L = (id) => TRACKS.find((t) => t.id === id).lane;
+  // ruler
+  const step = S.pps > 120 ? 0.5 : S.pps > 50 ? 1 : S.pps > 22 ? 2 : 5; let h = "";
+  for (let t = 0; t <= LEN + step; t += step) {
+    const major = Math.abs(t / (step * 2) - Math.round(t / (step * 2))) < 1e-6 || step >= 2;
+    h += '<div class="tick' + (major ? "" : " minor") + '" style="left:' + X(t) + 'px">' + (major ? "<b>" + tc(t).replace(/\.00$/, "") + "</b>" : "") + "</div>";
+  }
+  L("ruler").innerHTML = h;
+  // cuts
+  h = "";
+  SEG.forEach((g, i) => {
+    const sel = S.sel && S.sel.type === "cut" && S.sel.id === g.id;
+    h += '<div class="blk cut' + (i % 2 ? " alt" : "") + (g.mod ? " mod" : "") + (sel ? " sel" : "") + '" data-cut="' + g.id + '" style="left:' + X(g.edit_in) + "px;width:" + Math.max(2, X(g.len) - 1) + 'px">' +
+      '<span class="n">' + g.n + "</span>" + esc(g.text) + (sel && S.mode === "live" ? '<div class="hdl l" data-h="in"></div><div class="hdl r" data-h="out"></div>' : "") + "</div>";
+  });
+  L("cuts").innerHTML = h;
+  // words
+  h = "";
+  if (S.pps >= 30) T.words.forEach((w) => {
+    const a = srcToEdit(w.s), b = srcToEdit(w.e); if (a == null) return;
+    const e = b == null ? a + (w.e - w.s) : b; const wd = X(e - a);
+    h += '<div class="word" style="left:' + X(a) + "px;width:" + Math.max(2, wd - 1) + 'px">' + (wd > 20 ? esc(w.w) : "") + "</div>";
+  });
+  else h = '<span class="none">Zoom in to see words</span>';
+  L("words").innerHTML = h;
+  if (A) A.track(L("els"));
+  // extra tracks
+  TRACKS.filter((t) => t.items).forEach((tr) => {
+    if (!tr.items.length) { tr.lane.innerHTML = '<span class="none">Nothing yet</span>'; return; }
+    tr.lane.innerHTML = tr.items.map((it) => {
+      const sh = (S.mode === "live" && S.edits.shifts[it.id]) || 0;
+      let a = it.anchor === "src" ? srcToEditNear(it.start) : (S.mode === "live" ? srcToEditNear(editToSrc(it.start, build(false))) : it.start);
+      const d = (it.end || it.start + 0.3) - it.start; a += sh;
+      const sel = S.sel && S.sel.type === "item" && S.sel.id === it.id;
+      return '<div class="blk item ' + esc(tr.kind) + '" data-item="' + esc(it.id) + '" data-track="' + esc(tr.id) + '" style="left:' + X(a) + "px;width:" + Math.max(6, X(d)) + "px" + (sel ? ";outline:2px solid #fff" : "") + '">' + esc(it.label || "") + "</div>";
+    }).join("");
+  });
+  // notes
+  const open = S.notes.filter((n) => !n.done);
+  L("notes").innerHTML = S.notes.length ? S.notes.map((n, i) => '<div class="pin' + (n.done ? " done" : "") + '" data-note="' + esc(n.id) + '" style="left:' + X(srcToEditNear(n.src_t)) + 'px" title="' + esc(n.text) + '">' + (i + 1) + "</div>").join("")
+    : '<span class="none">Tap "Add note here" to pin a note at the playhead</span>';
+  $("len").textContent = "/ " + tc(LEN);
+  drawWave(); drawHead(); pinHints(); renderSide();
+}
+function drawWave() {
+  const lane = TRACKS.find((t) => t.id === "voice").lane;
+  const vw = Math.max(1, sc.clientWidth - labw()), hgt = lane.clientHeight, dpr = window.devicePixelRatio || 1;
+  const x0 = Math.max(0, sc.scrollLeft);
+  wave.style.left = x0 + "px"; wave.style.width = vw + "px"; wave.style.height = hgt + "px";
+  wave.width = Math.round(vw * dpr); wave.height = Math.round(hgt * dpr);
+  const c = wave.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, vw, hgt);
+  if (!peaks) return; c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--voice");
+  const rate = T.peaks.rate, mid = hgt / 2;
+  for (let x = 0; x < vw; x++) {
+    const t0 = (x0 + x) / S.pps, t1 = (x0 + x + 1) / S.pps; if (t0 > LEN) break;
+    const g = SEG[segAt(t0)]; if (!g) continue;
+    const s0 = g.src_in + (t0 - g.edit_in) * g.speed, s1 = g.src_in + (Math.min(t1, g.edit_in + g.len) - g.edit_in) * g.speed;
+    let m = 0; for (let i = Math.floor(s0 * rate); i <= Math.ceil(s1 * rate) && i < peaks.length; i++) m = Math.max(m, peaks[i]);
+    const a = (m / 255) * (hgt / 2 - 3); if (a > 0.5) c.fillRect(x, mid - a, 1, a * 2);
+  }
+}
+function drawHead() { $("playhead").style.left = (labw() + X(S.t)) + "px"; $("tc").textContent = tc(S.t); }
+function follow() { const x = X(S.t), vw = sc.clientWidth - labw(); if (x < sc.scrollLeft || x > sc.scrollLeft + vw - 30) sc.scrollLeft = Math.max(0, x - vw * 0.3); }
+function pinHints() { inner.querySelectorAll(".none").forEach((n) => { n.style.left = (sc.scrollLeft + 10) + "px"; }); }
+sc.addEventListener("scroll", () => { drawWave(); pinHints(); }, { passive: true });
+
+function seek(t) { S.t = Math.max(0, Math.min(snap(t), Math.max(0, LEN - FR))); if (S.playing) pause(); syncMedia(); drawHead(); }
+inner.addEventListener("click", (e) => {
+  if (e.target.closest(".hdl") || (A && A.swallowed())) return;
+  const elb = A && e.target.closest("[data-el]");
+  if (elb) { if (S.mode !== "arrange") setMode("arrange"); A.pick(elb.dataset.el, e.shiftKey); return; }
+  const cut = e.target.closest("[data-cut]"), note = e.target.closest("[data-note]"), item = e.target.closest("[data-item]");
+  const t = (e.clientX - inner.getBoundingClientRect().left - labw()) / S.pps;
+  if (A && (note || item || cut)) A.clear();
+  if (note) { S.sel = { type: "note", id: note.dataset.note }; S.draftNote = null; render(); return; }
+  if (item) { S.sel = { type: "item", id: item.dataset.item, track: item.dataset.track }; render(); return; }
+  if (cut) { S.sel = { type: "cut", id: cut.dataset.cut }; S.draftNote = null; seek(t); render(); return; }
+  if (t >= 0) seek(t);
+});
+
+/* ---------- trims ---------- */
+function curOf(id) { const g = baseSegs[segIndex[id]], o = S.edits.cuts[id] || {}; return { a: o.src_in != null ? o.src_in : g.src_in, b: o.src_out != null ? o.src_out : g.src_out, del: !!o.deleted }; }
+function limits(id) {   // stay inside the take, never overlap the neighbouring pieces of the same take
+  const i = segIndex[id], g = baseSegs[i], p = partOf(g.src_in);
+  let lo = p.start, hi = p.end - FR;
+  for (let j = i - 1; j >= 0; j--) { const c = curOf(baseSegs[j].id); if (c.del) continue; if (partOf(baseSegs[j].src_in) === p) lo = Math.max(lo, c.b); break; }
+  for (let j = i + 1; j < baseSegs.length; j++) { const c = curOf(baseSegs[j].id); if (c.del) continue; if (partOf(baseSegs[j].src_in) === p) hi = Math.min(hi, c.a); break; }
+  return { lo, hi };
+}
+function setCut(id, a, b) {
+  const g = baseSegs[segIndex[id]], lim = limits(id);
+  a = snap(Math.max(lim.lo, Math.min(a, b - 2 * FR))); b = snap(Math.min(lim.hi, Math.max(b, a + 2 * FR)));
+  const o = { ...(S.edits.cuts[id] || {}) }; o.src_in = a; o.src_out = b;
+  if (Math.abs(a - g.src_in) < FR / 2) delete o.src_in; if (Math.abs(b - g.src_out) < FR / 2) delete o.src_out;
+  if (!Object.keys(o).length) delete S.edits.cuts[id]; else S.edits.cuts[id] = o;
+}
+function changed() { if (S.playing) pause(); S.status = "draft"; S.confirmReset = false; render(); if (S.mode === "live") syncMedia(); queueSave(); }
+function nudge(id, which, d) { const c = curOf(id); if (which === "in") setCut(id, c.a + d, c.b); else setCut(id, c.a, c.b + d); changed(); }
+function setMode(m) {
+  if (m === "live" && !hasProxy) return;
+  const src = editToSrc(S.t); pause(); S.mode = m; recompute(); S.t = Math.min(srcToEditNear(src), Math.max(0, LEN - FR));
+  $("mRender").setAttribute("aria-selected", m === "render"); $("mLive").setAttribute("aria-selected", m === "live");
+  if (A) { $("mArr").setAttribute("aria-selected", m === "arrange"); A.show(m === "arrange"); }
+  render(); syncMedia();
+}
+$("mArr").onclick = () => setMode("arrange");
+$("mRender").onclick = () => setMode("render");
+$("mLive").onclick = () => setMode("live");
+let drag = null;
+inner.addEventListener("pointerdown", (e) => {
+  const hd = e.target.closest(".hdl"); if (!hd) return;
+  const id = hd.closest("[data-cut]").dataset.cut, c = curOf(id);
+  drag = { id, which: hd.dataset.h, x0: e.clientX, a: c.a, b: c.b, sp: baseSegs[segIndex[id]].speed || 1 };
+  hd.setPointerCapture(e.pointerId); e.preventDefault(); if (S.playing) pause();
+});
+inner.addEventListener("pointermove", (e) => {
+  if (!drag) return; const d = (e.clientX - drag.x0) / S.pps * drag.sp;
+  if (drag.which === "in") setCut(drag.id, drag.a + d, drag.b); else setCut(drag.id, drag.a, drag.b + d);
+  render();
+});
+const endDrag = () => { if (!drag) return; const d = drag; drag = null; recompute();
+  const g = SEG.find((x) => x.id === d.id); if (g) S.t = d.which === "in" ? g.edit_in : Math.max(g.edit_in, g.edit_in + g.len - 1); changed(); };
+inner.addEventListener("pointerup", endDrag); inner.addEventListener("pointercancel", endDrag);
+
+/* ---------- side panels ---------- */
+function renderSide() {
+  const b = $("banner"), n = nEdits();
+  if (S.mode === "arrange" && !n) b.hidden = true;
+  else if (S.mode === "arrange") { b.hidden = false; b.innerHTML = "Your trims play in <b>Live cut</b>. Arrange always shows the full length."; }
+  else if (S.mode === "render" && A && A.isChanged()) { b.hidden = false; b.innerHTML = "You are watching the last render (" + esc(T.version) + "). What you moved or typed shows in <b>Arrange</b>."; }
+  else if (S.mode === "render" && n) { b.hidden = false; b.innerHTML = "You are watching the last render (" + esc(T.version) + "). Your " + n + " change" + (n > 1 ? "s" : "") + " play in <b>Live cut</b>."; }
+  else if (S.mode === "live") { b.hidden = false; b.innerHTML = "Live cut plays your trims straight away from a low-res copy of the raw takes. Graphics and effects show up after Claude renders them."; }
+  else b.hidden = true;
+  const I = $("inspector"); const sel = S.sel;
+  if (S.draftNote) {
+    I.innerHTML = "<h2>New note at " + tc(S.draftNote.t) + "</h2>" + '<label class="hint" for="notetext">What should change here?</label><textarea id="notetext" placeholder="e.g. move this whoosh earlier"></textarea>' +
+      '<div class="row-btns"><button class="primary" id="savenote">Save note</button><button id="cancelnote">Cancel</button></div>';
+    $("notetext").focus(); $("savenote").onclick = saveNote; $("cancelnote").onclick = () => { S.draftNote = null; renderSide(); };
+  } else if (sel && sel.type === "cut") {
+    const i = segIndex[sel.id], g = baseSegs[i], c = curOf(sel.id), p = partOf(g.src_in), live = S.mode === "live";
+    I.innerHTML = "<h2>Cut " + (i + 1) + " of " + baseSegs.length + " · " + esc(p.label) + "</h2>" + '<p class="quote">"' + esc(g.text) + '"</p>' +
+      '<dl class="kv"><dt>From the take</dt><dd>' + sec(c.a) + " to " + sec(c.b) + "</dd><dt>Length</dt><dd>" + sec(c.b - c.a) + "</dd>" +
+      (S.edits.cuts[sel.id] ? '<dt>Rendered as</dt><dd class="changed">' + sec(g.src_in) + " to " + sec(g.src_out) + "</dd>" : "") + "</dl>" +
+      (c.del ? '<p class="hint">This cut is deleted from the edit.</p>' :
+        live ? '<div class="nudge"><span>Start</span><button data-n="in,-0.1">-0.1s</button><button data-n="in,-' + FR + '">-1f</button><button data-n="in,' + FR + '">+1f</button><button data-n="in,0.1">+0.1s</button></div>' +
+          '<div class="nudge"><span>End</span><button data-n="out,-0.1">-0.1s</button><button data-n="out,-' + FR + '">-1f</button><button data-n="out,' + FR + '">+1f</button><button data-n="out,0.1">+0.1s</button></div>' +
+          '<p class="hint">Minus moves the point earlier in the take, plus later. You can also drag the handles on the block.</p>'
+          : '<p class="hint">Switch to <b>Live cut</b> to trim this cut and hear it straight away.</p>') +
+      '<div class="row-btns">' + (live && !c.del ? '<button id="playcut">Play this cut</button>' : "") +
+      (live ? (c.del ? '<button id="restore">Restore cut</button>' : '<button class="warn" id="delcut">Delete cut</button>') : "") +
+      (S.edits.cuts[sel.id] ? '<button id="resetcut">Undo changes</button>' : "") + "</div>";
+    I.querySelectorAll("[data-n]").forEach((bt) => { const [w, d] = bt.dataset.n.split(","); bt.onclick = () => nudge(sel.id, w, parseFloat(d)); });
+    const pc = $("playcut"); if (pc) pc.onclick = () => { const s = SEG.find((x) => x.id === sel.id); if (s) { seek(s.edit_in); play(); } };
+    const dc = $("delcut"); if (dc) dc.onclick = () => { S.edits.cuts[sel.id] = { ...(S.edits.cuts[sel.id] || {}), deleted: true }; changed(); };
+    const rs = $("restore"); if (rs) rs.onclick = () => { const o = { ...S.edits.cuts[sel.id] }; delete o.deleted; if (Object.keys(o).length) S.edits.cuts[sel.id] = o; else delete S.edits.cuts[sel.id]; changed(); };
+    const rc = $("resetcut"); if (rc) rc.onclick = () => { delete S.edits.cuts[sel.id]; changed(); };
+  } else if (sel && sel.type === "note") {
+    const nt = S.notes.find((x) => x.id === sel.id);
+    if (!nt) { S.sel = null; return renderSide(); }
+    I.innerHTML = "<h2>Note at " + tc(srcToEditNear(nt.src_t)) + (nt.done ? " · done" : "") + '</h2><p class="quote"></p><div class="row-btns"><button id="gonote">Go there</button><button class="warn" id="delnote">Delete note</button></div>';
+    I.querySelector(".quote").textContent = nt.text;
+    $("gonote").onclick = () => seek(srcToEditNear(nt.src_t));
+    $("delnote").onclick = () => delNote(nt.id);
+  } else if (sel && sel.type === "item") {
+    const tr = TRACKS.find((x) => x.id === sel.track), it = tr && tr.items.find((x) => x.id === sel.id);
+    I.innerHTML = it ? "<h2>" + esc(tr.label) + '</h2><p class="quote"></p><dl class="kv"><dt>Starts</dt><dd>' + sec(it.start) + (it.anchor === "src" ? " (take time)" : "") + "</dd></dl>" : "<h2>Item</h2>";
+    if (it) I.querySelector(".quote").textContent = (it.label || "") + (it.detail ? " · " + it.detail : "");
+  } else if (S.mode === "arrange") A.panel(I);
+  else {
+    I.innerHTML = "<h2>How to use</h2><p class=\"hint\">Tap a cut to see where it comes from. Switch to <b>Live cut</b> to trim it with the buttons or the handles and hear the change at once. " +
+      "Tap anywhere on the timeline to jump there, then <b>Add note here</b> to pin a note for Claude. Pinch or use - and + to zoom. Everything saves by itself. When you are finished, say done in the chat.</p>";
+  }
+  // changes
+  const C = $("changes"), ids = Object.keys(S.edits.cuts), open = S.notes.filter((x) => !x.done);
+  let h = "<h2>Your changes</h2>";
+  if (A && A.isChanged()) h += '<p class="hint">You changed the layout. It is kept in Arrange.</p>';
+  if (!ids.length && !open.length) h += A && A.isChanged() ? "" : '<p class="hint">No changes or notes yet. Trim a cut in Live cut or tap Add note here. Everything saves by itself.</p>';
+  else {
+    h += '<ul class="chlist">' + ids.map((id) => { const i = segIndex[id], g = baseSegs[i], o = S.edits.cuts[id];
+      let d = o.deleted ? "deleted" : [o.src_in != null ? "start " + fmtD(o.src_in - g.src_in) : "", o.src_out != null ? "end " + fmtD(o.src_out - g.src_out) : ""].filter(Boolean).join(", ");
+      return '<li><span>Cut ' + (i + 1) + ' "' + esc(short(g.text)) + '": ' + d + '</span><button data-undo="' + id + '">Undo</button></li>'; }).join("") +
+      open.map((nt) => '<li><span>Note at ' + tc(srcToEditNear(nt.src_t)) + ': "' + esc(short(nt.text)) + '"</span></li>').join("") + "</ul>";
+    if (ids.length) h += '<div class="row-btns">' + (S.confirmReset ? '<button class="warn" id="resetyes">Yes, undo all trims</button><button id="resetno">Keep them</button>' : '<button id="resetall">Undo all trims</button>') + "</div>";
+  }
+  h += '<p class="status' + (S.saveMsg === "Saved" ? " ok" : "") + '" id="savemsg">' + esc(S.saveMsg === "Saved" ? "Saved. Say done in the chat when you're finished." : S.saveMsg) + "</p>";
+  C.innerHTML = h;
+  const cnt = ids.length + open.length, sb = $("savebar");
+  sb.textContent = cnt && S.saveMsg === "Saved" ? "Saved. Say done in the chat when you're finished." : cnt ? S.saveMsg : "";
+  sb.className = "status" + (cnt && S.saveMsg === "Saved" ? " ok" : "");
+  C.querySelectorAll("[data-undo]").forEach((bt) => bt.onclick = () => { delete S.edits.cuts[bt.dataset.undo]; changed(); });
+  const ra = $("resetall"); if (ra) ra.onclick = () => { S.confirmReset = true; renderSide(); };
+  const ry = $("resetyes"); if (ry) ry.onclick = () => { S.edits.cuts = {}; S.edits.shifts = {}; changed(); };
+  const rn = $("resetno"); if (rn) rn.onclick = () => { S.confirmReset = false; renderSide(); };
+}
+const fmtD = (d) => (d > 0 ? "+" : "") + d.toFixed(2) + " s";
+const short = (s) => s.length > 34 ? s.slice(0, 32) + "..." : s;
+
+/* ---------- storage (page database) ---------- */
+let saving = Promise.resolve(), saveTimer = null;
+function queueSave(now) {
+  if (!S.db) { S.saveMsg = "Saving is not available in this view, so changes stay on this screen only."; renderSide(); return; }
+  S.saveMsg = "Saving..."; clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { saving = saving.then(() => S.db.doc("edits/current").set({ base: T.version, cuts: S.edits.cuts, shifts: S.edits.shifts, status: S.status, updated: new Date().toISOString() }))
+    .then(() => { S.saveMsg = "Saved"; renderSide(); }).catch((e) => { S.saveMsg = "Could not save (" + (e && e.code || "error") + "). Try again in a moment."; renderSide(); }); }, now ? 0 : 600);
+}
+function saveNote() {
+  const txt = ($("notetext").value || "").trim(); if (!txt) return;
+  const t = S.draftNote.t, src = editToSrc(t);
+  const note = { src_t: Math.round(src * 1000) / 1000, edit_t: Math.round(t * 1000) / 1000, mode: S.mode, version: T.version, text: txt, done: false, created: new Date().toISOString() };
+  S.draftNote = null;
+  if (!S.db) { S.notes.push({ id: "local" + Date.now(), ...note }); S.saveMsg = "Saving is not available in this view."; render(); return; }
+  S.db.collection("notes").add(note).then(() => { S.status = "draft"; queueSave(true); }).catch((e) => { S.saveMsg = "Could not save the note (" + (e && e.code || "error") + ")."; renderSide(); });
+}
+function delNote(id) { S.sel = null; if (!S.db || id.startsWith("local")) { S.notes = S.notes.filter((n) => n.id !== id); render(); return; }
+  S.db.doc("notes/" + id).delete().catch(() => {}); }
+$("addnote").onclick = () => { if (S.playing) pause(); if (A) A.clear(); S.sel = null; S.draftNote = { t: S.t }; renderSide(); $("inspector").scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+
+async function connect() {
+  try { if (!window.claude || !window.claude.use) return; const db = await window.claude.use("db"); if (!db) return; S.db = db; } catch (e) { return; }
+  if (A) A.listen();
+  const timer = setTimeout(() => { if (!S.loaded) { S.saveMsg = "Your saved changes can't be reached yet."; renderSide(); } }, 10000);
+  S.db.doc("edits/current").onSnapshot((d) => {
+    if (!d.metadata.fromCache) { clearTimeout(timer); S.loaded = true; }
+    if (d.metadata.hasPendingWrites) return;
+    const v = d.exists ? d.data() : null;
+    if (v && v.base === T.version) { S.edits = { cuts: JSON.parse(JSON.stringify(v.cuts || {})), shifts: JSON.parse(JSON.stringify(v.shifts || {})) }; S.status = v.status || "draft"; }
+    else if (!v) { S.edits = { cuts: {}, shifts: {} }; S.status = "draft"; }
+    if (nEdits() && S.mode === "render" && !S.autoLive && !A && hasProxy) { S.autoLive = true; setMode("live"); } else render();
+  }, (e) => { clearTimeout(timer); S.saveMsg = "Saved changes are unavailable (" + e.code + ")."; renderSide(); });
+  S.db.collection("notes").orderBy("src_t").onSnapshot((q) => {
+    S.notes = q.docs.map((d) => ({ id: d.id, ...d.data() })); render();
+  }, () => {});
+}
+
+/* ---------- controls ---------- */
+$("play").onclick = () => (S.playing ? pause() : play());
+$("back").onclick = () => seek(S.t - FR);
+$("fwd").onclick = () => seek(S.t + FR);
+function zoom(f, cx) { const vw = sc.clientWidth - labw(); cx = cx == null ? vw / 2 : cx; const tAt = (sc.scrollLeft + cx) / S.pps;
+  S.pps = Math.max(8, Math.min(600, S.pps * f)); render(); sc.scrollLeft = Math.max(0, tAt * S.pps - cx); drawWave(); }
+$("zin").onclick = () => zoom(1.5); $("zout").onclick = () => zoom(1 / 1.5);
+sc.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - sc.getBoundingClientRect().left - labw()); }, { passive: false });
+let pinch = null;
+sc.addEventListener("touchstart", (e) => { if (e.touches.length === 2) { const [a, b] = e.touches; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), pps: S.pps, cx: (a.clientX + b.clientX) / 2 - sc.getBoundingClientRect().left - labw(), sl: sc.scrollLeft }; } }, { passive: true });
+sc.addEventListener("touchmove", (e) => { if (!pinch || e.touches.length !== 2) return; e.preventDefault(); const [a, b] = e.touches;
+  const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); const tAt = (pinch.sl + pinch.cx) / pinch.pps;
+  S.pps = Math.max(8, Math.min(600, pinch.pps * d / pinch.d)); render(); sc.scrollLeft = Math.max(0, tAt * S.pps - pinch.cx); drawWave(); }, { passive: false });
+sc.addEventListener("touchend", () => { pinch = null; });
+document.addEventListener("keydown", (e) => { if (/^(TEXTAREA|INPUT)$/.test(e.target.tagName) || (A && A.key(e))) return;
+  if (e.code === "Space") { e.preventDefault(); S.playing ? pause() : play(); }
+  else if (e.key === "ArrowLeft") seek(S.t - (e.shiftKey ? 1 : FR)); else if (e.key === "ArrowRight") seek(S.t + (e.shiftKey ? 1 : FR)); });
+window.addEventListener("resize", () => render());
+
+/* ---------- start ---------- */
+$("pname").textContent = T.project; $("pver").textContent = T.version;
+if (!hasProxy) { $("mLive").disabled = true; $("mLive").title = "No low-res copy of the raw takes yet"; }
+S.pps = Math.max(18, Math.min(60, (sc.clientWidth - labw()) / 12));
+if (A) { $("mArr").hidden = false; setMode("arrange"); A.start(); } else { render(); syncMedia(); }
+requestAnimationFrame(tick); connect();
+})();
+</script>

@@ -13,7 +13,7 @@ folder and add one line to `docs/README.md`. The two guides are the source of tr
 The skills in `.claude/skills/` are the playbooks per video type (`vibe-editing-system` picks the type; `vibe-talking-head`
 for talking-head footage; `edit-like-kallawaymarketing` for education reels in the kallawaymarketing look (top title, one graphic per line, him in a rounded bottom strip with his head popping out); `edit-like-cordia` for podcast / interview clips in the cordia look (full talking head, punch words as huge serif caps on the chest or behind him, examples as cards on light paper); `style-to-skill`, the parent skill that studies any ~20 reels of one creator and writes a new `edit-like-<creator>` skill; `vibe-mini-vlog` for mini vlogs / day in my life with the camcorder overlay pack, vertical by
 default; `lemo-opuscar` for animated explainers and short films in one of 99 code-made film styles or the user's own;
-`voxel-reels` for blocky 3D cartoon dialogue reels, him as a voxel character plus a sidekick; `reanimate` to copy an animation from a reference reel, clip or site and measure the copy against it; `session-handoff` to write a full handoff of the chat into the repo so a new session continues with nothing lost; `photo-parallax` for Vox-style 2.5D camera moves that make a still photo feel like video; `adobe-stock` to find and license Adobe Stock photos and clips from his account; `timeline-editor` for the web timeline of every video, where he sees every track, trims cuts himself and pins notes; `ae-export` to hand any finished edit over as an After Effects project with every layer editable; the 15-skill motion graphics pack, led by `vox-explainer` for Vox-style torn-paper explainers and `motion-effects` for premium UI, data and type effects). Follow the workflow below for the order of work, and the matching skill for the techniques.
+`voxel-reels` for blocky 3D cartoon dialogue reels, him as a voxel character plus a sidekick; `reanimate` to copy an animation from a reference reel, clip or site and measure the copy against it; `session-handoff` to write a full handoff of the chat into the repo so a new session continues with nothing lost; `photo-to-manga` to turn photos of a person into a manga character who still resembles them; `photo-parallax` for Vox-style 2.5D camera moves that make a still photo feel like video; `adobe-stock` to find and license Adobe Stock photos and clips from his account; `timeline-editor` for the web timeline of every video, where he sees every track, trims cuts himself and pins notes; `ae-export` to hand any finished edit over as an After Effects project with every layer editable; the 15-skill motion graphics pack, led by `vox-explainer` for Vox-style torn-paper explainers and `motion-effects` for premium UI, data and type effects). Follow the workflow below for the order of work, and the matching skill for the techniques.
 
 ## The workflow (every video)
 **Start of every new video (his rule, 2026-12-01):** when he says "let's start a new video edit" (or sends a new
@@ -235,8 +235,9 @@ named `<project>-final.mp4`.
   Kokoro-onnx (AI voice) is still installed only when a brief needs it.
 - **Media and git:** this is a cloud session that gets wiped. Never modify original footage. Raw footage and rendered
   video are not committed (see `.gitignore`); GitHub blocks files over 100 MiB. Paid audio (isolated voice, music,
-  SFX as .mp3) is committed so it is never paid for twice. Final videos reach the user through SendUserFile, which
-  accepts at most 30 MiB per file (uploads from the user are also capped at 30 MB). Everything needed to rebuild the
+  SFX as .mp3) is committed so it is never paid for twice. Final videos reach the user through SendUserFile.
+  **Its limit is 300 MB now (he said so on 2026-12-23; a 31 MiB final went through in one piece), so send the full-quality file and
+  split only above that;** read every "30 MiB" below as this new limit. Uploads from the user may still be capped at 30 MB. Everything needed to rebuild the
   edit is committed and pushed. Delivery of a final bigger than 30 MiB:
   1. Encode with a keyframe every second (`-g 30 -keyint_min 30 -sc_threshold 0`). Per-frame paper grain or noise
      makes files huge (reel-02: 45 s at crf 18 = 435 MB, about 17 parts). If the file needs more than about 3 parts,
@@ -586,6 +587,47 @@ Learned on reel-36 (2026-12-23), Day 81 soy chunks myth:
 - **HDR on his muscles only is the default for physique shots:** skin full, face 40 %, room untouched. `projects/reel-36/work/hdr_body.py`.
 - **"See notes" = the timeline page's notes.** Fix every scene of that kind, read them again before finishing, mark them done.
 - **Scheduling: say the weekday, date and India time back, show the post caption and the cover, then schedule on his yes.** Never use a stranger's photo as the joke.
+
+Learned on reel-36 versions (2026-12-27), fresh-visual re-cuts of a posted reel:
+- **No photo or clip may cut him off (head, arms, hands), in any version.** He caught cropped training clips in a wide panel and said it must not happen again. Upright phone clips never go into a
+  wide or square box: stand two side by side (540 px each) or give them the full height. Run `projects/reel-36/versions/work/check_crop.py` before every render (it finds his body in the full raw frame
+  and measures what the crop keeps) and look at the first, middle and last frame of every clip. Same for people's hands and bowls in made pictures.
+
+Learned on reel-33 versions (2026-12-27), five fresh looks of one reel:
+- **One engine, one small table per version** (places, colour, shapes, pictures, speed): `projects/reel-33/versions/work/vx.py`. Never mirror a talking shot to fill its sides (his head showed twice): stretch the wall.
+  Find the biggest scale where his whole head and beard fit over the entire scene (`fit_s` in `kit.py`), and match the loudness again after a speed change.
+
+Learned on reel-37 (2026-12-24), Day 82 "Top 9 alternatives to lifting weights":
+- **An asset that shows the opposite of the line: say so in one sentence before building.** A confident model on "low confidence" cost a whole version.
+- **Say the defaults once, then carry on; never resend a question list.** He answers one thing at a time.
+- **Assume a talking reel is a bulking day reel:** series band (chip "DAY ?") and skin HDR in the first low res, so the final moves nothing. Under the band a split's divider sits at y 960, not 1060.
+- **No captions while he reads a chat that is on screen.** Meme endings: first flash on the frame after his last word, its own sound moved onto that frame, about 1.5 s.
+- **"Same soundtrack as Day 80" = same song, start point, drops and stops before the big lines:** copy `projects/reel-37/work/mix.py`. Full final in one command: `work/final.py`.
+
+Learned on reel-38 (2026-12-25), a posing edit to his song:
+- **Do only what he asked for.** Cuts, song and HDR means exactly that: no black and white, flashes, slow motion, split screens or added sounds, even if he says "amazing edit". Offer extras in one line.
+- **Posing clips: crop close, but his whole physique (both arms, elbows, hands) stays in frame, always.** That beats hiding the tripod or machine: he is fine with those showing sometimes.
+  Measure his body's width over every frame of the shot first. `projects/reel-38/work/extents.py`, `check_edges.py`, `build.py`.
+- **Start each pose on the movement that brings the muscle into view,** not on the held pose. Put the timeline page up with the first low-res, music-only clips too (`work/plan_timeline.py`), and ask for the
+  1080p / 4K originals at once when his uploads are 720p.
+
+Learned on reel-39 (2026-12-26), a Christmas home montage from phone clips:
+- **"Higher quality" = denoise, AI upscale, grade:** `projects/reel-39/work/build.py` + `sr.py`. Show a before / after sheet and a 3 s motion sample first; the full render is about 45 minutes for 28 s.
+- **No family members in an edit unless he asks for them.**
+
+Learned on the photo to manga character (2026-12-29):
+- **Stylised person = redraw from scratch, never convert:** "her exact face, drawn" came out as "an animated version of her". Carry the likeness
+  with 5 or 6 signature features, let the style rule everything else, and check that a person could hold the pose. Skill: `photo-to-manga`.
+- **Check the face next to the photos before sending, never on its own** (he had to say "I'm not sure if this looks like her"). Take a style reference's
+  costume and ink, never its scowl; likeness first with the person's own calm expression, then the bold look. `photo-to-manga` makes the side-by-side itself.
+- **This repo is public:** never commit photos, drawings or descriptions of private people.
+
+Learned on reel-41 (2026-12-30), Day 84 shoulder press race:
+- **On-screen text is only what he asked for plus plain facts** (series, day, date, lift, weight, reps). When he cuts one line I invented, cut every line I invented in the same go.
+- **Before posting, one message with the final, the full caption, the cover and what else is in the HyperProfile queue near that time;** then one yes / no question. "Just post it now" with an unseen cover: show the cover first.
+- **Bulking day covers use the series template:** `sh projects/reel-41/cover/make.sh <day> <out.jpg>`, never a video frame.
+- **Short reel: the song's drop by about 0:10,** on a moment that means something (the rep that beats the old record). `projects/reel-41/work/mix.py`.
+- **Layout notes: point him to the Arrange tab** on the timeline page (drag, resize, type). Strength progress = two sets side by side with live rep counts: `projects/reel-41/work/scene.py`, `reps.py`.
 
 Learned on reel-07 (2026-11-11), a meme template caption swap:
 - **Post captions: explain, don't preach.** Approved after two rejected tries ("sounds AI", then "not rant"): two short

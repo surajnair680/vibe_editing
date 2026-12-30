@@ -1,0 +1,12 @@
+Use your built-in image generation, passing the attached images as inputs, highest fidelity. Redraw image 1 as ONE black and white manga illustration, {format} format, same artist, same character.
+IMAGES: {images} Use the photos for facial features only; do not trace them or make the drawing realistic.
+KEEP from image 1: hand-inked thick-to-thin line, solid blacks, white hair shine shapes, scratchy hatching, white background, hair, outfit, and the expression unless it is changed below.
+CHANGE ONLY THIS:
+{fixes}
+POSE must stay one a real person can hold: head turned at most 20 to 30 degrees from the chest, neck visible, shoulders low.
+LIKENESS: before drawing, measure the face in the photos and hold to it: {proportions}.
+EXPRESSION: {expression}
+CLEAN, STYLISED FACE: hold these proportions with as few ink lines as possible, like a manga lead and not a portrait of the photo: eyes drawn a little larger, nose and mouth in a few strokes, skin one flat even tone with no modelling. No lines or bags under the eyes, no smile creases, no freckles or skin texture, nothing that adds years.
+LIKENESS: {signature}. Face shape: {face}. Skin: {skin}. Eyes: {eyes}. Still simple manga lines; not older, not tired.
+BUILD: {build}. Fully covered, nothing sexualised. {avoid}
+Pure greyscale, no text, signature or watermark.

@@ -1,0 +1,102 @@
+{
+ "fps": 30,
+ "length": 32.3,
+ "segments": [
+  {
+   "src_in": 2.433333333333333,
+   "src_out": 7.433333333333334,
+   "edit_in": 0.0,
+   "text": "I don't like to lift weights. Are there any alternatives? I am just not interested in lifting weights."
+  },
+  {
+   "src_in": 8.133333333333333,
+   "src_out": 9.966666666666667,
+   "edit_in": 5.0,
+   "text": "Don't worry, काफी अच्छे alternatives हैं।"
+  },
+  {
+   "src_in": 17.266666666666666,
+   "src_out": 18.1,
+   "edit_in": 6.833333333333333,
+   "text": "जैसे कि..."
+  },
+  {
+   "src_in": 20.866666666666667,
+   "src_out": 22.266666666666666,
+   "edit_in": 7.666666666666667,
+   "text": "You can die earlier"
+  },
+  {
+   "src_in": 22.9,
+   "src_out": 24.633333333333333,
+   "edit_in": 9.066666666666666,
+   "text": "because non-lifters die sooner."
+  },
+  {
+   "src_in": 29.533333333333335,
+   "src_out": 33.733333333333334,
+   "edit_in": 10.8,
+   "text": "You can have low confidence because you look like you're withering away into oblivion."
+  },
+  {
+   "src_in": 34.43333333333333,
+   "src_out": 36.666666666666664,
+   "edit_in": 15.0,
+   "text": "Another alternative is to have high blood sugar."
+  },
+  {
+   "src_in": 37.96666666666667,
+   "src_out": 40.666666666666664,
+   "edit_in": 17.233333333333334,
+   "text": "Another alternative is to have high blood pressure."
+  },
+  {
+   "src_in": 41.46666666666667,
+   "src_out": 42.63333333333333,
+   "edit_in": 19.933333333333334,
+   "text": "You can be skinny fat."
+  },
+  {
+   "src_in": 43.4,
+   "src_out": 44.666666666666664,
+   "edit_in": 21.1,
+   "text": "You can have bad sleep."
+  },
+  {
+   "src_in": 45.06666666666667,
+   "src_out": 46.333333333333336,
+   "edit_in": 22.366666666666667,
+   "text": "You can have a slow brain."
+  },
+  {
+   "src_in": 46.86666666666667,
+   "src_out": 48.266666666666666,
+   "edit_in": 23.633333333333333,
+   "text": "You can have weak bones,"
+  },
+  {
+   "src_in": 48.8,
+   "src_out": 50.63333333333333,
+   "edit_in": 25.033333333333335,
+   "text": "and you can fall easily when you are old."
+  },
+  {
+   "src_in": 51.266666666666666,
+   "src_out": 53.233333333333334,
+   "edit_in": 26.866666666666667,
+   "text": "अगर यह सब alternatives तुम्हें अच्छा लगा,"
+  },
+  {
+   "src_in": 57.93333333333333,
+   "src_out": 60.166666666666664,
+   "edit_in": 28.833333333333332,
+   "text": "Please try them and let me know how you feel."
+  },
+  {
+   "src_in": 60.86666666666667,
+   "src_out": 62.1,
+   "edit_in": 31.066666666666666,
+   "text": "See you in the next one."
+  }
+ ]
+}
