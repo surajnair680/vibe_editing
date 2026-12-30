@@ -13,7 +13,7 @@ sys.path.insert(0, ROOT)
 import scene
 os.chdir(ROOT)
 sys.path.insert(0, f"{ROOT}/work")
-import broll, overlay, captions
+import broll, overlay, captions, listicle, memes
 
 FPS = 30
 BEATS = [  # id, first edit frame, end frame (exclusive), what happens
@@ -33,9 +33,14 @@ def vo_beats():
     for k, (c, sin, f0, n) in enumerate(broll.plan()):
         z, cx = broll.CROP.get(c, (1.0, 0.5))
         key = f"V{c}_{round(sin * FPS)}_{n}" + (f"_z{z}x{cx}" if (z, cx) != (1.0, 0.5) else "")
+        if c in broll.HDR: key += "_hdr1"                    # HDR look (bump to re-render those clips)
         if f0 < overlay.F_OUT and f0 + n > overlay.F_IN:      # the lateral raise card: depends on edit time too
             key += f"_lr{overlay.VER}at{f0}"
+        if any(f0 < b and f0 + n > a for a, b in memes.FR):   # meme cards (his notes on list-v1)
+            key += f"_m{memes.VER}at{f0}"
         key += f"_c{captions.sig(f0, f0 + n)}"
+        if f0 < listicle.F_OUT and f0 + n > listicle.F_IN:   # the running list: its look and timing, plus where the beat sits
+            key += f"_l{listicle.VER}at{f0}"
         out.append((f"B{VO_FIRST + k}", key, f0, f0 + n, c, sin))
     return out
 
@@ -61,9 +66,12 @@ def render_vo(job):
     R = broll.Reader(); p = _enc(tmp, res); i0 = round(sin * FPS)
     for k in range(b - a):
         im = broll.fit(R.get(c, i0 + k), c); fe = a + k
+        if c in broll.HDR: im = broll.hdr(im)          # HDR look on the physique and shirt-on clips
         if overlay.F_IN <= fe < overlay.F_OUT:
             im = overlay.apply(im, fe)                     # centred card over the B-roll (no cut-out since v2)
-        im = captions.apply(np.ascontiguousarray(im), fe)
+        im = memes.apply(np.ascontiguousarray(im), fe)
+        im = listicle.apply(np.ascontiguousarray(im), fe)
+        im = captions.apply(im, fe)
         if res != 1080: im = cv2.resize(im, (res, h), interpolation=cv2.INTER_AREA)
         p.stdin.write(np.ascontiguousarray(im).tobytes())
     p.stdin.close(); p.wait(); os.replace(tmp, out)
@@ -116,7 +124,11 @@ def mix(sr=48000):
     v = wav(f"{ROOT}/assets/audio/voice_clean.mp3")
     i = int(broll.VOICE_AT * sr); v = v[: len(y) - i].copy(); f = int(0.03 * sr); v[-f:] *= np.linspace(1, 0, f)
     y[i:i + len(v)] += v
-    out = f"{ROOT}/work/audio/reaction_mix.wav"; sf.write(out, y, sr); return out
+    import music                                                    # his track, ducked under every voice
+    st = np.repeat(y[:, None], 2, 1) + music.bed(y, sr)
+    print("dialogue peak", round(np.abs(y).max(), 3), "mix peak", round(np.abs(st).max(), 3))
+    st = np.where(np.abs(st) > 0.95, np.sign(st) * (0.95 + 0.05 * np.tanh((np.abs(st) - 0.95) / 0.05)), st)   # soft ceiling, voice level untouched
+    out = f"{ROOT}/work/audio/reaction_mix.wav"; sf.write(out, st, sr); return out
 
 
 def join(res):
@@ -126,8 +138,12 @@ def join(res):
     assert not miss, f"render these first: {miss}"
     open(lst, "w").write("".join(f"file '{n}'\n" for n in names))
     out = f"{ROOT}/out/edit_{res}.mp4"
+    import band                                                     # series band, last pass (work/band.py)
+    b, sh = band.make()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", mix(),
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-i", b, "-i", sh, "-filter_complex", band.ffmpeg_filter(res),
+                    "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-crf", "16" if res == 1080 else "20",
+                    "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", out], check=True)
     print(out, round(os.path.getsize(out) / 2**20, 2), "MiB")
 
@@ -190,12 +206,27 @@ def timeline():
             [{"id": bid, "label": bid, "start": a / FPS, "end": b / FPS, "anchor": "edit",
               "detail": f"clip {c} from {sin:.2f} s: {notes.get(c, '')}"} for bid, key, a, b, c, sin in VO]},
         {"id": "graphics", "label": "Graphics", "items": [
+            {"id": "band", "label": "Series band: BULKING SERIES / DAY 67", "start": 0, "end": VO[-1][3] / FPS, "anchor": "edit",
+             "detail": "reel-25 paper band on top (200 px), video pushed down with square corners (work/band.py)"},
             {"id": "card", "label": "Salman card", "start": 0, "end": 9.6, "anchor": "edit",
              "detail": "his clip 0:00-0:09 in a tilted card top right, behind him, paused on his first frame until 0.6 s, then plays"},
             {"id": "hook", "label": "Hook box", "start": 0, "end": 341 / FPS, "anchor": "edit",
              "detail": "white box: '12-15 reps are USELESS? ❌' (placeholder text)"},
             {"id": "lr_card", "label": "Lateral raise card", "start": overlay.T_IN, "end": overlay.T_OUT, "anchor": "edit",
-             "detail": "his GIF (now moving) in a white card in the centre, over the B-roll (work/overlay.py); rises in on 'lateral', fades before 'Second is training experience'"}]},
+             "detail": "his GIF (now moving) in a white card in the centre, over the B-roll (work/overlay.py); rises in on 'lateral', fades before 'Second is training experience'"}] +
+            [{"id": f"meme{k}", "label": ("Struggling rep card" if f == "VIDEO" else f.split(".")[0].replace("_", " ")),
+              "start": a, "end": b, "anchor": "edit",
+              "detail": f"{why}; {'small, top right' if pl == 'tr' else 'centred, caption under it; cuts straight in and out'} (work/memes.py)"}
+             for k, (f, a, b, w, pl, why) in enumerate(memes.CARDS)] +
+            [{"id": f"hdr{c}", "label": "HDR look", "start": f0 / FPS, "end": (f0 + n) / FPS, "anchor": "edit",
+              "detail": f"clip {c}: local contrast + sharpening so the muscles look sharp (broll.hdr)"}
+             for c, sin, f0, n in broll.plan() if c in broll.HDR]},
+        {"id": "list", "label": "List", "items": [
+            {"id": f"list{i}", "label": l[1], "start": l[2],
+             "end": min([at for at, k in listicle.SECTION_AT if k > l[3]] + [listicle.T_END]),
+             "anchor": "edit", "detail": ("point" if l[0] == "h" else "sub-point") +
+                       " in the top left list (work/listicle.py); only the current point and its subs show"}
+            for i, l in enumerate(listicle.LINES)]},
         {"id": "captions", "label": "Captions", "items": [
             {"id": f"cap{i}", "label": p["w"], "start": round(p["s"], 3),
              "end": round(captions.phrases()[i + 1]["s"] if i + 1 < len(captions.phrases()) else p["e"] + 0.6, 3),
@@ -208,11 +239,13 @@ def timeline():
             {"id": "ctx", "label": "his voice", "start": 9.6, "end": END, "anchor": "edit",
              "detail": "'Bhai, context kaha hai?' from his clip"},
             {"id": "voice", "label": "voiceover", "start": broll.VOICE_AT, "end": VO[-1][3] / FPS, "anchor": "edit",
-             "detail": "assets/audio/voice_clean.mp3 (cleaned take 2), unchanged; B-roll runs over it in vlog order"}]}]})
+             "detail": "assets/audio/voice_clean.mp3 (cleaned take 2), unchanged; B-roll runs over it in vlog order"},
+            {"id": "music", "label": "The Box (instrumental)", "start": 0, "end": VO[-1][3] / FPS, "anchor": "edit",
+             "detail": "intro under the reaction (about 29 dB under the voices), 808 drop on the first B-roll cut (11.37 s), about 13 dB under the voice, fades out in the last second (work/music.py)"}]}]})
     print("timeline inputs written")
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1]; res = arg("--res", 540)
+    cmd = sys.argv[1]; res = arg("--res", 540)          # pass the size as --res 1080 (a bare 1080 is ignored)
     ids = [x for x in sys.argv[2:] if x.startswith("B")]
     {"render": lambda: render(ids, res), "join": lambda: join(res), "timeline": timeline}[cmd]()

@@ -1,6 +1,6 @@
 {
 "project": "reel-27",
-"version": "cap-v1",
+"version": "band-v1",
 "fps": 30,
 "size": [
 1080,
@@ -244,7 +244,7 @@
 "src_in": 112.06666666666666,
 "src_out": 115.46666666666667,
 "speed": 1.0,
-"text": "B31: clip 30, table pan"
+"text": "B31: clip 30, table pan (the struggling rep plays over 97.47-101.43 as a card: work/memes.py)"
 },
 {
 "id": "c31",
@@ -2383,7 +2383,7 @@
 "start": 100.36666666666666,
 "end": 103.76666666666667,
 "anchor": "edit",
-"detail": "clip 30 from 2.00 s: table pan"
+"detail": "clip 30 from 2.00 s: table pan (the struggling rep plays over 97.47-101.43 as a card: work/memes.py)"
 },
 {
 "id": "B32",
@@ -2408,6 +2408,14 @@
 "label": "Graphics",
 "items": [
 {
+"id": "band",
+"label": "Series band: BULKING SERIES / DAY 67",
+"start": 0,
+"end": 109.53333333333333,
+"anchor": "edit",
+"detail": "reel-25 paper band on top (200 px), video pushed down with square corners (work/band.py)"
+},
+{
 "id": "card",
 "label": "Salman card",
 "start": 0,
@@ -2430,6 +2438,172 @@
 "end": 52.3,
 "anchor": "edit",
 "detail": "his GIF (now moving) in a white card in the centre, over the B-roll (work/overlay.py); rises in on 'lateral', fades before 'Second is training experience'"
+},
+{
+"id": "meme0",
+"label": "spongebob scream",
+"start": 36.65,
+"end": 39.67,
+"anchor": "edit",
+"detail": "'a cardio exercise and not a muscle building exercise'; small, top right (work/memes.py)"
+},
+{
+"id": "meme1",
+"label": "fish bored",
+"start": 78.49,
+"end": 80.57,
+"anchor": "edit",
+"detail": "'high reps because it is so boring' (over his back flex); small, top right (work/memes.py)"
+},
+{
+"id": "meme2",
+"label": "panvel meme",
+"start": 83.33,
+"end": 84.97,
+"anchor": "edit",
+"detail": "'phataak se Panvel nikalna hai' (in a hurry); centred, caption under it; cuts straight in and out (work/memes.py)"
+},
+{
+"id": "meme3",
+"label": "sisyphus",
+"start": 91.29,
+"end": 93.63,
+"anchor": "edit",
+"detail": "'that is effort'; centred, caption under it; cuts straight in and out (work/memes.py)"
+},
+{
+"id": "meme4",
+"label": "Struggling rep card",
+"start": 97.47,
+"end": 101.43,
+"anchor": "edit",
+"detail": "'The last rep should look like a struggling rep' (his preacher curl, HDR); centred, caption under it; cuts straight in and out (work/memes.py)"
+},
+{
+"id": "hdr5",
+"label": "HDR look",
+"start": 11.366666666666667,
+"end": 14.366666666666667,
+"anchor": "edit",
+"detail": "clip 5: local contrast + sharpening so the muscles look sharp (broll.hdr)"
+},
+{
+"id": "hdr6",
+"label": "HDR look",
+"start": 14.366666666666667,
+"end": 17.366666666666667,
+"anchor": "edit",
+"detail": "clip 6: local contrast + sharpening so the muscles look sharp (broll.hdr)"
+},
+{
+"id": "hdr1",
+"label": "HDR look",
+"start": 67.36666666666666,
+"end": 72.36666666666666,
+"anchor": "edit",
+"detail": "clip 1: local contrast + sharpening so the muscles look sharp (broll.hdr)"
+},
+{
+"id": "hdr3",
+"label": "HDR look",
+"start": 72.36666666666666,
+"end": 75.36666666666666,
+"anchor": "edit",
+"detail": "clip 3: local contrast + sharpening so the muscles look sharp (broll.hdr)"
+},
+{
+"id": "hdr4",
+"label": "HDR look",
+"start": 75.36666666666666,
+"end": 80.36666666666666,
+"anchor": "edit",
+"detail": "clip 4: local contrast + sharpening so the muscles look sharp (broll.hdr)"
+},
+{
+"id": "hdr2",
+"label": "HDR look",
+"start": 80.36666666666666,
+"end": 82.36666666666666,
+"anchor": "edit",
+"detail": "clip 2: local contrast + sharpening so the muscles look sharp (broll.hdr)"
+}
+]
+},
+{
+"id": "list",
+"label": "List",
+"items": [
+{
+"id": "list0",
+"label": "1. Exercise selection",
+"start": 19.03,
+"end": 52.37,
+"anchor": "edit",
+"detail": "point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list1",
+"label": "2. Training experience",
+"start": 19.93,
+"end": 73.67,
+"anchor": "edit",
+"detail": "point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list2",
+"label": "3. Personal preference",
+"start": 20.83,
+"end": 84.97,
+"anchor": "edit",
+"detail": "point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list3",
+"label": "Bench press: low-medium reps",
+"start": 25.69,
+"end": 52.37,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list4",
+"label": "Lateral raises: medium-high reps",
+"start": 41.07,
+"end": 52.37,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list5",
+"label": "Beginner: no low reps",
+"start": 54.65,
+"end": 73.67,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list6",
+"label": "Not a beginner: any reps",
+"start": 68.95,
+"end": 73.67,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list7",
+"label": "Me: low-medium reps",
+"start": 75.45,
+"end": 84.97,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
+},
+{
+"id": "list8",
+"label": "Short, intense sessions",
+"start": 79.91,
+"end": 84.97,
+"anchor": "edit",
+"detail": "sub-point in the top left list (work/listicle.py); only the current point and its subs show"
 }
 ]
 },
@@ -2443,7 +2617,7 @@
 "start": 0.84,
 "end": 1.96,
 "anchor": "edit",
-"detail": "red: 15; y 1580"
+"detail": "red: 15; y 1450"
 },
 {
 "id": "cap1",
@@ -2451,7 +2625,7 @@
 "start": 1.96,
 "end": 2.7,
 "anchor": "edit",
-"detail": "red: body; y 1580"
+"detail": "red: body; y 1450"
 },
 {
 "id": "cap2",
@@ -2459,7 +2633,7 @@
 "start": 2.7,
 "end": 4.34,
 "anchor": "edit",
-"detail": "red: effective; y 1580"
+"detail": "red: effective; y 1450"
 },
 {
 "id": "cap3",
@@ -2467,7 +2641,7 @@
 "start": 4.34,
 "end": 5.68,
 "anchor": "edit",
-"detail": "red: 12; y 1580"
+"detail": "red: 12; y 1450"
 },
 {
 "id": "cap4",
@@ -2475,7 +2649,7 @@
 "start": 5.68,
 "end": 6.32,
 "anchor": "edit",
-"detail": "red: -; y 1580"
+"detail": "red: -; y 1450"
 },
 {
 "id": "cap5",
@@ -2483,7 +2657,7 @@
 "start": 6.32,
 "end": 7.4,
 "anchor": "edit",
-"detail": "red: farak; y 1580"
+"detail": "red: farak; y 1450"
 },
 {
 "id": "cap6",
@@ -2491,7 +2665,7 @@
 "start": 7.4,
 "end": 8.4,
 "anchor": "edit",
-"detail": "red: optimum; y 1580"
+"detail": "red: optimum; y 1450"
 },
 {
 "id": "cap7",
@@ -2499,7 +2673,7 @@
 "start": 8.4,
 "end": 9.66,
 "anchor": "edit",
-"detail": "red: 8; y 1580"
+"detail": "red: 8; y 1450"
 },
 {
 "id": "cap8",
@@ -3083,7 +3257,7 @@
 "start": 67.667,
 "end": 68.947,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap81",
@@ -3091,7 +3265,7 @@
 "start": 68.947,
 "end": 69.727,
 "anchor": "edit",
-"detail": "red: not; y 300"
+"detail": "red: not; y 1250"
 },
 {
 "id": "cap82",
@@ -3099,7 +3273,7 @@
 "start": 69.727,
 "end": 70.207,
 "anchor": "edit",
-"detail": "red: beginner,; y 300"
+"detail": "red: beginner,; y 1250"
 },
 {
 "id": "cap83",
@@ -3107,7 +3281,7 @@
 "start": 70.207,
 "end": 70.747,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap84",
@@ -3115,7 +3289,7 @@
 "start": 70.747,
 "end": 71.247,
 "anchor": "edit",
-"detail": "red: low; y 300"
+"detail": "red: low; y 1250"
 },
 {
 "id": "cap85",
@@ -3123,7 +3297,7 @@
 "start": 71.247,
 "end": 71.867,
 "anchor": "edit",
-"detail": "red: medium; y 300"
+"detail": "red: medium; y 1250"
 },
 {
 "id": "cap86",
@@ -3131,7 +3305,7 @@
 "start": 71.867,
 "end": 72.367,
 "anchor": "edit",
-"detail": "red: high; y 300"
+"detail": "red: high; y 1250"
 },
 {
 "id": "cap87",
@@ -3139,7 +3313,7 @@
 "start": 72.367,
 "end": 73.667,
 "anchor": "edit",
-"detail": "red: matter.; y 300"
+"detail": "red: matter.; y 1250"
 },
 {
 "id": "cap88",
@@ -3147,7 +3321,7 @@
 "start": 73.667,
 "end": 74.147,
 "anchor": "edit",
-"detail": "red: Third; y 300"
+"detail": "red: Third; y 1250"
 },
 {
 "id": "cap89",
@@ -3155,7 +3329,7 @@
 "start": 74.147,
 "end": 75.447,
 "anchor": "edit",
-"detail": "red: preference.; y 300"
+"detail": "red: preference.; y 1250"
 },
 {
 "id": "cap90",
@@ -3163,7 +3337,7 @@
 "start": 75.447,
 "end": 76.087,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap91",
@@ -3171,7 +3345,7 @@
 "start": 76.087,
 "end": 77.227,
 "anchor": "edit",
-"detail": "red: medium; y 300"
+"detail": "red: medium; y 1250"
 },
 {
 "id": "cap92",
@@ -3179,7 +3353,7 @@
 "start": 77.227,
 "end": 77.707,
 "anchor": "edit",
-"detail": "red: never; y 300"
+"detail": "red: never; y 1250"
 },
 {
 "id": "cap93",
@@ -3187,7 +3361,7 @@
 "start": 77.707,
 "end": 78.187,
 "anchor": "edit",
-"detail": "red: high; y 300"
+"detail": "red: high; y 1250"
 },
 {
 "id": "cap94",
@@ -3195,7 +3369,7 @@
 "start": 78.187,
 "end": 78.487,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap95",
@@ -3203,7 +3377,7 @@
 "start": 78.487,
 "end": 79.907,
 "anchor": "edit",
-"detail": "red: boring.; y 300"
+"detail": "red: boring.; y 1250"
 },
 {
 "id": "cap96",
@@ -3211,7 +3385,7 @@
 "start": 79.907,
 "end": 80.567,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap97",
@@ -3219,7 +3393,7 @@
 "start": 80.567,
 "end": 81.267,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap98",
@@ -3227,7 +3401,7 @@
 "start": 81.267,
 "end": 82.127,
 "anchor": "edit",
-"detail": "red: intense,; y 300"
+"detail": "red: intense,; y 1250"
 },
 {
 "id": "cap99",
@@ -3235,7 +3409,7 @@
 "start": 82.127,
 "end": 82.667,
 "anchor": "edit",
-"detail": "red: -; y 300"
+"detail": "red: -; y 1250"
 },
 {
 "id": "cap100",
@@ -3251,7 +3425,7 @@
 "start": 83.327,
 "end": 83.827,
 "anchor": "edit",
-"detail": "red: phataak; y 960"
+"detail": "red: phataak; y 1304"
 },
 {
 "id": "cap102",
@@ -3259,7 +3433,7 @@
 "start": 83.827,
 "end": 84.967,
 "anchor": "edit",
-"detail": "red: Panvel; y 960"
+"detail": "red: Panvel; y 1304"
 },
 {
 "id": "cap103",
@@ -3323,7 +3497,7 @@
 "start": 91.287,
 "end": 92.147,
 "anchor": "edit",
-"detail": "red: -; y 960"
+"detail": "red: -; y 1274"
 },
 {
 "id": "cap111",
@@ -3331,7 +3505,7 @@
 "start": 92.147,
 "end": 93.227,
 "anchor": "edit",
-"detail": "red: effort.; y 960"
+"detail": "red: effort.; y 1274"
 },
 {
 "id": "cap112",
@@ -3339,7 +3513,7 @@
 "start": 93.227,
 "end": 93.627,
 "anchor": "edit",
-"detail": "red: -; y 960"
+"detail": "red: -; y 1274"
 },
 {
 "id": "cap113",
@@ -3387,7 +3561,7 @@
 "start": 97.467,
 "end": 98.107,
 "anchor": "edit",
-"detail": "red: last; y 960"
+"detail": "red: last; y 1350"
 },
 {
 "id": "cap119",
@@ -3395,7 +3569,7 @@
 "start": 98.107,
 "end": 98.687,
 "anchor": "edit",
-"detail": "red: -; y 960"
+"detail": "red: -; y 1350"
 },
 {
 "id": "cap120",
@@ -3403,7 +3577,7 @@
 "start": 98.687,
 "end": 99.667,
 "anchor": "edit",
-"detail": "red: struggling; y 960"
+"detail": "red: struggling; y 1350"
 },
 {
 "id": "cap121",
@@ -3411,7 +3585,7 @@
 "start": 99.667,
 "end": 100.427,
 "anchor": "edit",
-"detail": "red: -; y 960"
+"detail": "red: -; y 1350"
 },
 {
 "id": "cap122",
@@ -3419,7 +3593,7 @@
 "start": 100.427,
 "end": 101.427,
 "anchor": "edit",
-"detail": "red: -; y 960"
+"detail": "red: -; y 1350"
 },
 {
 "id": "cap123",
@@ -3538,6 +3712,14 @@
 "end": 109.53333333333333,
 "anchor": "edit",
 "detail": "assets/audio/voice_clean.mp3 (cleaned take 2), unchanged; B-roll runs over it in vlog order"
+},
+{
+"id": "music",
+"label": "The Box (instrumental)",
+"start": 0,
+"end": 109.53333333333333,
+"anchor": "edit",
+"detail": "intro under the reaction (about 29 dB under the voices), 808 drop on the first B-roll cut (11.37 s), about 13 dB under the voice, fades out in the last second (work/music.py)"
 }
 ]
 }
